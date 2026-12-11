@@ -2,6 +2,10 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "CompendiumThumbnails": {
+            "Name": "Mostrar miniaturas de diarios en los compendios",
+            "Hint": "Muestra una vista previa junto a las entradas de diario de los compendios. Usa la posición y la visibilidad para el DJ o los jugadores configuradas para las miniaturas del diario."
+        },
         "FontIcon": {
             "Title": "Icono de Font Awesome",
             "Choose": "Explorar iconos",

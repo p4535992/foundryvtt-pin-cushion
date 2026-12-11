@@ -280,15 +280,30 @@ registerPreviewHooks(API.pinCushion);
  * Hook on render Journal Directory
  */
 Hooks.on("renderJournalDirectory", (app, html, data) => {
-    PinCushion._addJournalThumbnail(app, html, data);
+    PinCushion._addJournalThumbnail(app, html);
     PinCushion._addJournalDirectoryPages(app, html, data);
 });
 
-Hooks.on("deleteJournalEntryPage", () => {
+Hooks.on("renderCompendium", (app, html) => {
+    if (app.collection.documentName === "JournalEntry") PinCushion._addJournalThumbnail(app, html);
+});
+Hooks.on("closeCompendium", app => PinCushion._stopCompendiumThumbnails(app));
+
+// An embedded page can change without Foundry rendering the parent pack window.
+function refreshPageThumbnails(page) {
+    const pack = page.parent?.compendium;
+    if (pack) PinCushion._refreshCompendiumThumbnails([pack]);
+}
+Hooks.on("updateJournalEntryPage", (page, changes) => {
+    if (["src", "type", "sort", "ownership"].some(key => key in changes)) refreshPageThumbnails(page);
+});
+Hooks.on("deleteJournalEntryPage", page => {
+    refreshPageThumbnails(page);
     PinCushion._deleteJournalDirectoryPagesEntry();
 });
 
-Hooks.on("createJournalEntryPage", () => {
+Hooks.on("createJournalEntryPage", page => {
+    refreshPageThumbnails(page);
     PinCushion._createJournalDirectoryPagesEntry();
 });
 

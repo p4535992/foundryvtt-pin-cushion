@@ -91,6 +91,7 @@ This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) li
 - [Pin tints for reveal state and journal access](wiki/features/pin-state-tints.md)
 - [GM note dragging from the token layer](wiki/features/gm-note-dragging.md)
 - [Journal thumbnails in the sidebar](wiki/features/journal-thumbnails.md)
+- [Journal thumbnails in compendiums](wiki/features/compendium-journal-thumbnails.md)
 - [Expandable journal pages in the directory](wiki/features/journal-directory-pages.md)
 - [Links to journal page headings and heading drag-and-drop](wiki/features/journal-anchor-links.md)
 - [Scene navigation from journal pins](wiki/features/scene-navigation.md)

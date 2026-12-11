@@ -1,5 +1,9 @@
 {
     "pin-cushion": {
+        "CompendiumThumbnails": {
+            "Name": "Mostrar miniaturas de diários nos compêndios",
+            "Hint": "Mostra uma prévia ao lado das entradas de diário nos compêndios. Usa a posição e a visibilidade para o mestre ou os jogadores definidas nas opções de miniaturas do diário."
+        },
         "FontIcon": {
             "Title": "Ícone do Font Awesome",
             "Choose": "Procurar ícones",

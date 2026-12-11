@@ -4,6 +4,8 @@
 
 ### Added
 
+- Show journal thumbnails in compendiums by default, with a world setting to turn them off and shared left/right and GM/player preferences (#103).
+
 - Search Foundry’s bundled Font Awesome icons in the note sheet, choose a glyph color and switch back to the note image.
 
 - Text-only journal pins with clickable labels, quadratic Bézier curvature, adjustable span and rotation, native form previews, and text-shaped interaction areas (#25). Preserve native note elevation/sort priority, journal permissions and label styling without new dependencies.

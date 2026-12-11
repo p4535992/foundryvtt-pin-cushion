@@ -251,6 +251,16 @@ export const registerSettings = function () {
         onChange: () => { for (const note of canvas.notes?.placeables ?? []) note.renderFlags.set({redraw: true}); },
     });
 
+    const refreshJournalThumbnails = () => {
+        game.journal?.render();
+        PinCushion._refreshCompendiumThumbnails();
+    };
+    game.settings.register(CONSTANTS.MODULE_ID, "enableCompendiumJournalThumbnails", {
+        name: "pin-cushion.CompendiumThumbnails.Name",
+        hint: "pin-cushion.CompendiumThumbnails.Hint",
+        scope: "world", config: true, type: Boolean, default: true,
+        onChange: () => PinCushion._refreshCompendiumThumbnails(),
+    });
     game.settings.register(CONSTANTS.MODULE_ID, "enableJournalThumbnailForGMs", {
         name: `pin-cushion.SETTINGS.enableJournalThumbnailForGMsN`,
         hint: `pin-cushion.SETTINGS.enableJournalThumbnailForGMsH`,
@@ -258,7 +268,7 @@ export const registerSettings = function () {
         type: Boolean,
         default: true,
         config: true,
-        onchange: () => window.location.reload(),
+        onChange: refreshJournalThumbnails,
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "enableJournalThumbnailForPlayers", {
@@ -268,7 +278,7 @@ export const registerSettings = function () {
         type: Boolean,
         default: true,
         config: true,
-        onchange: () => window.location.reload(),
+        onChange: refreshJournalThumbnails,
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "journalThumbnailPosition", {
@@ -282,7 +292,7 @@ export const registerSettings = function () {
             right: "Right",
             left: "Left",
         },
-        onChange: () => game.journal.render(),
+        onChange: refreshJournalThumbnails,
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "fontSize", {

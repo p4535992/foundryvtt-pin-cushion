@@ -12,14 +12,18 @@
 
 /* Journal Thumbnail */
 
-#journal .pin-cushion-thumbnail {
+.directory-item.document[data-pc-thumbnail-side] > .pin-cushion-thumbnail {
     margin: 0;
     flex: 0 0 32px;
     width: 32px;
     height: 32px;
     max-width: 32px;
     max-height: 32px;
+    object-fit: contain;
 }
+
+.directory-item.document[data-pc-thumbnail-side="right"] > img.thumbnail { order: 1; }
+.directory-item.document[data-pc-thumbnail-side]:has(> .pin-cushion-thumbnail) > i[inert]:first-child { display: none; }
 
 #journal .directory-item.document {
     align-items: center;

@@ -1,5 +1,9 @@
 {
     "pin-cushion": {
+        "CompendiumThumbnails": {
+            "Name": "Afficher les vignettes des journaux dans les compendiums",
+            "Hint": "Affiche un aperçu à côté des entrées de journal des compendiums. La position et la visibilité pour le MJ et les joueurs suivent les réglages des vignettes de journal."
+        },
         "FontIcon": {
             "Title": "Icône Font Awesome",
             "Choose": "Parcourir les icônes",

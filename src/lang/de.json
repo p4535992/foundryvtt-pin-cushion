@@ -1,5 +1,9 @@
 {
     "pin-cushion": {
+        "CompendiumThumbnails": {
+            "Name": "Vorschaubilder für Journale in Kompendien anzeigen",
+            "Hint": "Zeigt Vorschaubilder neben Journaleinträgen in Kompendien. Position und Sichtbarkeit für Spielleitung und Spieler richten sich nach den Einstellungen für Journal-Vorschaubilder."
+        },
         "FontIcon": {
             "Title": "Font-Awesome-Symbol",
             "Choose": "Symbole durchsuchen",

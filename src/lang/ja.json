@@ -1,5 +1,9 @@
 {
     "pin-cushion": {
+        "CompendiumThumbnails": {
+            "Name": "コンペンディウムの資料にサムネイルを表示",
+            "Hint": "コンペンディウム内の資料名の横にプレビューを表示します。表示位置とGM・プレイヤー別の表示設定は資料一覧と共通です。"
+        },
         "FontIcon": {
             "Title": "Font Awesome アイコン",
             "Choose": "アイコンを選ぶ",

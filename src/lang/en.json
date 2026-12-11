@@ -1,5 +1,9 @@
 {
     "pin-cushion": {
+        "CompendiumThumbnails": {
+            "Name": "Show journal thumbnails in compendiums",
+            "Hint": "Show previews beside entries in journal compendiums. Uses the journal thumbnail position and the GM or player visibility setting."
+        },
         "FontIcon": {
             "Title": "Font Awesome icon",
             "Choose": "Browse icons",

@@ -7,7 +7,7 @@ import { refreshFontIcon } from "../font-icons.js";
 import { addNoteFieldHint } from "../note-config-panel.js";
 import { PinCategories } from "../pin-categories.js";
 import CONSTANTS from "../constants.js";
-import { isRealNumber, retrieveFirstImageFromJournalId, stripQueryStringAndHashFromPath } from "../lib/lib.js";
+import { isRealNumber, retrieveFirstImageFromJournalId, retrieveJournalThumbnail, stripQueryStringAndHashFromPath } from "../lib/lib.js";
 import Logger from "../logger.js";
 import { setNoteRevealed } from "../socket/handlers.js";
 
@@ -579,22 +579,75 @@ export class PinCushion {
         ui.journal.render({force: true});
     }
 
+    static #thumbnailObservers = new WeakMap();
+
+    static _stopCompendiumThumbnails(app) {
+        PinCushion.#thumbnailObservers.get(app)?.disconnect();
+        PinCushion.#thumbnailObservers.delete(app);
+    }
+
+    static _refreshCompendiumThumbnails(packs = game.packs) {
+        for (const pack of packs ?? []) {
+            if (pack.documentName !== "JournalEntry") continue;
+            for (const app of pack.apps) {
+                if (app.rendered) PinCushion._addJournalThumbnail(app, app.element);
+            }
+        }
+    }
+
     static _addJournalThumbnail(app, html) {
         const root = html instanceof HTMLElement ? html : html[0];
+        const pack = app.collection instanceof foundry.documents.collections.CompendiumCollection ? app.collection : null;
+        if (pack) PinCushion._stopCompendiumThumbnails(app);
         root.querySelectorAll(".pin-cushion-thumbnail").forEach(element => element.remove());
+        root.querySelectorAll("[data-pc-thumbnail-side]").forEach(row => delete row.dataset.pcThumbnailSide);
         const setting = game.user.isGM ? "enableJournalThumbnailForGMs" : "enableJournalThumbnailForPlayers";
         if (!game.settings.get(CONSTANTS.MODULE_ID, setting)) return;
-        for (const journal of app.collection?.contents ?? []) {
-            const row = root.querySelector(`[data-entry-id="${journal.id}"]`);
-            const source = retrieveFirstImageFromJournalId(journal.id, undefined, false);
-            if (!row || !source) continue;
+        if (pack && (!pack.visible || !game.settings.get(CONSTANTS.MODULE_ID, "enableCompendiumJournalThumbnails"))) return;
+        const side = game.settings.get(CONSTANTS.MODULE_ID, "journalThumbnailPosition");
+        const addImage = (row, journal) => {
+            if (!journal?.visible) return;
+            const source = retrieveJournalThumbnail(journal);
+            if (!source) return;
             const image = document.createElement("img");
             image.className = "pin-cushion-thumbnail sidebar-image journal-entry-image";
-            image.src = source.endsWith(".pdf") ? CONSTANTS.PATH_PDF_THUMBNAIL : source;
-            image.alt = journal.name;
+            image.loading = "lazy";
+            image.src = source;
+            image.alt = "";
             image.title = journal.name;
-            if (game.settings.get(CONSTANTS.MODULE_ID, "journalThumbnailPosition") === "left") row.prepend(image);
-            else row.append(image);
+            const title = row.querySelector(".entry-name");
+            if (!title) return;
+            row.dataset.pcThumbnailSide = side;
+            title.insertAdjacentElement(side === "left" ? "beforebegin" : "afterend", image);
+        };
+        const rows = root.querySelectorAll(".directory-item.document[data-entry-id]");
+        if (!pack) {
+            for (const row of rows) addImage(row, app.collection.get(row.dataset.entryId));
+            return;
+        }
+
+        // Pack indices contain titles, but the thumbnail can depend on embedded page permissions.
+        // Fetch only the uncached documents for rows entering the viewport, in one query per batch.
+        const observer = new IntersectionObserver(async entries => {
+            if (PinCushion.#thumbnailObservers.get(app) !== observer || !pack.visible) return;
+            const visible = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
+            for (const row of visible) observer.unobserve(row);
+            const ids = visible.map(row => row.dataset.entryId).filter(id => !pack.has(id));
+            try {
+                if (ids.length) await pack.getDocuments({_id__in: ids});
+            } catch (error) {
+                Logger.warn(`Could not load journal thumbnails in ${pack.collection}.`, false, error);
+            }
+            if (PinCushion.#thumbnailObservers.get(app) !== observer || !pack.visible) return;
+            for (const row of visible) {
+                if (row.isConnected) addImage(row, pack.get(row.dataset.entryId));
+            }
+        });
+        PinCushion.#thumbnailObservers.set(app, observer);
+        for (const row of rows) {
+            // Keep artwork already supplied by Foundry; only its position needs adjusting.
+            if (row.querySelector(":scope > img.thumbnail")) row.dataset.pcThumbnailSide = side;
+            else observer.observe(row);
         }
     }
 
