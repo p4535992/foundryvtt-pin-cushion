@@ -2,7 +2,8 @@
 
 The build and release tools are adapted from the JavaScript module template at revision
 `5cc1b0fc366ce60db8706c9202960a9e96a483f4`. See [upstream tracking](upstream.md).
-The runtime remains the existing v13 implementation while the [v14 migration](v14-migration.md) is prepared.
+Networking uses the template's native v14 queries. The remaining UI/canvas runtime is being migrated;
+see the [v14 checklist](v14-migration.md). The development manifest requires v14 but has no verified version yet.
 
 ## Setup
 
@@ -40,8 +41,11 @@ Keep `src/module.json`, `package.json`, and the literal `MODULE_ID`, `MODULE_TIT
 exports in `src/scripts/constants.js` synchronized. Version remains `13.0.2` during preparation.
 The existing default `CONSTANTS` export and saved flag names remain available to runtime consumers.
 
-All six existing `languages/*.json` files retain their `pin-cushion` translation root and text.
-The build also supports the template's `lang/` directory and `__MODULE_ID__` root for future resources.
+All six existing translations now live in `src/lang/`, with their `pin-cushion` translation root and text intact.
+The Brazilian Portuguese filename is `pt-br.json`; its manifest locale remains `pt-BR`.
+The build also supports legacy `languages/` resources and the template's `__MODULE_ID__` root.
+Source filenames use lowercase words separated by hyphens; application classes live in `scripts/applications/`.
+`logger.js` and `handlebars-helpers.js` are in `scripts/`, templates use `.hbs`, and the main stylesheet is `styles/module.scss`.
 The original styles are imported in manifest order and bundled as `styles/module.css`.
 The classic PowerTip script stays at `scripts/libs/jquery.powertip.min.js` and remains in `scripts`.
 Backups (`*.bak` and `wiki/backup/`) are excluded from the installed distribution.
@@ -54,10 +58,13 @@ Changing the id requires migrating those references and saved world data separat
 
 The imported build and release tests use isolated fixtures and simulated publication responses;
 they do not publish or validate Pin Cushion gameplay. The strict declaration and TypeDoc scope is
-the tooling and identity constants. Runtime declarations and a public API consumer remain migration work.
+the tooling, identity constants and native socket declarations. The full legacy runtime API remains migration work.
 Legacy runtime files are excluded from bulk formatting to keep this integration reviewable;
 vendored PowerTip and archived sources are excluded from linting as well.
 Consult the ESLint configuration for explicit legacy diagnostic exceptions until migration is complete.
+
+See the [socket API](socket-api.md) for native queries, authorization and positional compatibility calls.
+The [integration research](integration-research.md) records possible additions and their license status.
 
 `dist/<id>` is owned by a marker beside the output directory. Tools refuse unowned nonempty output
 and preserve `packs/` during normal rebuilds. Release staging is independent of development packs.

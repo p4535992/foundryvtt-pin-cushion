@@ -163,6 +163,34 @@
     {
       "path": "wiki/upstream.md",
       "gitBlobSha": "afd4d162dd45656def6c64834d2bbc2718118808"
+    },
+    {
+      "path": "src/scripts/socket/module-socket.js",
+      "gitBlobSha": "79df15450082322221ba12fd7d13216108e11e91"
+    },
+    {
+      "path": "src/scripts/socket/socketlib-proxy.js",
+      "gitBlobSha": "3a4e7385add865cf8a70db3fef9f2bedb226b40b"
+    },
+    {
+      "path": "src/scripts/module-registry.js",
+      "gitBlobSha": "f8b84d53c37e5a8c0b53b43ebfc0d6741ddd5218"
+    },
+    {
+      "path": "src/scripts/types.js",
+      "gitBlobSha": "b2b40fd960514168e8176d977f682e0f38d092ae"
+    },
+    {
+      "path": "tests/socket.test.js",
+      "gitBlobSha": "ff10733850b1d70be966bebffa613d4b20fe4416"
+    },
+    {
+      "path": "tests/socketlib-proxy.test.js",
+      "gitBlobSha": "f0a6fd82e0059fa8a892bd70a194d358d658be03"
+    },
+    {
+      "path": "tests/module-registry.test.js",
+      "gitBlobSha": "d4a7c59be813f567578e45c73954f8b459dfaa52"
     }
   ],
   "actionPins": [
@@ -202,11 +230,11 @@
         "build/upstream.js",
         "tests/build-tools.test.js"
       ],
-      "decision": "Preserve Pin Cushion languages/ namespace and PowerTip classic script; bundle existing CSS in manifest order; exclude backup sources; retain ES2022 while runtime migration is pending. Preserve translator metadata and byte-identical existing language files, include template license, and track the imported tool allowlist."
+      "decision": "Preserve Pin Cushion translation keys and text under lang/, PowerTip classic script and bundled style order; retain legacy languages/ support in build tools and exclude backup sources. Include the template license and track the imported tool and native transport allowlist."
     },
     {
       "localPaths": ["src", "src/module.json", "LICENSE"],
-      "decision": "Retain Pin Cushion API, settings, flags, six translations, GPL license, v13 compatibility and required libWrapper/socketlib. Template demonstration runtime is not installed."
+      "decision": "Retain Pin Cushion API methods, settings, flags, six translations and GPL license. Follow template source naming, target Foundry v14 with native queries and no socketlib dependency. Retain lib-wrapper for existing note overrides; full UI/canvas runtime verification is pending."
     },
     {
       "localPaths": [
@@ -218,6 +246,21 @@
         "package.json"
       ],
       "decision": "Validate imported tooling and identity strictly. Legacy runtime formatting/types migration remains separate; no automatic Git-hook installation."
+    },
+    {
+      "localPaths": [
+        "src/scripts/socket/module-socket.js",
+        "src/scripts/socket/socketlib-proxy.js",
+        "src/scripts/module-registry.js",
+        "src/scripts/types.js",
+        "tests/socket.test.js",
+        "tests/socketlib-proxy.test.js",
+        "tests/module-registry.test.js",
+        "src/scripts/socket/handlers.js",
+        "src/scripts/api.js",
+        "src/module.js"
+      ],
+      "decision": "Import the template native query service, positional compatibility proxy, guarded module aliases and tests. Adapt logging and module API types to Pin Cushion, register GM-only actions with JSON results, and preserve local API methods. The demo settings and status runtime are not imported."
     }
   ],
   "sourceCommit": "5cc1b0fc366ce60db8706c9202960a9e96a483f4"

@@ -1,4 +1,4 @@
-import { PinCushion } from "./apps/PinCushion.js";
+import { PinCushion } from "./applications/pin-cushion.js";
 import CONSTANTS from "./constants.js";
 
 export const registerSettings = function () {

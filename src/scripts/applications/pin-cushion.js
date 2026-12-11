@@ -1,11 +1,12 @@
 import API from "../api.js";
 import CONSTANTS from "../constants.js";
 import { isAlt, isRealNumber, retrieveFirstImageFromJournalId, stripQueryStringAndHashFromPath } from "../lib/lib.js";
-import Logger from "../lib/Logger.js";
+import Logger from "../logger.js";
 import { PinCushionPixiHelpers } from "../pixi/pin-cushion-pixi-helpers.js";
 import { registerSettings } from "../settings.js";
-import { BackgroundlessControlIcon } from "./BackgroundlessControlIcon.js";
-import { PinCushionHUD } from "./PinCushionHUD.js";
+import { BackgroundlessControlIcon } from "./backgroundless-control-icon.js";
+import { PinCushionHUD } from "./pin-cushion-hud.js";
+import { setNoteRevealed } from "../socket/handlers.js";
 
 /**
  * A class for managing additional Map Pin functionality
@@ -232,13 +233,7 @@ export class PinCushion {
             folder = undefined;
         } else if (selectedFolder === "perUser") {
             folder = PinCushion.getFolder(game.user.name, selectedFolder);
-            if (!game.user.isGM && folder === undefined) {
-                // Request folder creation when perUser is set and the entry is created by a user
-                // Since only the ID is required, instantiating a Folder from the data is not necessary
-                // folder = (await PinCushion.requestEvent({ action: "createFolder" }))?._id;
-                // TODO for some reason this will give me a error
-                // folder = (await pinCushionSocket.executeAsGM('requestEvent', { action: "createFolder" }))?._id;
-            }
+            // A missing player folder leaves the journal at the root; remote folder creation requires a GM.
         } else if (selectedFolder === "specificFolder") {
             const settingSpecificFolder = game.settings.get(CONSTANTS.MODULE_ID, "specificFolder");
             folder = PinCushion.getFolder(game.user.name, selectedFolder, settingSpecificFolder);
@@ -1364,17 +1359,7 @@ Won't be used if GM or if the defaults have already been applied
      * @param {Boolean}  [visible]  pass in true if the Note should be revealed to players
      */
     static setNoteRevealed(notedata, visible) {
-        const revealedNotes = game.settings.get(CONSTANTS.MODULE_ID, "revealedNotes");
-        if (revealedNotes) {
-            visible = getProperty(notedata, `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PIN_IS_REVEALED}`);
-            if (visible) {
-                const FLAG_IS_REVEALED = `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PIN_IS_REVEALED}`;
-                const FLAG_USE_REVEALED = `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.USE_PIN_REVEALED}`;
-                // notedata might not exist as a Note, so setFlag is not available
-                setProperty(notedata, FLAG_USE_REVEALED, true);
-                setProperty(notedata, FLAG_IS_REVEALED, visible);
-            }
-        }
+        return setNoteRevealed(notedata, visible);
     }
 
     //NOT USED

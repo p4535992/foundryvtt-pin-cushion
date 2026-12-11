@@ -1,4 +1,4 @@
-import { PinCushion } from "./PinCushion.js";
+import { PinCushion } from "./pin-cushion.js";
 
 let setting = (key) => {
   return game.settings.get(CONSTANTS.MODULE_ID, key);

@@ -18,16 +18,16 @@ foundryconfig.json
 
 # Preserve vendored PowerTip and legacy runtime layout during v14 preparation.
 src/module.js
-src/scripts/apps/
+src/scripts/applications/
 src/scripts/pixi/
 src/scripts/lib/
 src/scripts/libs/
 src/scripts/api.js
-src/scripts/socket.js
+src/scripts/logger.js
 src/scripts/settings.js
-src/scripts/handlebars.mjs
+src/scripts/handlebars-helpers.js
 src/styles/
 src/templates/
-src/languages/
+src/lang/
 wiki/backup/
 wiki/md/

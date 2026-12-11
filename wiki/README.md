@@ -8,4 +8,7 @@
 - [Build command reference](../build/README.md)
 
 See the [main README](../README.md) for user features, settings, installation and original credits.
-The tooling integration prepares development; runtime compatibility remains Foundry v13.
+Development now targets Foundry v14 with native queries. Full UI/canvas runtime verification is pending.
+
+- [Native socket API and compatibility wrapper](socket-api.md)
+- [Integration research and license findings](integration-research.md)

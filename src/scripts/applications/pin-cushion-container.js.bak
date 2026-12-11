@@ -1,6 +1,6 @@
 import API from "../api.js";
 import { log } from "../lib/lib.js";
-import { PinCushionHUDV2 } from "./PinCushionHUDV2.js";
+import { PinCushionHUDV2 } from "./pin-cushion-hud-v2.js";
 
 /**
  * @class PinCushionContainer

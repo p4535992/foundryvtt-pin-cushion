@@ -34,7 +34,6 @@ const foundryGlobals = Object.fromEntries(
     "randomID",
     "renderTemplate",
     "setProperty",
-    "socketlib",
     "libWrapper",
     "NoteConfig",
     "NoteDocument",
@@ -99,7 +98,7 @@ export default [
   },
   {
     // Existing v13 debt remains visible during the staged runtime migration.
-    files: ["src/module.js", "src/scripts/apps/*.js", "src/scripts/pixi/*.js", "src/scripts/settings.js"],
+    files: ["src/module.js", "src/scripts/applications/*.js", "src/scripts/pixi/*.js", "src/scripts/settings.js"],
     rules: {
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
       eqeqeq: ["warn", "always", { null: "ignore" }],

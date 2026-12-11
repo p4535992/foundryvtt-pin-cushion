@@ -6,7 +6,7 @@
 
 [![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Fpin-cushion&colorB=006400&style=for-the-badge)](https://forge-vtt.com/bazaar#package=pin-cushion)
 
-![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fp4535992%2Ffoundryvtt-pin-cushion%2Fmain%2Fsrc%2Fmodule.json&label=Foundry%20Version&query=$.compatibility.verified&colorB=orange&style=for-the-badge)
+![Foundry Development Target](https://img.shields.io/badge/Foundry-development%20target%2014-orange?style=for-the-badge)
 
 ![Latest Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fp4535992%2Ffoundryvtt-pin-cushion%2Fmain%2Fsrc%2Fmodule.json&label=Latest%20Release&prefix=v&query=$.version&colorB=red&style=for-the-badge)
 
@@ -20,7 +20,9 @@
 
 # Maintenance status
 
-Development tooling has been updated to prepare a Foundry v14 migration. The existing runtime remains v13-only until migration and runtime testing are complete. Contributions are welcome.
+The `main` branch targets Foundry v14 and is under development. Networking now uses the template's native Foundry queries, with a positional compatibility wrapper; socketlib is neither required nor optional. `lib-wrapper` remains required for note overrides. UI/canvas migration and live GM/player verification are still pending, so the development manifest does not declare a verified Foundry version. Use published releases for existing worlds. Contributions are welcome.
+
+See the [migration checklist](wiki/v14-migration.md), [native socket API](wiki/socket-api.md), and [integration research](wiki/integration-research.md).
 If you are looking for something similar on FVTT 14 this project is a good alternative if you need only he pins map [Advance-Map-Pin](https://foundryvtt.com/packages/advance-map-pin) or a minimal module that contains the bits&pieces of pin cushion like hiding background, always show label, text effects for labels on [more-pin-options](https://foundryvtt.com/packages/more-pin-options)
 
 Adds additional functionality around Map Pins
@@ -42,7 +44,7 @@ To install this module manually:
 1.  Inside the Foundry "Configuration and Setup" screen, click "Add-on Modules"
 2.  Click "Install Module"
 3.  In the "Manifest URL" field, paste the following url:
-    `https://raw.githubusercontent.com/p4535992/foundryvtt-pin-cushion/main/src/module.json`
+    `https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest/download/module.json`
 4.  Click 'Install' and wait for installation to complete
 5.  Don't forget to enable the module in game using the "Manage Module" button
 
@@ -158,8 +160,8 @@ This module add many new settings for many use case on the Note config dialog, h
 
 # Development and v14 preparation
 
-The project now uses the JavaScript module template's build and release tools. The runtime still declares
-Foundry v13 compatibility; v14 gameplay compatibility has not yet been verified.
+The project uses the JavaScript module template's build/release tools and native query service.
+Development requires Foundry v14; gameplay compatibility has not yet been verified.
 See the [development guide](wiki/development.md), [v14 migration checklist](wiki/v14-migration.md),
 [release guide](wiki/releasing.md), and [upstream maintenance guide](wiki/upstream.md).
 

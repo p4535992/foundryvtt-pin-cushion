@@ -5,9 +5,9 @@ import {
   retrieveFirstImageFromJournalId,
   retrieveFirstTextFromJournalId,
 } from "../lib/lib.js";
-import { noteControl } from "./NoteControl.js";
-import { PinCushion } from "./PinCushion.js";
-// import { PinCushionContainer } from "./PinCushionContainer.js";
+import { noteControl } from "./note-control.js";
+import { PinCushion } from "./pin-cushion.js";
+// import { PinCushionContainer } from "./pin-cushion-container.js";
 
 /**
  * @class PinCushionHUD

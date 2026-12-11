@@ -60,41 +60,40 @@
     {
       "lang": "en",
       "name": "English",
-      "path": "languages/en.json"
+      "path": "lang/en.json"
     },
     {
       "lang": "fr",
       "name": "Français",
-      "path": "languages/fr.json"
+      "path": "lang/fr.json"
     },
     {
       "lang": "pt-BR",
       "name": "Português (Brasil)",
-      "path": "languages/pt-BR.json"
+      "path": "lang/pt-br.json"
     },
     {
       "lang": "es",
       "name": "Español",
-      "path": "languages/es.json"
+      "path": "lang/es.json"
     },
     {
       "lang": "ja",
       "name": "日本語",
-      "path": "languages/ja.json"
+      "path": "lang/ja.json"
     },
     {
       "lang": "de",
       "name": "Deutsch",
-      "path": "languages/de.json"
+      "path": "lang/de.json"
     }
   ],
   "scripts": ["scripts/libs/jquery.powertip.min.js"],
   "esmodules": ["module.js"],
   "styles": ["styles/module.css"],
   "compatibility": {
-    "minimum": 13,
-    "verified": 13,
-    "maximum": 13
+    "minimum": "14",
+    "maximum": "14"
   },
   "url": "https://github.com/p4535992/foundryvtt-pin-cushion",
   "manifest": "https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest/download/module.json",
@@ -109,12 +108,6 @@
         "id": "lib-wrapper",
         "type": "module",
         "manifest": "https://github.com/ruipin/fvtt-lib-wrapper/releases/latest/download/module.json",
-        "compatibility": {}
-      },
-      {
-        "id": "socketlib",
-        "type": "module",
-        "manifest": "https://raw.githubusercontent.com/manuelVo/foundryvtt-socketlib/develop/module.json",
         "compatibility": {}
       }
     ],

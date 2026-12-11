@@ -1,5 +1,5 @@
 import CONSTANTS from "../constants.js";
-import Logger from "../lib/Logger.js";
+import Logger from "../logger.js";
 
 export class BackgroundlessControlIcon extends ControlIcon {
     /**

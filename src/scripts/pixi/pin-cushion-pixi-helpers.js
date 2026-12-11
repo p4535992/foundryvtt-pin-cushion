@@ -1,5 +1,5 @@
 import CONSTANTS from "../constants.js";
-import Logger from "../lib/Logger.js";
+import Logger from "../logger.js";
 import { retrieveFirstImageFromJournalId, retrieveFirstTextFromJournalId } from "../lib/lib.js";
 import { ElementWrapper } from "./pin-cushion-pixi-element-wrapper.js";
 

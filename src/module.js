@@ -1,4 +1,4 @@
-import "./styles/pin-cushion.css";
+import "./styles/module.scss";
 import "./styles/jquery.powertip.css";
 import "./styles/jquery.powertip-blue.css";
 import "./styles/jquery.powertip-dark.css";
@@ -16,16 +16,18 @@ import API from "./scripts/api.js";
 import CONSTANTS from "./scripts/constants.js";
 import { stripQueryStringAndHashFromPath, retrieveFirstImageFromJournalId } from "./scripts/lib/lib.js";
 import { registerSettings } from "./scripts/settings.js";
-import { registerSocket } from "./scripts/socket.js";
-import { PinCushionHUD } from "./scripts/apps/PinCushionHUD.js";
-import { PinCushion } from "./scripts/apps/PinCushion.js";
-import Logger from "./scripts/lib/Logger.js";
-import { registerHandlebarsHelpers } from "./scripts/handlebars.mjs";
+import { registerSocketHandlers } from "./scripts/socket/handlers.js";
+import { moduleSocket } from "./scripts/socket/module-socket.js";
+import { registerModuleApi, registerModuleSocket } from "./scripts/module-registry.js";
+import { PinCushionHUD } from "./scripts/applications/pin-cushion-hud.js";
+import { PinCushion } from "./scripts/applications/pin-cushion.js";
+import Logger from "./scripts/logger.js";
+import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
 // Import { ActionConfig } from "/modules/monks-active-tiles/apps/action-config.js";
 // import { MonksActiveTiles } from "/modules/monks-active-tiles/monks-active-tiles.js";
-// import { PinCushionContainer } from "./scripts/apps/PinCushionContainer.js";
-// import { PinCushionHUDV2 } from "./scripts/apps/PinCushionHUDV2.js";
-// import { noteControl } from "./scripts/apps/NoteControl.js";
+// import { PinCushionContainer } from "./scripts/applications/pin-cushion-container.js";
+// import { PinCushionHUDV2 } from "./scripts/applications/pin-cushion-hud-v2.js";
+// import { noteControl } from "./scripts/applications/note-control.js";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Hooks                                   */
@@ -83,7 +85,7 @@ Hooks.once("init", function() {
     // 	}
     // });
 
-    Hooks.once("socketlib.ready", registerSocket);
+    registerSocketHandlers();
 
     libWrapper.register(
         CONSTANTS.MODULE_ID,
@@ -120,7 +122,7 @@ Hooks.once("init", function() {
 /* Setup module							*/
 /* ------------------------------------ */
 Hooks.once("setup", function () {
-    game.modules.get(CONSTANTS.MODULE_ID).api = API;
+    registerModuleApi(API);
 
     const forceToShowNotes = game.settings.get(CONSTANTS.MODULE_ID, "forceToShowNotes");
     if (forceToShowNotes) {
@@ -150,10 +152,12 @@ Hooks.once("ready", function () {
         if (game.modules.get("lib-wrapper")) word = "activate";
         throw Logger.error(`Requires the 'libWrapper' module. Please ${word} it.`);
     }
-    if (!game.modules.get("socketlib")?.active && game.user?.isGM) {
-        let word = "install and activate";
-        if (game.modules.get("socketlib")) word = "activate";
-        throw Logger.error(`Requires the 'socketlib' module. Please ${word} it.`);
+    moduleSocket.activate();
+    try {
+        registerModuleSocket(moduleSocket);
+    } catch (error) {
+        // The canonical API remains available if a Foundry build cannot expose the legacy alias safely.
+        Logger.warn(`Use api.socket on this Foundry build: ${error.message}`);
     }
     // Instantiate PinCushion instance for central socket request handling
     // game.pinCushion = new PinCushion();
@@ -674,7 +678,7 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
         noteElement.flags[CONSTANTS.MODULE_ID] || {},
     );
     // PinCushionData.entity = JSON.stringify(entity);
-    let noteHtml = await renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/note-config.html`, pinCushionData);
+    let noteHtml = await renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/note-config.hbs`, pinCushionData);
 
     const body = $html.find(".form-body.standard-form.scrollable");
 

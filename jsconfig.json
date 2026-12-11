@@ -16,6 +16,15 @@
     "outDir": ".generated/types",
     "skipLibCheck": true
   },
-  "include": ["src/scripts/constants.js", "build/**/*.js", "vite.config.js", "eslint.config.js", "tests/**/*.js"],
+  "include": [
+    "src/scripts/constants.js",
+    "src/scripts/socket/**/*.js",
+    "src/scripts/module-registry.js",
+    "src/scripts/types.js",
+    "build/**/*.js",
+    "vite.config.js",
+    "eslint.config.js",
+    "tests/**/*.js"
+  ],
   "exclude": ["node_modules", "dist", "artifacts", ".release-stage", ".generated"]
 }

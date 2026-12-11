@@ -5,9 +5,9 @@ import {
 	retrieveFirstImageFromJournalId,
 	retrieveFirstTextFromJournalId
 } from "../lib/lib.js";
-import { noteControl } from "./NoteControl.js";
-import { PinCushion } from "./PinCushion.js";
-// import { PinCushionContainer } from "./PinCushionContainer.js";
+import { noteControl } from "./note-control.js";
+import { PinCushion } from "./pin-cushion.js";
+// import { PinCushionContainer } from "./pin-cushion-container.js";
 
 /**
  * @class PinCushionHUD
@@ -32,7 +32,7 @@ export class PinCushionHUDV2 extends BasePlaceableHUD {
 			// height: 200,
 			minimizable: false,
 			resizable: false,
-			template: "modules/pin-cushion/templates/journal-preview.html"
+			template: "modules/pin-cushion/templates/journal-preview.hbs"
 		});
 	}
 

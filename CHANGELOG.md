@@ -6,15 +6,20 @@
 
 - Reproducible template-based tooling with a committed npm lockfile, build/package checks, isolated release preparation, manual stable/prerelease workflows, and upstream provenance.
 - Local Foundry configuration, explicit linking/launch commands, and a checklist for the future v14 runtime migration.
+- Native Foundry v14 query service, the template's positional compatibility wrapper, guarded module aliases and transport tests.
+- Dated integration research with source links, license findings and priorities for pin/journal features.
 
 ### Changed
 
 - Rename the default repository branch from `master` to `main` and update project documentation and manifest links.
 
 - `dev` now builds once; use `hot` for the development proxy and `watch` for continuous builds.
-- Existing styles are bundled into `styles/module.css`; all six translations, PowerTip, module flags and runtime dependencies are preserved.
+- Follow template source naming: `lang/`, `scripts/applications/`, lowercase hyphenated filenames, `logger.js`, `handlebars-helpers.js`, `.hbs` templates and `styles/module.scss`.
+- Existing styles are bundled into `styles/module.css`; all six translations, PowerTip and saved module flags are preserved.
+- Remove socketlib completely, including its manifest dependency, ready hook and runtime checks. `api.socket` uses native queries; `api.socket.compat` accepts positional calls.
+- Remote folder/reveal actions now require authenticated GMs and return JSON data. Folder creation uses the requesting GM's name and the v14 `JournalEntry` folder type. Reveal data respects an explicit `false` without writing scene documents.
 - Replace the unused Svelte/React build stack and obsolete lint/release setup. Installation no longer installs Git hooks automatically.
-- Compatibility remains Foundry v13 pending actual v14 migration and runtime verification.
+- Development now requires Foundry v14; verified compatibility is unset until UI/canvas migration and live runtime checks are complete. No new release version has been selected.
 
 ### 13.0.0-13.0.1-13.0.2 [BETA]
 
