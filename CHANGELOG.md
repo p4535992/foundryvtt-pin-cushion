@@ -1,3 +1,21 @@
+# Changelog
+
+## [Unreleased]
+
+### Added
+
+- Reproducible template-based tooling with a committed npm lockfile, build/package checks, isolated release preparation, manual stable/prerelease workflows, and upstream provenance.
+- Local Foundry configuration, explicit linking/launch commands, and a checklist for the future v14 runtime migration.
+
+### Changed
+
+- Rename the default repository branch from `master` to `main` and update project documentation and manifest links.
+
+- `dev` now builds once; use `hot` for the development proxy and `watch` for continuous builds.
+- Existing styles are bundled into `styles/module.css`; all six translations, PowerTip, module flags and runtime dependencies are preserved.
+- Replace the unused Svelte/React build stack and obsolete lint/release setup. Installation no longer installs Git hooks automatically.
+- Compatibility remains Foundry v13 pending actual v14 migration and runtime verification.
+
 ### 13.0.0-13.0.1-13.0.2 [BETA]
 
 - V13 update ty to @bb46003 and the PR https://github.com/p4535992/foundryvtt-pin-cushion/pull/111
@@ -94,7 +112,7 @@
 
 ### 1.8.34
 
-- Removed _canControl check.
+- Removed \_canControl check.
 
 ### 1.8.33
 
@@ -229,6 +247,3 @@
 ### [1.7.0] [New Maintainer structure]
 
 - New structure based on the best practices (everything go under a src folder)
-
-
-

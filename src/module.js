@@ -1,9 +1,14 @@
-/* eslint-disable jsdoc/require-jsdoc */
-/* eslint-disable prettier/prettier */
-/* eslint-disable space-before-function-paren */
-/* eslint-disable no-undef */
-/* eslint-disable max-len */
-/* eslint-disable no-tabs */
+import "./styles/pin-cushion.css";
+import "./styles/jquery.powertip.css";
+import "./styles/jquery.powertip-blue.css";
+import "./styles/jquery.powertip-dark.css";
+import "./styles/jquery.powertip-default.css";
+import "./styles/jquery.powertip-green.css";
+import "./styles/jquery.powertip-light.css";
+import "./styles/jquery.powertip-orange.css";
+import "./styles/jquery.powertip-purple.css";
+import "./styles/jquery.powertip-red.css";
+import "./styles/jquery.powertip-yellow.css";
 /* ------------------------------------ */
 /* Other Hooks							*/
 /* ------------------------------------ */
@@ -29,7 +34,6 @@ import { registerHandlebarsHelpers } from "./scripts/handlebars.mjs";
 /* ------------------------------------ */
 /* Initialize module					*/
 /* ------------------------------------ */
-// eslint-disable-next-line prettier/prettier
 Hooks.once("init", function() {
     Logger.log(` init ${CONSTANTS.MODULE_ID}`);
     // TODO TO REMOVE
@@ -115,7 +119,6 @@ Hooks.once("init", function() {
 /* ------------------------------------ */
 /* Setup module							*/
 /* ------------------------------------ */
-// eslint-disable-next-line space-before-function-paren
 Hooks.once("setup", function () {
     game.modules.get(CONSTANTS.MODULE_ID).api = API;
 
@@ -128,7 +131,6 @@ Hooks.once("setup", function () {
     const enableAutoScaleNamePlatesNote = game.settings.get(CONSTANTS.MODULE_ID, "enableAutoScaleNamePlatesNote");
     if (enableAutoScaleNamePlatesNote) {
         Hooks.once("canvasReady", () => {
-            // eslint-disable-next-line arrow-parens
             Hooks.on("canvasPan", (c) => {
                 if (game.scenes.get(c.scene.id).isView) {
                     PinCushion.autoScaleNotes(c);
@@ -211,7 +213,6 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
     const showJournalImageByDefault = game.settings.get(CONSTANTS.MODULE_ID, "showJournalImageByDefault");
 
     if (
-        // eslint-disable-next-line prettier/prettier
         showJournalImageByDefault && noteData.document.entryId && !noteElement.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.CUSHION_ICON)
     ) {
         // Journal id
@@ -270,7 +271,6 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
 
     const enableJournalAnchorLink = game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink");
     if (enableJournalAnchorLink && !game.modules.get("jal")?.active) {
-        // eslint-disable-next-line no-inner-declarations, jsdoc/require-jsdoc
         function getOptions(page, current) {
             let options = "<option></option>";
             for (const key in page?.toc) {
@@ -308,7 +308,6 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
         pageid.parent().parent().after(select);
 
         // On change of page or journal entry
-        // eslint-disable-next-line no-inner-declarations, jsdoc/require-jsdoc
         function _updateSectionList() {
             const newjournalid = app.form.elements.entryId?.value;
             const newpageid = app.form.elements.pageId?.value;
@@ -675,7 +674,6 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
         noteElement.flags[CONSTANTS.MODULE_ID] || {},
     );
     // PinCushionData.entity = JSON.stringify(entity);
-    // eslint-disable-next-line no-undef
     let noteHtml = await renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/note-config.html`, pinCushionData);
 
     const body = $html.find(".form-body.standard-form.scrollable");
@@ -687,14 +685,11 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
     }
 
     // START LISTENERS
-
-    // eslint-disable-next-line jsdoc/require-jsdoc
     function activateFilePickerCompat(app, html, selector) {
         const button = html.find(selector);
 
         if (foundry.utils.isNewerVersion(game.version, "12")) {
             // Foundry v13+
-            // eslint-disable-next-line prettier/prettier
             button.on("click", event => {
                 foundry.applications.apps.FilePicker.implementation.fromButton(event.currentTarget);
             });
@@ -992,7 +987,6 @@ Hooks.on("activateNote", (note, options) => {
         // Options.anchor = note.document.flags.anchor?.slug;
     }
 });
-// eslint-disable-next-line jsdoc/require-jsdoc
 function ensureJquery(html) {
     // If it's already jQuery, return it
     if (html instanceof jQuery) return html;
@@ -1006,7 +1000,6 @@ function ensureJquery(html) {
 
 
 async function renderTemplate(path, data) {
-    // eslint-disable-next-line indent
     if (game.release.generation > 12) {
         return foundry.applications.handlebars.renderTemplate(path, data);
     } else {

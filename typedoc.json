@@ -1,0 +1,15 @@
+{
+  "entryPoints": ["src/scripts/constants.js", "build", "vite.config.js", "eslint.config.js"],
+  "entryPointStrategy": "expand",
+  "tsconfig": "jsconfig.json",
+  "out": ".generated/reference",
+  "name": "Pin Cushion tooling reference",
+  "readme": "wiki/development.md",
+  "githubPages": false,
+  "treatWarningsAsErrors": true,
+  "disableSources": true,
+  "validation": {
+    "notDocumented": true
+  },
+  "requiredToBeDocumented": ["Class", "Function", "Method", "Accessor"]
+}

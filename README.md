@@ -1,17 +1,14 @@
 # Pin Cushion (note on canvas and journal directory enchantment)
 
-
-
-
 ![GitHub issues](https://img.shields.io/github/issues-raw/p4535992/foundryvtt-pin-cushion?style=for-the-badge)
 
 ![Latest Release Download Count](https://img.shields.io/github/downloads/p4535992/foundryvtt-pin-cushion/latest/module.zip?color=2b82fc&label=DOWNLOADS&style=for-the-badge)
 
 [![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Fpin-cushion&colorB=006400&style=for-the-badge)](https://forge-vtt.com/bazaar#package=pin-cushion)
 
-![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fp4535992%2Ffoundryvtt-pin-cushion%2Fmaster%2Fsrc%2Fmodule.json&label=Foundry%20Version&query=$.compatibility.verified&colorB=orange&style=for-the-badge)
+![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fp4535992%2Ffoundryvtt-pin-cushion%2Fmain%2Fsrc%2Fmodule.json&label=Foundry%20Version&query=$.compatibility.verified&colorB=orange&style=for-the-badge)
 
-![Latest Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fp4535992%2Ffoundryvtt-pin-cushion%2Fmaster%2Fsrc%2Fmodule.json&label=Latest%20Release&prefix=v&query=$.version&colorB=red&style=for-the-badge)
+![Latest Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fp4535992%2Ffoundryvtt-pin-cushion%2Fmain%2Fsrc%2Fmodule.json&label=Latest%20Release&prefix=v&query=$.version&colorB=red&style=for-the-badge)
 
 [![Foundry Hub Endorsements](https://img.shields.io/endpoint?logoColor=white&url=https%3A%2F%2Fwww.foundryvtt-hub.com%2Fwp-json%2Fhubapi%2Fv1%2Fpackage%2Fpin-cushion%2Fshield%2Fendorsements&style=for-the-badge)](https://www.foundryvtt-hub.com/package/pin-cushion/)
 
@@ -21,10 +18,10 @@
 
 ### If you want to buy me a coffee [![alt-text](https://img.shields.io/badge/-Patreon-%23ff424d?style=for-the-badge)](https://www.patreon.com/p4535992)
 
-# NOTE: This module is under maintenance, I have no plans to update or add features. However, I will try to fix any bugs as possible. Any contribution is welcome.
-# if you are looking for somthing similar on FVTT 14 this project is a good alternative if you need only he pins map [Advance-Map-Pin](https://foundryvtt.com/packages/advance-map-pin) or a minimal module that contains the bits&pieces of pin cushion like hiding background, always show label, text effects for labels on [more-pin-options](https://foundryvtt.com/packages/more-pin-options)
+# Maintenance status
 
-
+Development tooling has been updated to prepare a Foundry v14 migration. The existing runtime remains v13-only until migration and runtime testing are complete. Contributions are welcome.
+If you are looking for something similar on FVTT 14 this project is a good alternative if you need only he pins map [Advance-Map-Pin](https://foundryvtt.com/packages/advance-map-pin) or a minimal module that contains the bits&pieces of pin cushion like hiding background, always show label, text effects for labels on [more-pin-options](https://foundryvtt.com/packages/more-pin-options)
 
 Adds additional functionality around Map Pins
 
@@ -41,10 +38,11 @@ My aim is not to take credit for their work, I just don't want to install 100 mo
 It's always easiest to install modules from the in game add-on browser.
 
 To install this module manually:
+
 1.  Inside the Foundry "Configuration and Setup" screen, click "Add-on Modules"
 2.  Click "Install Module"
 3.  In the "Manifest URL" field, paste the following url:
-`https://raw.githubusercontent.com/p4535992/foundryvtt-pin-cushion/master/src/module.json`
+    `https://raw.githubusercontent.com/p4535992/foundryvtt-pin-cushion/main/src/module.json`
 4.  Click 'Install' and wait for installation to complete
 5.  Don't forget to enable the module in game using the "Manage Module" button
 
@@ -80,9 +78,9 @@ This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) li
 
 - **[Only if setting 'Enable revealed state on scene Notes.' is enabled] Set the tint color of the Note revealed state on scene Notes**: Is an option to set the tint color of the Note icon to indicate if the linked document is reachable or not (if the Note has no linked document, then it will always be displayed in the 'unreachable' tint).
 
-- **[Only if setting 'Enable revealed state on scene Notes.' is enabled] Note Tint Color when linked**: For PLAYERs, the RGB value to be used to tint scene Notes if they have a reachable link (if left blank then the tint, if any, will remain unchanged).  For GMs, this is the initial Icon Tint set during import.
+- **[Only if setting 'Enable revealed state on scene Notes.' is enabled] Note Tint Color when linked**: For PLAYERs, the RGB value to be used to tint scene Notes if they have a reachable link (if left blank then the tint, if any, will remain unchanged). For GMs, this is the initial Icon Tint set during import.
 
-- **[Only if setting 'Enable revealed state on scene Notes.' is enabled] Note Tint Color when not linked**: For PLAYERs, the RGB value to be used to tint scene Notes if they do not have a reachable link (if left blank then the tint, if any, will remain unchanged).  For GMs, this is the initial Icon Tint set during import.
+- **[Only if setting 'Enable revealed state on scene Notes.' is enabled] Note Tint Color when not linked**: For PLAYERs, the RGB value to be used to tint scene Notes if they do not have a reachable link (if left blank then the tint, if any, will remain unchanged). For GMs, this is the initial Icon Tint set during import.
 
 - **Select Specific Folder**: Make sense only with the module setting 'Default Journal Entry Folder' set with value 'Specific folder'
 
@@ -124,7 +122,7 @@ This module add many new settings for many use case on the Note config dialog, h
 ![img](./wiki/img/journal-thumbnail.png)
 
 - **[Only with setting 'Enable revealed state on scene Notes' enabled] Add an option to have a 'revealed' state on scene Notes:** When enabled, then the 'revealed' state will be used to determine if the Note is visible to players.
-(The default Foundry VTT behaviour is for Notes to be visible to players only if the linked document is accessible by the player.)
+  (The default Foundry VTT behaviour is for Notes to be visible to players only if the linked document is accessible by the player.)
 
 - **[Only with setting 'Enable revealed state on scene Notes' enabled] Add an option to set the tint colour of the Note:** Icon to indicate if the linked document is reachable or not (if the Note has no linked document, then it will always be displayed in the "unreachable" tint).
 
@@ -140,7 +138,7 @@ This module add many new settings for many use case on the Note config dialog, h
 
 - **Add an option for setup the tooltip stylish color**
 
-- **Add an option for setup the tooltip smartplacement behaviour**:	(default: false) When enabled the plugin will try to keep tips inside the browser viewport. If a tooltip would extend outside of the viewport then its placement will be changed to an orientation that would be entirely within the current viewport.
+- **Add an option for setup the tooltip smartplacement behaviour**: (default: false) When enabled the plugin will try to keep tips inside the browser viewport. If a tooltip would extend outside of the viewport then its placement will be changed to an orientation that would be entirely within the current viewport.
 
 ![img](./wiki/img/example_1.gif)
 
@@ -158,86 +156,39 @@ This module add many new settings for many use case on the Note config dialog, h
 
 - **Player Pin Defaults**: This mod improves the defaults of player-made pins in Foundry, making it easier for players to document maps such as dungeons.
 
+# Development and v14 preparation
 
-# Build
+The project now uses the JavaScript module template's build and release tools. The runtime still declares
+Foundry v13 compatibility; v14 gameplay compatibility has not yet been verified.
+See the [development guide](wiki/development.md), [v14 migration checklist](wiki/v14-migration.md),
+[release guide](wiki/releasing.md), and [upstream maintenance guide](wiki/upstream.md).
 
-## Install all packages
+Use Node.js 24 and the committed lockfile:
 
-```bash
-npm install
-```
-
-### dev
-
-`dev` will let you develop you own code with hot reloading on the browser
-
-```bash
+```sh
+npm ci
 npm run dev
+npm run check
 ```
 
-### build
+`dev` creates one development build. Use `watch` for rebuilds or `hot` for the Vite development proxy.
+Configure local Foundry paths in ignored `foundryconfig.json` using the example, then run `npm run link`
+explicitly. `npm run build` produces `dist/pin-cushion/` without linking or launching Foundry.
 
-`build` will build and set up a symlink between `dist` and your `dataPath`.
+The manual **Create Release** workflow validates an exact version from a dated changelog entry and prepares
+`module.json` and `module.zip` in isolated staging. The ZIP contains the `pin-cushion/` directory.
+Stable releases follow the latest stable manifest; prereleases remain pinned to their own version.
+Local `release:prepare` does not publish. See the release guide before selecting a version.
 
-```bash
-npm run build
-```
-
-### build:watch
-
-`build:watch` will build and watch for changes, rebuilding automatically.
-
-```bash
-npm run build:watch
-```
-
-### prettier-format
-
-`prettier-format` launch the prettier plugin based on the configuration [here](./.prettierrc)
-
-```bash
-npm run-script prettier-format
-```
-
-### lint
-
-`lint` launch the eslint process based on the configuration [here](./.eslintrc.json)
-
-```bash
-npm run-script lint
-```
-
-### lint:fix
-
-`lint:fix` launch the eslint process with the fix argument
-
-```bash
-npm run-script lint:fix
-```
-
-### build:json
-
-`build:json` unpack LevelDB pack on `src/packs` to the json db sources in `src/packs/_source`very useful for backup your items and manually fix some hard issue with some text editor
-
-```bash
-npm run-script build:json
-```
-
-### build:db
-
-`build:db` packs the json db sources in `src/packs/_source` to LevelDB pack on `src/packs` with the new jsons. NOTE: usually this command is launched after the command `build:json` and after make some modifications on the json source files with some text editor
-
-```bash
-npm run-script build:db
-```
-
-## [Changelog](./changelog.md)
+## [Changelog](./CHANGELOG.md)
 
 ## Issues
 
-Any issues, bugs, or feature requests are always welcome to be reported directly to the [Issue Tracker](https://github.com/p4535992/foundryvtt-pin-cushion/issues ), or using the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/).
+Any issues, bugs, or feature requests are always welcome to be reported directly to the [Issue Tracker](https://github.com/p4535992/foundryvtt-pin-cushion/issues), or using the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/).
 
 ## License
+
+Imported template tooling retains its MIT notice in [LICENSE.template](LICENSE.template). See [third-party notices](THIRD_PARTY_NOTICES.md). Pin Cushion retains its existing GPLv3 license.
 
 - [FVTT-Backgroundless-Pins](https://github.com/schultzcole/FVTT-Backgroundless-Pins) ([GPLv3 License](https://github.com/schultzcole/FVTT-Backgroundless-Pins/blob/master/LICENSE))
 - [foundryvtt-journal-thumbnail](https://github.com/J-Guenther/foundryvtt-journal-thumbnail) ([MIT](https://github.com/J-Guenther/foundryvtt-journal-thumbnail/blob/main/LICENSE))
@@ -250,7 +201,7 @@ Any issues, bugs, or feature requests are always welcome to be reported directly
 - [fvtt-revealed-notes-manager](https://github.com/farling42/fvtt-one-click-note-creation) ([MIT](https://github.com/farling42/fvtt-one-click-note-creation/blob/master/LICENSE))
 - [Journal Anchor Links](https://github.com/aMediocreDad/jal) ([Foundry License](https://foundryvtt.com/article/license/))
 - [Player Pin Defaults](https://github.com/ClipplerBlood/player-pin-defaults) ([???]())
-- [journal-directory-pages](https://github.com/xaukael/journal-directory-pages/)  ([???]())
+- [journal-directory-pages](https://github.com/xaukael/journal-directory-pages/) ([???]())
 
 This package is under an [GPLv3 License](LICENSE) and the [Foundry Virtual Tabletop Limited License Agreement for module development](https://foundryvtt.com/article/license/).
 

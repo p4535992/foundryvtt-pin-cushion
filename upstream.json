@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "repository": "p4535992/foundryvtt-module-template",
+  "ref": "main",
+  "reviewedOn": "2026-12-11",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "gitBlobSha": "a9ed98dd10a5da1e1d01c6d3149c5d4b68726d64"
+    },
+    {
+      "path": ".gitattributes",
+      "gitBlobSha": "513aefdda502539f62ea5c7c6e1f2235a1779bc4"
+    },
+    {
+      "path": ".github/RELEASE_TEMPLATE.md",
+      "gitBlobSha": "a8050627c7eac5263130193b4e10373a56027c73"
+    },
+    {
+      "path": ".github/workflows/check.yml",
+      "gitBlobSha": "3b203722d0d2144c386e98d1c48ecdcaac4655b3"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "gitBlobSha": "3541b7bb4fdead28d8f85d98abd6d4dfde5dc145"
+    },
+    {
+      "path": ".gitignore",
+      "gitBlobSha": "17ef16e8e4219237ada15be8e3dd16cc5ca9b3e4"
+    },
+    {
+      "path": ".nvmrc",
+      "gitBlobSha": "a45fd52cc5891570d6299fab38643103c3955474"
+    },
+    {
+      "path": ".prettierignore",
+      "gitBlobSha": "6a8e9aa4368e7806539179b732530f0106a0f0a6"
+    },
+    {
+      "path": ".prettierrc.json",
+      "gitBlobSha": "c3c040ce887e69786f081b4fd3ac7dc124e1d229"
+    },
+    {
+      "path": "LICENSE",
+      "gitBlobSha": "c7fdb0537c9a008b6ea443a6511a389f4d00c5be"
+    },
+    {
+      "path": "build/README.md",
+      "gitBlobSha": "4a9808d0ee12898aa74d354f8c9e34c558fc3996"
+    },
+    {
+      "path": "build/build.js",
+      "gitBlobSha": "c5c279f13499a5bb2c8a8f27d05e1a350aa63c51"
+    },
+    {
+      "path": "build/check-dist.js",
+      "gitBlobSha": "e9339ef692cdae1e5312dec9d939e5eb0182a275"
+    },
+    {
+      "path": "build/check-source.js",
+      "gitBlobSha": "c0b5516c5265d54f77f62798a6543f3ed38125d6"
+    },
+    {
+      "path": "build/clean.js",
+      "gitBlobSha": "fb1613a5268d1557b44ee208833e99888725715a"
+    },
+    {
+      "path": "build/config.js",
+      "gitBlobSha": "e369f2fb76250f2b8c2f4d9eee711b100ac47aeb"
+    },
+    {
+      "path": "build/foundry.js",
+      "gitBlobSha": "867e22155f2edc700b4f2d170afe08bfe6efcad4"
+    },
+    {
+      "path": "build/identity.js",
+      "gitBlobSha": "b66e338c543b5c92807363fc9f8b59d56174dcdc"
+    },
+    {
+      "path": "build/link.js",
+      "gitBlobSha": "8b722524f6a4ef7bbe643954a2b564dac4eced0c"
+    },
+    {
+      "path": "build/packs.js",
+      "gitBlobSha": "4176e73c2ca75e97868bf61cb03b25403cbd2e10"
+    },
+    {
+      "path": "build/publish-release.js",
+      "gitBlobSha": "1635e220b724431a131f9ffd9e2a347630fc24f7"
+    },
+    {
+      "path": "build/release.js",
+      "gitBlobSha": "e63dbec1d126e88a99bb5d7c5dc426e6093ab75d"
+    },
+    {
+      "path": "build/rename.js",
+      "gitBlobSha": "797c79a9b6e0cd2af21e830b40e2925df5723c24"
+    },
+    {
+      "path": "build/types.js",
+      "gitBlobSha": "0daa3400d2bf9ab87177e797eac0e73ff7a6d33e"
+    },
+    {
+      "path": "build/upstream.js",
+      "gitBlobSha": "eaabdf4f977fe4778f2ee5822368e2c3e31be143"
+    },
+    {
+      "path": "build/verify-package.js",
+      "gitBlobSha": "aa558bdfba23d13257c3d9f5eadb302c47fa9ce7"
+    },
+    {
+      "path": "build/zip.js",
+      "gitBlobSha": "020fe62bbd0a07f3291d3e1d6cd09cb466a6f41a"
+    },
+    {
+      "path": "eslint.config.js",
+      "gitBlobSha": "f5fee570b31a00588738e5eed8e92e69561433e7"
+    },
+    {
+      "path": "foundryconfig.example.json",
+      "gitBlobSha": "5489f71166fcb8e8d2203724830aea316ed3a2bb"
+    },
+    {
+      "path": "jsconfig.json",
+      "gitBlobSha": "488b87653921296e01a8c19863e311ea85647313"
+    },
+    {
+      "path": "jsconfig.validation.json",
+      "gitBlobSha": "0685c6865da8280b2590959412e4b27eb9d58137"
+    },
+    {
+      "path": "package-lock.json",
+      "gitBlobSha": "9dc4bd64009911ef3ec9556e83f09635507022b6"
+    },
+    {
+      "path": "package.json",
+      "gitBlobSha": "20fa95fa43d037f0bd007b80ddbf1d92f0b7eb67"
+    },
+    {
+      "path": "tests/build-tools.test.js",
+      "gitBlobSha": "e06589d31a8faeba7ebb0b11cc5b0f1ce438e36f"
+    },
+    {
+      "path": "tests/publish-release.test.js",
+      "gitBlobSha": "004f1716c2dc4b135a23b821363ea95160d8573c"
+    },
+    {
+      "path": "tests/release.test.js",
+      "gitBlobSha": "11b6801304b40983e4a56fab8f2d839dbf655689"
+    },
+    {
+      "path": "typedoc.json",
+      "gitBlobSha": "b277d499762f75c6d5e063ff43e98fd5828015e0"
+    },
+    {
+      "path": "vite.config.js",
+      "gitBlobSha": "6c067e486d6b7b48ddb5d2d4939c2e11a5a3feb0"
+    },
+    {
+      "path": "wiki/releasing.md",
+      "gitBlobSha": "3a99d12c19d35e149c41a7a980f03fc7a628b54c"
+    },
+    {
+      "path": "wiki/upstream.md",
+      "gitBlobSha": "afd4d162dd45656def6c64834d2bbc2718118808"
+    }
+  ],
+  "actionPins": [
+    {
+      "repository": "actions/checkout",
+      "tag": "v7",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "verifiedOn": "2026-11-19"
+    },
+    {
+      "repository": "actions/setup-node",
+      "tag": "v7",
+      "sha": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+      "verifiedOn": "2026-11-19"
+    },
+    {
+      "repository": "actions/upload-artifact",
+      "tag": "v7.0.2",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "verifiedOn": "2026-11-19"
+    },
+    {
+      "repository": "actions/download-artifact",
+      "tag": "v8.0.2",
+      "sha": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      "verifiedOn": "2026-11-19"
+    }
+  ],
+  "localAdditions": [
+    {
+      "localPaths": [
+        "build/build.js",
+        "build/check-source.js",
+        "build/identity.js",
+        "vite.config.js",
+        "build/verify-package.js",
+        "build/upstream.js",
+        "tests/build-tools.test.js"
+      ],
+      "decision": "Preserve Pin Cushion languages/ namespace and PowerTip classic script; bundle existing CSS in manifest order; exclude backup sources; retain ES2022 while runtime migration is pending. Preserve translator metadata and byte-identical existing language files, include template license, and track the imported tool allowlist."
+    },
+    {
+      "localPaths": ["src", "src/module.json", "LICENSE"],
+      "decision": "Retain Pin Cushion API, settings, flags, six translations, GPL license, v13 compatibility and required libWrapper/socketlib. Template demonstration runtime is not installed."
+    },
+    {
+      "localPaths": [
+        "eslint.config.js",
+        ".prettierignore",
+        "jsconfig.json",
+        "jsconfig.validation.json",
+        "typedoc.json",
+        "package.json"
+      ],
+      "decision": "Validate imported tooling and identity strictly. Legacy runtime formatting/types migration remains separate; no automatic Git-hook installation."
+    }
+  ],
+  "sourceCommit": "5cc1b0fc366ce60db8706c9202960a9e96a483f4"
+}
