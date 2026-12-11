@@ -34,8 +34,8 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     const font = String(this.data.fontSize);
     this.element.style.fontSize = /^\d+(\.\d+)?$/.test(font) ? `${font}px` : font;
     this.element.style.maxWidth = `${this.data.maxWidth}px`;
-    // Keep saved palette names; presentation belongs to the native application.
-    this.element.dataset.theme = this.data.theme;
+    // Theme modules also write data-theme; keep the saved preview palette independent.
+    this.element.dataset.pinCushionTheme = this.data.theme;
     this.element.style.setProperty("--pin-preview-background", this.data.background ?? "");
     if (this.data.background) {
       const rgb = this.data.background.match(/[a-f\d]{2}/gi).map(value => parseInt(value, 16));

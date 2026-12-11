@@ -39,6 +39,7 @@
 
 ### Fixed
 
+- Preserve readable enriched links in native previews and keep saved preview palettes independent of Dorako UI themes (#94).
 - Save note flags through form submission so canceling configuration does not persist edits.
 - Filter journal previews by page permissions and remove unrevealed secret text for players.
 - Restore journal page links, player defaults, label offsets and tint refresh callbacks on v14.
