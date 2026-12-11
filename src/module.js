@@ -17,6 +17,7 @@ import { registerModuleApi, registerModuleSocket } from "./scripts/module-regist
 import { registerPreviewHooks } from "./scripts/preview-controller.js";
 import { PinCushion } from "./scripts/applications/pin-cushion.js";
 import { getLabelOffsets } from "./scripts/label-offsets.js";
+import { prepareFontIconPicker } from "./scripts/font-icons.js";
 import { addNoteFieldHint, prepareNotePanel } from "./scripts/note-config-panel.js";
 import Logger from "./scripts/logger.js";
 import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
@@ -149,7 +150,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     const offset = getLabelOffsets(flags);
     const data = {
         textOnly: false, textWidth: 0, textBend: 0, textRotation: 0,
-        ratio: 1,
+        ratio: 1, fontIconColor: "#ffffff",
         pinIsRevealed: true, tooltipPlacement: "e", tooltipColor: "",
         doNotShowJournalPreview: !settings("enableTooltipByDefault"),
         tooltipShowTitle: true, tooltipShowDescription: true,
@@ -223,6 +224,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     previousPanel?.remove();
     body.append(panel);
     prepareNotePanel(app, panel);
+    prepareFontIconPicker(panel);
     const anchorSelect = root.querySelector('select[name="textAnchor"]');
     // Keep the native field for submission and preview; the preset buttons are its visible control.
     if (anchorSelect) anchorSelect.closest(".form-group").hidden = true;

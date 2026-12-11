@@ -3,6 +3,7 @@ import { AdvancedPins } from "../advanced-pins.js";
 import { SceneNavigation } from "../scene-navigation.js";
 import { TextPins } from "../text-pins.js";
 import { getLabelOffsets } from "../label-offsets.js";
+import { refreshFontIcon } from "../font-icons.js";
 import { addNoteFieldHint } from "../note-config-panel.js";
 import { PinCategories } from "../pin-categories.js";
 import CONSTANTS from "../constants.js";
@@ -430,6 +431,7 @@ export class PinCushion {
             else if (flags.textAlwaysVisible) this.tooltip.visible = true;
         }
         if (this.controlIcon) {
+            refreshFontIcon(this, flags);
             const ratio = Number(flags.ratio);
             this.controlIcon.scale.x = Number.isFinite(ratio) && ratio > 0 ? ratio : 1;
             const backgroundless = game.settings.get(CONSTANTS.MODULE_ID, "enableBackgroundlessPins") && !flags.hasBackground;
@@ -559,7 +561,7 @@ export class PinCushion {
      */
     static _drawControlIcon(wrapped, ...args) {
         const icon = wrapped(...args);
-        if (this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_IS_TRANSPARENT)) icon.texture = CONSTANTS.PATH_TRANSPARENT;
+        if (this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_IS_TRANSPARENT)) icon.texture = PIXI.Texture.EMPTY;
         return icon;
     }
 

@@ -1,5 +1,21 @@
 {
     "pin-cushion": {
+        "FontIcon": {
+            "Title": "Ícone do Font Awesome",
+            "Choose": "Procurar ícones",
+            "UseImage": "Usar imagem da nota",
+            "Hint": "Escolha um símbolo para este marcador. Você pode voltar à imagem da nota a qualquer momento.",
+            "Search": "Buscar ícones por nome",
+            "Style": "Estilo do ícone",
+            "Solid": "Sólido",
+            "Regular": "Regular",
+            "Brands": "Marcas",
+            "Count": "{shown} de {total} ícones",
+            "Empty": "Nenhum ícone encontrado.",
+            "More": "Mostrar mais ícones",
+            "Color": "Cor do símbolo",
+            "ColorHint": "Escolha a cor do símbolo. As cores do estado de revelação têm prioridade quando ativadas."
+        },
         "NoteHelp": {
             "showOnlyToGM": "Somente o mestre vê este marcador no mapa.",
             "usePinIsRevealed": "Usa o estado de revelação para determinar quando os jogadores podem ver o marcador.",

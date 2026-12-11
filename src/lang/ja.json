@@ -1,5 +1,21 @@
 {
     "pin-cushion": {
+        "FontIcon": {
+            "Title": "Font Awesome アイコン",
+            "Choose": "アイコンを選ぶ",
+            "UseImage": "ノート画像に戻す",
+            "Hint": "ピンのシンボルを選択します。いつでも元のノート画像に戻せます。",
+            "Search": "名前でアイコンを検索",
+            "Style": "アイコンのスタイル",
+            "Solid": "ソリッド",
+            "Regular": "レギュラー",
+            "Brands": "ブランド",
+            "Count": "全 {total} 件中 {shown} 件を表示",
+            "Empty": "アイコンが見つかりません。",
+            "More": "さらに表示",
+            "Color": "シンボルの色",
+            "ColorHint": "シンボルの色を選択します。公開状態の色が有効な場合はそちらが優先されます。"
+        },
         "NoteHelp": {
             "showOnlyToGM": "マップ上でこのピンを見られるのはGMだけです。",
             "usePinIsRevealed": "公開状態に応じて、プレイヤーにピンを表示します。",

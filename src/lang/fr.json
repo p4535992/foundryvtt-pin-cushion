@@ -1,5 +1,21 @@
 {
     "pin-cushion": {
+        "FontIcon": {
+            "Title": "Icône Font Awesome",
+            "Choose": "Parcourir les icônes",
+            "UseImage": "Utiliser l’image de la note",
+            "Hint": "Choisissez un symbole pour ce repère. Vous pouvez revenir à l’image de la note à tout moment.",
+            "Search": "Rechercher une icône par nom",
+            "Style": "Style d’icône",
+            "Solid": "Plein",
+            "Regular": "Normal",
+            "Brands": "Marques",
+            "Count": "{shown} icônes sur {total}",
+            "Empty": "Aucune icône trouvée.",
+            "More": "Afficher plus d’icônes",
+            "Color": "Couleur du symbole",
+            "ColorHint": "Choisissez la couleur du symbole. Les couleurs de révélation sont prioritaires lorsqu’elles sont activées."
+        },
         "NoteHelp": {
             "showOnlyToGM": "Seuls les MJ voient ce repère sur la carte.",
             "usePinIsRevealed": "Utilise l’état de révélation pour décider quand les joueurs peuvent voir le repère.",

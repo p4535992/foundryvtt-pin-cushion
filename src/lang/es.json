@@ -2,6 +2,22 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "FontIcon": {
+            "Title": "Icono de Font Awesome",
+            "Choose": "Explorar iconos",
+            "UseImage": "Usar imagen de la nota",
+            "Hint": "Elige un símbolo para este marcador. Puedes volver a la imagen de la nota en cualquier momento.",
+            "Search": "Buscar iconos por nombre",
+            "Style": "Estilo de icono",
+            "Solid": "Sólido",
+            "Regular": "Normal",
+            "Brands": "Marcas",
+            "Count": "{shown} de {total} iconos",
+            "Empty": "No se encontraron iconos.",
+            "More": "Mostrar más iconos",
+            "Color": "Color del símbolo",
+            "ColorHint": "Elige el color del símbolo. Los colores del estado de revelación tienen prioridad cuando están activos."
+        },
         "NoteHelp": {
             "showOnlyToGM": "Solo el DJ verá este marcador en el mapa.",
             "usePinIsRevealed": "Usa el estado de revelación para decidir cuándo pueden ver el marcador los jugadores.",

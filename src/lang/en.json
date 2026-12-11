@@ -1,5 +1,21 @@
 {
     "pin-cushion": {
+        "FontIcon": {
+            "Title": "Font Awesome icon",
+            "Choose": "Browse icons",
+            "UseImage": "Use note image",
+            "Hint": "Choose a symbol for this pin. You can switch back to the note image at any time.",
+            "Search": "Search icons by name",
+            "Style": "Icon style",
+            "Solid": "Solid",
+            "Regular": "Regular",
+            "Brands": "Brands",
+            "Count": "{shown} of {total} icons",
+            "Empty": "No icons found.",
+            "More": "Show more icons",
+            "Color": "Symbol color",
+            "ColorHint": "Choose the symbol color. Reveal-state colors take precedence when enabled."
+        },
         "NoteHelp": {
             "showOnlyToGM": "Only GMs can see this pin on the map.",
             "usePinIsRevealed": "Use this note’s reveal state to control when players can see the pin.",

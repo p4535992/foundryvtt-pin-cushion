@@ -1,5 +1,21 @@
 {
     "pin-cushion": {
+        "FontIcon": {
+            "Title": "Font-Awesome-Symbol",
+            "Choose": "Symbole durchsuchen",
+            "UseImage": "Notizbild verwenden",
+            "Hint": "Wähle ein Symbol für diese Markierung. Du kannst jederzeit zum Notizbild zurückkehren.",
+            "Search": "Symbole nach Namen suchen",
+            "Style": "Symbolstil",
+            "Solid": "Gefüllt",
+            "Regular": "Regulär",
+            "Brands": "Marken",
+            "Count": "{shown} von {total} Symbolen",
+            "Empty": "Keine Symbole gefunden.",
+            "More": "Weitere Symbole anzeigen",
+            "Color": "Symbolfarbe",
+            "ColorHint": "Wähle die Symbolfarbe. Aktivierte Farben für den Aufdeckungsstatus haben Vorrang."
+        },
         "NoteHelp": {
             "showOnlyToGM": "Nur die Spielleitung sieht diesen Pin auf der Karte.",
             "usePinIsRevealed": "Der Aufdeckungsstatus bestimmt, wann Spieler den Pin sehen können.",

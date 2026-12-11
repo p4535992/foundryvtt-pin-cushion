@@ -60,6 +60,7 @@ This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) li
 - [Create map pins and linked journals with a double-click](wiki/features/pin-creation.md)
 - [Default journal permissions and folders](wiki/features/journal-creation-defaults.md)
 - [Custom pin icons and journal-image defaults](wiki/features/custom-pin-icons.md)
+- [Searchable Font Awesome pin icons and colors](wiki/features/font-awesome-icons.md)
 - [Different pin icons for players](wiki/features/player-pin-icons.md)
 - [Defaults for player-created pins](wiki/features/player-pin-defaults.md)
 - [Backgroundless pins](wiki/features/backgroundless-pins.md)
