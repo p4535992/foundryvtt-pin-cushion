@@ -39,6 +39,7 @@
 
 ### Fixed
 
+- Automatically align note labels to the stretched icon width (#99). Add position presets and four arrow controls with live preview, fine adjustment and reset; preserve legacy offsets without requiring space-count fields.
 - Preserve readable enriched links in native previews and keep saved preview palettes independent of Dorako UI themes (#94).
 - Save note flags through form submission so canceling configuration does not persist edits.
 - Filter journal previews by page permissions and remove unrevealed secret text for players.

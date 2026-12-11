@@ -1,6 +1,10 @@
-# Horizontal and vertical label offsets
+# Automatic label alignment and position controls
 
-Adjust horizontal and vertical label offsets to place text around a map pin. These offsets also apply to text-only pins.
+Labels align automatically to the displayed icon width, including stretched icons. Choose Above, Below, Left, Right or Center as a starting position, then use the four arrow buttons to refine the placement without entering numbers.
+
+Each click moves the label by 5 scene pixels; hold Shift for a 1-pixel adjustment. Selecting a preset clears previous offsets. The central reset button clears only the offsets and keeps the selected preset. Changes appear in the native note preview and are saved when the note configuration is submitted; closing it discards the draft.
+
+Existing manual adjustments remain supported. Text-only pins use the same arrow controls and reset, with position presets disabled because their text is centred on the map point.
 
 ## TODO
 

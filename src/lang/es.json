@@ -2,6 +2,18 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "LabelPosition": {
+            "Title": "Posición de la etiqueta",
+            "Presets": "Posición inicial",
+            "Adjust": "Ajuste fino",
+            "Up": "Mover etiqueta arriba",
+            "Down": "Mover etiqueta abajo",
+            "Left": "Mover etiqueta a la izquierda",
+            "Right": "Mover etiqueta a la derecha",
+            "Reset": "Restablecer la alineación automática",
+            "Hint": "Elige una posición inicial para alinear la etiqueta automáticamente y borrar sus desplazamientos. Las flechas ajustan 5 píxeles, o 1 píxel manteniendo Mayús. El botón central borra los desplazamientos y conserva la posición elegida.",
+            "TextOnlyHint": "Los marcadores de texto quedan centrados en su posición del mapa. Las flechas ajustan 5 píxeles, o 1 píxel manteniendo Mayús. El botón central restaura la posición original."
+        },
         "SETTINGS.AboutAppN": "Acerca de Pin Cushion",
         "SETTINGS.AboutAppH": "Muestra información adicional acerca de Pin Cushion",
         "SETTINGS.AllowPlayerNotesN": "Permitir notas del jugador",

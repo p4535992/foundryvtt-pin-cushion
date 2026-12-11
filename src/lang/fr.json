@@ -1,5 +1,17 @@
 {
     "pin-cushion": {
+        "LabelPosition": {
+            "Title": "Position de l’étiquette",
+            "Presets": "Position de départ",
+            "Adjust": "Réglage fin",
+            "Up": "Déplacer l’étiquette vers le haut",
+            "Down": "Déplacer l’étiquette vers le bas",
+            "Left": "Déplacer l’étiquette vers la gauche",
+            "Right": "Déplacer l’étiquette vers la droite",
+            "Reset": "Rétablir l’alignement automatique",
+            "Hint": "Choisissez une position de départ pour aligner automatiquement l’étiquette et effacer ses décalages. Les flèches déplacent de 5 pixels, ou de 1 pixel avec Maj. Le bouton central efface les décalages en conservant la position choisie.",
+            "TextOnlyHint": "Les repères textuels restent centrés sur leur position sur la carte. Les flèches déplacent de 5 pixels, ou de 1 pixel avec Maj. Le bouton central rétablit la position d’origine."
+        },
         "SETTINGS.AboutAppN": "À propos de Pin Cushion",
         "SETTINGS.AboutAppH": "Informations supplémentaires sur Pin Cushion",
         "SETTINGS.ShowJournalPreviewN": "Afficher l'aperçu du journal",
@@ -152,8 +164,6 @@
         "SETTINGS.enableAutoScaleNamePlatesNoteH": "Activer la mise à l'échelle automatique pour les plaques de la note sur le canevas",
         "SETTINGS.enableJournalDirectoryPagesN": "Affiche les pages dans le répertoire du journal",
         "SETTINGS.enableJournalDirectoryPagesH": "Ajoute des éléments extensibles aux journaux de leur répertoire pour afficher les pages du journal",
-        "NumberWsSuffixOnNameplateN": "Réglage astucieux : Saisir le nombre d'espaces blancs à ajouter en suffixe (ou en préfixe avec un nombre négatif) dans la plaque signalétique de la note pour un meilleur alignement au centre",
-        "NumberWsSuffixOnNameplateH": "Astuce d'alignement temporaire du texte de l'infobulle avec un ratio de largeur != 1. En fait, il faudrait que je réécrive une bonne partie du code pour appliquer la même logique que les tuiles sur les notes... ce que l'équipe de foundryvtt devrait faire. Comme astuce temporaire, nous ajoutons un certain nombre d'espaces blancs comme suffixe pour mieux \"centrer\" le texte sur la note.",
         "SubtitleGeneral": "Général",
         "TooltipShowDescription": "Afficher la description de l'infobulle ?",
         "TooltipShowTitle": "Afficher le titre de l'infobulle ?",

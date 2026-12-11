@@ -1,5 +1,17 @@
 {
     "pin-cushion": {
+        "LabelPosition": {
+            "Title": "Label position",
+            "Presets": "Starting position",
+            "Adjust": "Fine adjustment",
+            "Up": "Move label up",
+            "Down": "Move label down",
+            "Left": "Move label left",
+            "Right": "Move label right",
+            "Reset": "Reset offsets to automatic alignment",
+            "Hint": "Choose a starting position to align the label automatically and clear its offsets. Use the arrows to adjust by 5 pixels, or hold Shift for 1 pixel. The centre button clears offsets while keeping the selected position.",
+            "TextOnlyHint": "Text-only pins stay centred on their map position. Use the arrows to adjust by 5 pixels, or hold Shift for 1 pixel. The centre button restores the original position."
+        },
         "SETTINGS.AboutAppN": "About Pin Cushion",
         "SETTINGS.AboutAppH": "Displays additional info about Pin Cushion",
         "SETTINGS.ShowJournalPreviewN": "Show Journal Preview",
@@ -125,12 +137,6 @@
         "SETTINGS.playerPinDefaults.addPlayerNameH": "When on, the format of the pin label is \"<pinlabel> /n <name of character>\" on two lines.",
         "SETTINGS.playerPinDefaults.playerColorTextN": "Player Pin Defaults: Player Color as Text Color",
         "SETTINGS.playerPinDefaults.playerColorTextH": "When on, the player's color is used to tint the text color",
-
-        "NumberWsSuffixOnNameplateN": "Trick Setting: Enter the number of spaces to be added as suffix (or prefix with negative number) in the nameplate of the note for a better horizontal alignment",
-        "NumberWsSuffixOnNameplateH": "Temporary tooltip text alignment trick with width ratio != 1. Basically I would have to rewrite quite a bit of code, to apply the same logic as the tiles on the notes...something the foundryvtt team should do . As a temporary trick we add a number of spaces as a suffix to better 'center' the text on the note.",
-
-        "NumberHsSuffixOnNameplateN": "Trick Setting: Enter the number of spaces to be added as suffix (or prefix with negative number) in the nameplate of the note for a better vertical alignment",
-        "NumberHsSuffixOnNameplateH": "Temporary tooltip text alignment trick with width ratio != 1. Basically I would have to rewrite quite a bit of code, to apply the same logic as the tiles on the notes...something the foundryvtt team should do . As a temporary trick we add a number of spaces as a suffix to better 'align' the text on the note.",
 
         "Tooltip.Placement.title": "Tooltip Placement",
         "Tooltip.Placement.choices.north-west-alt": "North West Alt",

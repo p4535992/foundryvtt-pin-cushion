@@ -99,23 +99,28 @@
     </div>
     <hr>
     <div class="form-group">
-        <label
-            for="flags.pin-cushion.numberWsSuffixOnNameplate">
-            {{ localize "pin-cushion.NumberWsSuffixOnNameplateN"}}
-        </label>
-        <div class="form-fields">
-            {{numberInput numberWsSuffixOnNameplate name="flags.pin-cushion.numberWsSuffixOnNameplate"}}
+        <label>{{localize "pin-cushion.LabelPosition.Title"}}</label>
+        <div class="form-fields pin-cushion-label-position">
+            <input type="hidden" name="flags.pin-cushion.labelOffsetX" data-dtype="Number" value="{{labelOffsetX}}">
+            <input type="hidden" name="flags.pin-cushion.labelOffsetY" data-dtype="Number" value="{{labelOffsetY}}">
+            <div class="pin-cushion-label-presets" role="group" aria-label="{{localize 'pin-cushion.LabelPosition.Presets'}}">
+                {{#each labelAnchors}}
+                <button type="button" data-label-anchor="{{name}}" aria-pressed="{{selected}}" {{disabled ../textOnly}}>{{label}}</button>
+                {{/each}}
+            </div>
+            <div class="pin-cushion-label-adjustment">
+                <div class="pin-cushion-offset-pad" role="group" aria-label="{{localize 'pin-cushion.LabelPosition.Adjust'}}">
+                    <button type="button" data-label-offset="up" aria-label="{{localize 'pin-cushion.LabelPosition.Up'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Up'}}"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+                    <button type="button" data-label-offset="left" aria-label="{{localize 'pin-cushion.LabelPosition.Left'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Left'}}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                    <button type="button" data-label-offset="reset" aria-label="{{localize 'pin-cushion.LabelPosition.Reset'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Reset'}}"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></button>
+                    <button type="button" data-label-offset="right" aria-label="{{localize 'pin-cushion.LabelPosition.Right'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Right'}}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    <button type="button" data-label-offset="down" aria-label="{{localize 'pin-cushion.LabelPosition.Down'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Down'}}"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+                </div>
+                <output class="pin-cushion-label-offset-value" aria-live="polite">X: {{labelOffsetX}} px / Y: {{labelOffsetY}} px</output>
+            </div>
         </div>
-    </div>
-    <hr>
-    <div class="form-group">
-        <label
-            for="flags.pin-cushion.numberHsSuffixOnNameplate">
-            {{ localize "pin-cushion.NumberHsSuffixOnNameplateN"}}
-        </label>
-        <div class="form-fields">
-            {{numberInput numberHsSuffixOnNameplate name="flags.pin-cushion.numberHsSuffixOnNameplate"}}
-        </div>
+        <p class="hint pin-cushion-label-icon-hint" {{#if textOnly}}hidden{{/if}}>{{localize "pin-cushion.LabelPosition.Hint"}}</p>
+        <p class="hint pin-cushion-label-text-hint" {{#unless textOnly}}hidden{{/unless}}>{{localize "pin-cushion.LabelPosition.TextOnlyHint"}}</p>
     </div>
     <hr>
     <div class="form-group">

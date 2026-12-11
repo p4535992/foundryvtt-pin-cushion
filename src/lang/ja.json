@@ -1,5 +1,17 @@
 {
     "pin-cushion": {
+        "LabelPosition": {
+            "Title": "ラベルの位置",
+            "Presets": "基準位置",
+            "Adjust": "微調整",
+            "Up": "ラベルを上に移動",
+            "Down": "ラベルを下に移動",
+            "Left": "ラベルを左に移動",
+            "Right": "ラベルを右に移動",
+            "Reset": "自動配置に戻す",
+            "Hint": "基準位置を選ぶとラベルが自動配置され、オフセットがリセットされます。矢印で5ピクセルずつ調整できます（Shiftキーを押しながらクリックすると1ピクセル）。中央のボタンは基準位置を保ったままオフセットをリセットします。",
+            "TextOnlyHint": "テキストのみのピンはマップ上の位置を中心に表示されます。矢印で5ピクセルずつ調整できます（Shiftキーを押しながらクリックすると1ピクセル）。中央のボタンで元の位置に戻します。"
+        },
         "SETTINGS.AboutAppN": "Pin Cushionについて",
         "SETTINGS.AboutAppH": "Pin Cushionの追加情報を表示します。",
         "SETTINGS.ShowJournalPreviewN": "資料のプレビューを表示",

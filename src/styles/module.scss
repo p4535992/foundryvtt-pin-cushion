@@ -61,6 +61,20 @@
 .pin-cushion-options prose-mirror { min-height: 180px; }
 .pin-cushion-options prose-mirror .editor-content { min-height: 120px; }
 
+.pin-cushion-label-position { flex: 0 0 100%; flex-direction: column; gap: 0.5rem; }
+.pin-cushion-label-presets { display: flex; flex-wrap: wrap; gap: 0.25rem; width: 100%; }
+.pin-cushion-label-presets button { flex: 1; min-width: max-content; }
+.pin-cushion-label-presets [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; }
+.pin-cushion-label-adjustment { display: flex; align-items: center; gap: 1rem; }
+.pin-cushion-offset-pad { display: grid; grid-template-columns: repeat(3, 2rem); gap: 0.2rem; }
+.pin-cushion-offset-pad button { width: 2rem; height: 2rem; min-height: 2rem; padding: 0; }
+.pin-cushion-offset-pad [data-label-offset="up"] { grid-area: 1 / 2; }
+.pin-cushion-offset-pad [data-label-offset="left"] { grid-area: 2 / 1; }
+.pin-cushion-offset-pad [data-label-offset="reset"] { grid-area: 2 / 2; }
+.pin-cushion-offset-pad [data-label-offset="right"] { grid-area: 2 / 3; }
+.pin-cushion-offset-pad [data-label-offset="down"] { grid-area: 3 / 2; }
+.pin-cushion-label-offset-value { font-variant-numeric: tabular-nums; }
+
 // Saved palette identifiers remain compatible with existing notes.
 $preview-palettes: (
     "blue": #d2e6fa, "dark": #424242, "green": #f0ffb9, "light": #f2f2f2,

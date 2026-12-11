@@ -1,4 +1,5 @@
 import CONSTANTS from "./constants.js";
+import { getLabelOffsets } from "./label-offsets.js";
 
 /** Text-only notes reuse the core label texture and the core note interaction manager. */
 export class TextPins {
@@ -64,10 +65,8 @@ export class TextPins {
     mesh.geometry.update();
     mesh.eventMode = "none";
     mesh.rotation = (number("textRotation", 0, -180, 180) * Math.PI) / 180;
-    mesh.position.set(
-      -5 * (Number(flags.numberWsSuffixOnNameplate) || 0),
-      -5 * (Number(flags.numberHsSuffixOnNameplate) || 0),
-    );
+    const offset = getLabelOffsets(flags);
+    mesh.position.set(offset.x, offset.y);
 
     // Hit-test only the strip occupied by the text, not the empty inside of the curve's bounding box.
     const vertices = mesh.geometry.getBuffer("aVertexPosition").data;

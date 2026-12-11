@@ -16,6 +16,7 @@ import { moduleSocket } from "./scripts/socket/module-socket.js";
 import { registerModuleApi, registerModuleSocket } from "./scripts/module-registry.js";
 import { registerPreviewHooks } from "./scripts/preview-controller.js";
 import { PinCushion } from "./scripts/applications/pin-cushion.js";
+import { getLabelOffsets } from "./scripts/label-offsets.js";
 import Logger from "./scripts/logger.js";
 import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
 Hooks.once("init", () => {
@@ -98,7 +99,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     if (!body) return;
     const doc = app.document;
     const settings = key => game.settings.get(CONSTANTS.MODULE_ID, key);
-    const flags = doc.flags[CONSTANTS.MODULE_ID] ?? {};
+    const flags = context.source.flags?.[CONSTANTS.MODULE_ID] ?? doc.flags[CONSTANTS.MODULE_ID] ?? {};
     let icon = context.icon.selected || context.icon.custom || context.source.texture.src;
     if (settings("showJournalImageByDefault") && !flags.cushionIcon) {
         icon = retrieveFirstImageFromJournalId(doc.entryId, doc.pageId, false) || icon;
@@ -143,9 +144,10 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         hint.textContent = Logger.i18n("pin-cushion.TextPins.PriorityHint");
         sortGroup.append(hint);
     }
+    const offset = getLabelOffsets(flags);
     const data = {
         textOnly: false, textWidth: 0, textBend: 0, textRotation: 0,
-        ratio: 1, numberWsSuffixOnNameplate: 0, numberHsSuffixOnNameplate: 0,
+        ratio: 1,
         pinIsRevealed: true, tooltipPlacement: "e", tooltipColor: "",
         doNotShowJournalPreview: !settings("enableTooltipByDefault"),
         tooltipShowTitle: true, tooltipShowDescription: true,
@@ -155,6 +157,12 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         labelShadowColor: "#000000", labelShadowAlpha: 0.8, labelShadowDistance: 4,
         labelShadowBlur: 2, labelShadowAngle: 45,
         ...flags,
+        labelOffsetX: offset.x, labelOffsetY: offset.y,
+        labelAnchors: ["TOP", "BOTTOM", "LEFT", "RIGHT", "CENTER"].map(name => ({
+            name,
+            label: context.textAnchors?.[CONST.TEXT_ANCHOR_POINTS[name]] ?? Logger.i18n(`JOURNAL.Anchor${name[0]}${name.slice(1).toLowerCase()}`),
+            selected: context.source.textAnchor === CONST.TEXT_ANCHOR_POINTS[name],
+        })),
         playerIconState: flags.PlayerIconState ?? settings("playerIconAutoOverride"),
         playerIconPath: flags.PlayerIconPath ?? settings("playerIconPathDefault"),
         yesUploadFile: game.user.can("FILES_BROWSE"), noUploadFile: !game.user.can("FILES_BROWSE"),
@@ -192,8 +200,17 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     panel.innerHTML = content;
     body.querySelector(".pin-cushion-options")?.remove();
     body.append(panel);
+    const anchorSelect = root.querySelector('select[name="textAnchor"]');
+    // Keep the native field for submission and preview; the preset buttons are its visible control.
+    if (anchorSelect) anchorSelect.closest(".form-group").hidden = true;
+    else panel.querySelector(".pin-cushion-label-presets").hidden = true;
     panel.addEventListener("change", event => {
         const field = event.target;
+        if (field.name === "flags.pin-cushion.textOnly") {
+            for (const button of panel.querySelectorAll("[data-label-anchor]")) button.disabled = field.checked;
+            panel.querySelector(".pin-cushion-label-icon-hint").hidden = field.checked;
+            panel.querySelector(".pin-cushion-label-text-hint").hidden = !field.checked;
+        }
         if (field.name === "flags.pin-cushion.showImage") panel.querySelector(".pin-cushion-image-source").hidden = !field.checked;
         if (["flags.pin-cushion.showImageExplicitSource", "flags.pin-cushion.PlayerIconPath"].includes(field.name)) {
             const image = field.closest(".form-fields")?.querySelector("img");
@@ -201,6 +218,29 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         }
     });
     panel.addEventListener("click", event => {
+        const positionButton = event.target.closest("[data-label-offset], [data-label-anchor]");
+        if (positionButton) {
+            const x = panel.querySelector('[name="flags.pin-cushion.labelOffsetX"]');
+            const y = panel.querySelector('[name="flags.pin-cushion.labelOffsetY"]');
+            const preset = positionButton.dataset.labelAnchor;
+            const direction = positionButton.dataset.labelOffset;
+            if (preset || direction === "reset") x.value = y.value = "0";
+            else {
+                const delta = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]}[direction];
+                const step = event.shiftKey ? 1 : 5;
+                x.value = String(Number(x.value) + delta[0] * step);
+                y.value = String(Number(y.value) + delta[1] * step);
+            }
+            if (preset) {
+                anchorSelect.value = String(CONST.TEXT_ANCHOR_POINTS[preset]);
+                for (const button of panel.querySelectorAll("[data-label-anchor]"))
+                    button.setAttribute("aria-pressed", String(button === positionButton));
+            }
+            panel.querySelector(".pin-cushion-label-offset-value").textContent = `X: ${x.value} px / Y: ${y.value} px`;
+            // One native change event previews both offsets together; the source document stays untouched.
+            (preset ? anchorSelect : x).dispatchEvent(new Event("change", {bubbles: true}));
+            return;
+        }
         const button = event.target.closest("button[data-target]");
         if (button) foundry.applications.apps.FilePicker.implementation.fromButton(button);
     });

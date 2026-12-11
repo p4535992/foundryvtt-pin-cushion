@@ -2,6 +2,7 @@ import API from "../api.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { SceneNavigation } from "../scene-navigation.js";
 import { TextPins } from "../text-pins.js";
+import { getLabelOffsets } from "../label-offsets.js";
 import { PinCategories } from "../pin-categories.js";
 import CONSTANTS from "../constants.js";
 import { isRealNumber, retrieveFirstImageFromJournalId, stripQueryStringAndHashFromPath } from "../lib/lib.js";
@@ -350,8 +351,15 @@ export class PinCushion {
         const result = wrapped(...args);
         if (!this.tooltip) return result;
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
-        this.tooltip.position.x -= 5 * (Number(flags.numberWsSuffixOnNameplate) || 0);
-        this.tooltip.position.y -= 5 * (Number(flags.numberHsSuffixOnNameplate) || 0);
+        // Core positions the label around a square. ControlIcon stretches about its centre,
+        // so side anchors must also follow the extra half-width, keeping the native gap.
+        const ratio = Number(flags.ratio);
+        const extraWidth = this.document.iconSize * ((Number.isFinite(ratio) && ratio > 0 ? ratio : 1) - 1) / 2;
+        if (this.document.textAnchor === CONST.TEXT_ANCHOR_POINTS.LEFT) this.tooltip.position.x -= extraWidth;
+        else if (this.document.textAnchor === CONST.TEXT_ANCHOR_POINTS.RIGHT) this.tooltip.position.x += extraWidth;
+        const offset = getLabelOffsets(flags);
+        this.tooltip.position.x += offset.x;
+        this.tooltip.position.y += offset.y;
         TextPins.refresh(this);
         return result;
     }

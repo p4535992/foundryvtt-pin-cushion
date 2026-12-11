@@ -1,5 +1,17 @@
 {
     "pin-cushion": {
+        "LabelPosition": {
+            "Title": "Position der Beschriftung",
+            "Presets": "Ausgangsposition",
+            "Adjust": "Feineinstellung",
+            "Up": "Beschriftung nach oben",
+            "Down": "Beschriftung nach unten",
+            "Left": "Beschriftung nach links",
+            "Right": "Beschriftung nach rechts",
+            "Reset": "Versatz auf automatische Ausrichtung zurücksetzen",
+            "Hint": "Eine Ausgangsposition richtet die Beschriftung automatisch aus und setzt den Versatz zurück. Die Pfeile verschieben sie um 5 Pixel, mit Umschalt um 1 Pixel. Die mittlere Taste setzt nur den Versatz zurück.",
+            "TextOnlyHint": "Textmarkierungen bleiben auf ihrer Kartenposition zentriert. Die Pfeile verschieben sie um 5 Pixel, mit Umschalt um 1 Pixel. Die mittlere Taste stellt die ursprüngliche Position wieder her."
+        },
         "ShowImage": "Zeige in der Vorschau Text anstatt eines verknüpften Bildes?",
         "SETTINGS.EnableBackgroundlessPinsH": "Ist diese Einstellung aktiviert, erscheint ein Optionsfeld in den Einstellungen der Notizbuchverknüpfung mit dem Namen \"Mit Hintergrund?\", um den Hintergrund einer Verknüpfung ein- oder auszuschalten. WARNUNG: Wenn Du diese Einstellung deaktivierst, setzen sich die Hintergründe all Deiner Notizbuch Einträge zurück, die Merker bleiben jedoch weiterhin erhalten. Dies ermöglicht, eine erneute Aktivierung der Funktion, ohne dass Einträge erneut mit der Option ausgestattet werden müssen.",
         "SETTINGS.noteGMH": "Ermöglicht das Erstellen geheimer Notiz-Kurzinformationen die nur der SL einsehen kann, nicht aber die Spieler.",
