@@ -1,5 +1,6 @@
 /* global PointOfInterestTeleporter */
 import CONSTANTS from "./constants.js";
+import { SimpleFog } from "./simple-fog.js";
 
 // Native scene navigation inspired by POI Teleporter; feature-inspiration credits are recorded in README.md.
 const pendingJournals = new Map();
@@ -69,16 +70,26 @@ export class SceneNavigation {
       .map((scene) => `<option value="${scene.id}">${escape(scene.navName || scene.name)}</option>`)
       .join("");
     const actions = game.user.isGM ? ["view", "activate", "preload", "navigation"] : ["view"];
-    new foundry.applications.api.DialogV2({
+    const dialog = new foundry.applications.api.DialogV2({
       window: { title: t("Title") },
       position: { width: 360, left: event?.clientX ?? event?.client?.x, top: event?.clientY ?? event?.client?.y },
       content: `<div class="form-group"><label>${t("Destination")}</label><select name="destination">${options}</select></div>`,
       buttons: actions.map((action) => ({
         action,
         label: action === "preload" ? "SCENE.Preload" : t(action),
-        callback: (_event, button) => this.act(button.form.elements.destination.value, action).catch(report),
+        callback: (_event, button) => {
+          if (!note.destroyed && note.isVisible)
+            return this.act(button.form.elements.destination.value, action).catch(report);
+        },
       })),
-    }).render({ force: true });
+    });
+    if (!game.user.isGM && game.modules.get("simplefog")?.active) {
+      const hook = Hooks.on(SimpleFog.changed, () => {
+        if (note.destroyed || !note.isVisible) void dialog.close();
+      });
+      dialog.addEventListener("close", () => Hooks.off(SimpleFog.changed, hook), { once: true });
+    }
+    dialog.render({ force: true });
     return true;
   }
 
@@ -169,6 +180,10 @@ export class SceneNavigation {
   }
 
   static registerHooks() {
+    Hooks.on(SimpleFog.changed, () => {
+      const hud = canvas.hud?.poiTp;
+      if (hud?.rendered && hud.object && !SimpleFog.allows(hud.object.document)) void hud.close();
+    });
     if (this.external && provider()?.checkNote) {
       libWrapper.register(
         CONSTANTS.MODULE_ID,

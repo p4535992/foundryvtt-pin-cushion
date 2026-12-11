@@ -87,6 +87,13 @@
         "reason": "Optional: enables personal map-pin category filters using Tagger tags."
       },
       {
+        "id": "simplefog",
+        "type": "module",
+        "manifest": "https://github.com/mclemente/simplefog/releases/latest/download/module.json",
+        "compatibility": { "minimum": "1.5.10" },
+        "reason": "Optional: hide player map notes where Simple Fog covers their position."
+      },
+      {
         "id": "poi-teleport",
         "type": "module",
         "manifest": "https://raw.githubusercontent.com/BeneosBattlemaps/Beneos-Point-Of-Interest-Teleporter/main/module.json",

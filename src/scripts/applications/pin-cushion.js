@@ -2,6 +2,7 @@ import API from "../api.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { SceneNavigation } from "../scene-navigation.js";
 import { PinZoom } from "../pin-zoom.js";
+import { SimpleFog } from "../simple-fog.js";
 import { TextPins } from "../text-pins.js";
 import { getLabelOffsets } from "../label-offsets.js";
 import { refreshFontIcon } from "../font-icons.js";
@@ -362,7 +363,7 @@ export class PinCushion {
 
     static _isVisible(wrapped, ...args) {
         const visible = wrapped(...args);
-        if (!PinZoom.allows(this) || !PinCategories.allows(this)) return false;
+        if (!SimpleFog.allows(this.document) || !PinZoom.allows(this) || !PinCategories.allows(this)) return false;
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
         if (game.user.isGM) return visible;
         if (flags.showOnlyToGM || !AdvancedPins.allowsUser(this)) return false;

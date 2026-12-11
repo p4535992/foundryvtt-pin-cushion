@@ -34,12 +34,13 @@ Modules listed in `relationships.conflicts` overlap with built-in features. Disa
 
 ## Optional module integrations
 
-Pin Cushion integrates with two optional modules, Tagger for pin categories and Beneos POI for scene teleporters.
+Enable the integrations you want to use in the world's module settings.
 
 | Suggested module                                                                                                       | When active                                                                                                                                                                         | When inactive                                                                                       |
 | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | [Tagger](https://github.com/fantasycalendar/FoundryVTT-Tagger) 1.6.0+                                                  | Tagger stores note tags. Pin Cushion adds personal category filters to the Map Notes legend.                                                                                        | Category filters are unavailable.                                                                   |
 | [Beneos Point of Interest Teleporter](https://github.com/BeneosBattlemaps/Beneos-Point-Of-Interest-Teleporter) 14.4.0+ | Beneos handles scene drops, scene menu actions and the right-click teleporter HUD. It follows the linked journal and page, or the explicit destination saved on a Pin Cushion note. | Pin Cushion provides its own teleporter, enabled by default. GMs can disable it in module settings. |
+| [Simple Fog](https://github.com/mclemente/simplefog) 1.5.10+                                                           | Fog over a pin's centre hides it from players on the map and in the Map Notes legend. Erasing the fog restores pins the player is allowed to see.                                   | Foundry and Pin Cushion apply their usual note visibility rules.                                    |
 
 ## Installation
 
@@ -93,6 +94,7 @@ This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) li
 - [Rich text and image overlays](wiki/features/rich-overlays.md)
 - [Show map notes by default](wiki/features/note-display.md)
 - [GM-only pin visibility](wiki/features/gm-only-pins.md)
+- [Hide player pins under Simple Fog](wiki/features/simple-fog.md)
 - [Per-player pin visibility](wiki/features/player-visibility.md)
 - [Distance-based pin visibility](wiki/features/distance-visibility.md)
 - [Revealed and unrevealed notes](wiki/features/revealed-notes.md)

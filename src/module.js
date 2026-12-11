@@ -7,6 +7,7 @@ import { AdvancedPins } from "./scripts/advanced-pins.js";
 import { TextPins } from "./scripts/text-pins.js";
 import { PinCategories } from "./scripts/pin-categories.js";
 import { PinZoom } from "./scripts/pin-zoom.js";
+import { SimpleFog } from "./scripts/simple-fog.js";
 import { SceneNavigation } from "./scripts/scene-navigation.js";
 import { JournalTools } from "./scripts/journals/journal-tools.js";
 import CONSTANTS from "./scripts/constants.js";
@@ -27,6 +28,7 @@ Hooks.once("init", () => {
     registerSettings();
     PinCategories.registerHooks();
     PinZoom.registerHooks();
+    SimpleFog.registerHooks();
     AdvancedPins.registerHooks();
     SceneNavigation.registerHooks();
     JournalTools.registerHooks();

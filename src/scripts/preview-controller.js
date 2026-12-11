@@ -1,5 +1,6 @@
 import CONSTANTS from "./constants.js";
 import { AdvancedPins } from "./advanced-pins.js";
+import { SimpleFog } from "./simple-fog.js";
 import { PinCushionHUD } from "./applications/pin-cushion-hud.js";
 import Logger from "./logger.js";
 
@@ -51,7 +52,7 @@ export function registerPreviewHooks(state) {
     "updateSetting",
   ])
     Hooks.on(hook, close);
-  for (const hook of ["sightRefresh", "canvasPan", "updateScene"])
+  for (const hook of ["sightRefresh", "canvasPan", "updateScene", SimpleFog.changed])
     Hooks.on(hook, () => {
       if (currentNote && !currentNote.isVisible) close();
     });
