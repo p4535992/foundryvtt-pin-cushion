@@ -28,6 +28,7 @@ const ROOT_FILES = new Set([
   "CHANGELOG.md",
   "LICENSE",
   "LICENSE.template",
+  "LICENSE.more-pin-options",
   "THIRD_PARTY_NOTICES.md",
 ]);
 const REQUIRED_FILES = ["module.json", "README.md", "CHANGELOG.md", "LICENSE"];

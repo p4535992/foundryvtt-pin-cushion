@@ -1,11 +1,7 @@
 import API from "../api.js";
 import CONSTANTS from "../constants.js";
-import { isAlt, isRealNumber, retrieveFirstImageFromJournalId, stripQueryStringAndHashFromPath } from "../lib/lib.js";
+import { isRealNumber, retrieveFirstImageFromJournalId, stripQueryStringAndHashFromPath } from "../lib/lib.js";
 import Logger from "../logger.js";
-import { PinCushionPixiHelpers } from "../pixi/pin-cushion-pixi-helpers.js";
-import { registerSettings } from "../settings.js";
-import { BackgroundlessControlIcon } from "./backgroundless-control-icon.js";
-import { PinCushionHUD } from "./pin-cushion-hud.js";
 import { setNoteRevealed } from "../socket/handlers.js";
 
 /**
@@ -22,30 +18,11 @@ export class PinCushion {
 
     static get DIALOG() {
         const defaultPermission = game.settings.get(CONSTANTS.MODULE_ID, "defaultJournalPermission");
-        let defaultPermissionName = "NONE";
-        if (String(defaultPermission) === "0") {
-            defaultPermissionName = "NONE";
-        }
-        if (String(defaultPermission) === "1") {
-            defaultPermissionName = "LIMITED";
-        }
-        if (String(defaultPermission) === "2") {
-            defaultPermissionName = "OBSERVER";
-        }
-        if (String(defaultPermission) === "3") {
-            defaultPermissionName = "OWNER";
-        }
         // none, perUser, specificFolder
         const defaultFolder = game.settings.get(CONSTANTS.MODULE_ID, "defaultJournalFolder");
 
         const specificFolder = game.settings.get(CONSTANTS.MODULE_ID, "specificFolder");
-        let jurnalFolderAdress;
-        if(game.release.generation < 13){
-          jurnalFolderAdress = game.journal.directory.folders;
-           }
-        else{
-          jurnalFolderAdress = game.journal.folders.contents;
-        }
+        const jurnalFolderAdress = [...game.journal.folders.contents];
         const specificFolderObj =
             jurnalFolderAdress.find((f) => f.name === specificFolder || f.id === specificFolder) ??
             jurnalFolderAdress[Number(specificFolder)] ??
@@ -176,34 +153,17 @@ export class PinCushion {
      * break callbacks out into separate methods
      */
     _createDialog(data) {
-        new Dialog({
-            title: PinCushion.DIALOG.title,
+        return new foundry.applications.api.DialogV2({
+            window: { title: PinCushion.DIALOG.title },
             content: PinCushion.DIALOG.content,
-            buttons: {
-                save: {
-                    label: "Save",
-                    icon: `<i class="fas fa-check"></i>`,
-                    callback: (html) => {
-                        return this.createNoteFromCanvas(html, data);
-                    },
-                },
-                cancel: {
-                    label: "Cancel",
-                    icon: `<i class="fas fa-times"></i>`,
-                    callback: (e) => {
-                        // Maybe do something in the future
-                    },
-                },
-            },
-            default: "save",
-        }).render(true);
+            buttons: [
+                { action: "save", label: game.i18n.localize("Save"), icon: "fas fa-check", default: true,
+                  callback: (_event, button) => this.createNoteFromCanvas($(button.form), data) },
+                { action: "cancel", label: game.i18n.localize("Cancel"), icon: "fas fa-times" },
+            ],
+        }).render({ force: true });
     }
 
-    /**
-     * Creates a Note from the Pin Cushion dialog
-     * @param {*} html
-     * @param {*} data
-     */
     async createNoteFromCanvas(html, eventData) {
         const input = html.find("input[name='name']");
 
@@ -214,13 +174,13 @@ export class PinCushion {
         // Permissions the Journal Entry will be created with
         const permission = {
             [game.userId]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER,
-            default: parseInt($("#cushion-permission").val()) ?? 0,
+            default: Number(html.find("#cushion-permission").val()),
         };
 
         const defaultJournalPermission = game.settings.get(CONSTANTS.MODULE_ID, "defaultJournalPermission");
         if (
             isRealNumber(defaultJournalPermission) &&
-            (!isRealNumber(permission.default) || permission.default === 0) &&
+            !isRealNumber(permission.default) &&
             defaultJournalPermission >= 0
         ) {
             permission.default = defaultJournalPermission;
@@ -228,7 +188,7 @@ export class PinCushion {
 
         // Get folder ID for Journal Entry
         let folder;
-        const selectedFolder = $("#cushion-folder").val();
+        const selectedFolder = html.find("#cushion-folder").val();
         if (selectedFolder === "none") {
             folder = undefined;
         } else if (selectedFolder === "perUser") {
@@ -240,7 +200,7 @@ export class PinCushion {
         } else {
             folder = selectedFolder; // Folder is already given as ID
         }
-        const entry = await JournalEntry.create({
+        const entry = await foundry.documents.JournalEntry.create({
             name: `${input[0].value}`,
             ownership: permission,
             ...(folder && { folder }),
@@ -274,13 +234,7 @@ export class PinCushion {
      */
     static getFolder(name, setting, folderName) {
         name = name ?? game.user.name;
-         let jurnalFolderAdress;
-        if(game.release.generation < 13){
-          jurnalFolderAdress = game.journal.directory.folders;
-           }
-        else{
-          jurnalFolderAdress = game.journal.folders.contents;
-        }
+        const jurnalFolderAdress = [...game.journal.folders.contents];
         switch (setting) {
             // No target folder set
             case "none":
@@ -307,258 +261,73 @@ export class PinCushion {
      * @returns {void}
      */
     static async _createFolders() {
-        // Collect missing folders
+        if (!game.user.isGM) return;
         const setting = game.settings.get(CONSTANTS.MODULE_ID, "defaultJournalFolder");
-        const missingFolders = game.users
-            .filter((u) => !u.isGM && PinCushion.getFolder(u.name, setting) === undefined)
-            .map((user) => ({
-                name: user.name,
-                type: "JournalEntry",
-                parent: null,
-                sorting: "a",
-            }));
-        if (missingFolders.length) {
-            // Ask for folder creation confirmation in a dialog
-            const createFolders = await new Promise((resolve, reject) => {
-                new Dialog({
-                    title: Logger.i18n("pin-cushion.CreateMissingFoldersT"),
-                    content: Logger.i18n("pin-cushion.CreateMissingFoldersC"),
-                    buttons: {
-                        yes: {
-                            label: `<i class="fas fa-check"></i> ${Logger.i18n("Yes")}`,
-                            callback: () => resolve(true),
-                        },
-                        no: {
-                            label: `<i class="fas fa-times"></i> ${Logger.i18n("No")}`,
-                            callback: () => reject(),
-                        },
-                    },
-                    default: "yes",
-                    close: () => reject(),
-                }).render(true);
-            }).catch((_) => {});
-            // Create folders
-            if (createFolders) await Folder.create(missingFolders);
-        }
+        const missingFolders = game.users.filter(user => !user.isGM && PinCushion.getFolder(user.name, setting) === undefined)
+            .map(user => ({ name: user.name, type: "JournalEntry", folder: null, sorting: "a" }));
+        if (!missingFolders.length) return;
+        const confirmed = await foundry.applications.api.DialogV2.confirm({
+            window: { title: Logger.i18n("pin-cushion.CreateMissingFoldersT") },
+            content: Logger.i18n("pin-cushion.CreateMissingFoldersC"),
+            rejectClose: false,
+            defaultYes: false,
+        });
+        if (confirmed) await foundry.documents.Folder.createDocuments(missingFolders);
     }
 
-    /**
-     * Replaces icon selector in Notes Config form with filepicker
-     * @param {*} app
-     * @param {*} html
-     * @param {*} noteData
-     */
     static _replaceIconSelector(app, html, noteData, explicitImageValue) {
-        // const currentIconSelector = stripQueryStringAndHashFromPath(
-        // 	explicitImageValue ? explicitImageValue : noteData.document.texture.src
-        // );
-
-        const currentIconSelector = stripQueryStringAndHashFromPath(explicitImageValue);
-
-        // you can see this only if you have the file browser permissions
-        const hasPermissionsToUploadFile = game.user.can("FILES_BROWSE");
-        if (hasPermissionsToUploadFile) {
-            // 	const filePickerHtml = `
-            // 		<img class="pin-cushion-journal-icon" src="${currentIconSelector}" />
-            // 		<input
-            // 			type="text"
-            // 			name="icon"
-            // 			title="Icon Path"
-            // 			class="icon-path"
-            // 			value="${currentIconSelector}"
-            // 			placeholder="/icons/example.svg"
-            // 			data-dtype="String">
-            // 		</input>
-            // 		${this.filePicker("image", `icon`, `file-picker`)}
-            // `;
-
-            // /*
-            // <button type="button"
-            // 	name="file-picker"
-            // 	class="file-picker"
-            // 	data-type="image"
-            // 	data-target="icon"
-            // 	title="Browse Files"
-            // 	tabindex="-1">
-            // 	<i class="fas fa-file-import fa-fw"></i>
-            // </button>
-            // */
-            // /*
-            // <div class="form-fields">
-            //     <input type="text" name="icon.custom" value="moulinette/images/img/npccampaign01/Jeanna_Silverchain.Avatar.png">
-            // 	<button type="button" class="file-picker" data-type="image" data-target="icon.custom" title="Browse Files" tabindex="-1">
-            // 		<i class="fas fa-file-import fa-fw"></i>
-            // 	</button>
-            // </div>
-            // */
-
-            // 	// const iconSelector = html.find("select[name='icon.selected']");
-            const $html = ensureJquery(html);
-            const iconCustomSelector = $html.find("input[name='icon.custom']");
-            if (iconCustomSelector?.length > 0) {
-                iconCustomSelector.val(currentIconSelector);
-                iconCustomSelector.on("change", function () {
-                    const p = iconCustomSelector.parent().find(".pin-cushion-journal-icon");
-                    const valueIconSelector = $html.find("select[name='icon.selected']")?.val();
-                    if (valueIconSelector) {
-                        p[0].src = valueIconSelector;
-                    } else {
-                        p[0].src = this.value;
-                    }
-                });
-                // iconCustomSelector.replaceWith(filePickerHtml);
-                // 	// Detect and activate file-picker buttons
-                // 	//html.find("button.file-picker").on("click", app._activateFilePicker.bind(app));
-                // 	html.find("button.file-picker").each((i, button) => (button.onclick = app._activateFilePicker.bind(app)));
-                const iconSelector = $html.find("select[name='icon.selected']");
-                // Need this...
-                if (iconSelector?.val() === "icons/svg/book.svg" && currentIconSelector) {
-                    iconSelector?.val("").change();
-                }
-                if (iconSelector?.length > 0) {
-                    iconSelector.on("change", function () {
-                        const p = iconCustomSelector.parent().find(".pin-cushion-journal-icon");
-                        const valueIconSelector = $html.find("select[name='icon.selected']")?.val();
-                        if (valueIconSelector) {
-                            p[0].src = valueIconSelector;
-                        } else {
-                            p[0].src = currentIconSelector;
-                        }
-                    });
-                    const valueIconSelector = $html.find("select[name='icon.selected']")?.val();
-                    if (valueIconSelector) {
-                        iconCustomSelector
-                            .parent()
-                            .prepend(`<img class="pin-cushion-journal-icon" src="${valueIconSelector}" />`);
-                    } else {
-                        // https://gitlab.com/tiwato/journal_icon_numbers/-/issues/33
-                        iconCustomSelector.prop("disabled", false);
-                        iconCustomSelector
-                            .parent()
-                            .prepend(`<img class="pin-cushion-journal-icon" src="${currentIconSelector}" />`);
-                    }
-                } else {
-                    iconCustomSelector
-                        .parent()
-                        .prepend(`<img class="pin-cushion-journal-icon" src="${currentIconSelector}" />`);
-                }
-            }
-            // TODO BETTER MANAGEMENT
-            const currentpageSelector = "";
-            const pageCustomSelector = $html.find("select[name='pageId']");
-            // Journal Id
-            const valuejournalSelector = $html.find("select[name='entryId']")?.val();
-            if (pageCustomSelector && valuejournalSelector) {
-                const pageSelector = $html.find("select[name='pageId']");
-
-                if (pageSelector?.length > 0) {
-                    pageSelector.on("change", function () {
-                        const p = pageCustomSelector.parent().find(".pin-cushion-page-icon");
-
-                        // Pageid
-                        const valuepageSelector = $html.find("select[name='pageId']")?.val();
-                        if (valuepageSelector) {
-                            const pageiimage = retrieveFirstImageFromJournalId(
-                                valuejournalSelector,
-                                valuepageSelector,
-                                true,
-                            );
-                            if (pageiimage) {
-                                p[0].src = pageiimage;
-                            } else {
-                                p[0].src = currentpageSelector;
-                            }
-                        } else {
-                            p[0].src = currentpageSelector;
-                        }
-                    });
-                    const valuepageSelector = $html.find("select[name='pageId']")?.val();
-                    const pageiimage = retrieveFirstImageFromJournalId(valuejournalSelector, valuepageSelector, true);
-                    if (pageiimage) {
-                        pageCustomSelector
-                            .parent()
-                            .prepend(`<img class="pin-cushion-page-icon" src="${pageiimage}" />`);
-                    } else {
-                        // https://gitlab.com/tiwato/journal_icon_numbers/-/issues/33
-                        // pageCustomSelector.prop("disabled", false);
-                        pageCustomSelector
-                            .parent()
-                            .prepend(`<img class="pin-cushion-page-icon" src="${currentpageSelector}" />`);
-                    }
-                } else {
-                    pageCustomSelector
-                        .parent()
-                        .prepend(`<img class="pin-cushion-page-icon" src="${currentpageSelector}" />`);
-                }
-            }
+        const root = ensureJquery(html);
+        const custom = root.find("input[name='icon.custom']");
+        const selected = root.find("select[name='icon.selected']");
+        if (custom.length && game.user.can("FILES_BROWSE")) {
+            custom.val(explicitImageValue ?? "");
+            if (selected.val() === "icons/svg/book.svg" && explicitImageValue && explicitImageValue !== selected.val()) selected.val("");
+            const image = document.createElement("img");
+            image.className = "pin-cushion-journal-icon";
+            const update = () => { image.src = selected.val() || custom.val() || ""; };
+            custom.parent().find(".pin-cushion-journal-icon").remove();
+            custom.parent().prepend(image);
+            custom.on("change", update);
+            selected.on("change", update);
+            update();
         }
-
-        // TODO add image to default options ?
-        // const iconSelector = html.find("select[name='icon.selected']");
-        // if(iconSelector?.length > 0) {
-        // 	iconSelector.children('option').each( function() {
-        // 		const option = $(this);
-        // 		option.prepend(`<img class="" src="${option[0].value}" />`);
-        // 	});
-        // }
+        const pages = root.find("select[name='pageId']");
+        if (pages.length) {
+            const image = document.createElement("img");
+            image.className = "pin-cushion-page-icon";
+            const update = () => {
+                const src = retrieveFirstImageFromJournalId(root.find("select[name='entryId']").val(), pages.val(), true);
+                image.hidden = !src;
+                if (src) image.src = src;
+            };
+            pages.parent().find(".pin-cushion-page-icon").remove();
+            pages.parent().prepend(image);
+            pages.on("change", update);
+            update();
+        }
     }
 
     static _addNoteGM(app, html, noteData) {
-        let gmNoteFlagRef = `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PIN_GM_TEXT}`;
-        // Input for GM Label
-        let gmtext = noteData.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_GM_TEXT);
-        if (!gmtext) gmtext = "";
-        let gm_text_h = $(
-            `<div class="form-group">
-        <label for="${gmNoteFlagRef}">${Logger.i18n("pin-cushion.GMLabel")}</label>
-        <div class="form-fields">
-          <textarea
-            name="${gmNoteFlagRef}">${gmtext.trim() ?? ""}</textarea>
-        </div>
-      </div>`,
-        );
-        // html.find("input[name='text']").parent().parent().after(gm_text_h);
-
-        /*
-<div class="form-group">
-    <label>Text Label</label>
-    <div class="form-fields">
-        <input type="text" name="text" value="as22" placeholder="TEST4">
-    </div>
-</div>
-*/
-
-        // <input type="text" name="text" value="${initial_text.trim() ?? ''}" placeholder="${noteData.entry.name}">
-
-        // Multiline input for Text Label
-        // this.document.text || this.entry?.name || "Unknown"
-        let initial_text = noteData.document.text ?? noteData.entry?.name;
-        if (!initial_text) initial_text = "";
-        let initial_text_h = $(
-            `<div class="form-group">
-        <label for="text">${Logger.i18n("pin-cushion.PlayerLabel")}</label>
-        <div class="form-fields">
-          <textarea name="text"
-            placeholder="${noteData.entry?.name ?? ""}">${initial_text.trim() ?? ""}</textarea>
-        </div>
-      </div>`,
-        );
-        html.find("input[name='text']").parent().parent().after(initial_text_h);
-
-        // Hide the old text label input field
-        html.find("input[name='text']").parent().parent().remove();
-
-        html.find("textarea[name='text']").parent().parent().before(gm_text_h);
-
-        //let reveal_icon = $(`<div class='form-group'><label>Icon follows Reveal</label><div class='form-fields'><input type='checkbox' name='useRevealIcon'></div></div>`)
-        //html.find("select[name='icon']").parent().parent().after(reveal_icon);
-
-        // // Force a recalculation of the height
-        // if (!app._minimized) {
-        //   let pos = app.position;
-        //   pos.height = 'auto';
-        //   app.setPosition(pos);
-        // }
+        const input = html.find("input[name='text']");
+        if (!input.length) return;
+        const textarea = document.createElement("textarea");
+        textarea.name = "text";
+        textarea.value = noteData.source.text ?? "";
+        textarea.placeholder = noteData.document.entry?.name ?? "";
+        input.replaceWith(textarea);
+        if (!game.user.isGM) return;
+        const group = document.createElement("div");
+        group.className = "form-group";
+        const label = document.createElement("label");
+        label.textContent = Logger.i18n("pin-cushion.GMLabel");
+        const fields = document.createElement("div");
+        fields.className = "form-fields";
+        const gmText = document.createElement("textarea");
+        gmText.name = `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PIN_GM_TEXT}`;
+        gmText.value = noteData.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_GM_TEXT) ?? "";
+        fields.append(gmText);
+        group.append(label, fields);
+        textarea.closest(".form-group").before(group);
     }
 
     /**
@@ -580,315 +349,96 @@ export class PinCushion {
      * @returns the label for this NoteDocument
      */
     static _labelWithNoteGM(wrapped, ...args) {
-        // Only override default if flag(CONSTANTS.MODULE_ID,CONSTANTS.FLAGS.PIN_GM_TEXT) is set
-        const gmlabel = this.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_GM_TEXT);
-        return gmlabel?.length > 0 ? gmlabel : wrapped();
+        const label = wrapped(...args);
+        if (!game.user.isGM || !game.settings.get(CONSTANTS.MODULE_ID, "noteGM")) return label;
+        return this.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_GM_TEXT) || label;
     }
 
-    // /**
-    //  * If the Note has a GM-NOTE on it, then display that as the tooltip instead of the normal text
-    //  * @param {function} [wrapped] The wrapped function provided by libWrapper
-    //  * @param {object}   [args]    The normal arguments to Note#drawTooltip
-    //  * @returns {PIXI.Text}
-    //  */
-    // static _addDrawTooltipWithNoteGM(wrapped, ...args) {
-    //     //const enableNoteGM = game.settings.get(CONSTANTS.MODULE_ID, 'noteGM');
-
-    //     const hideLabel =
-    //         (this.document
-    //             ? this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.HIDE_LABEL)
-    //             : this.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.HIDE_LABEL)) ?? false;
-
-    //     const numberWsSuffixOnNameplate =
-    //         (this.document
-    //             ? this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.NUMBER_WS_SUFFIX_ON_NAMEPLATE)
-    //             : this.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.NUMBER_WS_SUFFIX_ON_NAMEPLATE)) ?? 0;
-
-    //     const ratio_width = isRealNumber(this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.RATIO_WIDTH))
-    //         ? this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.RATIO_WIDTH)
-    //         : 1;
-
-    //     // Only override default if flag(CONSTANTS.MODULE_ID,CONSTANTS.FLAGS.PIN_GM_TEXT) is set
-    //     if (game.user.isGM) {
-    //         const newtextGM = this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_GM_TEXT);
-    //         if (newtextGM && newtextGM.length > 0) {
-    //             let result = wrapped(...args);
-    //             if (hideLabel) {
-    //                 result.text = "";
-    //                 // this.document.text = '';
-    //             } else {
-    //                 if (numberWsSuffixOnNameplate > 0) {
-    //                     result.text = newtextGM + " ".repeat(numberWsSuffixOnNameplate);
-    //                 } else if (numberWsSuffixOnNameplate < 0) {
-    //                     result.text = " ".repeat(numberWsSuffixOnNameplate * -1) + newtextGM;
-    //                 } else {
-    //                     result.text = newtextGM;
-    //                 }
-    //                 // this.document.text = newtextGM;
-    //             }
-
-    //             if (ratio_width != 1) {
-    //                 let x = result.x;
-    //                 let left = x + ratio_width * (this.size / 2) - 16;
-    //                 result.x = left;
-    //             }
-    //             return result;
-    //         }
-    //     }
-
-    //     //// Set a different label to be used while we call the original Note.prototype._drawTooltip
-    //     ////
-    //     //// Note#text          = get text()  { return this.document.label; }
-    //     //// NoteDocument#label = get label() { return this.text || this.entry?.name || "Unknown"; }
-    //     //// but NoteDocument#document.text can be modified :-)
-    //     ////
-    //     //// let saved_text = this.document.text;
-    //     // this.document.text = newtext;
-    //     let result = wrapped(...args);
-    //     //// this.document.text = saved_text;
-
-    //     if (hideLabel) {
-    //         result.text = "";
-    //     } else {
-    //         if (numberWsSuffixOnNameplate > 0) {
-    //             result.text = result.text + " ".repeat(numberWsSuffixOnNameplate);
-    //         } else if (numberWsSuffixOnNameplate < 0) {
-    //             result.text = " ".repeat(numberWsSuffixOnNameplate * -1) + result.text;
-    //         }
-    //     }
-    //     if (ratio_width != 1) {
-    //         let x = result.x;
-    //         let left = x + ratio_width * (this.size / 2) - 16;
-    //         result.x = left;
-    //     }
-
-    //     return result;
-    // }
-
-    /**
-     * Draw the map note Tooltip as a Text object
-     * @returns {PIXI.Text}
-     */
     static _addDrawTooltip2(wrapped, ...args) {
-        const hideLabel =
-            (this.document
-                ? this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.HIDE_LABEL)
-                : this.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.HIDE_LABEL)) ?? false;
-
-        const numberWsSuffixOnNameplate =
-            (this.document
-                ? this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.NUMBER_WS_SUFFIX_ON_NAMEPLATE)
-                : this.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.NUMBER_WS_SUFFIX_ON_NAMEPLATE)) ?? 0;
-
-        const numberHsSuffixOnNameplate =
-            (this.document
-                ? this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.NUMBER_HS_SUFFIX_ON_NAMEPLATE)
-                : this.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.NUMBER_HS_SUFFIX_ON_NAMEPLATE)) ?? 0;
-
-        const ratio_width = isRealNumber(this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.RATIO_WIDTH))
-            ? this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.RATIO_WIDTH)
-            : 1;
-
-        //let result = wrapped(...args);
-        let result = this;
-
-        let newText = result.document.label;
-        if (hideLabel) {
-            newText = "";
-        } else {
-            // if (numberWsSuffixOnNameplate > 0) {
-            //   newText = result.text + " ".repeat(numberWsSuffixOnNameplate);
-            // } else if (numberWsSuffixOnNameplate < 0) {
-            //   newText = " ".repeat(numberWsSuffixOnNameplate * -1) + result.text;
-            // }
-        }
-        if (newText != result.label) {
-            // this.document.update({"label": newText})
-            this.tooltip.text = newText;
-        }
-
-        if (ratio_width != 1) {
-            // let x = result.x;
-            // let left = x + ratio_width * (result.document.iconSize / 2) - 16;
-
-            //let left = x + (result.width / 2) - 16;
-            //console.log(result, ratio_width, left, this);
-            //result.transform.localTransform.tx = 30;
-            //result.document.update({"x": 200})
-            // WARNING : No more writable, so we need to update the document
-            //result.x = left;
-            let x = result.tooltip.x;
-            if (numberWsSuffixOnNameplate != 0) {
-                let left = x - 5 * numberWsSuffixOnNameplate;
-                result.tooltip.x = left;
-            } else {
-                let left = x - result.document.iconSize * 2;
-                result.tooltip.x = left;
-            }
-
-            let y = result.tooltip.y;
-            if (numberHsSuffixOnNameplate != 0) {
-                let bottom = y - 5 * numberHsSuffixOnNameplate;
-                result.tooltip.y = bottom;
-            } else {
-                let bottom = y + result.document.iconSize / 2;
-                result.tooltip.y = bottom;
-            }
-            return result;
-        } else {
-            // DO NOTHING
-            return wrapped(...args);
-        }
+        const result = wrapped(...args);
+        if (!this.tooltip) return result;
+        const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
+        this.tooltip.position.x -= 5 * (Number(flags.numberWsSuffixOnNameplate) || 0);
+        this.tooltip.position.y -= 5 * (Number(flags.numberHsSuffixOnNameplate) || 0);
+        return result;
     }
 
-    /**
-     * Wraps the default Note#isVisible to allow the visibility of scene Notes to be controlled by the reveal
-     * state stored in the Note (overriding the default visibility which is based on link accessibility).
-     * @param {function} [wrapped] The wrapper function provided by libWrapper
-     * @param {Object}   [args]    The arguments for Note#refresh
-     * @return [Note]    This Note
-     */
     static _isVisible(wrapped, ...args) {
-        let result = wrapped(...args);
-        const showOnlyToGM = this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.SHOW_ONLY_TO_GM) ?? false;
-        if (String(showOnlyToGM) === "true") {
-            if (!game.user.isGM) {
-                return false;
-            }
-        }
-        /*
-    We only want to change the check of testUserPermission here
-    Note#isVisible()
-        const accessTest = this.page ? this.page : this.entry;
-        const access = accessTest?.testUserPermission(game.user, "LIMITED") ?? true;
-        if ( (access === false) || !canvas.effects.visibility.tokenVision || this.document.global ) return access;
+        const visible = wrapped(...args);
+        const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
+        if (game.user.isGM) return visible;
+        if (flags.showOnlyToGM) return false;
+        if (!game.settings.get(CONSTANTS.MODULE_ID, "revealedNotes") || !flags.usePinIsRevealed) return visible;
+        if (!flags.pinIsRevealed) return false;
+        // Retain core preview, level/filter and vision constraints when revealing an otherwise inaccessible pin.
+        if (visible || this.isPreview) return visible;
+        if (this.hasPreview || this.isFilteredOut) return false;
+        if (!canvas.visibility.tokenVision || this.document.global) return true;
         const point = {x: this.document.x, y: this.document.y};
-        const tolerance = this.document.iconSize / 4;
-        return canvas.effects.visibility.testVisibility(point, {tolerance, object: this});
-    */
-        // See if reveal state is enabled for this note.
-        if (!this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.USE_PIN_REVEALED)) {
-            return wrapped(...args);
-        }
-
-        // Replace the testUserPermission test of Note#isVisible
-        const access = this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_IS_REVEALED);
-        // Standard version of Note#isVisible
-        if (access === false || !canvas.effects.visibility.tokenVision || this.document.global) {
-            return access;
-        }
-        const point = { x: this.document.x, y: this.document.y };
-        const tolerance = this.document.iconSize / 4;
-        return canvas.effects.visibility.testVisibility(point, { tolerance, object: this });
+        return canvas.fog.isPointExplored(point) || canvas.visibility.testVisibility(point, {
+            tolerance: this.document.iconSize / 4, object: this,
+        });
     }
 
-    /**
-     * Ensure player notes are updated immediately
-     * @param {*} wrapped
-     * @param  {...any} args
-     * @returns
-     */
-    static _noteUpdate(wrapped, ...args) {
-        const revealedNotes = game.settings.get(CONSTANTS.MODULE_ID, "revealedNotes");
-        const [data, options, userId] = args;
-        if (revealedNotes) {
-            // Foundry V11: Note#_onUpdate needs to set refreshText render flag
-            let result = wrapped(data, options, userId);
-            if (this.renderFlags && data?.flags?.[CONSTANTS.MODULE_ID]) {
-                // Ensure everything is redrawn - since icon colour might change, not just visibility
-                this.renderFlags.set({ redraw: true });
-            }
-            return result;
-        } else {
-            if (this.renderFlags && data?.flags?.[CONSTANTS.MODULE_ID]) {
-                // Ensure everything is redrawn - since icon colour might change, not just visibility
-                this.renderFlags.set({ redraw: true });
-            }
-            return wrapped(...args);
+    /** Label effects adapted from More Pin Options (MIT); see THIRD_PARTY_NOTICES.md. */
+    static _getTextStyle(wrapped, ...args) {
+        const style = wrapped(...args);
+        const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
+        if (!game.settings.get(CONSTANTS.MODULE_ID, "enableLabelEffects")
+            || game.modules.get("more-pin-options")?.active || !flags.labelEffectsEnabled) return style;
+        const number = (key, fallback, min, max) => {
+            const value = Number(flags[key]);
+            return flags[key] !== "" && flags[key] != null && Number.isFinite(value)
+                ? Math.min(max, Math.max(min, value)) : fallback;
+        };
+        const color = key => /^#[0-9a-f]{6}$/i.test(flags[key] ?? "") ? flags[key] : "#000000";
+        const stroke = foundry.utils.Color.from(color("labelStrokeColor"));
+        style.stroke = `rgba(${stroke.rgb.map(channel => Math.round(channel * 255)).join(",")},${number("labelStrokeAlpha", 1, 0, 1)})`;
+        style.strokeThickness = number("labelStrokeThickness", 4, 0, 32);
+        style.dropShadow = Boolean(flags.labelShadowEnabled);
+        if (style.dropShadow) {
+            style.dropShadowColor = color("labelShadowColor");
+            style.dropShadowAlpha = number("labelShadowAlpha", 0.8, 0, 1);
+            style.dropShadowDistance = number("labelShadowDistance", 4, 0, 64);
+            style.dropShadowBlur = number("labelShadowBlur", 2, 0, 32);
+            style.dropShadowAngle = number("labelShadowAngle", 45, 0, 360) * Math.PI / 180;
         }
+        return style;
+    }
+
+    static _noteUpdate(wrapped, ...args) {
+        const result = wrapped(...args);
+        if (args[0]?.flags) this.renderFlags.set({redraw: true});
+        return result;
     }
 
     static _applyRenderFlags(wrapped, ...args) {
-        let result = wrapped(...args);
-        const hideLabel = this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.HIDE_LABEL) ?? false;
-
-        if (hideLabel) {
-            this.tooltip.visible = false;
-        } else {
-            let textAlwaysVisible =
-                this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TEXT_ALWAYS_VISIBLE) ?? false;
-            if (textAlwaysVisible === true) {
-                this.tooltip.visible = true;
+        const result = wrapped(...args);
+        const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
+        if (this.tooltip) {
+            if (flags.hideLabel) this.tooltip.visible = false;
+            else if (flags.textAlwaysVisible) this.tooltip.visible = true;
+        }
+        if (this.controlIcon) {
+            const ratio = Number(flags.ratio);
+            this.controlIcon.scale.x = Number.isFinite(ratio) && ratio > 0 ? ratio : 1;
+            const backgroundless = game.settings.get(CONSTANTS.MODULE_ID, "enableBackgroundlessPins") && !flags.hasBackground;
+            if (backgroundless && !game.modules.get("more-pin-options")?.active) this.controlIcon.bg.alpha = 0;
+            if (game.settings.get(CONSTANTS.MODULE_ID, "revealedNotes") && flags.usePinIsRevealed) {
+                const key = game.user.isGM
+                    ? (flags.pinIsRevealed ? "revealedNotesTintColorRevealed" : "revealedNotesTintColorNotRevealed")
+                    : ((this.page ?? this.entry)?.testUserPermission(game.user, "LIMITED") ? "revealedNotesTintColorLink" : "revealedNotesTintColorNotLink");
+                const color = game.settings.get(CONSTANTS.MODULE_ID, key);
+                if (color) this.controlIcon.icon.tint = foundry.utils.Color.from(color);
             }
         }
-        //TODO Loop memory usage ??
-        // this.refresh();
-
         return result;
     }
 
-    /**
-     * Wraps the default Note#refresh to allow the visibility of scene Notes to be controlled by the reveal
-     * state stored in the Note (overriding the default visibility which is based on link accessibility).
-     * @param {function} [wrapped] The wrapper function provided by libWrapper
-     * @param {Object}   [args]    The arguments for Note#refresh
-     * @return [Note]    This Note
-     */
     static _noteRefresh(wrapped, ...args) {
-        let result = wrapped(...args);
-
-        let textAlwaysVisible =
-            this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TEXT_ALWAYS_VISIBLE) ?? false;
-        // let textVisible = this.hover;
-        if (textAlwaysVisible === true) {
-            // Keep tooltip always visible
-            // Though could make an option out of that too. Would be nicer
-            // TODO it's seem we don't need this
-            // this.position.set(this.document.x, this.document.y);
-            // this.controlIcon.border.visible = this.hover;
-
-            // textVisible = true;
-            this.tooltip.visible = true;
-        }
-        // this.tooltip.visible = textVisible;
-        //this.visible = this.entry?.testUserPermission(game.user, "LIMITED") ?? true;
-
-        let text = this.children[1]; // 0 is the ControlIcon, 1 is the PreciseText
-        // Text is created bevor this point. So we can modify it here.
-        let ratio = this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.RATIO_WIDTH);
-        if (ratio && text?.x) {
-            text.x = (this.size * (ratio - 1)) / 2; // correct shifting for the new scale.
-        }
-        // Bug fixing :Always (when hover) show name of pin up (above) to others pin
-        // https://stackoverflow.com/questions/24909371/move-item-in-array-to-last-position
-        if (!isAlt() && this.hover) {
-            const fromIndex = canvas.notes.placeables.findIndex((note) => note.id === this.id) || 0;
-            canvas.notes.placeables.push(canvas.notes.placeables.splice(fromIndex, 1)[0]);
-        }
-
-        /*
-    // NEW FEATURE : Above fog feature
-    let aboveFogS = String(
-    getProperty(this.document, `this.document.flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.ABOVE_FOG}`),
-    );
-    if (aboveFogS !== 'true' && aboveFogS !== 'false') {
-    aboveFogS = 'false';
-    }
-    const aboveFog = String(aboveFogS) === 'true' ? true : false;
-    if(aboveFog){
-    setProperty(this,`zIndex`, 300);
-    }
-    */
-
-        return result;
+        return wrapped(...args);
     }
 
-    /* -------------------------------- Listeners ------------------------------- */
-
-    /**
-     * Handles doubleclicks
-     * @param {*} event
-     */
     static _onDoubleClick(event) {
         if (canvas.activeLayer._hover) {
             return;
@@ -909,8 +459,8 @@ export class PinCushion {
         }
 
         const data = {
-            clientX: event.data.global.x,
-            clientY: event.data.global.y,
+            clientX: event.clientX ?? event.client?.x ?? event.data?.global?.x,
+            clientY: event.clientY ?? event.client?.y ?? event.data?.global?.y,
         };
 
         API.pinCushion._createDialog(data);
@@ -926,237 +476,53 @@ export class PinCushion {
     //   }
 
     static _drawControlIconInternal(noteInternal) {
-        // Wraps the default Note#_drawControlIcon so that we can override the stored icon tint based
-        // on whether the link is accessible for the current player (or not). This is only done for links which
-        // are using the "revealed" flag.
-        const revealedNotes = game.settings.get(CONSTANTS.MODULE_ID, "revealedNotes");
-        if (revealedNotes) {
-            if (game.user.isGM) {
-                // Replacement for Note#_drawControlIcon for GMs, to show which pins are revealed.
-                const is_revealed = noteInternal.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_IS_REVEALED);
-                if (is_revealed != undefined) {
-                    const colour = game.settings.get(
-                        CONSTANTS.MODULE_ID,
-                        is_revealed ? "revealedNotesTintColorRevealed" : "revealedNotesTintColorNotRevealed",
-                    );
-                    if (colour?.length > 0) {
-                        // Temporarily set the icon tint
-                        const saved = noteInternal.document.texture.tint;
-                        noteInternal.document.texture.tint = colour;
-                        // const result = wrapped(...args);
-                        noteInternal.document.texture.tint = saved;
-                        // return result;
-                    }
-                }
-            } else {
-                // if (!noteInternal.document.getFlag(MODULE_ID, USE_PIN_REVEALED)) return wrapped(...args);
-                const use_reveal = noteInternal.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.USE_PIN_REVEALED);
-                if (use_reveal === undefined || !use_reveal) {
-                    // return wrapped(...args);
-                } else {
-                    const value = noteInternal.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.USE_PIN_REVEALED);
-                    if (value !== undefined) {
-                        const is_linked = noteInternal.entry?.testUserPermission(
-                            game.user,
-                            CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED,
-                        );
-                        const colour = game.settings.get(
-                            CONSTANTS.MODULE_ID,
-                            is_linked ? "revealedNotesTintColorLink" : "revealedNotesTintColorNotLink",
-                        );
-                        if (colour?.length > 0) {
-                            // Temporarily set the icon tint
-                            const saved = noteInternal.document.texture.tint;
-                            noteInternal.document.texture.tint = colour;
-                            // const result = wrapped(...args);
-                            noteInternal.document.texture.tint = saved;
-                            // return result;
-                        }
-                    }
-                }
-            }
-        }
-
-        let tint = noteInternal.document.texture.tint ? Color.from(noteInternal.document.texture.tint) : null;
-        let currentIcon = noteInternal.document.texture.src;
-        const pinIsTransparent = noteInternal.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_IS_TRANSPARENT);
-        if (String(pinIsTransparent) === "true") {
-            currentIcon = CONSTANTS.PATH_TRANSPARENT;
-        }
-
-        let iconData = {
-            texture: stripQueryStringAndHashFromPath(currentIcon),
+        const flags = noteInternal.document.flags[CONSTANTS.MODULE_ID] ?? {};
+        return new foundry.canvas.containers.ControlIcon({
+            texture: flags.pinIsTransparent ? CONSTANTS.PATH_TRANSPARENT : noteInternal.document.texture.src,
             size: noteInternal.document.iconSize,
-            tint: tint,
-        };
-        let icon;
-        // this is note
-        if (
-            noteInternal.document &&
-            noteInternal.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.HAS_BACKGROUND)
-        ) {
-            icon = new ControlIcon(iconData);
-            icon.x -= noteInternal.document.iconSize / 2;
-            icon.y -= noteInternal.document.iconSize / 2;
-        } else {
-            const enableBackgroundlessPins = game.settings.get(CONSTANTS.MODULE_ID, "enableBackgroundlessPins");
-            if (enableBackgroundlessPins) {
-                icon = new BackgroundlessControlIcon(iconData);
-                icon.x -= noteInternal.document.iconSize / 2;
-                icon.y -= noteInternal.document.iconSize / 2;
-            } else {
-                icon = new ControlIcon(iconData);
-                icon.x -= noteInternal.document.iconSize / 2;
-                icon.y -= noteInternal.document.iconSize / 2;
-            }
-        }
-        const ratio_width = isRealNumber(
-            noteInternal.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.RATIO_WIDTH),
-        )
-            ? noteInternal.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.RATIO_WIDTH)
-            : 1;
-        if (ratio_width != 1) {
-            if (noteInternal.document) {
-                icon.width = icon.width * ratio_width; // TODO not sure about this
-            }
-            // else{
-            //   icon.width = noteInternal.getFlag(CONSTANTS.MODULE_ID,  CONSTANTS.FLAGS.RATIO_WIDTH); // compatibility 0.8.9
-            // }
-            // TODO need to centre text of the nameplate ??
-            // https://github.com/p4535992/foundryvtt-pin-cushion/issues/66
-            // https://github.com/p4535992/foundryvtt-pin-cushion/issues/52
-        }
-        // PATCH MODULE autoIconFlags
-        if (noteInternal.document?.flags?.autoIconFlags) {
-            const flagsAutomaticJournalIconNumbers = {
-                autoIcon: noteInternal.document?.flags.autoIconFlags.autoIcon,
-                iconType: noteInternal.document?.flags.autoIconFlags.iconType,
-                iconText: noteInternal.document?.flags.autoIconFlags.iconText,
-                foreColor: noteInternal.document?.flags.autoIconFlags.foreColor,
-                backColor: noteInternal.document?.flags.autoIconFlags.backColor,
-                fontFamily: noteInternal.document?.flags.autoIconFlags.fontFamily,
-            };
-            if (flagsAutomaticJournalIconNumbers.fontFamily) {
-                noteInternal.document.fontFamily = flagsAutomaticJournalIconNumbers.fontFamily;
-            }
-            //noteInternal.controlIcon?.bg?.fill = flagsAutomaticJournalIconNumbers.backColor;
-        }
-        // icon.x -= noteInternal.size / 2;
-        // icon.y -= noteInternal.size / 2;
-        return icon;
-        // } else {
-        //   return undefined;
-        // }
+            tint: noteInternal.document.texture.tint ?? 0xffffff,
+        });
     }
 
-    static _noteConfigGetData(wrapped, ...args) {
-        let noteData = wrapped(...args);
-        if (game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsEnabled")) {
-            noteData = PinCushion.pinPlayerDefaultsGetData(noteData);
-        }
-        return noteData;
+    static async _noteConfigGetData(wrapped, ...args) {
+        const context = await wrapped(...args);
+        return PinCushion.pinPlayerDefaultsGetData.call(this, context);
     }
 
     static _noteConfigGetSubmitData(wrapped, ...args) {
-        let data = wrapped(...args);
-        if (game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsEnabled")) {
-            data = PinCushion.pinPlayerDefaultsGetSubmitData(data);
-        }
-        return data;
+        return PinCushion.pinPlayerDefaultsGetSubmitData.call(this, wrapped(...args));
     }
 
-    /*
-getData wrapper.
-Here we override with the custom defaults what is presented to the player in  the NoteConfig.
-Won't be used if GM or if the defaults have already been applied
- */
     static pinPlayerDefaultsGetData(noteData) {
-        if (game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsEnabled")) {
-            return noteData;
+        if (!game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsEnabled") || game.user.isGM) return noteData;
+        const original = this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_ORIGINAL_TEXT);
+        if (original !== undefined) noteData.source.text = original;
+        if (!this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_IS_DEFAULTED)) {
+            const defaults = PinCushion._getPinDefaults();
+            foundry.utils.mergeObject(noteData.source, defaults.data);
+            foundry.utils.mergeObject(noteData.icon, defaults.icon ?? {});
         }
-
-        // Show only the original text, without the name
-        const originalText = foundry.utils.getProperty(
-            this.document,
-            `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_ORIGINAL_TEXT}`,
-        );
-        if (originalText) {
-            noteData.data.text = originalText;
-        }
-        const isDefaulted = foundry.utils.getProperty(
-            this.document,
-            `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_IS_DEFAULTED}`,
-        );
-        if (game.user.isGM || isDefaulted) {
-            return noteData;
-        }
-        Logger.log(noteData);
-        // Apply the defaults
-        const defaults = PinCushion._getPinDefaults();
-        noteData = foundry.utils.mergeObject(noteData, defaults);
-
         return noteData;
     }
 
-    /*
-     * getSubmitData wrapper.
-     * Here we perform operations after the note has been submitted. Operations include:
-     * - Adding the character name
-     * - Store the text before adding the name
-     * - Setting a flag to indicate that the new defaults have been applied
-     */
     static pinPlayerDefaultsGetSubmitData(data) {
-        if (game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsEnabled")) {
-            return data;
-        }
-        // Append name
+        if (!game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsEnabled") || game.user.isGM) return data;
+        const flags = CONSTANTS.FLAGS;
+        const name = this.document.getFlag(CONSTANTS.MODULE_ID, flags.PLAYER_PIN_DEFAULTS_CHARACTER_NAME)
+            || game.user.character?.name || game.user.name;
         if (game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsAddPlayerName")) {
-            const characterName =
-                foundry.utils.getProperty(
-                    this.document,
-                    `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_CHARACTER_NAME}`,
-                ) ||
-                game.user.character?.name ||
-                game.user.name;
-            foundry.utils.setProperty(
-                data,
-                `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_ORIGINAL_TEXT}`,
-                data.text,
-            );
-            foundry.utils.setProperty(
-                data,
-                `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_CHARACTER_NAME}`,
-                characterName,
-            );
-            data.text += `\n${characterName}`;
+            data[`flags.${CONSTANTS.MODULE_ID}.${flags.PLAYER_PIN_DEFAULTS_ORIGINAL_TEXT}`] = data.text;
+            data[`flags.${CONSTANTS.MODULE_ID}.${flags.PLAYER_PIN_DEFAULTS_CHARACTER_NAME}`] = name;
+            data.text = `${data.text ?? ""}\n${name}`;
         }
-
-        // Set flags
-        const isDefaulted = foundry.utils.getProperty(
-            this.document,
-            `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_IS_DEFAULTED}`,
-        );
-        if (game.user.isGM || isDefaulted) {
-            return data;
-        }
-        foundry.utils.setProperty(
-            data,
-            `flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_IS_DEFAULTED}`,
-            true,
-        );
-        //if (!game.user.isGM && modSetting('alwaysShowText') && pinCushionInstalled()) {
-        //    data['flags.pin-cushion.textAlwaysVisible'] = true;
-        //}
+        data[`flags.${CONSTANTS.MODULE_ID}.${flags.PLAYER_PIN_DEFAULTS_IS_DEFAULTED}`] = true;
         return data;
     }
 
-    /**
-     * Returns the object containing the defaults used for overriding the getData in NoteConfig
-     */
     static _getPinDefaults() {
         // Grab data from user
         const playerColor = game.user.color;
-        const tokenImg = game.user.character.prototypeToken?.texture.src;
+        const tokenImg = game.user.character?.prototypeToken?.texture.src;
 
         // Icon (token or default)
         const usePlayerToken =
@@ -1196,7 +562,6 @@ Won't be used if GM or if the defaults have already been applied
 
         // Remove nulls & return
         defaults = foundry.utils.flattenObject(defaults);
-        // eslint-disable-next-line no-unused-vars
         defaults = Object.fromEntries(Object.entries(defaults).filter(([_, v]) => v != null));
         defaults = foundry.utils.expandObject(defaults);
         return defaults;
@@ -1206,158 +571,94 @@ Won't be used if GM or if the defaults have already been applied
      * Handles draw control icon
      * @param {*} event
      */
-    static _drawControlIcon(...args) {
-        const res = PinCushion._drawControlIconInternal(this);
-        /*
-    // Above fog feature
-    let aboveFogS = String(
-    getProperty(this.document, `this.document.flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.ABOVE_FOG}`),
-    );
-    if (aboveFogS !== 'true' && aboveFogS !== 'false') {
-    aboveFogS = 'false';
+    static _drawControlIcon(wrapped, ...args) {
+        const icon = wrapped(...args);
+        if (this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_IS_TRANSPARENT)) icon.texture = CONSTANTS.PATH_TRANSPARENT;
+        return icon;
     }
-    const aboveFog = String(aboveFogS) === 'true' ? true : false;
-    if(aboveFog){
-    setProperty(this,`zIndex`, 300);
-    }
-    */
-        if (res === undefined) {
-            // return wrapped(...args);
-        } else {
-            return res;
+
+    static _onPrepareNoteData(wrapped, ...args) {
+        const result = wrapped(...args);
+        if (game.user && !game.user.isGM && game.settings.get(CONSTANTS.MODULE_ID, "playerIconAutoOverride")
+            && this.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PLAYER_ICON_STATE)) {
+            const path = this.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PLAYER_ICON_PATH);
+            if (path) this.texture.src = stripQueryStringAndHashFromPath(path);
         }
+        return result;
     }
 
-    /**
-     * Defines the icon to be drawn for players if enabled.
-     */
-    static _onPrepareNoteData(wrapped) {
-        wrapped();
-
-        // IF not GM and IF  = enabled then take flag path as note.document.texture.src
-        if (!game.user.isGM) {
-            if (this?.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PLAYER_ICON_STATE)) {
-                this.texture.src = stripQueryStringAndHashFromPath(
-                    this.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PLAYER_ICON_PATH),
-                );
-            }
-        }
+    static _renderJournalThumbnail(_app, _html) {
+        ui.journal.render({force: true});
     }
 
-    static _renderJournalThumbnail(app, html) {
-        game.journal.render();
-    }
-
-    static _addJournalThumbnail(app, html, data) {
-        const isGM = game.user.isGM;
-        const enabledForGM = game.settings.get(CONSTANTS.MODULE_ID, "enableJournalThumbnailForGMs");
-        const enabledForPlayers = game.settings.get(CONSTANTS.MODULE_ID, "enableJournalThumbnailForPlayers");
-
-        if ((isGM && enabledForGM) || (!isGM && enabledForPlayers)) {
-            // Zbieramy dokumenty z kolekcji aplikacji
-            const journals = app.collection?.contents ?? []; // app.collection to JournalEntry collection
-
-            for (const journal of journals) {
-                const $html = ensureJquery(html);
-                const htmlEntry = $html.find(`.directory-item.document[data-document-id="${journal.id}"]`);
-                if (htmlEntry.length !== 1) continue;
-
-                const journalEntryImage = retrieveFirstImageFromJournalId(journal.id, void 0, false);
-                if (!journalEntryImage) continue;
-
-                let thumbnail = null;
-                if (journalEntryImage.endsWith(".pdf")) {
-                    thumbnail = $(
-                        `<img class="pin-cushion-thumbnail sidebar-image journal-entry-image" src="${CONSTANTS.PATH_PDF_THUMBNAIL}" title="${journal.name}" alt="Journal Entry Thumbnail">`,
-                    );
-                } else {
-                    thumbnail = $(
-                        `<img class="pin-cushion-thumbnail sidebar-image journal-entry-image" src="${journalEntryImage}" title="${journal.name}" alt="Journal Entry Thumbnail">`,
-                    );
-                }
-
-                const position = game.settings.get(CONSTANTS.MODULE_ID, "journalThumbnailPosition");
-                switch (position) {
-                    case "right":
-                        htmlEntry.append(thumbnail);
-                        break;
-                    case "left":
-                        htmlEntry.prepend(thumbnail);
-                        break;
-                    default:
-                        Logger.warn(`Must set 'right' or 'left' for sidebar thumbnail image`);
-                }
-            }
+    static _addJournalThumbnail(app, html) {
+        const root = html instanceof HTMLElement ? html : html[0];
+        root.querySelectorAll(".pin-cushion-thumbnail").forEach(element => element.remove());
+        const setting = game.user.isGM ? "enableJournalThumbnailForGMs" : "enableJournalThumbnailForPlayers";
+        if (!game.settings.get(CONSTANTS.MODULE_ID, setting)) return;
+        for (const journal of app.collection?.contents ?? []) {
+            const row = root.querySelector(`[data-entry-id="${journal.id}"]`);
+            const source = retrieveFirstImageFromJournalId(journal.id, undefined, false);
+            if (!row || !source) continue;
+            const image = document.createElement("img");
+            image.className = "pin-cushion-thumbnail sidebar-image journal-entry-image";
+            image.src = source.endsWith(".pdf") ? CONSTANTS.PATH_PDF_THUMBNAIL : source;
+            image.alt = journal.name;
+            image.title = journal.name;
+            if (game.settings.get(CONSTANTS.MODULE_ID, "journalThumbnailPosition") === "left") row.prepend(image);
+            else row.append(image);
         }
     }
 
     static _deleteJournalDirectoryPagesEntry() {
-        if (game.settings.get(CONSTANTS.MODULE_ID, "enableJournalDirectoryPages")) {
-            ui.sidebar.tabs.journal.render(true);
-            for (let window of [...Object.values(ui.windows)].filter((w) => w.title == "Journal Directory")) {
-                window.render(true);
-            }
-        }
+        if (game.settings.get(CONSTANTS.MODULE_ID, "enableJournalDirectoryPages")) ui.journal.render({force: true});
     }
 
     static _createJournalDirectoryPagesEntry() {
-        if (game.settings.get(CONSTANTS.MODULE_ID, "enableJournalDirectoryPages")) {
-            ui.sidebar.tabs.journal.render(true);
-            for (let window of [...Object.values(ui.windows)].filter((w) => w.title == "Journal Directory")) {
-                window.render(true);
+        PinCushion._deleteJournalDirectoryPagesEntry();
+    }
+
+    static _addJournalDirectoryPages(app, html) {
+        const root = html instanceof HTMLElement ? html : html[0];
+        root.querySelectorAll(".pin-cushion-pages, .pin-cushion-pages-toggle").forEach(element => element.remove());
+        if (!game.settings.get(CONSTANTS.MODULE_ID, "enableJournalDirectoryPages")) return;
+        for (const journal of app.collection?.contents ?? []) {
+            const pages = journal.pages.contents.filter(page => page.visible).sort((a, b) => a.sort - b.sort);
+            const row = root.querySelector(`[data-entry-id="${journal.id}"]`);
+            if (!row || !pages.length) continue;
+            const list = document.createElement("ol");
+            list.className = "pin-cushion-pages journal-pages";
+            list.hidden = true;
+            const toggle = document.createElement("button");
+            toggle.type = "button";
+            toggle.className = "pin-cushion-pages-toggle icon fa-solid fa-caret-down";
+            toggle.title = game.i18n.localize("pin-cushion.JournalPages");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.addEventListener("click", event => {
+                event.stopPropagation();
+                list.hidden = !list.hidden;
+                toggle.setAttribute("aria-expanded", String(!list.hidden));
+            });
+            for (const page of pages) {
+                const item = document.createElement("li");
+                const link = document.createElement("a");
+                link.textContent = page.name;
+                link.addEventListener("click", event => {
+                    event.stopPropagation();
+                    journal.sheet.render({force: true, pageId: page.id});
+                });
+                link.addEventListener("contextmenu", event => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    page.sheet.render({force: true});
+                });
+                item.append(link);
+                list.append(item);
             }
+            row.append(toggle, list);
         }
     }
 
-    static _addJournalDirectoryPages(app, html, options) {
-        if (game.settings.get(CONSTANTS.MODULE_ID, "enableJournalDirectoryPages")) {
-            for (let j of app.documents) {
-                if (!j.pages.size) continue;
-                let $li = html.find(`li[data-document-id="${j.id}"]`);
-                $li.css({ flex: "unset", display: "block" });
-                let $button = $(
-                    `<a class="toggle" style="width:50px; float: right; text-align: right; padding-right: .5em;"><i class="fa-solid fa-caret-down"></i></a>`,
-                ).click(function (e) {
-                    e.stopPropagation();
-                    $(this).parent().parent().find("ol").toggle();
-                    $(this).parent().parent().find("ol").is(":hidden")
-                        ? $(this).html('<i class="fa-solid fa-caret-down"></i>')
-                        : $(this).html('<i class="fa-solid fa-caret-up"></i>');
-                });
-                $li.find("h4").append($button).css({ "flex-basis": "100%", overflow: "ellipsis" });
-                let $ol = $(`<ol class="journal-pages" style="width:100%; margin-left: 1em;" start="0"></ol>`);
-                $ol.hide();
-                for (let p of j.pages.contents.sort((a, b) => {
-                    return a.sort - b.sort;
-                }))
-                    $ol.append($(`<li class="journal-page" data-page-uuid="${p.uuid}"><a>${p.name}</a></li>`));
-                $li.append($ol);
-            }
-            $(html)
-                .find("li.journal-page > a")
-                .click(function (e) {
-                    e.stopPropagation();
-                    let page = fromUuidSync($(this).parent().data().pageUuid);
-                    if (!page) return;
-                    page.parent.sheet.render(true, { pageId: page.id, focus: true });
-                })
-                .contextmenu(function (e) {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    let page = fromUuidSync($(this).parent().data().pageUuid);
-                    if (!page) return;
-                    page.sheet.render(true);
-                });
-        }
-    }
-
-    /**
-     * Sets whether this Note is revealed (visible) to players; overriding the default FoundryVTT rules.
-     * The iconTint/texture.tint will also be set on the Note based on whether there is a link that the player can access.
-     * If this function is never called then the default FoundryVTT visibility rules will apply
-     * @param [NoteData] [notedata] The NoteData whose visibility is to be set (can be used before the Note has been created)
-     * @param {Boolean}  [visible]  pass in true if the Note should be revealed to players
-     */
     static setNoteRevealed(notedata, visible) {
         return setNoteRevealed(notedata, visible);
     }
@@ -1378,9 +679,8 @@ Won't be used if GM or if the defaults have already been applied
      * @returns
      */
     static _canControl(wrapped, ...args) {
-        if (canvas.activeLayer instanceof TokenLayer) {
+        if (canvas.activeLayer instanceof foundry.canvas.layers.TokenLayer) {
             Logger.info(`Applied can control override`);
-            const [user, event] = args;
             if (this.isPreview) {
                 return false;
             }

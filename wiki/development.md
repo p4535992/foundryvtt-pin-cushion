@@ -2,8 +2,9 @@
 
 The build and release tools are adapted from the JavaScript module template at revision
 `5cc1b0fc366ce60db8706c9202960a9e96a483f4`. See [upstream tracking](upstream.md).
-Networking uses the template's native v14 queries. The remaining UI/canvas runtime is being migrated;
-see the [v14 checklist](v14-migration.md). The development manifest requires v14 but has no verified version yet.
+Networking uses the template's native v14 queries; the UI and note wrappers target v14 APIs.
+Release verification is still pending;
+the development manifest requires v14 but has no verified version yet.
 
 ## Setup
 
@@ -64,7 +65,7 @@ vendored PowerTip and archived sources are excluded from linting as well.
 Consult the ESLint configuration for explicit legacy diagnostic exceptions until migration is complete.
 
 See the [socket API](socket-api.md) for native queries, authorization and positional compatibility calls.
-The [integration research](integration-research.md) records possible additions and their license status.
+Research, implementation plans and verification notes belong in ignored `.local/notes/`. Do not add them to the published wiki unless explicitly requested.
 
 `dist/<id>` is owned by a marker beside the output directory. Tools refuse unowned nonempty output
 and preserve `packs/` during normal rebuilds. Release staging is independent of development packs.

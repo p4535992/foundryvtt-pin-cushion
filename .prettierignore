@@ -8,6 +8,7 @@ artifacts/
 coverage/
 .test-tmp/
 .npm/
+.local/
 foundryconfig.json
 .env
 .env.*

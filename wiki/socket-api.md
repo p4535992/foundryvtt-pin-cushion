@@ -53,4 +53,4 @@ non-JSON payloads/results and denied `QUERY_USER` permission. Default timeout is
 mutations are not automatically retried after failure.
 
 The imported transport/registry tests and Pin Cushion action tests use simulated clients.
-Two-client verification in a licensed Foundry installation remains on the [migration checklist](v14-migration.md).
+Two-client verification in a licensed Foundry installation is required before declaring verified compatibility.

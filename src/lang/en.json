@@ -201,9 +201,25 @@
         "SubtitleTooltip": "Tooltip",
         "SubtitleGeneral": "General",
         "PageSection": "Page Section:",
+        "JournalPages": "Show journal pages",
         "TooltipCustomDescription": "Tooltip Custom Description. This text will show up only if no journal is linked to the note",
         "TooltipShowDescription": "Show Tooltip Description ?",
         "TooltipShowTitle": "Show Tooltip Title ?",
-        "UIWarningLackOfFlags" :"Note do not contain module flags, edit it for proper HUD display"
+        "UIWarningLackOfFlags" :"Note do not contain module flags, edit it for proper HUD display",
+        "LabelEffects": {
+            "SettingName": "Enable label effects",
+            "SettingHint": "Add optional stroke and shadow controls to map pins. More Pin Options takes precedence when active.",
+            "Title": "Label effects",
+            "Enabled": "Customize this label",
+            "StrokeColor": "Stroke color",
+            "StrokeAlpha": "Stroke opacity",
+            "StrokeThickness": "Stroke width",
+            "ShadowEnabled": "Show shadow",
+            "ShadowColor": "Shadow color",
+            "ShadowAlpha": "Shadow opacity",
+            "ShadowDistance": "Shadow distance",
+            "ShadowBlur": "Shadow blur",
+            "ShadowAngle": "Shadow angle (degrees)"
+        }
     }
 }

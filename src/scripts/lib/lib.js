@@ -121,7 +121,7 @@ export function retrieveFirstImageFromJournalId(id, pageId, noDefault) {
     // }
     // Support new image type journal
     if (journalEntry?.pages.size > 0) {
-        const sortedArray = journalEntry.pages.contents.sort((a, b) => a.sort - b.sort);
+        const sortedArray = journalEntry.pages.contents.filter(page => page.testUserPermission(game.user, page.type === "image" ? "LIMITED" : "OBSERVER")).sort((a, b) => a.sort - b.sort);
         if (pageId) {
             const pageSelected = sortedArray.find((page) => page.id === pageId);
             if (pageSelected) {
@@ -167,7 +167,7 @@ export function retrieveFirstTextFromJournalId(id, pageId, noDefault) {
     // }
     // Support new image type journal
     if (journalEntry?.pages.size > 0) {
-        const sortedArray = journalEntry.pages.contents.sort((a, b) => a.sort - b.sort);
+        const sortedArray = journalEntry.pages.contents.filter(page => page.testUserPermission(game.user, "OBSERVER")).sort((a, b) => a.sort - b.sort);
         if (pageId) {
             const pageSelected = sortedArray.find((page) => page.id === pageId);
             if (pageSelected) {

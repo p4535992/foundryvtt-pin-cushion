@@ -272,8 +272,7 @@
         </div>
     </div>
     <hr>
-    {{#if showImage}}
-    <div class="form-group">
+    <div class="form-group pin-cushion-image-source" {{#unless showImage}}hidden{{/unless}}>
         <label
             for="flags.pin-cushion.showImageExplicitSource"
             >{{ localize "pin-cushion.ShowImageExplicitSource"}}
@@ -293,7 +292,6 @@
       class="icon-path"
       {{#if noUploadFile}} readonly="true" {{/if}}>
   </file-picker>
-{{/if}}
         </div>
     </div>
 </fieldset>
@@ -368,3 +366,49 @@
     {{/if}}
 </fieldset>
 
+
+{{#if enableLabelEffects}}
+<fieldset>
+    <legend>{{localize "pin-cushion.LabelEffects.Title"}}</legend>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.LabelEffects.Enabled"}}</label>
+        <div class="form-fields"><input type="checkbox" name="flags.pin-cushion.labelEffectsEnabled" data-dtype="Boolean" {{checked labelEffectsEnabled}} ></div>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.LabelEffects.StrokeColor"}}</label>
+        <div class="form-fields"><input type="color" name="flags.pin-cushion.labelStrokeColor" data-dtype="String" value="{{labelStrokeColor}}" ></div>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.LabelEffects.StrokeAlpha"}}</label>
+        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelStrokeAlpha" data-dtype="Number" value="{{labelStrokeAlpha}}" min="0" max="1" step="0.05"></div>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.LabelEffects.StrokeThickness"}}</label>
+        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelStrokeThickness" data-dtype="Number" value="{{labelStrokeThickness}}" min="0" max="32" step="1"></div>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.LabelEffects.ShadowEnabled"}}</label>
+        <div class="form-fields"><input type="checkbox" name="flags.pin-cushion.labelShadowEnabled" data-dtype="Boolean" {{checked labelShadowEnabled}} ></div>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.LabelEffects.ShadowColor"}}</label>
+        <div class="form-fields"><input type="color" name="flags.pin-cushion.labelShadowColor" data-dtype="String" value="{{labelShadowColor}}" ></div>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.LabelEffects.ShadowAlpha"}}</label>
+        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowAlpha" data-dtype="Number" value="{{labelShadowAlpha}}" min="0" max="1" step="0.05"></div>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.LabelEffects.ShadowDistance"}}</label>
+        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowDistance" data-dtype="Number" value="{{labelShadowDistance}}" min="0" max="64" step="1"></div>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.LabelEffects.ShadowBlur"}}</label>
+        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowBlur" data-dtype="Number" value="{{labelShadowBlur}}" min="0" max="32" step="1"></div>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.LabelEffects.ShadowAngle"}}</label>
+        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowAngle" data-dtype="Number" value="{{labelShadowAngle}}" min="0" max="360" step="1"></div>
+    </div>
+</fieldset>
+{{/if}}

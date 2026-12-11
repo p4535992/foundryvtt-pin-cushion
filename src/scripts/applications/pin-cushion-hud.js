@@ -1,123 +1,54 @@
 import CONSTANTS from "../constants.js";
 import { PinCushionPixiHelpers } from "../pixi/pin-cushion-pixi-helpers.js";
 
-export class PinCushionHUD extends foundry.applications.api.ApplicationV2 {
-    constructor(note, options = {}) {
-        const data = note && typeof note === "object" && "document" in note ? note.document : note || {};
-        super(data, options);
-        this.object = note;
-        this.data = data;
-        this.contentTooltip = "";
-        this.HUDtitle = "";
-        this.flags = false;
-    }
+export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "pin-cushion-hud",
+    tag: "div",
+    classes: ["pin-cushion-hud"],
+    window: { frame: false, positioned: true },
+    position: { width: 300, height: "auto" },
+  };
 
-    static get defaultOptions() {
-        // Pobierz domyślne opcje klasy bazowej (Application / ApplicationV2)
-        const baseOptions = super.defaultOptions ?? {};
-        return foundry.utils.mergeObject(baseOptions, {
-            id: "pin-cushion-hud",
-            classes: [...(baseOptions.classes ?? []), "pin-cushion-hud"],
-            template: "modules/pin-cushion/templates/hud-content.hbs",
-            minimizable: false,
-            resizable: false,
-            width: 300,
-            height: "auto",
-        });
-    }
+  static PARTS = {
+    preview: { template: `modules/${CONSTANTS.MODULE_ID}/templates/hud-content.hbs` },
+  };
 
-    async getData() {
-        const noteData = await PinCushionPixiHelpers._manageContentHtmlFromNote(this.object);
-        this.data = noteData;
-        const customTooltip = this.data.document?.flags?.["pin-cushion"]?.tooltipCustomDescription;
+  constructor(note, options = {}) {
+    super(options);
+    this.object = note;
+  }
 
-        if (customTooltip === undefined) {
-            ui.notifications.warn(game.i18n.localize("pin-cushion.UIWarningLackOfFlags"));
-             this.flags = false;
-            return {flags: false}
-        }
-          this.flags = true;
-        if(customTooltip === "" && this.data.document.pageId !== null){
-              this.contentTooltip = noteData.content;
-        }
-        else{
-             this.contentTooltip = customTooltip;
-        }
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    this.data = await PinCushionPixiHelpers._manageContentHtmlFromNote(this.object);
+    return { ...context, ...this.data };
+  }
 
-        this.fontSize = noteData.fontSize || (canvas?.grid?.size ?? 100) / 5;
-        this.maxWidth = noteData.maxWidth || 400;
-        this.HUDtitle = noteData.title;
+  _onRender(context, options) {
+    super._onRender(context, options);
+    this.element.style.pointerEvents = "none";
+    this.element.style.fontSize = `${this.data.fontSize}px`;
+    this.element.style.maxWidth = `${this.data.maxWidth}px`;
+    this.setPosition();
+    this._panHook ??= Hooks.on("canvasPan", () => this.setPosition());
+  }
 
-        console.log(noteData)
-        return {
-            flags: true,
-            HUDtitle: this.HUDtitle,
-            contentTooltip: this.data.document.flags["pin-cushion"].tooltipCustomDescription,
-            fontSize: this.fontSize,
-            maxWidth: this.maxWidth,
-        };
-    }
-    async _renderHTML() {
-        const dane = await this.getData();
-        if(dane.flags){
-        try {
-            const html = await renderTemplate("modules/pin-cushion/templates/hud-content.hbs", {
-                contentTooltip: this.contentTooltip,
-                title: this.HUDtitle, img: this.data.document.flags["pin-cushion"].showImageExplicitSource
-            });
-            return html;
-        } catch (e) {
-            console.error("_renderHTML error:", e);
-            throw e;
-        }
-    }
-    }
+  setPosition(position = {}) {
+    if (!this.object || !canvas.ready) return super.setPosition(position);
+    const point = canvas.stage.worldTransform.apply(this.object.center);
+    const view = canvas.app.view.getBoundingClientRect();
+    const width = Math.min(this.data?.maxWidth ?? 400, 300);
+    return super.setPosition({
+      ...position,
+      left: Math.max(0, Math.min(view.left + point.x + 20, window.innerWidth - width)),
+      top: Math.max(0, Math.min(view.top + point.y + 20, window.innerHeight - (this.element?.offsetHeight ?? 100))),
+    });
+  }
 
-    async _replaceHTML(result, html) {
-        if(this.flags){
-            html.innerHTML = result;
-        }
-    }
-
-    setPosition() {
-        const { x, y } = this.object;
-
-        // Konwersja pozycji świata na pozycję na ekranie (screen coordinates)
-        const screenPos = canvas.stage.worldTransform.apply({ x, y });
-
-        // Pozycja absolutna względem widoku
-        const pos = {
-            position: "absolute",
-            left: `${screenPos.x + 20}px`,
-            top: `${screenPos.y + 20}px`,
-            "font-size": `${this.fontSize}px`,
-            "max-width": `${this.maxWidth}px`,
-            "pointer-events": "none", // jeśli HUD ma być tylko informacyjny
-        };
-        if (this.element instanceof jQuery) {
-            this.element.css(pos);
-        } else if (this.element instanceof HTMLElement) {
-            Object.assign(this.element.style, pos);
-        }
-    }
-
-    async render(force = false, options = {}) {
-        await super.render(force, options);
-        const el = this.element;
-        const header = el.querySelector("header.window-header");
-        if (header) header.remove();
-        const menu = el.querySelector("menu.controls-dropdown");
-        if (menu) menu.remove();
-        const contentSection = el.querySelector("section.window-content");
-        if (contentSection) {
-            contentSection.style.padding = "0px";
-        }
-    }
-    static async renderTemplate(path, data) {
-        if (game.release.generation > 12) {
-            return foundry.applications.handlebars.renderTemplate(path, data);
-        } else {
-            return renderTemplate(path, data);
-        }
-    }
+  _onClose(options) {
+    if (this._panHook !== undefined) Hooks.off("canvasPan", this._panHook);
+    this._panHook = undefined;
+    super._onClose(options);
+  }
 }

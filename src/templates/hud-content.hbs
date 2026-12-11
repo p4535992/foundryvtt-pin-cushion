@@ -1,7 +1,4 @@
 <div class="pin-cushion-preview">
-    <h4 class="pin-cushion-title">{{title}}</h4>
-  {{{contentTooltip}}}
-  {{#if (ne img "") }}
-  <img src="{{img}}">
-  {{/if}}
+  {{#if showTitle}}<h4 class="pin-cushion-title">{{title}}</h4>{{/if}}
+  {{#if showDescription}}{{{content}}}{{/if}}
 </div>

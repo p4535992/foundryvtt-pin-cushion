@@ -36,91 +36,29 @@ import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
 /* ------------------------------------ */
 /* Initialize module					*/
 /* ------------------------------------ */
-Hooks.once("init", function() {
-    Logger.log(` init ${CONSTANTS.MODULE_ID}`);
-    // TODO TO REMOVE
+Hooks.once("init", () => {
     globalThis.PinCushion = PinCushion;
-    // GlobalThis.setNoteRevealed = setNoteRevealed; // Seem not necessary
-    // globalThis.setNoteGMtext = setNoteGMtext // Seem not necessary
     registerSettings();
     registerHandlebarsHelpers();
-
-    // // href: https://stackoverflow.com/questions/8853396/logical-operator-in-a-handlebars-js-if-conditional/16315366#16315366
-    // // e.g. {{#ifCond var1 '==' var2}}
-    // Handlebars.registerHelper("ifCond", function (v1, operator, v2, options) {
-    // 	switch (operator) {
-    // 		case "==": {
-    // 			return v1 == v2 ? options.fn(this) : options.inverse(this);
-    // 		}
-    // 		case "===": {
-    // 			return v1 === v2 ? options.fn(this) : options.inverse(this);
-    // 		}
-    // 		case "!=": {
-    // 			return v1 != v2 ? options.fn(this) : options.inverse(this);
-    // 		}
-    // 		case "!==": {
-    // 			return v1 !== v2 ? options.fn(this) : options.inverse(this);
-    // 		}
-    // 		case "<": {
-    // 			return v1 < v2 ? options.fn(this) : options.inverse(this);
-    // 		}
-    // 		case "<=": {
-    // 			return v1 <= v2 ? options.fn(this) : options.inverse(this);
-    // 		}
-    // 		case ">": {
-    // 			return v1 > v2 ? options.fn(this) : options.inverse(this);
-    // 		}
-    // 		case ">=": {
-    // 			return v1 >= v2 ? options.fn(this) : options.inverse(this);
-    // 		}
-    // 		case "&&": {
-    // 			return v1 && v2 ? options.fn(this) : options.inverse(this);
-    // 		}
-    // 		case "||": {
-    // 			return v1 || v2 ? options.fn(this) : options.inverse(this);
-    // 		}
-    // 		default: {
-    // 			return options.inverse(this);
-    // 		}
-    // 	}
-    // });
-
     registerSocketHandlers();
-
-    libWrapper.register(
-        CONSTANTS.MODULE_ID,
-        "NotesLayer.prototype._onClickLeft2",
-        PinCushion._onDoubleClick,
-        "OVERRIDE",
-    );
-
-    const enablePlayerIconAutoOverride = game.settings.get(CONSTANTS.MODULE_ID, "playerIconAutoOverride");
-    const isV13 = parseInt(game.version.split(".")[0]) >= 9;
-
-    // W v13 metoda prepareData jest na NoteDocument, w v12 na Note
-    const prepareDataMethod = isV13 ? "NoteDocument.prototype.prepareData" : "Note.prototype.prepareData";
-
-    // W v13 metoda getData na NoteConfig może nie istnieć — w takim wypadku pominąć rejestrację
-    // albo zarejestrować tylko _getSubmitData jeśli jest dostępne
-    const noteConfigGetDataMethod = isV13 && "getData" in NoteConfig.prototype ? "NoteConfig.prototype.getData" : null;
-    const noteConfigGetSubmitDataMethod =
-        isV13 && "_getSubmitData" in NoteConfig.prototype ? "NoteConfig.prototype._getSubmitData" : null;
-
-    if (enablePlayerIconAutoOverride) {
-        libWrapper.register(CONSTANTS.MODULE_ID, prepareDataMethod, PinCushion._onPrepareNoteData, "WRAPPER");
-    }
-
-    if (noteConfigGetDataMethod) {
-        libWrapper.register(CONSTANTS.MODULE_ID, noteConfigGetDataMethod, PinCushion._noteConfigGetData);
-    }
-
-    if (noteConfigGetSubmitDataMethod) {
-        libWrapper.register(CONSTANTS.MODULE_ID, noteConfigGetSubmitDataMethod, PinCushion._noteConfigGetSubmitData);
-    }
+    if (!game.modules.get("lib-wrapper")?.active) throw Logger.error("Requires the libWrapper module.");
+    libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype._onClickLeft2", PinCushion._onDoubleClick, "OVERRIDE");
+    libWrapper.register(CONSTANTS.MODULE_ID, "foundry.documents.NoteDocument.prototype.prepareData", PinCushion._onPrepareNoteData, "WRAPPER");
+    libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.NoteConfig.prototype._prepareContext", PinCushion._noteConfigGetData, "WRAPPER");
+    libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.NoteConfig.prototype._processFormData", PinCushion._noteConfigGetSubmitData, "WRAPPER");
+    libWrapper.register(CONSTANTS.MODULE_ID, "foundry.documents.NoteDocument.prototype.label", PinCushion._labelWithNoteGM, "WRAPPER");
+    const note = "foundry.canvas.placeables.Note.prototype";
+    for (const [method, handler] of [
+        ["_refreshTooltip", PinCushion._addDrawTooltip2],
+        ["_getTextStyle", PinCushion._getTextStyle],
+        ["_applyRenderFlags", PinCushion._applyRenderFlags],
+        ["_onUpdate", PinCushion._noteUpdate],
+        ["isVisible", PinCushion._isVisible],
+        ["_drawControlIcon", PinCushion._drawControlIcon],
+        ["_canControl", PinCushion._canControl],
+    ]) libWrapper.register(CONSTANTS.MODULE_ID, `${note}.${method}`, handler, "WRAPPER");
 });
-/* ------------------------------------ */
-/* Setup module							*/
-/* ------------------------------------ */
+
 Hooks.once("setup", function () {
     registerModuleApi(API);
 
@@ -182,14 +120,8 @@ Hooks.once("ready", function () {
  * @param {object] data       The object of data used when rendering the application (from NoteConfig#getData)
  */
 Hooks.on("renderNoteConfig", async (app, html, noteData) => {
-    let noteElement;
+    const noteElement = app.document;
     const $html = ensureJquery(html);
-
-    if (game.release.generation < 13) {
-        noteElement = app.object;
-    } else {
-        noteElement = app.document;
-    }
 
     const selector = '.form-body.standard-form.scrollable';
 
@@ -206,13 +138,6 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
       app._savedScrollTop = scrollableEl.scrollTop;
     });
   }
-    if (!noteElement.flags[CONSTANTS.MODULE_ID]) {
-        // TODO WHY IS THIS NOT WORKING ??
-        // setProperty(app.object.flags[CONSTANTS.MODULE_ID], {});
-        noteElement.flags[CONSTANTS.MODULE_ID] = {};
-    }
-    let entity = noteElement.flags[CONSTANTS.MODULE_ID] || {};
-
     // TODO THIS CODE CAN B DONE MUCH BETTER...
     const showJournalImageByDefault = game.settings.get(CONSTANTS.MODULE_ID, "showJournalImageByDefault");
 
@@ -225,7 +150,7 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
             const journalEntryImage = retrieveFirstImageFromJournalId(journal.id, noteElement?.pageId, false);
             if (journalEntryImage) {
                 foundry.utils.setProperty(
-                    noteData.document.texture,
+                    noteData.source.texture,
                     "src",
                     stripQueryStringAndHashFromPath(journalEntryImage),
                 );
@@ -237,8 +162,10 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
 
     const defaultNoteImageOnCreate = game.settings.get(CONSTANTS.MODULE_ID, "defaultNoteImageOnCreate");
 
-    let tmp = undefined;
-    if (noteData.icon.custom) {
+    let tmp = noteData.source.texture.src;
+    if (showJournalImageByDefault && tmp !== noteElement.texture.src) {
+        // Use the journal image selected above in the form without changing the saved note.
+    } else if (noteData.icon.custom) {
         tmp = stripQueryStringAndHashFromPath(noteData.icon.custom);
     } else if (noteElement.texture.src) {
         tmp = stripQueryStringAndHashFromPath(noteElement.texture.src);
@@ -266,7 +193,7 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
     PinCushion._replaceIconSelector(app, $html, noteData, tmp);
     // Causes a bug when attempting to place an journal entry onto the canvas in Foundry 9.
     // await app.object.setFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.CUSHION_ICON, tmp);
-    foundry.utils.setProperty(noteElement.flags[CONSTANTS.MODULE_ID], CONSTANTS.FLAGS.CUSHION_ICON, tmp);
+
 
     const enableNoteGM = game.settings.get(CONSTANTS.MODULE_ID, "noteGM");
     if (enableNoteGM) {
@@ -358,12 +285,13 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
     // PinCushion._addAboveFog(app, html, data);
 
     // Force a recalculation of the height (for the additional field)
-    if (!app._minimized) {
+    if (!app.minimized) {
         let pos = app.position;
         pos.height = "auto";
         app.setPosition(pos);
     }
 
+    // Advanced pin controls remain GM-only; player defaults use the native form fields.
     if (!game.user.isGM) {
         return;
     }
@@ -564,8 +492,7 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
     <option value="" ${tooltipColor === "" ? "selected" : ""}>
         ${Logger.i18n("pin-cushion.Tooltip.Color.choices.default")}
     </option>
-    <option
-        <value="blue" ${tooltipColor === "blue" ? "selected" : ""}>
+    <option value="blue" ${tooltipColor === "blue" ? "selected" : ""}>
         ${Logger.i18n("pin-cushion.Tooltip.Color.choices.blue")}
     </option>
     <option value="dark" ${tooltipColor === "dark" ? "selected" : ""}>
@@ -678,9 +605,18 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
         noteElement.flags[CONSTANTS.MODULE_ID] || {},
     );
     // PinCushionData.entity = JSON.stringify(entity);
+    pinCushionData.enableLabelEffects = game.settings.get(CONSTANTS.MODULE_ID, "enableLabelEffects")
+        && !game.modules.get("more-pin-options")?.active;
+    for (const [key, value] of Object.entries({
+        labelStrokeColor: "#000000", labelStrokeAlpha: 1, labelStrokeThickness: 4,
+        labelShadowColor: "#000000", labelShadowAlpha: 0.8, labelShadowDistance: 4,
+        labelShadowBlur: 2, labelShadowAngle: 45,
+    })) pinCushionData[key] ??= value;
     let noteHtml = await renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/note-config.hbs`, pinCushionData);
 
     const body = $html.find(".form-body.standard-form.scrollable");
+    body.find(".pin-cushion-options").remove();
+    noteHtml = `<div class="pin-cushion-options">${noteHtml}</div>`;
 
     if (body.length) {
         body.append(noteHtml);
@@ -689,6 +625,9 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
     }
 
     // START LISTENERS
+    $html.find('input[name="flags.pin-cushion.showImage"]').on("change", event => {
+        $html.find(".pin-cushion-image-source").prop("hidden", !event.currentTarget.checked);
+    });
     function activateFilePickerCompat(app, html, selector) {
         const button = html.find(selector);
 
@@ -745,32 +684,6 @@ Hooks.on("renderNoteConfig", async (app, html, noteData) => {
             }
         });
     }
-    const inputs = $html.find('input[name^="flags.pin-cushion."], select[name^="flags.pin-cushion."]');
-const scrollableElement = $html.find('.form-body.standard-form.scrollable')[0]; // przykład selektora, dostosuj do swojego
-const scrollTop = scrollableElement?.scrollTop || 0;
-const newScrollableElement = $html.find('.form-body.standard-form.scrollable')[0];
-  if (newScrollableElement) newScrollableElement.scrollTop = scrollTop;
-  inputs.on("change", async (event) => {
-    const input = event.target;
-    const fullName = input.name;
-    const flagName = fullName.replace("flags.pin-cushion.", "");
-
-    let value;
-    if (input.type === "checkbox") {
-      value = input.checked;
-    } else if (input.type === "number") {
-      value = input.value === "" ? null : Number(input.value);
-    } else {
-      value = input.value;
-    }
-
-    // Zapisz flagę do dokumentu
-    await noteElement.setFlag("pin-cushion", flagName, value);
-
-    // Wymuś rerender konfiguracji
-    app.render(true);
-  });
-
     // ENDS LISTENERS
     // app.options.tabs = [{ navSelector: ".tabs", contentSelector: "form", initial: "basic" }];
     // app.options.height = "auto";
@@ -781,7 +694,7 @@ const newScrollableElement = $html.find('.form-body.standard-form.scrollable')[0
     //   app.setPosition();
     /*
 // Force a recalculation of the height
-if (!app._minimized) {
+if (!app.minimized) {
 let pos = app.position;
 pos.height = "auto";
 app.setPosition(pos);
@@ -792,64 +705,33 @@ app.setPosition(pos);
 /**
  * Hook on render HUD
  */
-Hooks.on("renderNoteHUD", (app, html, data) => {
-    // VERSION 1 TOOLTIP
-    const $html = ensureJquery(html);
-    $html.append('<template id="pin-cushion-hud"></template>');
-    canvas.hud.pinCushion = new PinCushionHUD();
-    // VERSION 2 TOOLTIP
-    // html.append(`<template id="pin-cushion-hud-v2"></template>`);
-    // canvas.hud.pinCushionV2 = new PinCushionHUDV2();
-});
-Hooks.on("canvasReady", () => {
-    if (!canvas.hud) canvas.hud = {}; // Zapewnij, że istnieje
-    canvas.hud.pinCushion = new PinCushionHUD();
-});
-/**
- * Hook on Note hover
- */
-Hooks.on("hoverNote", (note, hovered) => {
-    const previewDelay = game.settings.get(CONSTANTS.MODULE_ID, "previewDelay");
-
-    const doNotShow =
-        String(
-            foundry.utils.getProperty(
-                note,
-                `document.flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.DO_NOT_SHOW_JOURNAL_PREVIEW}`,
-            ),
-        ) === "true";
-
-    if (doNotShow) return;
-
-    const tooltipForceRemove =
-        String(
-            foundry.utils.getProperty(
-                note,
-                `document.flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.TOOLTIP_FORCE_REMOVE}`,
-            ),
-        ) === "true";
-
-    if (!hovered) {
-        clearTimeout(API.pinCushion.hoverTimer);
-        if (tooltipForceRemove) $("#powerTip").remove();
-        if (API.pinCushion.hud) {
-            API.pinCushion.hud.close({ force: true });
-            API.pinCushion.hud = null;
-            API.pinCushion.hoverTimer = 0;
-        }
-        return;
-    }
-
-    // Kiedy kursor jest nad notką
+const closePreview = () => {
     clearTimeout(API.pinCushion.hoverTimer);
-    API.pinCushion.hoverTimer = setTimeout(() => {
-        if (API.pinCushion.hud) {
-            API.pinCushion.hud.close({ force: true });
+    API.pinCushion.hoverTimer = undefined;
+    const hud = API.pinCushion.hud;
+    API.pinCushion.hud = null;
+    if (hud) void hud.close();
+};
+Hooks.on("canvasTearDown", closePreview);
+Hooks.on("deleteNote", (document) => {
+    if (API.pinCushion.hud?.object?.document === document) closePreview();
+});
+Hooks.on("hoverNote", (note, hovered) => {
+    closePreview();
+    const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
+    if (!hovered && flags.tooltipForceRemove) document.querySelector("#powerTip")?.remove();
+    if (!hovered || flags.doNotShowJournalPreview || !note.isVisible) return;
+    API.pinCushion.hoverTimer = setTimeout(async () => {
+        if (note.destroyed || !note.isVisible) return;
+        const hud = new PinCushionHUD(note);
+        API.pinCushion.hud = hud;
+        try {
+            await hud.render({force: true});
+            if (API.pinCushion.hud !== hud) await hud.close();
+        } catch (error) {
+            Logger.error(error.message, false);
         }
-        API.pinCushion.hud = new PinCushionHUD(note);
-        console.log(API.pinCushion.hud);
-        API.pinCushion.hud.render(true);
-    }, previewDelay);
+    }, game.settings.get(CONSTANTS.MODULE_ID, "previewDelay"));
 });
 
 /**
@@ -868,65 +750,11 @@ Hooks.on("createJournalEntryPage", () => {
     PinCushion._createJournalDirectoryPagesEntry();
 });
 
-Hooks.on("renderJournalSheet", (app, html, data) => {
+Hooks.on("renderJournalEntrySheet", (app, html) => {
     PinCushion._renderJournalThumbnail(app, html);
 });
 
-Hooks.once("canvasInit", () => {
-    // This module is only required for GMs (game.user accessible from 'ready' event but not 'init' event)
-    if (game.user.isGM && game.settings.get(CONSTANTS.MODULE_ID, "noteGM")) {
-        if (foundry.utils.isNewerVersion("12", game.version)) {
-            libWrapper.register(
-                CONSTANTS.MODULE_ID,
-                "Note.prototype.text",
-                PinCushion._textWithNoteGM,
-                libWrapper.MIXED,
-            );
-        } else {
-            libWrapper.register(
-                CONSTANTS.MODULE_ID,
-                "NoteDocument.prototype.label",
-                PinCushion._labelWithNoteGM,
-                libWrapper.MIXED,
-            );
-        }
-        // https://github.com/farling42/fvtt-gmtext-in-notes/commit/762f455e280f156d6307c5e6409e424dd23cc6c8
-        /*
-        libWrapper.register(
-            CONSTANTS.MODULE_ID,
-            "Note.prototype._drawTooltip",
-            PinCushion._addDrawTooltipWithNoteGM,
-            "WRAPPER",
-        );
-        */
-    } else {
-        libWrapper.register(
-            CONSTANTS.MODULE_ID,
-            "Note.prototype._refreshTooltip",
-            PinCushion._addDrawTooltip2,
-            "MIXED",
-        );
-    }
-
-    libWrapper.register(CONSTANTS.MODULE_ID, "Note.prototype._applyRenderFlags", PinCushion._applyRenderFlags, "MIXED");
-
-    libWrapper.register(CONSTANTS.MODULE_ID, "Note.prototype.refresh", PinCushion._noteRefresh, "WRAPPER");
-
-    libWrapper.register(CONSTANTS.MODULE_ID, "Note.prototype._onUpdate", PinCushion._noteUpdate, "WRAPPER");
-
-    libWrapper.register(CONSTANTS.MODULE_ID, "Note.prototype.isVisible", PinCushion._isVisible, "MIXED");
-
-    libWrapper.register(
-        CONSTANTS.MODULE_ID,
-        "Note.prototype._drawControlIcon",
-        PinCushion._drawControlIcon,
-        "OVERRIDE",
-    );
-
-    libWrapper.register(CONSTANTS.MODULE_ID, "Note.prototype._canControl", PinCushion._canControl, "MIXED");
-});
-
-Hooks.on("renderSettingsConfig", (app, html, data) => {
+Hooks.on("renderSettingsConfig", (app, html) => {
     // Add colour pickers to the Configure Game Settings: Module Settings menu
     const $html = ensureJquery(html);
     let name;
@@ -975,8 +803,8 @@ Hooks.on("dropCanvasData", (canvas, data) => {
         const { anchor } = data;
 
         Hooks.once("renderNoteConfig", (_, html, { label }) => {
-            html.find("input[name='text']").val(`${label}: ${anchor.name}`);
-            html.find(`option[value=${anchor.slug}]`).attr("selected", true);
+            $(html).find("[name='text']").val(`${label}: ${anchor.name}`);
+            $(html).find(`option[value="${CSS.escape(anchor.slug)}"]`).attr("selected", true);
         });
     }
 });
@@ -987,7 +815,7 @@ Hooks.on("activateNote", (note, options) => {
     if (enableJournalAnchorLink && !game.modules.get("jal")?.active) {
         // Let anchorData = foundry.utils.getProperty(note, `document.flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.JAL_ANCHOR}`);
         let anchorData = foundry.utils.getProperty(note, "document.flags.anchor.slug");
-        options.anchor = anchorData?.slug;
+        options.anchor = anchorData;
         // Options.anchor = note.document.flags.anchor?.slug;
     }
 });
@@ -1004,9 +832,5 @@ function ensureJquery(html) {
 
 
 async function renderTemplate(path, data) {
-    if (game.release.generation > 12) {
-        return foundry.applications.handlebars.renderTemplate(path, data);
-    } else {
-        return renderTemplate(path, data);
-    }
+    return foundry.applications.handlebars.renderTemplate(path, data);
 }

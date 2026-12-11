@@ -220,6 +220,7 @@ export function createResourcesPlugin({
         "CHANGELOG.md",
         "LICENSE",
         "LICENSE.template",
+        "LICENSE.more-pin-options",
         "THIRD_PARTY_NOTICES.md",
         "wiki",
       ]) {

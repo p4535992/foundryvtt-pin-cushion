@@ -7,9 +7,9 @@
  *
  * @export
  * @class ElementWrapper
- * @extends {PIXI.DisplayObject}
+ * @extends {PIXI.Container}
  */
-export class ElementWrapper extends PIXI.DisplayObject {
+export class ElementWrapper extends PIXI.Container {
     /**
      * Creates an instance of ElementWrapper.
      *
@@ -19,7 +19,6 @@ export class ElementWrapper extends PIXI.DisplayObject {
         super();
 
         // prevents AccessibilityManager crash
-        this.children = [];
         this.style = {};
         this.note = note;
         this._contentHTML = contentHTML;
@@ -30,6 +29,7 @@ export class ElementWrapper extends PIXI.DisplayObject {
         container.style.top = "0px";
         document.body.append(container);
         this._repositionHook = Hooks.on("canvasPan", () => this.updateTarget());
+        canvas.app.ticker.add(this.updateTarget, this);
 
         this.prevID = -1;
         this._anchorX = 0;
@@ -37,8 +37,9 @@ export class ElementWrapper extends PIXI.DisplayObject {
 
         this.container.addEventListener("mouseover", () => {
             this.visible = true;
-            this.container.addEventListener("mouseleave", () => (this.visible = false));
+
         });
+        this.container.addEventListener("mouseleave", () => (this.visible = false));
     }
 
     /**
@@ -47,7 +48,7 @@ export class ElementWrapper extends PIXI.DisplayObject {
      *
      */
     updateTarget() {
-        if (this.visible === false) return;
+        if (!this.container || this.visible === false) return;
         const matrix = this.worldTransform;
         const bounds = this.bounds;
         this.toGlobal(new PIXI.Point(0, 0));
@@ -79,7 +80,9 @@ export class ElementWrapper extends PIXI.DisplayObject {
      *
      */
     destroy() {
-        this.container.remove();
+        clearTimeout(this._fadeoutTimeout);
+        canvas.app?.ticker.remove(this.updateTarget, this);
+        this.container?.remove();
         Hooks.off("canvasPan", this._repositionHook);
         this.container = null;
         this.prevID = null;
@@ -182,6 +185,3 @@ export class ElementWrapper extends PIXI.DisplayObject {
         return this.container.style.opacity !== "0";
     }
 }
-
-ElementWrapper.prototype.renderWebGL = ElementWrapper.prototype.render;
-ElementWrapper.prototype.renderCanvas = ElementWrapper.prototype.render;

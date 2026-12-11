@@ -2,6 +2,17 @@ import { PinCushion } from "./applications/pin-cushion.js";
 import CONSTANTS from "./constants.js";
 
 export const registerSettings = function () {
+    game.settings.register(CONSTANTS.MODULE_ID, "enableLabelEffects", {
+        name: "pin-cushion.LabelEffects.SettingName",
+        hint: "pin-cushion.LabelEffects.SettingHint",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: false,
+        onChange: () => {
+            for (const note of canvas.notes?.placeables ?? []) note.renderFlags.set({redraw: true});
+        },
+    });
     game.settings.registerMenu(CONSTANTS.MODULE_ID, "resetAllSettings", {
         name: `pin-cushion.SETTINGS.reset.name`,
         hint: `pin-cushion.SETTINGS.reset.hint`,
@@ -26,7 +37,6 @@ export const registerSettings = function () {
         type: Number,
         default: 500,
         config: true,
-        onChange: (s) => {},
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "previewDelay", {
@@ -36,7 +46,6 @@ export const registerSettings = function () {
         type: Number,
         default: 500,
         config: true,
-        onChange: (s) => {},
         //@ts-ignore
         range: { min: 100, max: 3000, step: 100 }, // bug https://github.com/p4535992/foundryvtt-pin-cushion/issues/18
     });
@@ -52,7 +61,6 @@ export const registerSettings = function () {
         }, {}),
         default: 0,
         config: true,
-        onChange: (s) => {},
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "defaultJournalFolder", {
@@ -91,25 +99,13 @@ export const registerSettings = function () {
         scope: "world",
         type: String,
         choices: () => {
-          let folders;
-          if(game.release.generation < 13){
-            folders = game.journal.directory.folders.sort((a, b) => a.name.localeCompare(b.name));
-          }
-          else{
-            folders = Array.from(game.journal.directory.collection.folders.values()).sort((a, b) => a.name.localeCompare(b.name));
-          }
-            const arrObj = {};
-            arrObj[""] = "Select a journal folder";
-            Object.entries(folders).reduce((folder, [k, v]) => {
-                folder[v.id] = v.name;
-                arrObj[v.id] = v.name;
-                return folder;
-            }, {});
+            const folders = [...game.journal.folders.contents].sort((a, b) => a.name.localeCompare(b.name));
+            const arrObj = { "": "Select a journal folder" };
+            for (const folder of folders) arrObj[folder.id] = folder.name;
             return arrObj;
         },
         default: 0,
         config: true,
-        onChange: (s) => {},
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "enableBackgroundlessPins", {
@@ -231,7 +227,7 @@ export const registerSettings = function () {
         type: String,
         default: "#ffff00",
         config: true,
-        onChange: () => refresh(),
+        onChange: () => { for (const note of canvas.notes?.placeables ?? []) note.renderFlags.set({redraw: true}); },
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "revealedNotesTintColorNotRevealed", {
@@ -241,7 +237,7 @@ export const registerSettings = function () {
         type: String,
         default: "#ff0000",
         config: true,
-        onChange: () => refresh(),
+        onChange: () => { for (const note of canvas.notes?.placeables ?? []) note.renderFlags.set({redraw: true}); },
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "enableJournalThumbnailForGMs", {
@@ -444,41 +440,31 @@ export const registerSettings = function () {
         default: false,
     });
 };
-class ResetSettingsDialog extends FormApplication {
-    constructor(...args) {
-        //@ts-ignore
-        super(...args);
-        //@ts-ignore
-        return new Dialog({
-            title: game.i18n.localize(`${CONSTANTS.MODULE_ID}.dialogs.resetsettings.title`),
-            content:
-                '<p style="margin-bottom:1rem;">' +
-                game.i18n.localize(`${CONSTANTS.MODULE_ID}.dialogs.resetsettings.content`) +
-                "</p>",
-            buttons: {
-                confirm: {
-                    icon: '<i class="fas fa-check"></i>',
+class ResetSettingsDialog extends foundry.applications.api.DialogV2 {
+    constructor(options = {}) {
+        super({
+            ...options,
+            window: { title: game.i18n.localize(`${CONSTANTS.MODULE_ID}.dialogs.resetsettings.title`) },
+            content: `<p>${game.i18n.localize(`${CONSTANTS.MODULE_ID}.dialogs.resetsettings.content`)}</p>`,
+            buttons: [
+                {
+                    action: "confirm",
                     label: game.i18n.localize(`${CONSTANTS.MODULE_ID}.dialogs.resetsettings.confirm`),
                     callback: async () => {
-                        const worldSettings = game.settings.storage
-                            ?.get("world")
-                            ?.filter((setting) => setting.key.startsWith(`${CONSTANTS.MODULE_ID}.`));
-                        for (let setting of worldSettings) {
-                            console.log(`Reset setting '${setting.key}'`);
-                            await setting.delete();
-                        }
-                        //window.location.reload();
+                        if (!game.user.isGM) return;
+                        const settings = game.settings.storage.get("world").filter(
+                            setting => setting.key.startsWith(`${CONSTANTS.MODULE_ID}.`),
+                        );
+                        for (const setting of settings) await setting.delete();
+                        for (const note of canvas.notes?.placeables ?? []) note.renderFlags.set({redraw: true});
                     },
                 },
-                cancel: {
-                    icon: '<i class="fas fa-times"></i>',
+                {
+                    action: "cancel",
                     label: game.i18n.localize(`${CONSTANTS.MODULE_ID}.dialogs.resetsettings.cancel`),
+                    default: true,
                 },
-            },
-            default: "cancel",
+            ],
         });
-    }
-    async _updateObject(event, formData) {
-        // do nothing
     }
 }

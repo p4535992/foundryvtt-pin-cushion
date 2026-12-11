@@ -60,6 +60,7 @@ export default [
       "src/scripts/libs/**",
       "wiki/backup/**",
       ".npm/**",
+      ".local/**",
     ],
   },
   js.configs.recommended,

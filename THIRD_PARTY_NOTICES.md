@@ -16,5 +16,11 @@ The separate libWrapper module remains a required runtime dependency; its code i
 `SocketlibProxy` is the template's adapter over Foundry native queries, not the socketlib package.
 There is no socketlib dependency or fallback. The template's libWrapper shim and demonstration UI are not imported.
 
-Modules listed in [integration research](wiki/integration-research.md) were inspected as possible future sources.
-Their code and assets have not been copied into this change.
+Optional label stroke/shadow rendering in `src/scripts/applications/pin-cushion.js` is adapted from
+[More Pin Options](https://github.com/neovatar/more-pin-options), `scripts/index.js`, revision
+`e661943556d2df70b7ae7cac6f46f368ad469e13` (neovatar, 2026). Its MIT notice is preserved in
+[LICENSE.more-pin-options](LICENSE.more-pin-options) and included in the distribution.
+No compendium content or assets were imported. More Pin Options takes precedence when active.
+
+The maintained POI Teleporter fork, Journal Splitter and Advance Map Pin were reviewed only;
+no code or assets from them were added in this change.

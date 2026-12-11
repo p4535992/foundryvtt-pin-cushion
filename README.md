@@ -20,9 +20,9 @@
 
 # Maintenance status
 
-The `main` branch targets Foundry v14 and is under development. Networking now uses the template's native Foundry queries, with a positional compatibility wrapper; socketlib is neither required nor optional. `lib-wrapper` remains required for note overrides. UI/canvas migration and live GM/player verification are still pending, so the development manifest does not declare a verified Foundry version. Use published releases for existing worlds. Contributions are welcome.
+The `main` branch targets Foundry v14 and is under development. Networking now uses the template's native Foundry queries, with a positional compatibility wrapper; socketlib is neither required nor optional. `lib-wrapper` remains required for note overrides. The UI uses ApplicationV2 and v14 canvas APIs. Broader world-upgrade and module compatibility checks remain before a release, so the development manifest does not declare a verified Foundry version. Use published releases for existing worlds. Contributions are welcome.
 
-See the [migration checklist](wiki/v14-migration.md), [native socket API](wiki/socket-api.md), and [integration research](wiki/integration-research.md).
+See the [native socket API](wiki/socket-api.md) and [development guide](wiki/development.md).
 If you are looking for something similar on FVTT 14 this project is a good alternative if you need only he pins map [Advance-Map-Pin](https://foundryvtt.com/packages/advance-map-pin) or a minimal module that contains the bits&pieces of pin cushion like hiding background, always show label, text effects for labels on [more-pin-options](https://foundryvtt.com/packages/more-pin-options)
 
 Adds additional functionality around Map Pins
@@ -158,11 +158,18 @@ This module add many new settings for many use case on the Note config dialog, h
 
 - **Player Pin Defaults**: This mod improves the defaults of player-made pins in Foundry, making it easier for players to document maps such as dungeons.
 
+### Optional label effects
+
+Enable **Enable label effects** in the module settings, then enable **Customize this label** in a pin's
+configuration to set its stroke and shadow. Both options start disabled. If More Pin Options is active,
+its label styling takes precedence. The adapted renderer credits [neovatar / More Pin Options](https://github.com/neovatar/more-pin-options);
+see [third-party notices](THIRD_PARTY_NOTICES.md) and [the MIT notice](LICENSE.more-pin-options).
+
 # Development and v14 preparation
 
 The project uses the JavaScript module template's build/release tools and native query service.
-Development requires Foundry v14; gameplay compatibility has not yet been verified.
-See the [development guide](wiki/development.md), [v14 migration checklist](wiki/v14-migration.md),
+Development requires Foundry v14. The development branch is not a certified release.
+See the [development guide](wiki/development.md),
 [release guide](wiki/releasing.md), and [upstream maintenance guide](wiki/upstream.md).
 
 Use Node.js 24 and the committed lockfile:

@@ -9,6 +9,7 @@ artifacts/
 coverage/
 .test-tmp/
 .npm/
+.local/
 
 # Personal Foundry configuration and environment values.
 foundryconfig.json

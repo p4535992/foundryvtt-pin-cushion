@@ -5,12 +5,14 @@
 ### Added
 
 - Reproducible template-based tooling with a committed npm lockfile, build/package checks, isolated release preparation, manual stable/prerelease workflows, and upstream provenance.
-- Local Foundry configuration, explicit linking/launch commands, and a checklist for the future v14 runtime migration.
+- Local Foundry configuration, explicit linking/launch commands, and local migration notes.
 - Native Foundry v14 query service, the template's positional compatibility wrapper, guarded module aliases and transport tests.
-- Dated integration research with source links, license findings and priorities for pin/journal features.
+- Optional per-pin label stroke and shadow effects, adapted from More Pin Options with MIT attribution. Disabled by default; More Pin Options takes precedence when active.
 
 ### Changed
 
+- Use ApplicationV2 preview rendering and reset dialogs, v14 note configuration methods and native canvas icons.
+- Keep research, migration plans and verification notes in ignored `.local/notes/` instead of the published wiki.
 - Rename the default repository branch from `master` to `main` and update project documentation and manifest links.
 
 - `dev` now builds once; use `hot` for the development proxy and `watch` for continuous builds.
@@ -20,6 +22,12 @@
 - Remote folder/reveal actions now require authenticated GMs and return JSON data. Folder creation uses the requesting GM's name and the v14 `JournalEntry` folder type. Reveal data respects an explicit `false` without writing scene documents.
 - Replace the unused Svelte/React build stack and obsolete lint/release setup. Installation no longer installs Git hooks automatically.
 - Development now requires Foundry v14; verified compatibility is unset until UI/canvas migration and live runtime checks are complete. No new release version has been selected.
+
+### Fixed
+
+- Save note flags through form submission so canceling configuration does not persist edits.
+- Filter journal previews by page permissions and remove unrevealed secret text for players.
+- Restore journal page links, player defaults, label offsets and tint refresh callbacks on v14.
 
 ### 13.0.0-13.0.1-13.0.2 [BETA]
 

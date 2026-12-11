@@ -127,3 +127,22 @@
     padding: 2px;
     flex: 0 0 30px;
 }
+
+.pin-cushion-hud {
+    position: fixed;
+    width: 300px;
+    height: auto;
+    z-index: 90;
+    border: 1px solid var(--color-border-dark);
+    border-radius: 6px;
+    background: var(--color-cool-5, #171923);
+    color: var(--color-light-1, #eee);
+    padding: 0.6rem;
+    overflow: hidden;
+}
+.pin-cushion-hud img { max-width: 100%; }
+.pin-cushion-pages { flex: 0 0 100%; padding-left: 1rem; }
+.pin-cushion-pages[hidden] { display: none; }
+.pin-cushion-pages-toggle { flex: 0 0 24px; width: 24px; }
+
+.pin-cushion-image-source[hidden] { display: none; }

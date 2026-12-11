@@ -46,18 +46,12 @@ export class PinCushionPixiHelpers {
     }
 
     static _retrieveJournalTypeFromJournal(journal) {
-        let journalType = "";
-        if (foundry.utils.getProperty(journal, `flags.monks-enhanced-journal.pagetype`)) {
-            journalType = foundry.utils.getProperty(journal, `flags.monks-enhanced-journal.pagetype`);
-        } else {
-            journalType = journal.type;
-        }
-        return journalType;
+        return foundry.utils.getProperty(journal, "flags.monks-enhanced-journal.pagetype") ?? journal.type;
     }
 
     static async wrapElement(note) {
         const data = await PinCushionPixiHelpers._manageContentHtmlFromNote(note);
-        const contentHTML = await TextEditor.enrichHTML(data.contentTooltip);
+        const contentHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.contentTooltip);
 
         const fontSize = data.fontSize;
         const maxWidth = data.maxWidth;
@@ -77,157 +71,52 @@ export class PinCushionPixiHelpers {
     }
 
     static async _manageContentHtmlFromNote(note) {
-        const data = foundry.utils.deepClone(note);
-        const entry = note.entry;
-        let entryName = data.document.label;
-        let entryIsOwner = true;
-        let entryId = undefined;
-        let entryIcon = data.texture?.src;
-        let entryContent = data.document.label;
-        if (entry) {
-            entryName = entry.name;
-            entryId = entry.id;
-            entryIsOwner = entry.isOwner ?? true;
-            entryIcon = retrieveFirstImageFromJournalId(entryId, note.page?.id, false);
-            if (!entryIcon && data.icon) {
-                entryIcon = data.icon;
+        const doc = note.document;
+        const flags = doc.flags[CONSTANTS.MODULE_ID] ?? {};
+        const entry = doc.entry;
+        const page = doc.page;
+        const access = page ?? entry;
+        const canRead = !access || access.testUserPermission(game.user, "OBSERVER");
+        const canSeeImage = !access || access.testUserPermission(game.user, "LIMITED");
+        const title = doc.label;
+        let content = "";
+        if (flags.showImage && canSeeImage) {
+            const image = flags.showImageExplicitSource || retrieveFirstImageFromJournalId(doc.entryId, doc.pageId, false);
+            if (image) {
+                const element = document.createElement("img");
+                element.src = image;
+                element.alt = title;
+                content = element.outerHTML;
             }
-            entryContent = retrieveFirstTextFromJournalId(entryId, note.page?.id, false);
-            if (!entryContent && data.document.label) {
-                entryContent = data.document.label;
-            }
-        }
-        // TODO The getFlag was returning as 'not a function', for whatever reason...
-        // const showImage = note.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.SHOW_IMAGE);
-        const showImage = foundry.utils.getProperty(
-            note.document.flags[CONSTANTS.MODULE_ID],
-            CONSTANTS.FLAGS.SHOW_IMAGE,
-        );
-        const showImageExplicitSource = foundry.utils.getProperty(
-            note.document.flags[CONSTANTS.MODULE_ID],
-            CONSTANTS.FLAGS.SHOW_IMAGE_EXPLICIT_SOURCE,
-        );
-        const tooltipCustomDescription = foundry.utils.getProperty(
-            note.document.flags[CONSTANTS.MODULE_ID],
-            CONSTANTS.FLAGS.TOOLTIP_CUSTOM_DESCRIPTION,
-        );
-
-        let content;
-        if (showImage) {
-            const imgToShow = showImageExplicitSource ? showImageExplicitSource : entryIcon;
-            if (imgToShow && imgToShow.length > 0) {
-                content = await TextEditor.enrichHTML(`<img class='image' src='${imgToShow}' alt=''></img>`, {
-                    secrets: entryIsOwner,
-                    documents: true,
-                    async: true,
-                });
-            } else {
-                content = await TextEditor.enrichHTML(
-                    `<img class='image' src='${CONSTANTS.PATH_TRANSPARENT}' alt=''></img>`,
-                    {
-                        secrets: entryIsOwner,
-                        documents: true,
-                        async: true,
-                    },
-                );
-            }
-        } else {
-            if (!entry && tooltipCustomDescription) {
-                const previewMaxLength = game.settings.get(CONSTANTS.MODULE_ID, "previewMaxLength");
-                const textContent = tooltipCustomDescription;
-                content =
-                    textContent.length > previewMaxLength
-                        ? `${textContent.substr(0, previewMaxLength)} ...`
-                        : textContent;
-            } else {
-                const previewTypeAsText = foundry.utils.getProperty(
-                    note.document.flags[CONSTANTS.MODULE_ID],
-                    CONSTANTS.FLAGS.PREVIEW_AS_TEXT_SNIPPET,
-                );
-                let firstContent = entryContent ?? "";
-                // START Support for 'Journal Anchor Links' JAL
-                if (note.document.entryId) {
-                    firstContent = firstContent.replaceAll(
-                        "@UUID[.",
-                        "@UUID[JournalEntry." + note.document.entryId + ".JournalEntryPage.",
-                    );
-                    firstContent = firstContent.replaceAll(`data-uuid=".`, `data-uuid="JournalEntry."`);
-                }
-                // END Support for 'Journal Anchor Links' JAL
-                if (!previewTypeAsText) {
-                    content = await TextEditor.enrichHTML(firstContent, {
-                        secrets: entryIsOwner,
-                        documents: true,
-                        async: true,
-                    });
-                } else {
-                    const previewMaxLength = game.settings.get(CONSTANTS.MODULE_ID, "previewMaxLength");
-                    const textContent = $(firstContent).text();
-                    content =
-                        textContent.length > previewMaxLength
-                            ? `${textContent.substr(0, previewMaxLength)} ...`
-                            : textContent;
-                }
+        } else if (canRead) {
+            content = flags.tooltipCustomDescription || retrieveFirstTextFromJournalId(doc.entryId, doc.pageId, false) || "";
+            content = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, {
+                secrets: access?.isOwner ?? game.user.isGM,
+                relativeTo: page ?? entry,
+            });
+            if (flags.previewAsTextSnippet) {
+                const element = document.createElement("div");
+                element.innerHTML = content;
+                const plain = element.textContent;
+                const limit = game.settings.get(CONSTANTS.MODULE_ID, "previewMaxLength");
+                element.textContent = plain.length > limit ? `${plain.slice(0, limit)} ...` : plain;
+                content = element.innerHTML;
             }
         }
-
-        // START Support for 'Journal Anchor Links'
-        if (note.document.entryId) {
-            content = content.replaceAll(
-                "@UUID[.",
-                "@UUID[JournalEntry." + note.document.entryId + ".JournalEntryPage.",
-            );
-            // content = content.replaceAll(`data-uuid=".`, `data-uuid="JournalEntry."`);
-        }
-        // END Support for 'Journal Anchor Links'
-
-        let titleTooltip = entryName; // by default is the title of the journal
-        const newtextGM = foundry.utils.getProperty(
-            note.document.flags[CONSTANTS.MODULE_ID],
-            CONSTANTS.FLAGS.PIN_GM_TEXT,
-        );
-        if (game.user.isGM && game.settings.get(CONSTANTS.MODULE_ID, "noteGM") && newtextGM) {
-            titleTooltip = newtextGM;
-        } else if (data.document?.label !== titleTooltip) {
-            titleTooltip = data.document.label;
-        }
-
-        let bodyPlaceHolder = `<img class='image' src='${CONSTANTS.PATH_TRANSPARENT}' alt=''></img>`;
-
-        data.tooltipId = note.id;
-        data.title = titleTooltip;
-        // data.body = content;
-        data.body = bodyPlaceHolder;
-
-        const fontSize = game.settings.get(CONSTANTS.MODULE_ID, "fontSize") || canvas.grid.size / 5;
-        const maxWidth = game.settings.get(CONSTANTS.MODULE_ID, "maxWidth") || 400;
-
-        data.titleTooltip = titleTooltip;
-        data.content = content;
-        data.fontSize = fontSize;
-        data.maxWidth = maxWidth;
-
-        const isTooltipShowTitleS = foundry.utils.getProperty(
-            note.document.flags[CONSTANTS.MODULE_ID],
-            CONSTANTS.FLAGS.TOOLTIP_SHOW_TITLE,
-        );
-        const isTooltipShowDescriptionS = foundry.utils.getProperty(
-            note.document.flags[CONSTANTS.MODULE_ID],
-            CONSTANTS.FLAGS.TOOLTIP_SHOW_DESCRIPTION,
-        );
-
-        const isTooltipShowTitle = String(isTooltipShowTitleS) === "true" ? true : false;
-        const isTooltipShowDescription = String(isTooltipShowDescriptionS) === "true" ? true : false;
-
-        // note.contentTooltip = await TextEditor.enrichHTML(`
-        //   <div id="container" class="pin-cushion-hud-container" style="font-size:${fontSize}px; max-width:${maxWidth}px">
-        //       ${isTooltipShowTitle ? `<div id="header"><h3>${titleTooltip}</h3></div><hr/>` : ``}
-        //       ${isTooltipShowDescription ? `<div id="content">${content} </div>` : ``}
-        //   </div>`);
-        data.contentTooltip = `
-              ${isTooltipShowTitle ? `<div id="header"><h3>${titleTooltip}</h3></div><hr/>` : ``}
-              ${isTooltipShowDescription ? `<div id="content">${content} </div>` : ``}
-          `;
-        return data;
+        const showTitle = flags.tooltipShowTitle ?? true;
+        const showDescription = flags.tooltipShowDescription ?? true;
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+        return {
+            document: doc.toObject(),
+            title,
+            titleTooltip: title,
+            content,
+            contentTooltip: `${showTitle ? heading.outerHTML : ""}${showDescription ? content : ""}`,
+            showTitle,
+            showDescription,
+            fontSize: game.settings.get(CONSTANTS.MODULE_ID, "fontSize") || (canvas.grid?.size ?? 100) / 5,
+            maxWidth: game.settings.get(CONSTANTS.MODULE_ID, "maxWidth") || 400,
+        };
     }
 }
