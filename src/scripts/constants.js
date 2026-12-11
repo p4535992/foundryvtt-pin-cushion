@@ -34,7 +34,6 @@ const CONSTANTS = {
     TOOLTIP_SMART_PLACEMENT: "tooltipSmartPlacement",
     TOOLTIP_FOLLOW_MOUSE: "tooltipFollowMouse",
     PREVIEW_AS_TEXT_SNIPPET: "previewAsTextSnippet",
-    ABOVE_FOG: "aboveFog",
     SHOW_ONLY_TO_GM: "showOnlyToGM",
     PIN_IS_TRANSPARENT: "pinIsTransparent",
     JAL_ANCHOR: "anchor",

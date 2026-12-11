@@ -1,5 +1,27 @@
 {
     "pin-cushion": {
+        "PinZoom": {
+            "Title": "マップピンのズーム",
+            "enable": "このシーンでピンのズームを使用",
+            "enableHint": "マップを拡大・縮小してもシーンのピンを見やすくします。",
+            "minScale": "アイコンの最小倍率",
+            "minScaleHint": "ズーム下限での画面上の大きさです。1 は元の大きさです。",
+            "maxScale": "アイコンの最大倍率",
+            "maxScaleHint": "ズーム上限での画面上の大きさです。両方を 1 にすると一定になります。",
+            "zoomFloor": "ズームの下限",
+            "zoomFloorHint": "この倍率より縮小してもアイコンは最小の大きさを保ちます。",
+            "zoomCeil": "ズームの上限",
+            "zoomCeilHint": "この倍率より拡大してもアイコンは最大の大きさを保ちます。",
+            "pinLocker": "他のレイヤーでのドラッグを禁止",
+            "pinLockerHint": "マップノートレイヤーでのみピンを移動できます。",
+            "hudScale": "ピンメニューの倍率",
+            "hudScaleHint": "日誌プレビューと Beneos メニューの画面上の倍率です。1 が通常の大きさです。",
+            "minZoomLevel": "このズーム未満で隠す",
+            "minZoomLevelHint": "ノートレイヤー以外ではこの倍率未満でピンを隠します。0 は下限なしです。",
+            "maxZoomLevel": "このズームを超えたら隠す",
+            "maxZoomLevelHint": "ノートレイヤー以外ではこの倍率を超えるとピンを隠します。0 は上限なしです。",
+            "RangeError": "上限は下限以上にしてください。"
+        },
         "CompendiumThumbnails": {
             "Name": "コンペンディウムの資料にサムネイルを表示",
             "Hint": "コンペンディウム内の資料名の横にプレビューを表示します。表示位置とGM・プレイヤー別の表示設定は資料一覧と共通です。"
@@ -231,11 +253,8 @@
         "PreviewAsTextSnippet": "プレビューの簡易表示",
         "GMLabel": "GM用ラベル",
         "PlayerLabel": "プレイヤー用ラベル",
-        "AboveFog": "未探索領域の地点メモも表示する",
         "PinIsTransparent": "地点メモを透明にする",
         "ShowOnlyToGM": "GMのみ表示",
-        "OnLeftClick": "左クリック",
-        "OnRightClick": "右クリック",
         "WarningBackgroundlessPins": "警告：モジュール設定「背景なしの地点メモを有効にする」が有効ではありません。",
         "WarningPlayerIconAutoOverride": "警告：モジュール設定「プレイヤー専用アイコンを使用にする」が有効ではありません。",
         "WarningRevealedNotes": "警告：モジュール設定「地点メモに公開プロパティを追加する」が有効ではありません。",

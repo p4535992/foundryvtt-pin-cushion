@@ -141,7 +141,19 @@ export class TextPins {
   static bounds(wrapped, ...args) {
     const bounds = wrapped(...args);
     const state = TextPins.#labels.get(this);
-    if (!state || state.mesh.destroyed) return bounds;
+    if (!state || state.mesh.destroyed) {
+      const scale = this.controlIcon?.scale;
+      if (scale && (scale.x !== 1 || scale.y !== 1)) {
+        const { x, y, iconSize } = this.document;
+        return new PIXI.Rectangle(
+          x - (iconSize * scale.x) / 2,
+          y - (iconSize * scale.y) / 2,
+          iconSize * scale.x,
+          iconSize * scale.y,
+        );
+      }
+      return bounds;
+    }
     const result = TextPins.#localBounds(state.mesh);
     result.x += this.document.x;
     result.y += this.document.y;

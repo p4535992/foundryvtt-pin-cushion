@@ -51,9 +51,10 @@ export function registerPreviewHooks(state) {
     "updateSetting",
   ])
     Hooks.on(hook, close);
-  Hooks.on("sightRefresh", () => {
-    if (currentNote && !currentNote.isVisible) close();
-  });
+  for (const hook of ["sightRefresh", "canvasPan", "updateScene"])
+    Hooks.on(hook, () => {
+      if (currentNote && !currentNote.isVisible) close();
+    });
   for (const hook of ["updateToken", "createToken", "deleteToken", "updateActor"]) {
     Hooks.on(hook, () => {
       if (currentNote && !currentNote.isVisible) close();

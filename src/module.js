@@ -6,6 +6,7 @@ import API from "./scripts/api.js";
 import { AdvancedPins } from "./scripts/advanced-pins.js";
 import { TextPins } from "./scripts/text-pins.js";
 import { PinCategories } from "./scripts/pin-categories.js";
+import { PinZoom } from "./scripts/pin-zoom.js";
 import { SceneNavigation } from "./scripts/scene-navigation.js";
 import { JournalTools } from "./scripts/journals/journal-tools.js";
 import CONSTANTS from "./scripts/constants.js";
@@ -25,6 +26,7 @@ Hooks.once("init", () => {
     globalThis.PinCushion = PinCushion;
     registerSettings();
     PinCategories.registerHooks();
+    PinZoom.registerHooks();
     AdvancedPins.registerHooks();
     SceneNavigation.registerHooks();
     JournalTools.registerHooks();
@@ -49,6 +51,7 @@ Hooks.once("init", () => {
         ["isVisible", PinCushion._isVisible],
         ["_drawControlIcon", PinCushion._drawControlIcon],
         ["_canControl", PinCushion._canControl],
+        ["_canDrag", PinCushion._canDrag],
         ["_canHUD", PinCushion._canHUD],
     ]) libWrapper.register(CONSTANTS.MODULE_ID, `${note}.${method}`, handler, "WRAPPER");
 });
@@ -160,6 +163,9 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         labelShadowColor: "#000000", labelShadowAlpha: 0.8, labelShadowDistance: 4,
         labelShadowBlur: 2, labelShadowAngle: 45,
         ...flags,
+        pinZoomEnabled: PinZoom.settings(doc.parent).enable,
+        minZoomLevel: flags.minZoomLevel ?? 0,
+        maxZoomLevel: flags.maxZoomLevel ?? 0,
         labelOffsetX: offset.x, labelOffsetY: offset.y,
         labelAnchors: ["TOP", "LEFT", "CENTER", "RIGHT", "BOTTOM"].map(name => ({
             name,
@@ -171,7 +177,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         yesUploadFile: game.user.can("FILES_BROWSE"), noUploadFile: !game.user.can("FILES_BROWSE"),
         enablePlayerIcon: settings("playerIconAutoOverride"), enableNoteTintColorLink: settings("revealedNotes"),
         enableBackgroundlessPins: settings("enableBackgroundlessPins"), enableNoteGM: settings("noteGM"),
-        enableAdvancedPins: settings("enableAdvancedPins"), enableSceneNavigation: settings("enableSceneNavigation"),
+        enableAdvancedPins: settings("enableAdvancedPins"), enableSceneNavigation: settings("enableSceneNavigation") || (game.user.isGM && SceneNavigation.external),
         enableLabelEffects: settings("enableLabelEffects"),
         enableTextPins: settings("enableTextPins"),
         enableTagger: PinCategories.available,
@@ -194,7 +200,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     data.tooltipColorHtml = selectHtml("tooltipColor", Object.fromEntries(
         ["", "blue", "dark", "green", "light", "orange", "purple", "red", "yellow"].map(key => [key, key || "default"])
     ), "pin-cushion.Tooltip.Color.choices");
-    data.sceneChoices = game.scenes.contents.map(scene => ({id: scene.id, name: scene.name, selected: data.destinationSceneId === scene.id}));
+    data.sceneChoices = game.scenes.filter(scene => SceneNavigation.canView(scene)).map(scene => ({id: scene.id, name: scene.name, selected: data.destinationSceneId === scene.id}));
     data.userChoices = game.users.filter(user => !user.isGM).map(user => ({id: user.id, name: user.name, selected: data.visibleUsers?.includes(user.id)}));
     data.advancedVisibilityModes = Object.fromEntries(["all", "selected", "except"].map(key => [key, `pin-cushion.Advanced.Visibility.${key}`]));
     data.overlayPositions = Object.fromEntries(["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(key => [key, `pin-cushion.Advanced.Position.${key}`]));

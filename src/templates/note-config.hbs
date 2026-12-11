@@ -11,6 +11,18 @@
     <summary>{{localize "pin-cushion.NoteConfig.Visibility"}}</summary>
     <div class="pin-cushion-section-fields">
         {{> pcToggle key="showOnlyToGM" label="pin-cushion.ShowOnlyToGM" value=showOnlyToGM hint="pin-cushion.NoteHelp.showOnlyToGM"}}
+        {{#if pinZoomEnabled}}
+        <div class="form-group">
+            <label>{{localize "pin-cushion.PinZoom.minZoomLevel"}}</label>
+            <div class="form-fields">{{numberInput minZoomLevel name="flags.pin-cushion.minZoomLevel" min=0 step=0.01}}</div>
+            <p class="hint">{{localize "pin-cushion.PinZoom.minZoomLevelHint"}}</p>
+        </div>
+        <div class="form-group">
+            <label>{{localize "pin-cushion.PinZoom.maxZoomLevel"}}</label>
+            <div class="form-fields">{{numberInput maxZoomLevel name="flags.pin-cushion.maxZoomLevel" min=0 step=0.01}}</div>
+            <p class="hint">{{localize "pin-cushion.PinZoom.maxZoomLevelHint"}}</p>
+        </div>
+        {{/if}}
         {{#if enableNoteTintColorLink}}
             {{> pcToggle key="usePinIsRevealed" label="pin-cushion.UseRevealState" value=usePinIsRevealed hint="pin-cushion.NoteHelp.usePinIsRevealed"}}
             <div class="pin-cushion-dependent-fields" data-show-when="usePinIsRevealed">

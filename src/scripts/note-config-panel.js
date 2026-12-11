@@ -46,6 +46,12 @@ export function prepareNotePanel(app, panel) {
   const dependents = panel.querySelectorAll("[data-show-when]");
   const previewOptions = panel.querySelector("[data-preview-options]");
   const refresh = () => {
+    const minZoom = fieldFor("minZoomLevel");
+    const maxZoom = fieldFor("maxZoomLevel");
+    if (maxZoom) {
+      const reversed = maxZoom.valueAsNumber > 0 && maxZoom.valueAsNumber < minZoom.valueAsNumber;
+      maxZoom.setCustomValidity(reversed ? game.i18n.localize("pin-cushion.PinZoom.RangeError") : "");
+    }
     for (const group of dependents) {
       const field = fieldFor(group.dataset.showWhen);
       const value = field?.type === "checkbox" ? field.checked : (field?.value ?? false);

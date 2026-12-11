@@ -5,20 +5,14 @@ import CONSTANTS from "./constants.js";
 // ================================
 export default class Logger {
     static get DEBUG() {
-        return (
-            game.settings.get(CONSTANTS.MODULE_ID, "debug") ||
-            game.modules.get("_dev-mode")?.api?.getPackageDebugValue(CONSTANTS.MODULE_ID, "boolean")
-        );
+        return game.settings.get(CONSTANTS.MODULE_ID, "debug");
     }
     // export let debugEnabled = 0;
     // 0 = none, warnings = 1, debug = 2, all = 3
 
     static debug(msg, ...args) {
         try {
-            if (
-                game.settings.get(CONSTANTS.MODULE_ID, "debug") ||
-                game.modules.get("_dev-mode")?.api?.getPackageDebugValue(CONSTANTS.MODULE_ID, "boolean")
-            ) {
+            if (this.DEBUG) {
                 console.log(`DEBUG | ${CONSTANTS.MODULE_ID} | ${msg}`, ...args);
             }
         } catch (e) {

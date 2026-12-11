@@ -1,5 +1,6 @@
 import CONSTANTS from "../constants.js";
 import { TextPins } from "../text-pins.js";
+import { PinZoom } from "../pin-zoom.js";
 import { PinCushionPixiHelpers } from "../pixi/pin-cushion-pixi-helpers.js";
 
 export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
@@ -72,8 +73,10 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     const anchor = !usePointer && bounds
       ? { left: view.left + bounds.x, top: view.top + bounds.y, width: bounds.width, height: bounds.height }
       : { left: view.left + point.x, top: view.top + point.y, width: 0, height: 0 };
-    const width = Math.max(1, Math.min(this.data?.maxWidth ?? 400, window.innerWidth - 20));
-    const height = Math.min(this.element?.offsetHeight || 100, window.innerHeight - 20);
+    const scale = PinZoom.hudScale(this.object.document.parent);
+    const width = Math.max(1, Math.min((this.data?.maxWidth ?? 400) * scale, window.innerWidth - 20));
+    const height = Math.min((this.element?.offsetHeight || 100) * scale, window.innerHeight - 20);
+    if (this.element) this.element.style.maxHeight = `${(window.innerHeight - 20) / scale}px`;
     // Each corner has a vertical and horizontal attachment, including the saved -alt variants.
     const placements = {
       n: [0.5, 0, -0.5, -1, 0, -12], s: [0.5, 1, -0.5, 0, 0, 12],
@@ -102,7 +105,7 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     if (this.element) this.element.dataset.placement = target.name;
     return super.setPosition({
       ...position,
-      width,
+      width: width / scale, scale,
       left: smart ? Math.max(10, Math.min(target.left, window.innerWidth - width - 10)) : target.left,
       top: smart ? Math.max(10, Math.min(target.top, window.innerHeight - height - 10)) : target.top,
     });

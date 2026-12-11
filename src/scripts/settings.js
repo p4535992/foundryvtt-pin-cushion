@@ -5,7 +5,7 @@ export const registerSettings = function () {
     for (const key of ["enableSceneNavigation", "enableJournalTools", "enableAdvancedPins", "enableTextPins"]) {
         game.settings.register(CONSTANTS.MODULE_ID, key, {
             name: `pin-cushion.Features.${key}.Name`, hint: `pin-cushion.Features.${key}.Hint`,
-            scope: "world", config: true, type: Boolean, default: false,
+            scope: "world", config: true, type: Boolean, default: key === "enableSceneNavigation",
             onChange: () => { for (const note of canvas.notes?.placeables ?? []) note.renderFlags.set({redraw: true}); },
         });
     }

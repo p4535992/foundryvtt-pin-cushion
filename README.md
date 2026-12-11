@@ -30,9 +30,16 @@ Adds additional functionality around Map Pins
 
 Other open-source projects inspired several Pin Cushion features, now implemented within Pin Cushion. Feature-inspiration credits are listed in [Acknowledgements](#acknowledgements). The adapted Module Template infrastructure retains its license in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). **Please support the original developers.**
 
-Pin Cushion manages these features internally. Overlapping feature modules are listed in `relationships.conflicts`, including their v14 versions; disable them before enabling Pin Cushion. Optional feature settings control the built-in implementations.
+Modules listed in `relationships.conflicts` overlap with built-in features. Disable those modules before enabling Pin Cushion.
 
-[Tagger](https://foundryvtt.com/packages/tagger) 1.6.0 or later is an optional integration for pin categories. With Tagger active, the v14 Map Notes legend's filter dialog includes personal category controls. Tagger owns the tags; Pin Cushion filters their visibility on the map. This feature is unavailable when Tagger is inactive.
+## Optional module integrations
+
+Pin Cushion integrates with two optional modules, Tagger for pin categories and Beneos POI for scene teleporters.
+
+| Suggested module                                                                                                       | When active                                                                                                                                                                         | When inactive                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [Tagger](https://github.com/fantasycalendar/FoundryVTT-Tagger) 1.6.0+                                                  | Tagger stores note tags. Pin Cushion adds personal category filters to the Map Notes legend.                                                                                        | Category filters are unavailable.                                                                   |
+| [Beneos Point of Interest Teleporter](https://github.com/BeneosBattlemaps/Beneos-Point-Of-Interest-Teleporter) 14.4.0+ | Beneos handles scene drops, scene menu actions and the right-click teleporter HUD. It follows the linked journal and page, or the explicit destination saved on a Pin Cushion note. | Pin Cushion provides its own teleporter, enabled by default. GMs can disable it in module settings. |
 
 ## Installation
 
@@ -66,6 +73,7 @@ This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) li
 - [Backgroundless pins](wiki/features/backgroundless-pins.md)
 - [Transparent pin icons](wiki/features/transparent-pins.md)
 - [Adjustable pin icon proportions](wiki/features/pin-icon-proportions.md)
+- [Per-scene pin scaling, zoom visibility and drag locking](wiki/features/pin-zoom.md)
 - [Hide pin borders and player icons](wiki/features/pin-icon-visibility.md)
 - [Always-visible labels and label hiding](wiki/features/label-visibility.md)
 - [Horizontal and vertical label offsets](wiki/features/label-offsets.md)

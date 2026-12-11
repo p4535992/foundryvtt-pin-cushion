@@ -1,5 +1,27 @@
 {
     "pin-cushion": {
+        "PinZoom": {
+            "Title": "Zoom das notas do mapa",
+            "enable": "Usar zoom de notas nesta cena",
+            "enableHint": "Mantém as notas legíveis na tela quando o zoom do mapa muda.",
+            "minScale": "Escala mínima do ícone",
+            "minScaleHint": "Tamanho na tela no limite inferior de zoom. Use 1 para o tamanho original.",
+            "maxScale": "Escala máxima do ícone",
+            "maxScaleHint": "Tamanho na tela no limite superior de zoom. Use 1 nas duas escalas para um tamanho fixo.",
+            "zoomFloor": "Limite inferior de zoom",
+            "zoomFloorHint": "Abaixo deste zoom o ícone mantém o tamanho mínimo na tela.",
+            "zoomCeil": "Limite superior de zoom",
+            "zoomCeilHint": "Acima deste zoom o ícone mantém o tamanho máximo na tela.",
+            "pinLocker": "Bloquear arraste em outras camadas",
+            "pinLockerHint": "Permite mover notas apenas na camada de notas do mapa.",
+            "hudScale": "Escala do menu das notas",
+            "hudScaleHint": "Tamanho na tela das prévias e do menu do Beneos. Use 1 para o tamanho normal.",
+            "minZoomLevel": "Ocultar abaixo do zoom",
+            "minZoomLevelHint": "Fora da camada de notas, oculta a nota abaixo deste zoom. Use 0 para remover o limite.",
+            "maxZoomLevel": "Ocultar acima do zoom",
+            "maxZoomLevelHint": "Fora da camada de notas, oculta a nota acima deste zoom. Use 0 para remover o limite.",
+            "RangeError": "O máximo deve ser igual ou superior ao mínimo."
+        },
         "CompendiumThumbnails": {
             "Name": "Mostrar miniaturas de diários nos compêndios",
             "Hint": "Mostra uma prévia ao lado das entradas de diário nos compêndios. Usa a posição e a visibilidade para o mestre ou os jogadores definidas nas opções de miniaturas do diário."

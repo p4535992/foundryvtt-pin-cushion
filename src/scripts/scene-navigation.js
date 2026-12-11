@@ -1,23 +1,37 @@
+/* global PointOfInterestTeleporter */
 import CONSTANTS from "./constants.js";
 
 // Native scene navigation inspired by POI Teleporter; feature-inspiration credits are recorded in README.md.
 const pendingJournals = new Map();
 const enabled = () => game.settings.get(CONSTANTS.MODULE_ID, "enableSceneNavigation");
+// The 14.4.0 manifest loads a classic script with a global class (there is no module.api).
+const provider = () => (typeof PointOfInterestTeleporter === "function" ? PointOfInterestTeleporter : undefined);
+const pendingChecks = new WeakMap();
 const t = (key) => game.i18n.localize(`pin-cushion.Navigation.${key}`);
 const report = (error) => ui.notifications.error(error.message);
 
 export class SceneNavigation {
+  static get external() {
+    return Boolean(game.modules.get("poi-teleport")?.active);
+  }
+
   static destinations(note) {
     const doc = note.document ?? note;
     const destinationId = doc.getFlag(CONSTANTS.MODULE_ID, "destinationSceneId");
-    const candidates = [];
-    for (const scene of game.scenes) {
-      if (destinationId ? scene.id === destinationId : doc.entryId && scene.journal?.id === doc.entryId)
-        candidates.push(scene);
+    if (this.external && provider()?.resolveDestinationScene) {
+      const poi = provider();
+      const scene =
+        game.scenes.get(destinationId) ??
+        poi.resolveDestinationScene(poi.resolveNoteJournal(doc.entryId, doc.pageId), doc.pageId);
+      return scene ? [scene] : [];
     }
-    if (destinationId) return candidates;
-    const byPage = candidates.filter((scene) => doc.pageId && scene.journalEntryPage === doc.pageId);
-    return byPage.length ? byPage : candidates.filter((scene) => !scene.journalEntryPage);
+    const explicit = game.scenes.get(destinationId);
+    if (explicit) return [explicit];
+    const entryId = doc.entryId || (doc.pageId && game.journal.find((entry) => entry.pages.has(doc.pageId))?.id);
+    if (!entryId) return [];
+    const matches = game.scenes.filter((scene) => scene.journal?.id === entryId);
+    const byPage = doc.pageId && matches.filter((scene) => scene.journalEntryPage === doc.pageId);
+    return byPage?.length ? byPage : matches;
   }
 
   static canView(scene) {
@@ -26,17 +40,22 @@ export class SceneNavigation {
 
   static canOpen(note) {
     return (
-      enabled() && !note.isPreview && note.isVisible && this.destinations(note).some((scene) => this.canView(scene))
+      !this.external &&
+      enabled() &&
+      !note.isPreview &&
+      note.isVisible &&
+      this.destinations(note).some((scene) => this.canView(scene))
     );
   }
 
   static async act(sceneId, action) {
-    if (!enabled()) throw new Error(t("Unavailable"));
+    if (!enabled() && !this.external) throw new Error(t("Unavailable"));
     const scene = game.scenes.get(sceneId);
     if (!this.canView(scene)) throw new Error(t("Denied"));
     if (action === "view") return scene.view();
     if (!game.user.isGM) throw new Error(t("Denied"));
     if (action === "activate") return scene.activate();
+    if (action === "preload") return game.scenes.preload(scene.id, true);
     if (action === "navigation") return scene.update({ navigation: !scene.navigation });
     throw new Error(t("Unavailable"));
   }
@@ -49,14 +68,14 @@ export class SceneNavigation {
     const options = scenes
       .map((scene) => `<option value="${scene.id}">${escape(scene.navName || scene.name)}</option>`)
       .join("");
-    const actions = game.user.isGM ? ["view", "activate", "navigation"] : ["view"];
+    const actions = game.user.isGM ? ["view", "activate", "preload", "navigation"] : ["view"];
     new foundry.applications.api.DialogV2({
       window: { title: t("Title") },
       position: { width: 360, left: event?.clientX ?? event?.client?.x, top: event?.clientY ?? event?.client?.y },
       content: `<div class="form-group"><label>${t("Destination")}</label><select name="destination">${options}</select></div>`,
       buttons: actions.map((action) => ({
         action,
-        label: t(action),
+        label: action === "preload" ? "SCENE.Preload" : t(action),
         callback: (_event, button) => this.act(button.form.elements.destination.value, action).catch(report),
       })),
     }).render({ force: true });
@@ -64,7 +83,12 @@ export class SceneNavigation {
   }
 
   static ensureJournal(scene) {
-    if (!enabled() || !game.user.isGM || game.scenes.get(scene?.id) !== scene) throw new Error(t("Denied"));
+    if ((!enabled() && !this.external) || !game.user.isGM || game.scenes.get(scene?.id) !== scene)
+      throw new Error(t("Denied"));
+    if (this.external) {
+      if (!provider()?.ensureSceneJournal) throw new Error(t("Unavailable"));
+      return provider().ensureSceneJournal(scene);
+    }
     if (scene.journal) return Promise.resolve(scene.journal);
     if (pendingJournals.has(scene.id)) return pendingJournals.get(scene.id);
     const pending = (async () => {
@@ -82,14 +106,14 @@ export class SceneNavigation {
   }
 
   static async createSceneNotes(sceneId) {
-    if (!enabled() || !game.user.isGM) throw new Error(t("Denied"));
+    if ((!enabled() && !this.external) || !game.user.isGM) throw new Error(t("Denied"));
     const scene = game.scenes.get(sceneId);
     if (!scene) throw new Error(t("Unavailable"));
     return this.ensureJournal(scene);
   }
 
   static async addPin(sceneId, point) {
-    if (!enabled() || !game.user.isGM || !canvas.ready) throw new Error(t("Denied"));
+    if ((!enabled() && !this.external) || !game.user.isGM || !canvas.ready) throw new Error(t("Denied"));
     const source = canvas.scene;
     const scene = game.scenes.get(sceneId);
     if (
@@ -100,6 +124,10 @@ export class SceneNavigation {
       !canvas.dimensions.sceneRect.contains(point.x, point.y)
     )
       throw new Error(t("InvalidDestination"));
+    if (this.external) {
+      if (!provider()?.addTeleporter) throw new Error(t("Unavailable"));
+      return provider().addTeleporter(scene, point);
+    }
     const journal = await this.ensureJournal(scene);
     // Retain the source scene captured before asynchronous journal creation.
     const [note] = await source.createEmbeddedDocuments("Note", [
@@ -116,9 +144,51 @@ export class SceneNavigation {
     return note;
   }
 
+  /** Let Beneos own the listener and HUD even for old pins whose preview journal differs from their destination. */
+  static async checkExternalNote(wrapped, note, ...args) {
+    if (!note?.document) return wrapped(note, ...args);
+    const request = {};
+    pendingChecks.set(note, request);
+    await wrapped(note, ...args);
+    if (note.destroyed || pendingChecks.get(note) !== request) return;
+    const doc = note.document;
+    const id = doc.getFlag(CONSTANTS.MODULE_ID, "destinationSceneId");
+    if (!id) return;
+    const target = game.scenes.get(id);
+    if (!target) return;
+    if (!SceneNavigation.canView(target)) {
+      this.detach(note);
+      return;
+    }
+    const native = this.resolveDestinationScene(this.resolveNoteJournal(doc.entryId, doc.pageId), doc.pageId);
+    if (native === target) return;
+    this.detach(note);
+    if (!(await this.waitFor(note, "mouseInteractionManager", 60))) return;
+    if (!note.destroyed && pendingChecks.get(note) === request && game.scenes.get(id) === target)
+      new this(note, target);
+  }
+
   static registerHooks() {
+    if (this.external && provider()?.checkNote) {
+      libWrapper.register(
+        CONSTANTS.MODULE_ID,
+        "PointOfInterestTeleporter.checkNote",
+        this.checkExternalNote,
+        "WRAPPER",
+      );
+      const refreshLinks = (scene) => {
+        for (const note of canvas.notes?.placeables ?? []) {
+          if (note.document.getFlag(CONSTANTS.MODULE_ID, "destinationSceneId") === scene.id)
+            void provider().checkNote(note).catch(report);
+        }
+      };
+      Hooks.on("updateScene", (scene, changes) => {
+        if ("ownership" in changes || "journal" in changes || "journalEntryPage" in changes) refreshLinks(scene);
+      });
+      Hooks.on("deleteScene", refreshLinks);
+    }
     Hooks.on("getSceneContextOptions", (_app, options) => {
-      if (!enabled() || !game.user.isGM) return;
+      if (this.external || !enabled() || !game.user.isGM) return;
       const sceneId = (element) =>
         element.closest("[data-entry-id], [data-scene-id]")?.dataset.entryId ??
         element.closest("[data-scene-id]")?.dataset.sceneId;
@@ -139,7 +209,7 @@ export class SceneNavigation {
       );
     });
     Hooks.on("dropCanvasData", (_canvas, data, event) => {
-      if (!enabled() || !game.user.isGM || data.type !== "Scene") return;
+      if (this.external || !enabled() || !game.user.isGM || data.type !== "Scene") return;
       const scene = foundry.utils.fromUuidSync(data.uuid);
       if (scene?.documentName !== "Scene" || scene.pack) return;
       let point = { x: data.x, y: data.y };

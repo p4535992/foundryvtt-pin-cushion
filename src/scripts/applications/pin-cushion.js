@@ -1,6 +1,7 @@
 import API from "../api.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { SceneNavigation } from "../scene-navigation.js";
+import { PinZoom } from "../pin-zoom.js";
 import { TextPins } from "../text-pins.js";
 import { getLabelOffsets } from "../label-offsets.js";
 import { refreshFontIcon } from "../font-icons.js";
@@ -354,22 +355,14 @@ export class PinCushion {
         const result = wrapped(...args);
         if (!this.tooltip) return result;
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
-        // Core positions the label around a square. ControlIcon stretches about its centre,
-        // so side anchors must also follow the extra half-width, keeping the native gap.
-        const ratio = Number(flags.ratio);
-        const extraWidth = this.document.iconSize * ((Number.isFinite(ratio) && ratio > 0 ? ratio : 1) - 1) / 2;
-        if (this.document.textAnchor === CONST.TEXT_ANCHOR_POINTS.LEFT) this.tooltip.position.x -= extraWidth;
-        else if (this.document.textAnchor === CONST.TEXT_ANCHOR_POINTS.RIGHT) this.tooltip.position.x += extraWidth;
-        const offset = getLabelOffsets(flags);
-        this.tooltip.position.x += offset.x;
-        this.tooltip.position.y += offset.y;
+        PinCushion.positionLabel(this, flags);
         TextPins.refresh(this);
         return result;
     }
 
     static _isVisible(wrapped, ...args) {
         const visible = wrapped(...args);
-        if (!PinCategories.allows(this)) return false;
+        if (!PinZoom.allows(this) || !PinCategories.allows(this)) return false;
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
         if (game.user.isGM) return visible;
         if (flags.showOnlyToGM || !AdvancedPins.allowsUser(this)) return false;
@@ -433,7 +426,13 @@ export class PinCushion {
         if (this.controlIcon) {
             refreshFontIcon(this, flags);
             const ratio = Number(flags.ratio);
-            this.controlIcon.scale.x = Number.isFinite(ratio) && ratio > 0 ? ratio : 1;
+            const zoom = TextPins.enabled(this) ? 1 : PinZoom.iconScale(this);
+            const width = (Number.isFinite(ratio) && ratio > 0 ? ratio : 1) * zoom;
+            if (this.controlIcon.scale.x !== width || this.controlIcon.scale.y !== zoom) {
+                this.controlIcon.scale.set(width, zoom);
+                if (this.tooltip) PinCushion.positionLabel(this, flags);
+                this._updateQuadtree();
+            }
             const backgroundless = game.settings.get(CONSTANTS.MODULE_ID, "enableBackgroundlessPins") && !flags.hasBackground;
             if (backgroundless) this.controlIcon.bg.alpha = 0;
             if (game.settings.get(CONSTANTS.MODULE_ID, "revealedNotes") && flags.usePinIsRevealed) {
@@ -446,6 +445,25 @@ export class PinCushion {
         }
         AdvancedPins.applyAppearance(this);
         return result;
+    }
+
+    static positionLabel(note, flags) {
+        const {x, y} = getLabelOffsets(flags);
+        const anchor = CONST.TEXT_ANCHOR_POINTS;
+        const side = note.document.textAnchor;
+        const radius = note.document.iconSize / 2;
+        const width = radius * note.controlIcon.scale.x + 12;
+        const height = radius * note.controlIcon.scale.y + 12;
+        note.tooltip.position.set(
+            x + (side === anchor.LEFT ? -width : side === anchor.RIGHT ? width : 0),
+            y + (side === anchor.TOP ? -height : side === anchor.BOTTOM ? height : 0),
+        );
+    }
+
+    static _canDrag(wrapped, ...args) {
+        const allowed = wrapped(...args);
+        const config = PinZoom.settings(this.document.parent);
+        return allowed && !(config.enable && config.pinLocker && !this.layer.active);
     }
 
     static _onClickRight(wrapped, event, ...args) {

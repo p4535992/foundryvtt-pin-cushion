@@ -1,5 +1,27 @@
 {
     "pin-cushion": {
+        "PinZoom": {
+            "Title": "Map pin zoom",
+            "enable": "Use scene pin zoom",
+            "enableHint": "Keep map pins readable as the map zoom changes. These settings apply to this scene.",
+            "minScale": "Minimum icon scale",
+            "minScaleHint": "Screen size at the lower zoom limit. Use 1 for the original icon size.",
+            "maxScale": "Maximum icon scale",
+            "maxScaleHint": "Screen size at the upper zoom limit. Set both scales to 1 for a constant size.",
+            "zoomFloor": "Lower zoom limit",
+            "zoomFloorHint": "Below this map zoom, the icon stays at its minimum screen size.",
+            "zoomCeil": "Upper zoom limit",
+            "zoomCeilHint": "Above this map zoom, the icon stays at its maximum screen size.",
+            "pinLocker": "Lock dragging on other layers",
+            "pinLockerHint": "Move pins only while the Map Notes layer is active.",
+            "hudScale": "Pin HUD scale",
+            "hudScaleHint": "Size of journal previews and the Beneos teleporter menu on screen. Use 1 for their normal size.",
+            "minZoomLevel": "Hide below zoom",
+            "minZoomLevelHint": "Hide this pin below this zoom outside the Map Notes layer. Use 0 for no lower limit.",
+            "maxZoomLevel": "Hide above zoom",
+            "maxZoomLevelHint": "Hide this pin above this zoom outside the Map Notes layer. Use 0 for no upper limit.",
+            "RangeError": "The upper limit must be at least the lower limit."
+        },
         "CompendiumThumbnails": {
             "Name": "Show journal thumbnails in compendiums",
             "Hint": "Show previews beside entries in journal compendiums. Uses the journal thumbnail position and the GM or player visibility setting."
@@ -178,14 +200,8 @@
         "SETTINGS.oneClickNoteCreationH": "THIS FEATURE IS NOT REQUIRED FOR FOUNDRY V10 SINCE IT IS NOW PART OF THE CORE FUNCTIONALITY. Create Notes directly on the Notes Layer with a simple left click without having a connected journal entry. NOTE: You need to reload the canvas.",
 
         "SETTINGS.enableJournalAnchorLinkN": "Enable Journal Anchor Links Feature",
-        "SETTINGS.enableJournalAnchorLinkH": "If you have the module 'Journal Anchor Links' activate and enabled you don't need this and the feature is automatically disabled for avoid conflict. This is a embedded integration of the module 'Journal Anchor Links'. Since Foundry VTT V10, journal entry anchor links are finally supported in the core software. However, weirdly enough it doesn't support anchor links in scene notes. This module fixes that. This feature provides Journals with much awaited page anchors, similar to how HTML supports it.",
+        "SETTINGS.enableJournalAnchorLinkH": "Choose a heading from a journal page to open that section from a map pin.",
 
-        "SETTINGS.allowNoteN": "[Experimental] Note Triggers (MATT Integration)",
-        "SETTINGS.allowNoteH": "Allow Notes to trigger Tiles. Note sadly this will work only on standard foundry installation with standard path, so forge installation will not work.",
-        "SETTINGS.allowNotePassthroughN": "[Only if setting 'Note Triggers ' is enabled] Allow Note Click-through",
-        "SETTINGS.allowNotePassthroughH": "Allow Tiles underneath a note to still be triggered if the note is clicked on",
-        "SETTINGS.preventWhenPausedN": "[Only if setting 'Note Triggers ' is enabled] Prevent when paused",
-        "SETTINGS.preventWhenPausedH": "Prevent players from triggering Tiles when the game is paused.",
 
         "SETTINGS.enableAutoScaleNamePlatesNoteN": "Enable autoscale for nameplates of the note on the canvas",
         "SETTINGS.enableAutoScaleNamePlatesNoteH": "Enable autoscale for nameplates of the note on the canvas",
@@ -271,11 +287,8 @@
         "PreviewAsTextSnippet": "Show the preview as text snippet",
         "GMLabel": "GM Label",
         "PlayerLabel": "Player Label",
-        "AboveFog": "Show Map Pins Above Fog",
         "PinIsTransparent": "Pin is transparent ?",
         "ShowOnlyToGM": "Show only to GM ?",
-        "OnLeftClick": "On Left Click",
-        "OnRightClick": "On Right Click",
         "WarningBackgroundlessPins": "WARNING: The module setting 'Enable feature Backgroundless Pins' is disabled",
         "WarningPlayerIconAutoOverride": "WARNING: The module setting 'Enable Player-Only Icons by default' is disabled",
         "WarningRevealedNotes": "WARNING: The module setting 'Enable revealed state on scene Notes' is disabled",
@@ -319,7 +332,7 @@
             },
             "enableSceneNavigation": {
                 "Name": "Enable scene navigation from pins",
-                "Hint": "Right-click a linked pin to view its scene. GMs can create scene journals and drag scenes onto the map as pins."
+                "Hint": "Use Pin Cushion’s teleporter when Beneos Point of Interest Teleporter is inactive. GMs can drag scenes onto the map. Right-click a pin to view its scene."
             },
             "enableJournalTools": {
                 "Name": "Enable journal splitting and joining",

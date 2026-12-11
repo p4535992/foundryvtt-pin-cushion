@@ -85,6 +85,13 @@
         "manifest": "https://github.com/fantasycalendar/FoundryVTT-Tagger/releases/latest/download/module.json",
         "compatibility": { "minimum": "1.6.0" },
         "reason": "Optional: enables personal map-pin category filters using Tagger tags."
+      },
+      {
+        "id": "poi-teleport",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/BeneosBattlemaps/Beneos-Point-Of-Interest-Teleporter/main/module.json",
+        "compatibility": { "minimum": "14.4.0" },
+        "reason": "Optional: Beneos handles scene teleporters, including pins with a Pin Cushion destination."
       }
     ],
     "requires": [
@@ -146,7 +153,7 @@
         "reason": "Pin Cushion implements these features internally. Do not enable both modules."
       },
       {
-        "id": "poi-teleport",
+        "id": "pin-fixer",
         "type": "module",
         "reason": "Pin Cushion implements these features internally. Do not enable both modules."
       },

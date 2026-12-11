@@ -2,6 +2,28 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "PinZoom": {
+            "Title": "Zoom de las notas del mapa",
+            "enable": "Usar el zoom de notas en esta escena",
+            "enableHint": "Mantiene legibles las notas de esta escena al cambiar el zoom.",
+            "minScale": "Escala mínima del icono",
+            "minScaleHint": "Tamaño en pantalla en el límite inferior. Usa 1 para el tamaño original.",
+            "maxScale": "Escala máxima del icono",
+            "maxScaleHint": "Tamaño en pantalla en el límite superior. Usa 1 en ambas escalas para un tamaño fijo.",
+            "zoomFloor": "Límite inferior de zoom",
+            "zoomFloorHint": "Por debajo de este zoom el icono mantiene su tamaño mínimo en pantalla.",
+            "zoomCeil": "Límite superior de zoom",
+            "zoomCeilHint": "Por encima de este zoom el icono mantiene su tamaño máximo en pantalla.",
+            "pinLocker": "Bloquear el arrastre en otras capas",
+            "pinLockerHint": "Solo permite mover notas desde la capa de notas del mapa.",
+            "hudScale": "Escala del menú de notas",
+            "hudScaleHint": "Tamaño en pantalla de la vista previa y del menú de Beneos. 1 es el tamaño normal.",
+            "minZoomLevel": "Ocultar por debajo del zoom",
+            "minZoomLevelHint": "Fuera de la capa de notas se aplica este mínimo. Usa 0 para quitar el límite.",
+            "maxZoomLevel": "Ocultar por encima del zoom",
+            "maxZoomLevelHint": "Fuera de la capa de notas se aplica este máximo. Usa 0 para quitar el límite.",
+            "RangeError": "El máximo debe ser igual o superior al mínimo."
+        },
         "CompendiumThumbnails": {
             "Name": "Mostrar miniaturas de diarios en los compendios",
             "Hint": "Muestra una vista previa junto a las entradas de diario de los compendios. Usa la posición y la visibilidad para el DJ o los jugadores configuradas para las miniaturas del diario."

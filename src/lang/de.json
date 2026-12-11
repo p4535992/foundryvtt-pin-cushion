@@ -1,5 +1,27 @@
 {
     "pin-cushion": {
+        "PinZoom": {
+            "Title": "Zoom der Kartennotizen",
+            "enable": "Notizzoom für diese Szene verwenden",
+            "enableHint": "Hält Notizen beim Zoomen auf dieser Karte lesbar.",
+            "minScale": "Kleinster Symbolfaktor",
+            "minScaleHint": "Bildschirmgröße an der unteren Zoomgrenze. 1 entspricht der Originalgröße.",
+            "maxScale": "Größter Symbolfaktor",
+            "maxScaleHint": "Bildschirmgröße an der oberen Zoomgrenze. Zweimal 1 hält die Größe konstant.",
+            "zoomFloor": "Untere Zoomgrenze",
+            "zoomFloorHint": "Bei geringerem Zoom behält das Symbol seine kleinste Bildschirmgröße.",
+            "zoomCeil": "Obere Zoomgrenze",
+            "zoomCeilHint": "Bei höherem Zoom behält das Symbol seine größte Bildschirmgröße.",
+            "pinLocker": "Verschieben auf anderen Ebenen sperren",
+            "pinLockerHint": "Notizen lassen sich nur auf der aktiven Notizebene verschieben.",
+            "hudScale": "Menügröße",
+            "hudScaleHint": "Bildschirmgröße der Journalvorschau und des Beneos-Menüs. 1 ist die normale Größe.",
+            "minZoomLevel": "Unterhalb dieses Zooms ausblenden",
+            "minZoomLevelHint": "Außerhalb der Notizebene gilt diese untere Zoomgrenze. 0 hebt sie auf.",
+            "maxZoomLevel": "Oberhalb dieses Zooms ausblenden",
+            "maxZoomLevelHint": "Außerhalb der Notizebene gilt diese obere Zoomgrenze. 0 hebt sie auf.",
+            "RangeError": "Die obere Grenze muss mindestens der unteren entsprechen."
+        },
         "CompendiumThumbnails": {
             "Name": "Vorschaubilder für Journale in Kompendien anzeigen",
             "Hint": "Zeigt Vorschaubilder neben Journaleinträgen in Kompendien. Position und Sichtbarkeit für Spielleitung und Spieler richten sich nach den Einstellungen für Journal-Vorschaubilder."
@@ -211,7 +233,6 @@
         "PreviewAsTextSnippet": "Zeige die Vorschau als Textschnipsel",
         "GMLabel": "SL Bezeichnung",
         "PlayerLabel": "Spieler Bezeichnung",
-        "AboveFog": "Zeige Notizbuchverknüpfungen über dem Kriegsnebel",
         "PinIsTransparent": "Transparente Verknüpfung?",
         "ShowOnlyToGM": "Zeige nur dem SL?",
         "SETTINGS.AboutAppH": "Zeigt zusätzliche Informationen über \"Pin Cushion\" an",
@@ -223,8 +244,6 @@
         "SubtitlePlayerIconAutoOverride": "Spielersymbol Überschreibung",
         "SubtitleRevealedNotes": "\"Enthüllt\" Status auf Notizbuchverknüpfungen",
         "SubtitleTooltip": "Vorschau",
-        "OnLeftClick": "Bei Linksklick",
-        "OnRightClick": "Bei Rechtsklick",
         "WarningBackgroundlessPins": "WARNUNG: Die Moduleinstellung \"Nutze hintergrundlose Verknüpfungen\" ist deaktiviert",
         "WarningPlayerIconAutoOverride": "WARNUNG: Die Moduleinstellung \"Nutze immer Spieler spezifische Symbole\" ist deaktiviert",
         "SETTINGS.enableTooltipByDefaultN": "Aktiviere standardmäßig die Schnellinfo",
@@ -233,12 +252,6 @@
         "SETTINGS.DefaultJournalPermission.PERMISSION.LIMITED": "Begrenzt",
         "SETTINGS.DefaultJournalPermission.PERMISSION.OBSERVER": "Beobachter",
         "SETTINGS.DefaultJournalPermission.PERMISSION.OWNER": "Besitzer",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.INHERIT": "Erben",
-        "SETTINGS.allowNoteN": "[Experimentell] Notizbuch Auslöser (MATT Integration)",
-        "SETTINGS.allowNoteH": "Erlaubt es Notizbuchverknüpfungen Kacheln (Tiles) auszulösen. Zu beachten ist, dass dies nur mit Standard Foundry Installationen im Standard Installationspfad funktioniert. \"Forge\" Installationen funktionieren daher nicht.",
-        "SETTINGS.allowNotePassthroughN": "[Nur wenn die \"Notizbuch Auslöser\" Funktion aktiviert ist] Erlaube Notizbuch hindurch klicken",
-        "SETTINGS.allowNotePassthroughH": "Erlaubt es Kacheln (Tiles) unter einer Notizbuchverknüpfung auszulösen wenn auf diese geklickt wird",
-        "SETTINGS.preventWhenPausedN": "[Nur wenn die \"Notizbuch Auslöser\" Funktion aktiviert ist] Bei pausiertem Spiel verhindern",
-        "SETTINGS.preventWhenPausedH": "Ist das Spiel pausiert, können Spieler keine Kacheln (Tiles) auslösen."
+        "SETTINGS.DefaultJournalPermission.PERMISSION.INHERIT": "Erben"
     }
 }
