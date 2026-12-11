@@ -75,7 +75,7 @@ This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) li
 - [Pin categories and personal map filters with Tagger](wiki/features/pin-categories.md)
 - [Curved, stretched and rotated text pins](wiki/features/curved-text-pins.md)
 - [Priority for overlapping text pins and icons](wiki/features/pin-priority.md)
-- [Native journal previews on pin hover](wiki/features/journal-previews.md)
+- [Native journal previews with interactive links and rolls](wiki/features/journal-previews.md)
 - [Preview text snippets, custom descriptions and title controls](wiki/features/preview-content.md)
 - [Journal and custom image previews](wiki/features/image-previews.md)
 - [Preview placement, smart placement and mouse tracking](wiki/features/preview-positioning.md)

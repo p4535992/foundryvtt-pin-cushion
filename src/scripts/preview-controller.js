@@ -25,12 +25,13 @@ export function registerPreviewHooks(state) {
   const dismiss = (note) => {
     cancelDismiss();
     if (currentNote !== note) return;
-    if (note.document.getFlag(CONSTANTS.MODULE_ID, "tooltipForceRemove") || !AdvancedPins.overlay(note) || !state.hud)
-      return close();
-    const delay = Math.max(
-      0,
-      Math.min(5000, Number(note.document.getFlag(CONSTANTS.MODULE_ID, "overlayHideDelay") ?? 300)),
-    );
+    const hud = state.hud;
+    if (!hud?.data?.interactive) return close();
+    if (hud.element?.matches(":hover") || hud.element?.contains(document.activeElement)) return;
+    // Give the pointer time to cross the gap between a pin and its ordinary journal preview.
+    const delay = AdvancedPins.overlay(note)
+      ? Math.max(0, Math.min(5000, Number(note.document.getFlag(CONSTANTS.MODULE_ID, "overlayHideDelay") ?? 300)))
+      : 300;
     hideTimer = setTimeout(close, delay);
   };
   Hooks.on("canvasTearDown", close);

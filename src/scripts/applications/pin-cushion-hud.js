@@ -29,7 +29,8 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
 
   _onRender(context, options) {
     super._onRender(context, options);
-    this.element.style.pointerEvents = this.data.overlay ? "auto" : "none";
+    // Let enriched links reach Foundry's and the system's existing delegated listeners.
+    this.element.style.pointerEvents = this.data.interactive ? "auto" : "none";
     const font = String(this.data.fontSize);
     this.element.style.fontSize = /^\d+(\.\d+)?$/.test(font) ? `${font}px` : font;
     this.element.style.maxWidth = `${this.data.maxWidth}px`;
@@ -42,14 +43,18 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     }
     this.element.style.maxHeight = `${window.innerHeight - 20}px`;
     this.element.style.overflowY = "auto";
-    this.element.addEventListener("mouseenter", () => this.cancelDismiss?.());
-    this.element.addEventListener("mouseleave", () => this.dismiss?.());
     for (const image of this.element.querySelectorAll("img")) image.addEventListener("load", () => this.setPosition(), { once: true });
     this.setPosition();
     this._panHook ??= Hooks.on("canvasPan", () => this.setPosition());
     this._listeners?.abort();
     this._listeners = new AbortController();
     const signal = this._listeners.signal;
+    this.element.addEventListener("mouseenter", () => this.cancelDismiss?.(), { signal });
+    this.element.addEventListener("mouseleave", () => this.dismiss?.(), { signal });
+    this.element.addEventListener("focusin", () => this.cancelDismiss?.(), { signal });
+    this.element.addEventListener("focusout", event => {
+      if (!this.element.contains(event.relatedTarget)) this.dismiss?.();
+    }, { signal });
     window.addEventListener("resize", () => this.setPosition(), { signal });
     if (this.data.followMouse) canvas.app.view.addEventListener("pointermove", event => {
       const view = canvas.app.view.getBoundingClientRect();

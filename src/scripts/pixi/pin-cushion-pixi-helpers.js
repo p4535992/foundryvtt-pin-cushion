@@ -13,6 +13,7 @@ export class PinCushionPixiHelpers {
         const canSeeImage = !access || access.testUserPermission(game.user, "LIMITED");
         const title = doc.label;
         const overlay = AdvancedPins.overlay(note);
+        const followMouse = !overlay && Boolean(flags.tooltipFollowMouse);
         let content = "";
         if (overlay) {
             // Custom pin content is explicit, while linked journal previews retain their own permissions.
@@ -62,10 +63,11 @@ export class PinCushionPixiHelpers {
             showTitle,
             showDescription,
             overlay,
+            interactive: !flags.tooltipForceRemove && !followMouse,
             placement: (overlay ? flags.overlayPosition : flags.tooltipPlacement) || "se",
             theme: flags.tooltipColor || "default",
             smartPlacement: overlay || Boolean(flags.tooltipSmartPlacement),
-            followMouse: !overlay && Boolean(flags.tooltipFollowMouse),
+            followMouse,
             useMouse: !overlay && game.settings.get(CONSTANTS.MODULE_ID, "tooltipUseMousePositionForCoordinates"),
             background: overlay && /^#[0-9a-f]{6}$/i.test(flags.overlayBackground ?? "") ? flags.overlayBackground : null,
             fontSize: game.settings.get(CONSTANTS.MODULE_ID, "fontSize") || (canvas.grid?.size ?? 100) / 5,
