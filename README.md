@@ -97,6 +97,14 @@ This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) li
 
 ## Features
 
+### Text-only and curved map pins (v14)
+
+Turn on **Enable text-only map pins** in module settings, then edit a note and enable **Display the label instead of an icon**. The note's label becomes the visible, clickable map annotation, including notes linked to a journal or page. Double-click the text to open its journal using normal Foundry permissions.
+
+Set **Text span** to stretch the label across a distance in scene pixels; `0` keeps its natural width. **Curve depth** bends the text along a quadratic Bézier curve (`0` is straight, positive bends down, negative bends up). **Text rotation** rotates the result around the note position. Font, color, label stroke/shadow, offsets and bounded zoom scaling still apply. The label remains visible in this mode, regardless of label-anchor and hide-label options. Changes preview on the canvas; cancel discards them.
+
+Use Foundry's **Sort Order** in the note's Position section to resolve overlaps: at the same elevation, the higher value draws above other notes and receives clicks first where they overlap. This works between text pins and ordinary icons. Only the text strip is clickable; the empty area inside a curve does not block underlying notes. Disabling text-only mode restores the saved icon.
+
 This module add many new settings for many use case on the Note config dialog, here some of the most interesting, but there is more:
 
 - **Create Pin on canvas with double click**

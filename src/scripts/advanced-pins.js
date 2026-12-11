@@ -1,4 +1,5 @@
 import CONSTANTS from "./constants.js";
+import { TextPins } from "./text-pins.js";
 
 /** Independent implementation of per-user pin display and bounded label scaling. */
 export class AdvancedPins {
@@ -31,7 +32,10 @@ export class AdvancedPins {
   }
 
   static applyAppearance(note) {
-    if (!this.enabled) return;
+    if (!this.enabled) {
+      TextPins.applyAppearance(note);
+      return;
+    }
     const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
     if (note.tooltip) {
       if (flags.hideLabelOnHover && note.hover) note.tooltip.visible = false;
@@ -51,6 +55,7 @@ export class AdvancedPins {
         note.controlIcon.border.alpha = 0;
       }
     }
+    TextPins.applyAppearance(note);
   }
 
   static registerHooks() {

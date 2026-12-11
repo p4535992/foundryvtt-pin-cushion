@@ -4,6 +4,7 @@ import "./styles/module.scss";
 /* ------------------------------------ */
 import API from "./scripts/api.js";
 import { AdvancedPins } from "./scripts/advanced-pins.js";
+import { TextPins } from "./scripts/text-pins.js";
 import { SceneNavigation } from "./scripts/scene-navigation.js";
 import { JournalTools } from "./scripts/journals/journal-tools.js";
 import CONSTANTS from "./scripts/constants.js";
@@ -34,6 +35,8 @@ Hooks.once("init", () => {
     const note = "foundry.canvas.placeables.Note.prototype";
     libWrapper.register(CONSTANTS.MODULE_ID, `${note}._onClickRight`, PinCushion._onClickRight, "MIXED");
     for (const [method, handler] of [
+        ["bounds", TextPins.bounds],
+        ["center", TextPins.center],
         ["_refreshTooltip", PinCushion._addDrawTooltip2],
         ["_getTextStyle", PinCushion._getTextStyle],
         ["_applyRenderFlags", PinCushion._applyRenderFlags],
@@ -131,7 +134,15 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         populate();
     }
     if (!game.user.isGM) return;
+    const sortGroup = body.querySelector('[name="sort"]')?.closest(".form-group");
+    if (sortGroup && !sortGroup.querySelector(".pin-cushion-priority")) {
+        const hint = document.createElement("p");
+        hint.className = "hint pin-cushion-priority";
+        hint.textContent = Logger.i18n("pin-cushion.TextPins.PriorityHint");
+        sortGroup.append(hint);
+    }
     const data = {
+        textOnly: false, textWidth: 0, textBend: 0, textRotation: 0,
         ratio: 1, numberWsSuffixOnNameplate: 0, numberHsSuffixOnNameplate: 0,
         pinIsRevealed: true, tooltipPlacement: "e", tooltipColor: "",
         doNotShowJournalPreview: !settings("enableTooltipByDefault"),
@@ -149,6 +160,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         enableBackgroundlessPins: settings("enableBackgroundlessPins"), enableNoteGM: settings("noteGM"),
         enableAdvancedPins: settings("enableAdvancedPins"), enableSceneNavigation: settings("enableSceneNavigation"),
         enableLabelEffects: settings("enableLabelEffects"),
+        enableTextPins: settings("enableTextPins"),
     };
     const selectHtml = (name, choices, prefix) => {
         const select = document.createElement("select");

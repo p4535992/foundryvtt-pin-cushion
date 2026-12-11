@@ -1,4 +1,5 @@
 import CONSTANTS from "../constants.js";
+import { TextPins } from "../text-pins.js";
 import { PinCushionPixiHelpers } from "../pixi/pin-cushion-pixi-helpers.js";
 
 export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
@@ -61,7 +62,7 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     if (!this.object || !canvas.ready) return super.setPosition(position);
     const view = canvas.app.view.getBoundingClientRect();
     const usePointer = (this.data?.useMouse || this.data?.followMouse) && Number.isFinite(this.pointer?.x);
-    const bounds = this.object.controlIcon?.getBounds();
+    const bounds = TextPins.display(this.object)?.getBounds();
     const point = canvas.stage.worldTransform.apply(usePointer ? this.pointer : this.object.center);
     const anchor = !usePointer && bounds
       ? { left: view.left + bounds.x, top: view.top + bounds.y, width: bounds.width, height: bounds.height }

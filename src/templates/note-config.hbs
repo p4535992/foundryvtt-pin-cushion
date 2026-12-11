@@ -1,3 +1,34 @@
+{{#if enableTextPins}}
+<fieldset>
+    <legend>{{localize "pin-cushion.TextPins.Title"}}</legend>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.TextPins.Enabled"}}</label>
+        <div class="form-fields">
+            <input type="checkbox" name="flags.pin-cushion.textOnly" {{checked textOnly}}>
+        </div>
+        <p class="hint">{{localize "pin-cushion.TextPins.Hint"}}</p>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.TextPins.Width"}}</label>
+        <div class="form-fields">
+            {{numberInput textWidth name="flags.pin-cushion.textWidth" min=0 max=4000 step=1}}
+        </div>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.TextPins.Bend"}}</label>
+        <div class="form-fields">
+            {{numberInput textBend name="flags.pin-cushion.textBend" min=-2000 max=2000 step=1}}
+        </div>
+        <p class="hint">{{localize "pin-cushion.TextPins.CurveHint"}}</p>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.TextPins.Rotation"}}</label>
+        <div class="form-fields">
+            {{numberInput textRotation name="flags.pin-cushion.textRotation" min=-180 max=180 step=1}}
+        </div>
+    </div>
+</fieldset>
+{{/if}}
 <fieldset>
     <legend>{{localize "pin-cushion.SubtitleGeneral"}}</legend>
     <div class="form-group">

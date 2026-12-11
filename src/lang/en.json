@@ -222,6 +222,10 @@
             "ShadowAngle": "Shadow angle (degrees)"
         },
         "Features": {
+            "enableTextPins": {
+                "Name": "Enable text-only map pins",
+                "Hint": "Let GMs replace a pin icon with its clickable label, optionally stretched along a curve. Configure width, curvature and rotation per note."
+            },
             "enableSceneNavigation": {
                 "Name": "Enable scene navigation from pins",
                 "Hint": "Right-click a linked pin to view its scene. GMs can create scene journals and drag scenes onto the map as pins."
@@ -270,6 +274,16 @@
             "Incomplete": "Some documents could not be created. The source has been retained; review the new documents before trying again.",
             "Backup": "split backup",
             "Done": "Created {count} journal sections."
+        },
+        "TextPins": {
+            "Title": "Text-only map pin",
+            "Enabled": "Display the label instead of an icon",
+            "Hint": "The label stays visible and clickable. Double-click it to open the linked journal, using normal journal permissions. Font, color, stroke and shadow still apply. Text is centered on the note; label anchor and hide-label options are ignored in this mode.",
+            "Width": "Text span (scene pixels; 0 = natural width)",
+            "Bend": "Curve depth (scene pixels)",
+            "CurveHint": "0 gives straight text; positive values bend downwards, negative values upwards. The middle of the curve stays at the note position. Width stretches the full label along the curve. Changes preview on the canvas before saving.",
+            "Rotation": "Text rotation (degrees)",
+            "PriorityHint": "At the same elevation, a higher Sort Order draws the note above others and receives clicks first in overlapping areas. This applies to text-only pins and ordinary icons. Use different values for a fixed priority."
         },
         "Advanced": {
             "Title": "Advanced pin display",

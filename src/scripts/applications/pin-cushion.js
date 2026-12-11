@@ -1,6 +1,7 @@
 import API from "../api.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { SceneNavigation } from "../scene-navigation.js";
+import { TextPins } from "../text-pins.js";
 import CONSTANTS from "../constants.js";
 import { isRealNumber, retrieveFirstImageFromJournalId, stripQueryStringAndHashFromPath } from "../lib/lib.js";
 import Logger from "../logger.js";
@@ -350,6 +351,7 @@ export class PinCushion {
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
         this.tooltip.position.x -= 5 * (Number(flags.numberWsSuffixOnNameplate) || 0);
         this.tooltip.position.y -= 5 * (Number(flags.numberHsSuffixOnNameplate) || 0);
+        TextPins.refresh(this);
         return result;
     }
 

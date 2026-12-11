@@ -4,6 +4,8 @@
 
 ### Added
 
+- Text-only journal pins with clickable labels, quadratic Bézier curvature, adjustable span and rotation, native form previews, and text-shaped interaction areas (#25). Preserve native note elevation/sort priority, journal permissions and label styling without new dependencies.
+
 - Internal scene navigation from journal pins, scene-journal creation and scene-to-pin drag and drop.
 - Optional GM journal tools: preview heading splits into pages or journals, preserve sources by default, save a backup when trimming, and combine a folder while retaining page permissions.
 - Independent rich text/image overlays, per-player pin display, distance limits and bounded label scaling with native v14 controls.

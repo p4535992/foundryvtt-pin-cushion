@@ -2,7 +2,7 @@ import { PinCushion } from "./applications/pin-cushion.js";
 import CONSTANTS from "./constants.js";
 
 export const registerSettings = function () {
-    for (const key of ["enableSceneNavigation", "enableJournalTools", "enableAdvancedPins"]) {
+    for (const key of ["enableSceneNavigation", "enableJournalTools", "enableAdvancedPins", "enableTextPins"]) {
         game.settings.register(CONSTANTS.MODULE_ID, key, {
             name: `pin-cushion.Features.${key}.Name`, hint: `pin-cushion.Features.${key}.Hint`,
             scope: "world", config: true, type: Boolean, default: false,
