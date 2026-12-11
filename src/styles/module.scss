@@ -61,19 +61,54 @@
 .pin-cushion-options prose-mirror { min-height: 180px; }
 .pin-cushion-options prose-mirror .editor-content { min-height: 120px; }
 
-.pin-cushion-label-position { flex: 0 0 100%; flex-direction: column; gap: 0.5rem; }
-.pin-cushion-label-presets { display: flex; flex-wrap: wrap; gap: 0.25rem; width: 100%; }
-.pin-cushion-label-presets button { flex: 1; min-width: max-content; }
-.pin-cushion-label-presets [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; }
-.pin-cushion-label-adjustment { display: flex; align-items: center; gap: 1rem; }
-.pin-cushion-offset-pad { display: grid; grid-template-columns: repeat(3, 2rem); gap: 0.2rem; }
-.pin-cushion-offset-pad button { width: 2rem; height: 2rem; min-height: 2rem; padding: 0; }
-.pin-cushion-offset-pad [data-label-offset="up"] { grid-area: 1 / 2; }
-.pin-cushion-offset-pad [data-label-offset="left"] { grid-area: 2 / 1; }
-.pin-cushion-offset-pad [data-label-offset="reset"] { grid-area: 2 / 2; }
-.pin-cushion-offset-pad [data-label-offset="right"] { grid-area: 2 / 3; }
-.pin-cushion-offset-pad [data-label-offset="down"] { grid-area: 3 / 2; }
-.pin-cushion-label-offset-value { font-variant-numeric: tabular-nums; }
+.pin-cushion-dependent-fields { display: contents; }
+.pin-cushion-dependent-fields[hidden], .pin-cushion-label-presets[hidden] { display: none; }
+
+.pin-cushion-options .pin-cushion-label-position {
+    display: grid;
+    flex: 0 0 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(6.5rem, 0.6fr);
+    gap: 0.25rem 0.75rem;
+}
+
+.pin-cushion-label-presets, .pin-cushion-offset-pad {
+    display: grid;
+    grid-row: 1 / span 4;
+    grid-template-rows: subgrid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0.2rem;
+    align-items: stretch;
+
+    button {
+        min-width: 0;
+        min-height: 2rem;
+        height: auto;
+        padding: 0.15rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.15;
+    }
+}
+
+.pin-cushion-label-presets { grid-column: 1; }
+.pin-cushion-offset-pad {
+    grid-column: 2;
+    width: 100%;
+    max-width: 8rem;
+    justify-self: center;
+}
+.pin-cushion-pad-title { grid-area: 1 / 1 / 2 / span 3; text-align: center; align-self: end; }
+.pin-cushion-label-position {
+    [data-label-anchor="TOP"], [data-label-offset="up"] { grid-area: 2 / 2; }
+    [data-label-anchor="LEFT"], [data-label-offset="left"] { grid-area: 3 / 1; }
+    [data-label-anchor="CENTER"], [data-label-offset="reset"] { grid-area: 3 / 2; }
+    [data-label-anchor="RIGHT"], [data-label-offset="right"] { grid-area: 3 / 3; }
+    [data-label-anchor="BOTTOM"], [data-label-offset="down"] { grid-area: 4 / 2; }
+
+    [aria-pressed="true"] { font-weight: bold; box-shadow: inset 0 0 0 2px currentColor; }
+    button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+}
+.pin-cushion-label-offset-value { grid-column: 2; text-align: center; font-variant-numeric: tabular-nums; }
 
 // Saved palette identifiers remain compatible with existing notes.
 $preview-palettes: (

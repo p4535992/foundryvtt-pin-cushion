@@ -17,6 +17,7 @@
 
 ### Changed
 
+- Arrange label presets and adjustment arrows in two adjacent directional pads. Keep the starting position highlighted and show text shaping, label effect and overlay controls when their respective options are active.
 - Remove bundled PowerTip JavaScript, styles and unused PIXI/DOM tooltip code. Native previews retain saved palettes, all twelve placements, smart placement and mouse positioning.
 - Reimplement journal segmentation with a DOM walk, preserve stable link targets during creation, and insert pages using available sort gaps.
 - Replace legacy note-form integration with native v14 controls and bind dragged headings to their returned preview document.

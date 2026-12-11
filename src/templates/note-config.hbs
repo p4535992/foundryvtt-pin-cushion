@@ -8,23 +8,25 @@
         </div>
         <p class="hint">{{localize "pin-cushion.TextPins.Hint"}}</p>
     </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.TextPins.Width"}}</label>
-        <div class="form-fields">
-            {{numberInput textWidth name="flags.pin-cushion.textWidth" min=0 max=4000 step=1}}
+    <div class="pin-cushion-dependent-fields" data-show-when="flags.pin-cushion.textOnly" {{#unless textOnly}}hidden{{/unless}}>
+        <div class="form-group">
+            <label>{{localize "pin-cushion.TextPins.Width"}}</label>
+            <div class="form-fields">
+                {{numberInput textWidth name="flags.pin-cushion.textWidth" min=0 max=4000 step=1}}
+            </div>
         </div>
-    </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.TextPins.Bend"}}</label>
-        <div class="form-fields">
-            {{numberInput textBend name="flags.pin-cushion.textBend" min=-2000 max=2000 step=1}}
+        <div class="form-group">
+            <label>{{localize "pin-cushion.TextPins.Bend"}}</label>
+            <div class="form-fields">
+                {{numberInput textBend name="flags.pin-cushion.textBend" min=-2000 max=2000 step=1}}
+            </div>
+            <p class="hint">{{localize "pin-cushion.TextPins.CurveHint"}}</p>
         </div>
-        <p class="hint">{{localize "pin-cushion.TextPins.CurveHint"}}</p>
-    </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.TextPins.Rotation"}}</label>
-        <div class="form-fields">
-            {{numberInput textRotation name="flags.pin-cushion.textRotation" min=-180 max=180 step=1}}
+        <div class="form-group">
+            <label>{{localize "pin-cushion.TextPins.Rotation"}}</label>
+            <div class="form-fields">
+                {{numberInput textRotation name="flags.pin-cushion.textRotation" min=-180 max=180 step=1}}
+            </div>
         </div>
     </div>
 </fieldset>
@@ -104,20 +106,20 @@
             <input type="hidden" name="flags.pin-cushion.labelOffsetX" data-dtype="Number" value="{{labelOffsetX}}">
             <input type="hidden" name="flags.pin-cushion.labelOffsetY" data-dtype="Number" value="{{labelOffsetY}}">
             <div class="pin-cushion-label-presets" role="group" aria-label="{{localize 'pin-cushion.LabelPosition.Presets'}}">
+                <span class="pin-cushion-pad-title">{{localize "pin-cushion.LabelPosition.Presets"}}</span>
                 {{#each labelAnchors}}
                 <button type="button" data-label-anchor="{{name}}" aria-pressed="{{selected}}" {{disabled ../textOnly}}>{{label}}</button>
                 {{/each}}
             </div>
-            <div class="pin-cushion-label-adjustment">
-                <div class="pin-cushion-offset-pad" role="group" aria-label="{{localize 'pin-cushion.LabelPosition.Adjust'}}">
-                    <button type="button" data-label-offset="up" aria-label="{{localize 'pin-cushion.LabelPosition.Up'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Up'}}"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
-                    <button type="button" data-label-offset="left" aria-label="{{localize 'pin-cushion.LabelPosition.Left'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Left'}}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
-                    <button type="button" data-label-offset="reset" aria-label="{{localize 'pin-cushion.LabelPosition.Reset'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Reset'}}"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></button>
-                    <button type="button" data-label-offset="right" aria-label="{{localize 'pin-cushion.LabelPosition.Right'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Right'}}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                    <button type="button" data-label-offset="down" aria-label="{{localize 'pin-cushion.LabelPosition.Down'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Down'}}"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
-                </div>
-                <output class="pin-cushion-label-offset-value" aria-live="polite">X: {{labelOffsetX}} px / Y: {{labelOffsetY}} px</output>
+            <div class="pin-cushion-offset-pad" role="group" aria-label="{{localize 'pin-cushion.LabelPosition.Adjust'}}">
+                <span class="pin-cushion-pad-title">{{localize "pin-cushion.LabelPosition.Adjust"}}</span>
+                <button type="button" data-label-offset="up" aria-label="{{localize 'pin-cushion.LabelPosition.Up'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Up'}}"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+                <button type="button" data-label-offset="left" aria-label="{{localize 'pin-cushion.LabelPosition.Left'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Left'}}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" data-label-offset="reset" aria-label="{{localize 'pin-cushion.LabelPosition.Reset'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Reset'}}"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></button>
+                <button type="button" data-label-offset="right" aria-label="{{localize 'pin-cushion.LabelPosition.Right'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Right'}}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                <button type="button" data-label-offset="down" aria-label="{{localize 'pin-cushion.LabelPosition.Down'}}" data-tooltip="{{localize 'pin-cushion.LabelPosition.Down'}}"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
             </div>
+            <output class="pin-cushion-label-offset-value" aria-live="polite">X: {{labelOffsetX}} px / Y: {{labelOffsetY}} px</output>
         </div>
         <p class="hint pin-cushion-label-icon-hint" {{#if textOnly}}hidden{{/if}}>{{localize "pin-cushion.LabelPosition.Hint"}}</p>
         <p class="hint pin-cushion-label-text-hint" {{#unless textOnly}}hidden{{/unless}}>{{localize "pin-cushion.LabelPosition.TextOnlyHint"}}</p>
@@ -410,41 +412,45 @@
         <label>{{localize "pin-cushion.LabelEffects.Enabled"}}</label>
         <div class="form-fields"><input type="checkbox" name="flags.pin-cushion.labelEffectsEnabled" data-dtype="Boolean" {{checked labelEffectsEnabled}} ></div>
     </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.LabelEffects.StrokeColor"}}</label>
-        <div class="form-fields"><input type="color" name="flags.pin-cushion.labelStrokeColor" data-dtype="String" value="{{labelStrokeColor}}" ></div>
-    </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.LabelEffects.StrokeAlpha"}}</label>
-        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelStrokeAlpha" data-dtype="Number" value="{{labelStrokeAlpha}}" min="0" max="1" step="0.05"></div>
-    </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.LabelEffects.StrokeThickness"}}</label>
-        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelStrokeThickness" data-dtype="Number" value="{{labelStrokeThickness}}" min="0" max="32" step="1"></div>
-    </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.LabelEffects.ShadowEnabled"}}</label>
-        <div class="form-fields"><input type="checkbox" name="flags.pin-cushion.labelShadowEnabled" data-dtype="Boolean" {{checked labelShadowEnabled}} ></div>
-    </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.LabelEffects.ShadowColor"}}</label>
-        <div class="form-fields"><input type="color" name="flags.pin-cushion.labelShadowColor" data-dtype="String" value="{{labelShadowColor}}" ></div>
-    </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.LabelEffects.ShadowAlpha"}}</label>
-        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowAlpha" data-dtype="Number" value="{{labelShadowAlpha}}" min="0" max="1" step="0.05"></div>
-    </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.LabelEffects.ShadowDistance"}}</label>
-        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowDistance" data-dtype="Number" value="{{labelShadowDistance}}" min="0" max="64" step="1"></div>
-    </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.LabelEffects.ShadowBlur"}}</label>
-        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowBlur" data-dtype="Number" value="{{labelShadowBlur}}" min="0" max="32" step="1"></div>
-    </div>
-    <div class="form-group">
-        <label>{{localize "pin-cushion.LabelEffects.ShadowAngle"}}</label>
-        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowAngle" data-dtype="Number" value="{{labelShadowAngle}}" min="0" max="360" step="1"></div>
+    <div class="pin-cushion-dependent-fields" data-show-when="flags.pin-cushion.labelEffectsEnabled" {{#unless labelEffectsEnabled}}hidden{{/unless}}>
+        <div class="form-group">
+            <label>{{localize "pin-cushion.LabelEffects.StrokeColor"}}</label>
+            <div class="form-fields"><input type="color" name="flags.pin-cushion.labelStrokeColor" data-dtype="String" value="{{labelStrokeColor}}" ></div>
+        </div>
+        <div class="form-group">
+            <label>{{localize "pin-cushion.LabelEffects.StrokeAlpha"}}</label>
+            <div class="form-fields"><input type="number" name="flags.pin-cushion.labelStrokeAlpha" data-dtype="Number" value="{{labelStrokeAlpha}}" min="0" max="1" step="0.05"></div>
+        </div>
+        <div class="form-group">
+            <label>{{localize "pin-cushion.LabelEffects.StrokeThickness"}}</label>
+            <div class="form-fields"><input type="number" name="flags.pin-cushion.labelStrokeThickness" data-dtype="Number" value="{{labelStrokeThickness}}" min="0" max="32" step="1"></div>
+        </div>
+        <div class="form-group">
+            <label>{{localize "pin-cushion.LabelEffects.ShadowEnabled"}}</label>
+            <div class="form-fields"><input type="checkbox" name="flags.pin-cushion.labelShadowEnabled" data-dtype="Boolean" {{checked labelShadowEnabled}} ></div>
+        </div>
+        <div class="pin-cushion-dependent-fields" data-show-when="flags.pin-cushion.labelShadowEnabled" {{#unless labelShadowEnabled}}hidden{{/unless}}>
+            <div class="form-group">
+                <label>{{localize "pin-cushion.LabelEffects.ShadowColor"}}</label>
+                <div class="form-fields"><input type="color" name="flags.pin-cushion.labelShadowColor" data-dtype="String" value="{{labelShadowColor}}" ></div>
+            </div>
+            <div class="form-group">
+                <label>{{localize "pin-cushion.LabelEffects.ShadowAlpha"}}</label>
+                <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowAlpha" data-dtype="Number" value="{{labelShadowAlpha}}" min="0" max="1" step="0.05"></div>
+            </div>
+            <div class="form-group">
+                <label>{{localize "pin-cushion.LabelEffects.ShadowDistance"}}</label>
+                <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowDistance" data-dtype="Number" value="{{labelShadowDistance}}" min="0" max="64" step="1"></div>
+            </div>
+            <div class="form-group">
+                <label>{{localize "pin-cushion.LabelEffects.ShadowBlur"}}</label>
+                <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowBlur" data-dtype="Number" value="{{labelShadowBlur}}" min="0" max="32" step="1"></div>
+            </div>
+            <div class="form-group">
+                <label>{{localize "pin-cushion.LabelEffects.ShadowAngle"}}</label>
+                <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowAngle" data-dtype="Number" value="{{labelShadowAngle}}" min="0" max="360" step="1"></div>
+            </div>
+        </div>
     </div>
 </fieldset>
 {{/if}}
@@ -485,14 +491,16 @@
     <div class="form-group"><label>{{localize "pin-cushion.Advanced.HideIcon"}}</label><div class="form-fields"><input type="checkbox" name="flags.pin-cushion.hideIconForPlayers" data-dtype="Boolean" {{checked hideIconForPlayers}} ></div></div>
     <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayEnabled"}}</label><div class="form-fields"><input type="checkbox" name="flags.pin-cushion.overlayEnabled" data-dtype="Boolean" {{checked overlayEnabled}} ></div></div>
 
-    <div class="form-group stacked">
-        <label>{{localize "pin-cushion.Advanced.OverlayText"}}</label>
-        <prose-mirror name="flags.pin-cushion.overlayHtml" value="{{overlayHtml}}"></prose-mirror>
-        <p class="hint">{{localize "pin-cushion.Advanced.OverlayHint"}}</p>
+    <div class="pin-cushion-dependent-fields" data-show-when="flags.pin-cushion.overlayEnabled" {{#unless overlayEnabled}}hidden{{/unless}}>
+        <div class="form-group stacked">
+            <label>{{localize "pin-cushion.Advanced.OverlayText"}}</label>
+            <prose-mirror name="flags.pin-cushion.overlayHtml" value="{{overlayHtml}}"></prose-mirror>
+            <p class="hint">{{localize "pin-cushion.Advanced.OverlayHint"}}</p>
+        </div>
+        <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayImage"}}</label><div class="form-fields"><file-picker type="image" name="flags.pin-cushion.overlayImage" value="{{overlayImage}}"></file-picker></div></div>
+        <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayPosition"}}</label><div class="form-fields"><select name="flags.pin-cushion.overlayPosition">{{selectOptions overlayPositions selected=overlayPosition localize=true}}</select></div></div>
+        <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayBackground"}}</label><div class="form-fields"><input type="color" name="flags.pin-cushion.overlayBackground" value="{{overlayBackground}}"></div></div>
+        <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayHideDelay"}}</label><div class="form-fields"><input type="number" name="flags.pin-cushion.overlayHideDelay" value="{{overlayHideDelay}}" data-dtype="Number" min="0" max="5000" step="50"></div></div>
     </div>
-    <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayImage"}}</label><div class="form-fields"><file-picker type="image" name="flags.pin-cushion.overlayImage" value="{{overlayImage}}"></file-picker></div></div>
-    <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayPosition"}}</label><div class="form-fields"><select name="flags.pin-cushion.overlayPosition">{{selectOptions overlayPositions selected=overlayPosition localize=true}}</select></div></div>
-    <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayBackground"}}</label><div class="form-fields"><input type="color" name="flags.pin-cushion.overlayBackground" value="{{overlayBackground}}"></div></div>
-    <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayHideDelay"}}</label><div class="form-fields"><input type="number" name="flags.pin-cushion.overlayHideDelay" value="{{overlayHideDelay}}" data-dtype="Number" min="0" max="5000" step="50"></div></div>
 </fieldset>
 {{/if}}

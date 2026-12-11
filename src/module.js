@@ -158,7 +158,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         labelShadowBlur: 2, labelShadowAngle: 45,
         ...flags,
         labelOffsetX: offset.x, labelOffsetY: offset.y,
-        labelAnchors: ["TOP", "BOTTOM", "LEFT", "RIGHT", "CENTER"].map(name => ({
+        labelAnchors: ["TOP", "LEFT", "CENTER", "RIGHT", "BOTTOM"].map(name => ({
             name,
             label: context.textAnchors?.[CONST.TEXT_ANCHOR_POINTS[name]] ?? Logger.i18n(`JOURNAL.Anchor${name[0]}${name.slice(1).toLowerCase()}`),
             selected: context.source.textAnchor === CONST.TEXT_ANCHOR_POINTS[name],
@@ -172,6 +172,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         enableLabelEffects: settings("enableLabelEffects"),
         enableTextPins: settings("enableTextPins"),
     };
+    data.textOnly = data.enableTextPins && Boolean(flags.textOnly);
     const selectHtml = (name, choices, prefix) => {
         const select = document.createElement("select");
         select.name = `flags.${CONSTANTS.MODULE_ID}.${name}`;
@@ -206,6 +207,10 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     else panel.querySelector(".pin-cushion-label-presets").hidden = true;
     panel.addEventListener("change", event => {
         const field = event.target;
+        if (field.type === "checkbox") {
+            const group = panel.querySelector(`[data-show-when="${CSS.escape(field.name)}"]`);
+            if (group) group.hidden = !field.checked;
+        }
         if (field.name === "flags.pin-cushion.textOnly") {
             for (const button of panel.querySelectorAll("[data-label-anchor]")) button.disabled = field.checked;
             panel.querySelector(".pin-cushion-label-icon-hint").hidden = field.checked;

@@ -9,8 +9,8 @@
             "Left": "Move label left",
             "Right": "Move label right",
             "Reset": "Reset offsets to automatic alignment",
-            "Hint": "Choose a starting position to align the label automatically and clear its offsets. Use the arrows to adjust by 5 pixels, or hold Shift for 1 pixel. The centre button clears offsets while keeping the selected position.",
-            "TextOnlyHint": "Text-only pins stay centred on their map position. Use the arrows to adjust by 5 pixels, or hold Shift for 1 pixel. The centre button restores the original position."
+            "Hint": "Choose a starting position to align the label automatically and clear its offsets. Use the arrows to adjust by 5 pixels, or hold Shift for 1 pixel. The button between the arrows clears offsets while keeping the selected position.",
+            "TextOnlyHint": "Text-only pins stay centred on their map position. Use the arrows to adjust by 5 pixels, or hold Shift for 1 pixel. The button between the arrows restores the original position."
         },
         "SETTINGS.AboutAppN": "About Pin Cushion",
         "SETTINGS.AboutAppH": "Displays additional info about Pin Cushion",
