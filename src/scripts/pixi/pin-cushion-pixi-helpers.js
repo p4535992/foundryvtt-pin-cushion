@@ -16,13 +16,16 @@ export class PinCushionPixiHelpers {
         const followMouse = !overlay && Boolean(flags.tooltipFollowMouse);
         let content = "";
         if (overlay) {
-            // Custom pin content is explicit, while linked journal previews retain their own permissions.
-            content = await foundry.applications.ux.TextEditor.implementation.enrichHTML(flags.overlayHtml || "", {
-                secrets: game.user.isGM, relativeTo: page ?? entry,
+            const privatePage = flags.overlayGMOnly ? AdvancedPins.privateOverlayPage(note) : null;
+            if (flags.overlayGMOnly && !privatePage) return { document: {}, contentTooltip: "", interactive: false };
+            const html = privatePage ? privatePage.text?.content : flags.overlayHtml;
+            const src = privatePage ? (privatePage.type === "image" ? privatePage.src : null) : flags.overlayImage;
+            content = await foundry.applications.ux.TextEditor.implementation.enrichHTML(html || "", {
+                secrets: game.user.isGM, relativeTo: privatePage ?? page ?? entry,
             });
-            if (flags.overlayImage) {
+            if (src) {
                 const image = document.createElement("img");
-                image.src = flags.overlayImage;
+                image.src = src;
                 image.alt = title;
                 content += image.outerHTML;
             }

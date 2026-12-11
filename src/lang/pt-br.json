@@ -1,5 +1,19 @@
 {
     "pin-cushion": {
+        "ScenePins": {
+            "Always": "Sempre mostrar os rótulos",
+            "AlwaysHint": "Mostra os rótulos mesmo sem passar o ponteiro nos marcadores que herdam a configuração da cena.",
+            "LabelMode": "Visibilidade do rótulo",
+            "LabelHint": "Escolha como exibir este rótulo. Rótulos ocultos continuam ocultos.",
+            "inherit": "Usar a configuração da cena",
+            "hover": "Ao passar o ponteiro",
+            "always": "Sempre visível",
+            "GMOnly": "Painel exclusivo do mestre",
+            "GMHint": "O marcador mantém sua visibilidade habitual. Somente o mestre vê o painel ao passar o ponteiro.",
+            "PrivatePage": "Página privada do diário",
+            "ChoosePage": "Escolher uma página privada",
+            "PageHint": "Escolha uma página de texto ou imagem em um diário sem acesso para jogadores. Edite o conteúdo nesse diário."
+        },
         "PinZoom": {
             "Title": "Zoom das notas do mapa",
             "enable": "Usar zoom de notas nesta cena",

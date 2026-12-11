@@ -1,5 +1,19 @@
 {
     "pin-cushion": {
+        "ScenePins": {
+            "Always": "Pin-Beschriftungen immer anzeigen",
+            "AlwaysHint": "Zeigt die Beschriftung auch ohne Mauszeiger, wenn der Pin die Szeneneinstellung übernimmt.",
+            "LabelMode": "Sichtbarkeit der Beschriftung",
+            "LabelHint": "Legt die Anzeige für diesen Pin fest. Ausgeblendete Beschriftungen bleiben verborgen.",
+            "inherit": "Szeneneinstellung verwenden",
+            "hover": "Beim Überfahren",
+            "always": "Immer sichtbar",
+            "GMOnly": "Einblendung nur für die SL",
+            "GMHint": "Der Pin behält seine Sichtbarkeit. Nur die SL sieht die Einblendung.",
+            "PrivatePage": "Private Journalseite",
+            "ChoosePage": "Private Seite auswählen",
+            "PageHint": "Wähle eine Text- oder Bildseite aus einem Journal ohne Spielerzugriff. Bearbeite den Inhalt dort."
+        },
         "PinZoom": {
             "Title": "Zoom der Kartennotizen",
             "enable": "Notizzoom für diese Szene verwenden",

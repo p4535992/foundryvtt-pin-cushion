@@ -73,7 +73,10 @@ export function registerPreviewHooks(state) {
     }
     close();
     const disabled = flags.doNotShowJournalPreview ?? !game.settings.get(CONSTANTS.MODULE_ID, "enableTooltipByDefault");
-    if ((disabled && !AdvancedPins.overlay(note)) || !note.isVisible) return;
+    if (!note.isVisible) return;
+    if (AdvancedPins.overlay(note)) {
+      if (flags.overlayGMOnly && !AdvancedPins.privateOverlayPage(note)) return;
+    } else if (disabled) return;
     currentNote = note;
     const requested = generation;
     state.hoverTimer = setTimeout(

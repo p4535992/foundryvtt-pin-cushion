@@ -59,6 +59,8 @@
 .pin-cushion-pages { flex: 0 0 100%; padding-left: 1rem; }
 .pin-cushion-pages[hidden] { display: none; }
 .pin-cushion-pages-toggle { flex: 0 0 24px; width: 24px; }
+.scene-config .sheet-tabs [data-tab="pin-cushion"] span { white-space: nowrap; }
+.pin-cushion-zoom .form-group[hidden] { display: none; }
 
 .pin-cushion-options {
     min-width: 0;

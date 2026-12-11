@@ -1,4 +1,5 @@
 import CONSTANTS from "./constants.js";
+import { AdvancedPins } from "./advanced-pins.js";
 
 const openSections = new WeakMap();
 
@@ -45,7 +46,23 @@ export function prepareNotePanel(app, panel) {
   const fieldFor = (key) => fields.namedItem(`flags.${CONSTANTS.MODULE_ID}.${key}`);
   const dependents = panel.querySelectorAll("[data-show-when]");
   const previewOptions = panel.querySelector("[data-preview-options]");
+  const pageSelect = fieldFor("overlayPage");
+  let privatePagesLoaded = false;
   const refresh = () => {
+    if (pageSelect) {
+      pageSelect.disabled = !(fieldFor("overlayEnabled").checked && fieldFor("overlayGMOnly").checked);
+      if (!pageSelect.disabled && !privatePagesLoaded) {
+        const selected = app.document.getFlag(CONSTANTS.MODULE_ID, "overlayPage");
+        const options = game.journal.contents.flatMap((journal) =>
+          journal.pages.contents
+            .filter((page) => AdvancedPins.privatePageAvailable(page))
+            .map((page) => new Option(`${journal.name} / ${page.name}`, page.uuid, false, page.uuid === selected)),
+        );
+        options.sort((a, b) => a.text.localeCompare(b.text, game.i18n.lang));
+        pageSelect.append(...options);
+        privatePagesLoaded = true;
+      }
+    }
     const minZoom = fieldFor("minZoomLevel");
     const maxZoom = fieldFor("maxZoomLevel");
     if (maxZoom) {

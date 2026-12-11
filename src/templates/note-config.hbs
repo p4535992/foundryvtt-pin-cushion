@@ -165,7 +165,11 @@
         <div class="pin-cushion-dependent-fields" data-show-when="textOnly" data-values="false">
             {{> pcToggle key="hideLabel" label="pin-cushion.HideLabel" value=hideLabel hint="pin-cushion.NoteHelp.hideLabel"}}
             <div class="pin-cushion-dependent-fields" data-show-when="hideLabel" data-values="false">
-                {{> pcToggle key="textAlwaysVisible" label="pin-cushion.TextAlwaysVisible" value=textAlwaysVisible hint="pin-cushion.NoteHelp.textAlwaysVisible"}}
+                <div class="form-group">
+                    <label>{{localize "pin-cushion.ScenePins.LabelMode"}}</label>
+                    <div class="form-fields"><select name="flags.pin-cushion.labelMode">{{selectOptions labelModes selected=labelMode localize=true}}</select></div>
+                    <p class="hint">{{localize "pin-cushion.ScenePins.LabelHint"}}</p>
+                </div>
                 {{#if enableAdvancedPins}}
                     {{> pcToggle key="hideLabelOnHover" label="pin-cushion.Advanced.HideLabel" value=hideLabelOnHover hint="pin-cushion.NoteHelp.hideLabelOnHover"}}
                 {{/if}}
@@ -254,13 +258,23 @@
             </div>
 
             <div class="pin-cushion-dependent-fields" data-show-when="overlayEnabled" {{#unless overlayEnabled}}hidden{{/unless}}>
-                <div class="form-group stacked">
-                    <label>{{localize "pin-cushion.Advanced.OverlayText"}}</label>
-                    <prose-mirror name="flags.pin-cushion.overlayHtml" value="{{overlayHtml}}"></prose-mirror>
-                    <p class="hint">{{localize "pin-cushion.Advanced.OverlayHint"}}</p>
+                {{> pcToggle key="overlayGMOnly" label="pin-cushion.ScenePins.GMOnly" value=overlayGMOnly hint="pin-cushion.ScenePins.GMHint"}}
+                <div class="form-group" data-show-when="overlayGMOnly" {{#unless overlayGMOnly}}hidden{{/unless}}>
+                    <label>{{localize "pin-cushion.ScenePins.PrivatePage"}}</label>
+                    <div class="form-fields"><select name="flags.pin-cushion.overlayPage">
+                        <option value="">{{localize "pin-cushion.ScenePins.ChoosePage"}}</option>
+                    </select></div>
+                    <p class="hint">{{localize "pin-cushion.ScenePins.PageHint"}}</p>
                 </div>
-                <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayImage"}}</label><div class="form-fields"><file-picker type="image" name="flags.pin-cushion.overlayImage" value="{{overlayImage}}"></file-picker></div>
-                    <p class="hint">{{localize "pin-cushion.NoteHelp.overlayImage"}}</p>
+                <div class="pin-cushion-dependent-fields" data-show-when="overlayGMOnly" data-values="false" {{#if overlayGMOnly}}hidden{{/if}}>
+                    <div class="form-group stacked">
+                        <label>{{localize "pin-cushion.Advanced.OverlayText"}}</label>
+                        <prose-mirror name="flags.pin-cushion.overlayHtml" value="{{overlayHtml}}"></prose-mirror>
+                        <p class="hint">{{localize "pin-cushion.Advanced.OverlayHint"}}</p>
+                    </div>
+                    <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayImage"}}</label><div class="form-fields"><file-picker type="image" name="flags.pin-cushion.overlayImage" value="{{overlayImage}}"></file-picker></div>
+                        <p class="hint">{{localize "pin-cushion.NoteHelp.overlayImage"}}</p>
+                    </div>
                 </div>
                 <div class="form-group"><label>{{localize "pin-cushion.Advanced.OverlayPosition"}}</label><div class="form-fields"><select name="flags.pin-cushion.overlayPosition">{{selectOptions overlayPositions selected=overlayPosition localize=true}}</select></div>
                     <p class="hint">{{localize "pin-cushion.NoteHelp.overlayPosition"}}</p>

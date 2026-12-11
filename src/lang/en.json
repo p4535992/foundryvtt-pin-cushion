@@ -1,5 +1,19 @@
 {
     "pin-cushion": {
+        "ScenePins": {
+            "Always": "Always show pin labels",
+            "AlwaysHint": "Show labels between hovers on pins that inherit this scene’s setting.",
+            "LabelMode": "Label visibility",
+            "LabelHint": "Choose how this pin displays its label. Hidden labels stay hidden.",
+            "inherit": "Use scene setting",
+            "hover": "On hover",
+            "always": "Always visible",
+            "GMOnly": "GM-only overlay",
+            "GMHint": "Keep the pin visible to its usual audience. Only GMs see its hover overlay.",
+            "PrivatePage": "Private journal page",
+            "ChoosePage": "Choose a private page",
+            "PageHint": "Choose a text or image page from a journal with no player access. Edit GM content in that journal."
+        },
         "PinZoom": {
             "Title": "Map pin zoom",
             "enable": "Use scene pin zoom",

@@ -165,6 +165,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         labelShadowColor: "#000000", labelShadowAlpha: 0.8, labelShadowDistance: 4,
         labelShadowBlur: 2, labelShadowAngle: 45,
         ...flags,
+        labelMode: AdvancedPins.labelMode(flags),
         pinZoomEnabled: PinZoom.settings(doc.parent).enable,
         minZoomLevel: flags.minZoomLevel ?? 0,
         maxZoomLevel: flags.maxZoomLevel ?? 0,
@@ -206,6 +207,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     data.userChoices = game.users.filter(user => !user.isGM).map(user => ({id: user.id, name: user.name, selected: data.visibleUsers?.includes(user.id)}));
     data.advancedVisibilityModes = Object.fromEntries(["all", "selected", "except"].map(key => [key, `pin-cushion.Advanced.Visibility.${key}`]));
     data.overlayPositions = Object.fromEntries(["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(key => [key, `pin-cushion.Advanced.Position.${key}`]));
+    data.labelModes = Object.fromEntries(["inherit", "hover", "always"].map(key => [key, `pin-cushion.ScenePins.${key}`]));
     const content = await foundry.applications.handlebars.renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/note-config.hbs`, data);
     if (!root.isConnected) return;
     const panel = document.createElement("fieldset");

@@ -1,0 +1,15 @@
+<section class="tab scrollable {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+    <fieldset>
+        <legend>{{localize "pin-cushion.NoteConfig.Label"}}</legend>
+        <div class="form-group">
+            <label for="{{rootId}}-pin-labels">{{localize "pin-cushion.ScenePins.Always"}}</label>
+            <div class="form-fields">
+                <input id="{{rootId}}-pin-labels" type="checkbox" name="flags.pin-cushion.labelsAlwaysVisible" {{checked source.flags.pin-cushion.labelsAlwaysVisible}} aria-describedby="{{rootId}}-pin-labels-hint">
+            </div>
+            <p class="hint" id="{{rootId}}-pin-labels-hint">{{localize "pin-cushion.ScenePins.AlwaysHint"}}</p>
+        </div>
+    </fieldset>
+    <fieldset class="pin-cushion-zoom">
+        <legend>{{localize "pin-cushion.PinZoom.Title"}}</legend>
+    </fieldset>
+</section>

@@ -48,14 +48,9 @@ export class PinZoom {
   }
 
   static renderSceneConfig(app, root) {
-    const tab = root.querySelector('[data-tab="basics"]:not([data-action])');
-    if (!tab || tab.querySelector(".pin-cushion-zoom")) return;
+    const group = root.querySelector(".pin-cushion-zoom");
+    if (!group || group.querySelector("input")) return;
     const config = this.settings(app.document);
-    const group = document.createElement("details");
-    group.className = "pin-cushion-zoom";
-    const summary = document.createElement("summary");
-    summary.textContent = t("Title");
-    group.append(summary);
     const fields = {};
     for (const [key, fallback] of Object.entries({
       enable: false,
@@ -81,22 +76,31 @@ export class PinZoom {
       fields[key] = row.querySelector("input");
       group.append(row);
     }
-    const validate = () => {
+    const refresh = () => {
+      for (const [key, input] of Object.entries(fields)) {
+        if (key === "enable") continue;
+        input.closest(".form-group").hidden = !fields.enable.checked;
+        input.disabled = !fields.enable.checked || !app.isEditable;
+      }
       for (const [min, max] of [
         ["minScale", "maxScale"],
         ["zoomFloor", "zoomCeil"],
       ])
         fields[max].setCustomValidity(fields[max].valueAsNumber < fields[min].valueAsNumber ? t("RangeError") : "");
     };
-    group.addEventListener("input", validate);
-    validate();
-    tab.append(group);
+    group.addEventListener("input", refresh);
+    refresh();
   }
 
   static registerHooks() {
+    const sheet = foundry.applications.sheets.SceneConfig;
+    const id = CONSTANTS.MODULE_ID;
+    sheet.TABS.sheet.tabs.push({ id, label: CONSTANTS.MODULE_TITLE, icon: "fa-solid fa-map-pin" });
+    const { footer, ...parts } = sheet.PARTS;
+    sheet.PARTS = { ...parts, [id]: { template: `modules/${id}/templates/scene-pins.hbs`, scrollable: [""] }, footer };
     Hooks.on("renderSceneConfig", (app, root) => this.renderSceneConfig(app, root));
     const refresh = () => {
-      canvas.notes?.setAllRenderFlags({ refreshVisibility: true });
+      canvas.notes?.setAllRenderFlags({ refreshState: true, refreshVisibility: true });
       this.#scaleBeneosHud(canvas.hud?.poiTp);
     };
     let lastZoom;

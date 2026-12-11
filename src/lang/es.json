@@ -2,6 +2,20 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "ScenePins": {
+            "Always": "Mostrar siempre las etiquetas",
+            "AlwaysHint": "Muestra las etiquetas sin pasar el cursor en los marcadores que heredan el ajuste de la escena.",
+            "LabelMode": "Visibilidad de la etiqueta",
+            "LabelHint": "Elige cómo se muestra esta etiqueta. Las etiquetas ocultas permanecen ocultas.",
+            "inherit": "Usar el ajuste de la escena",
+            "hover": "Al pasar el cursor",
+            "always": "Siempre visible",
+            "GMOnly": "Panel solo para el DJ",
+            "GMHint": "El marcador conserva su visibilidad habitual. Solo el DJ ve el panel al pasar el cursor.",
+            "PrivatePage": "Página privada del diario",
+            "ChoosePage": "Elegir una página privada",
+            "PageHint": "Elige una página de texto o imagen de un diario sin acceso para los jugadores. Edita el contenido en ese diario."
+        },
         "PinZoom": {
             "Title": "Zoom de las notas del mapa",
             "enable": "Usar el zoom de notas en esta escena",

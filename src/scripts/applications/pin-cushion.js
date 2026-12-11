@@ -421,8 +421,9 @@ export class PinCushion {
         const result = wrapped(...args);
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
         if (this.tooltip) {
+            const mode = AdvancedPins.labelMode(flags);
             if (flags.hideLabel) this.tooltip.visible = false;
-            else if (flags.textAlwaysVisible) this.tooltip.visible = true;
+            else if (mode === "always" || (mode === "inherit" && this.document.parent?.getFlag(CONSTANTS.MODULE_ID, "labelsAlwaysVisible"))) this.tooltip.visible = true;
         }
         if (this.controlIcon) {
             refreshFontIcon(this, flags);
@@ -527,6 +528,12 @@ export class PinCushion {
 
     static _noteConfigGetSubmitData(wrapped, ...args) {
         const data = wrapped(...args);
+        const flags = data.flags?.[CONSTANTS.MODULE_ID];
+        if (flags?.overlayGMOnly) {
+            // The GM overlay comes from a private journal. Never submit the inactive public editor's draft.
+            delete flags.overlayHtml;
+            delete flags.overlayImage;
+        }
         if (this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.CUSHION_ICON) !== undefined) {
             data[`flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.CUSHION_ICON}`] = data["texture.src"] ?? data.texture?.src;
         }

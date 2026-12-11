@@ -31,6 +31,29 @@ export class AdvancedPins {
     return this.enabled && Boolean(note.document.getFlag(CONSTANTS.MODULE_ID, "overlayEnabled"));
   }
 
+  static labelMode(flags) {
+    if (["inherit", "hover", "always"].includes(flags.labelMode)) return flags.labelMode;
+    if (typeof flags.textAlwaysVisible === "boolean") return flags.textAlwaysVisible ? "always" : "hover";
+    return "inherit";
+  }
+
+  static privatePageAvailable(page) {
+    if (!game.user.isGM || !["text", "image"].includes(page?.type)) return false;
+    const journal = page.parent;
+    if (journal.ownership.default > 0 || page.ownership.default > 0) return false;
+    return !game.users.some(
+      (user) => !user.isGM && (journal.testUserPermission(user, "LIMITED") || page.testUserPermission(user, "LIMITED")),
+    );
+  }
+
+  static privateOverlayPage(note) {
+    if (!game.user.isGM) return null;
+    const uuid = note.document.getFlag(CONSTANTS.MODULE_ID, "overlayPage");
+    if (!/^JournalEntry\.[^.]+\.JournalEntryPage\.[^.]+$/.test(uuid)) return null;
+    const page = foundry.utils.fromUuidSync(uuid);
+    return this.privatePageAvailable(page) ? page : null;
+  }
+
   static applyAppearance(note) {
     if (!this.enabled) {
       TextPins.applyAppearance(note);

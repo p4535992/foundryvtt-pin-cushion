@@ -1,5 +1,19 @@
 {
     "pin-cushion": {
+        "ScenePins": {
+            "Always": "Toujours afficher les libellés",
+            "AlwaysHint": "Affiche les libellés même hors survol pour les repères qui héritent du réglage de la scène.",
+            "LabelMode": "Visibilité du libellé",
+            "LabelHint": "Choisissez comment afficher ce libellé. Les libellés masqués restent masqués.",
+            "inherit": "Utiliser le réglage de la scène",
+            "hover": "Au survol",
+            "always": "Toujours visible",
+            "GMOnly": "Encart réservé au MJ",
+            "GMHint": "Le repère conserve sa visibilité habituelle. Seul le MJ voit son encart au survol.",
+            "PrivatePage": "Page de journal privée",
+            "ChoosePage": "Choisir une page privée",
+            "PageHint": "Choisissez une page de texte ou d’image dans un journal inaccessible aux joueurs. Modifiez le contenu dans ce journal."
+        },
         "PinZoom": {
             "Title": "Zoom des notes de carte",
             "enable": "Activer le zoom des notes pour cette scène",
