@@ -17,6 +17,7 @@ import { registerModuleApi, registerModuleSocket } from "./scripts/module-regist
 import { registerPreviewHooks } from "./scripts/preview-controller.js";
 import { PinCushion } from "./scripts/applications/pin-cushion.js";
 import { getLabelOffsets } from "./scripts/label-offsets.js";
+import { addNoteFieldHint, prepareNotePanel } from "./scripts/note-config-panel.js";
 import Logger from "./scripts/logger.js";
 import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
 Hooks.once("init", () => {
@@ -133,6 +134,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
             if (["entryId", "pageId"].includes(event.target.name)) queueMicrotask(populate);
         });
         group.append(label, select);
+        addNoteFieldHint(app, group, select, "pageSection");
         root.querySelector('[name="pageId"]').closest(".form-group").after(group);
         populate();
     }
@@ -171,6 +173,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         enableAdvancedPins: settings("enableAdvancedPins"), enableSceneNavigation: settings("enableSceneNavigation"),
         enableLabelEffects: settings("enableLabelEffects"),
         enableTextPins: settings("enableTextPins"),
+        enableTagger: PinCategories.available,
     };
     data.textOnly = data.enableTextPins && Boolean(flags.textOnly);
     const selectHtml = (name, choices, prefix) => {
@@ -196,27 +199,41 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     data.overlayPositions = Object.fromEntries(["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(key => [key, `pin-cushion.Advanced.Position.${key}`]));
     const content = await foundry.applications.handlebars.renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/note-config.hbs`, data);
     if (!root.isConnected) return;
-    const panel = document.createElement("div");
+    const panel = document.createElement("fieldset");
     panel.className = "pin-cushion-options";
     panel.innerHTML = content;
-    body.querySelector(".pin-cushion-options")?.remove();
+    const previousPanel = body.querySelector(".pin-cushion-options");
+    const tagSection = panel.querySelector('[data-section="tagger"]');
+    if (tagSection) {
+        // Tagger's synchronous renderNoteConfig hook creates its editor before our awaited template is ready.
+        // On a partial render prefer the new editor; otherwise keep the existing controls and listeners.
+        const editors = Array.from(root.querySelectorAll('fieldset.tagger')).filter(editor => editor.querySelector('[name="flags.tagger.tags"]'));
+        const editor = editors.findLast(candidate => !previousPanel?.contains(candidate)) ?? editors.at(-1);
+        if (editor) {
+            const hint = tagSection.querySelector(".hint");
+            hint.before(editor);
+            hint.id = `${app.id}-tagger-help`;
+            const input = editor.querySelector('input[type="text"]');
+            if (input) {
+                if (!input.hasAttribute("aria-label")) input.setAttribute("aria-label", "Tagger");
+                input.setAttribute("aria-describedby", hint.id);
+            }
+        } else tagSection.remove();
+    }
+    previousPanel?.remove();
     body.append(panel);
+    prepareNotePanel(app, panel);
     const anchorSelect = root.querySelector('select[name="textAnchor"]');
     // Keep the native field for submission and preview; the preset buttons are its visible control.
     if (anchorSelect) anchorSelect.closest(".form-group").hidden = true;
     else panel.querySelector(".pin-cushion-label-presets").hidden = true;
     panel.addEventListener("change", event => {
         const field = event.target;
-        if (field.type === "checkbox") {
-            const group = panel.querySelector(`[data-show-when="${CSS.escape(field.name)}"]`);
-            if (group) group.hidden = !field.checked;
-        }
         if (field.name === "flags.pin-cushion.textOnly") {
             for (const button of panel.querySelectorAll("[data-label-anchor]")) button.disabled = field.checked;
             panel.querySelector(".pin-cushion-label-icon-hint").hidden = field.checked;
             panel.querySelector(".pin-cushion-label-text-hint").hidden = !field.checked;
         }
-        if (field.name === "flags.pin-cushion.showImage") panel.querySelector(".pin-cushion-image-source").hidden = !field.checked;
         if (["flags.pin-cushion.showImageExplicitSource", "flags.pin-cushion.PlayerIconPath"].includes(field.name)) {
             const image = field.closest(".form-fields")?.querySelector("img");
             if (image) { image.src = field.value; image.hidden = !field.value; }

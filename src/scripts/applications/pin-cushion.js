@@ -3,6 +3,7 @@ import { AdvancedPins } from "../advanced-pins.js";
 import { SceneNavigation } from "../scene-navigation.js";
 import { TextPins } from "../text-pins.js";
 import { getLabelOffsets } from "../label-offsets.js";
+import { addNoteFieldHint } from "../note-config-panel.js";
 import { PinCategories } from "../pin-categories.js";
 import CONSTANTS from "../constants.js";
 import { isRealNumber, retrieveFirstImageFromJournalId, stripQueryStringAndHashFromPath } from "../lib/lib.js";
@@ -337,6 +338,7 @@ export class PinCushion {
         gmText.value = noteData.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_GM_TEXT) ?? "";
         fields.append(gmText);
         group.append(label, fields);
+        addNoteFieldHint(app, group, gmText, "gmLabel");
         textarea.closest(".form-group").before(group);
     }
 

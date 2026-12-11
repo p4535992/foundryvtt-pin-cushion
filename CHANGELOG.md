@@ -17,6 +17,10 @@
 
 ### Changed
 
+- Add inline help throughout the note configuration and place Tagger’s existing tag editor in an optional section of its own.
+
+- Group the note sheet by visibility, icon, label, hover preview and scene navigation. Keep related player rules together and retain draft values when optional controls are hidden.
+
 - Arrange label presets and adjustment arrows in two adjacent directional pads. Keep the starting position highlighted and show text shaping, label effect and overlay controls when their respective options are active.
 - Remove bundled PowerTip JavaScript, styles and unused PIXI/DOM tooltip code. Native previews retain saved palettes, all twelve placements, smart placement and mouse positioning.
 - Reimplement journal segmentation with a DOM walk, preserve stable link targets during creation, and insert pages using available sort gaps.

@@ -235,15 +235,13 @@ test("watcher copies newly created resources and removes deleted resources", asy
   await waitUntil(async () => !(await exists(copied)));
   const language = path.join(sourceRoot, "lang/it.json");
   const copiedLanguage = path.join(targetRoot, "lang/it.json");
-  await write(language, JSON.stringify({ __MODULE_ID__: { title: "First translation" } }));
-  await waitUntil(() => exists(copiedLanguage));
-  assert.deepEqual(JSON.parse(await fs.readFile(copiedLanguage, "utf8")), {
-    "old-module": { title: "First translation" },
-  });
-  await write(language, JSON.stringify({ __MODULE_ID__: { title: "Updated translation" } }));
-  await waitUntil(
-    async () => JSON.parse(await fs.readFile(copiedLanguage, "utf8"))["old-module"].title === "Updated translation",
-  );
+  for (const title of ["First translation", "Updated translation"]) {
+    await write(language, JSON.stringify({ __MODULE_ID__: { title } }));
+    const expected = JSON.stringify({ "old-module": { title } }, null, 2) + "\n";
+    await waitUntil(
+      async () => (await exists(copiedLanguage)) && (await fs.readFile(copiedLanguage, "utf8")) === expected,
+    );
+  }
   await fs.rm(language);
   await waitUntil(async () => !(await exists(copiedLanguage)));
   assert.deepEqual(errors, []);

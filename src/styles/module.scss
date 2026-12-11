@@ -56,7 +56,17 @@
 .pin-cushion-pages[hidden] { display: none; }
 .pin-cushion-pages-toggle { flex: 0 0 24px; width: 24px; }
 
-.pin-cushion-image-source[hidden] { display: none; }
+.pin-cushion-options {
+    min-width: 0;
+    > details {
+        border-bottom: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+        > summary { cursor: pointer; padding: 0.45rem 0.2rem; font-weight: 600; }
+        > summary:focus-visible { outline: 2px solid currentColor; }
+    }
+    .pin-cushion-section-fields { display: grid; gap: 0.65rem; padding: 0.4rem 0.2rem 0.85rem; }
+    .pin-cushion-section-fields > *, .form-fields { min-width: 0; }
+    .form-group > label { line-height: 1.35; align-self: center; }
+}
 
 .pin-cushion-options prose-mirror { min-height: 180px; }
 .pin-cushion-options prose-mirror .editor-content { min-height: 120px; }
