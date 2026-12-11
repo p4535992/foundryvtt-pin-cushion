@@ -22,16 +22,8 @@ const RUNTIME_DIRECTORIES = new Set([
   "chunks",
   "wiki",
 ]);
-const ROOT_FILES = new Set([
-  "module.json",
-  "README.md",
-  "CHANGELOG.md",
-  "LICENSE",
-  "LICENSE.template",
-  "LICENSE.more-pin-options",
-  "THIRD_PARTY_NOTICES.md",
-]);
-const REQUIRED_FILES = ["module.json", "README.md", "CHANGELOG.md", "LICENSE"];
+const ROOT_FILES = new Set(["module.json", "README.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]);
+const REQUIRED_FILES = ["module.json", "README.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md"];
 const CHANGE_CATEGORIES = new Set(["Added", "Changed", "Deprecated", "Removed", "Fixed", "Security"]);
 
 /**

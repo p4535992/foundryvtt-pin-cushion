@@ -1,92 +1,3 @@
-#powerTip .pin-cushion-hud-container {
-    overflow-y: scroll;
-    max-height: 500px;
-}
-
-.pin-cushion-hud,
-.pin-cushion-hud > img,
-.pin-cushion-hud-v2,
-.pin-cushion-hud-v2 > img {
-    border: none;
-}
-
-/*
-.pin-cushion-hud,
-.pin-cushion-hud-v2 {
-	position: fixed;
-	background: rgba(0, 0, 0, 0.6);
-	transform-origin: top left;
-}
-*/
-
-/*
-.pin-cushion-hud #container {
-  border: 1px solid black;
-}
-*/
-
-/*
-.pin-cushion-hud #container {
-  background-color: rgba(255, 255, 255, 0.9);
-  overflow: hidden;
-  overflow-y: scroll;
-  padding: 2px;
-  border: 1px solid black;
-  width: fit-content;
-}
-
-.pin-cushion-hud #content {
-  text-overflow: ellipsis;
-  text-align: left;
-}
-
-.pin-cushion-hud img {
-  object-fit: scale-down;
-  max-height: 250px;
-}
-
-*/
-/* About App */
-/* ABOUT */
-/*
-#pin-cushion-about img {
-	border: none;
-}
-
-#pin-cushion-about .logo {
-	width: 600px;
-}
-
-#pin-cushion-about .version {
-	flex-grow: 0;
-}
-
-#pin-cushion-about div.patrons {
-	width: 100%;
-}
-
-#pin-cushion-about .patrons ol {
-	height: 175px;
-	border: 1px inset white;
-	list-style: none;
-	overflow: hidden scroll;
-	text-align: center;
-	padding: 2px;
-}
-
-#pin-cushion-about .patrons li:nth-child(odd) {
-	background: rgba(0, 0, 0, 0.2);
-}
-
-#pin-cushion-about .patrons li {
-	font-size: x-large;
-}
-
-#pin-cushion-about footer div {
-	justify-content: center;
-	text-align: center;
-}
-*/
 #pin-cushion-about .death-save {
     flex: 0 0 120px;
 }
@@ -135,8 +46,8 @@
     z-index: 90;
     border: 1px solid var(--color-border-dark);
     border-radius: 6px;
-    background: var(--color-cool-5, #171923);
-    color: var(--color-light-1, #eee);
+    background: var(--pin-preview-background, rgba(0, 0, 0, 0.8));
+    color: var(--pin-preview-text, #fff);
     padding: 0.6rem;
     overflow: hidden;
 }
@@ -146,3 +57,21 @@
 .pin-cushion-pages-toggle { flex: 0 0 24px; width: 24px; }
 
 .pin-cushion-image-source[hidden] { display: none; }
+
+.pin-cushion-options prose-mirror { min-height: 180px; }
+.pin-cushion-options prose-mirror .editor-content { min-height: 120px; }
+
+// Saved palette identifiers remain compatible with existing notes.
+$preview-palettes: (
+    "blue": #d2e6fa, "dark": #424242, "green": #f0ffb9, "light": #f2f2f2,
+    "orange": #ffcdaf, "purple": #ebd2fa, "red": #ffc8c3, "yellow": #ffffb4
+);
+@each $name, $background in $preview-palettes {
+    .pin-cushion-hud[data-theme="#{$name}"] {
+        --pin-preview-background: #{$background};
+        --pin-preview-text: #000;
+    }
+}
+.pin-cushion-hud :is(h1, h2, h3, h4, h5, h6, a) { color: inherit; }
+
+.pin-cushion-hud[data-theme="dark"] { --pin-preview-text: #fff; }

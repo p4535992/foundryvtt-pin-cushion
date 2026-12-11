@@ -575,6 +575,7 @@ test("distribution checks compile declared source packs without using or replaci
   const manifest = readManifest(root);
   manifest.compatibility = { minimum: "14" };
   await write(path.join(root, "LICENSE"), "Test license");
+  await write(path.join(root, "THIRD_PARTY_NOTICES.md"), "Test component notice");
   manifest.packs = [{ name: "scenes", label: "Scenes", type: "Scene", path: "packs/scenes" }];
   await write(path.join(root, "src/module.json"), JSON.stringify(manifest));
   const source = path.join(root, "packs-src/scenes");

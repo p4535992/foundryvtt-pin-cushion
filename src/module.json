@@ -2,32 +2,8 @@
   "id": "pin-cushion",
   "title": "Pin Cushion",
   "description": "Adds additional functionality on Journal Note/Scene Note and Journal directory",
-  "version": "13.0.2",
+  "version": "14.0.0",
   "authors": [
-    {
-      "name": "Cole Schultz",
-      "discord": "cole#9640"
-    },
-    {
-      "name": "Kandashi"
-    },
-    {
-      "name": "ghost",
-      "discord": "ghost#2000"
-    },
-    {
-      "name": "Evan Clarke",
-      "url": "https://patreon.com/deathsave",
-      "discord": "errational#2007",
-      "twitter": "@death_save_dev",
-      "reddit": "u/etherboy12"
-    },
-    {
-      "name": "Ethaks",
-      "ko-fi": "ethaks",
-      "discord": "Ethaks#2903",
-      "reddit": "u/ethaks"
-    },
     {
       "name": "p4535992",
       "url": "https://github.com/p4535992",
@@ -88,7 +64,6 @@
       "path": "lang/de.json"
     }
   ],
-  "scripts": ["scripts/libs/jquery.powertip.min.js"],
   "esmodules": ["module.js"],
   "styles": ["styles/module.css"],
   "compatibility": {
@@ -97,9 +72,9 @@
   },
   "url": "https://github.com/p4535992/foundryvtt-pin-cushion",
   "manifest": "https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest/download/module.json",
-  "download": "https://github.com/p4535992/foundryvtt-pin-cushion/releases/download/13.0.2/module.zip",
+  "download": "https://github.com/p4535992/foundryvtt-pin-cushion/releases/download/14.0.0/module.zip",
   "readme": "https://github.com/p4535992/foundryvtt-pin-cushion/blob/main/README.md",
-  "changelog": "https://github.com/p4535992/foundryvtt-pin-cushion/blob/main/CHANGELOG.md",
+  "changelog": "https://github.com/p4535992/foundryvtt-pin-cushion/releases",
   "bugs": "https://github.com/p4535992/foundryvtt-pin-cushion/issues",
   "relationships": {
     "systems": [],
@@ -114,47 +89,67 @@
     "conflicts": [
       {
         "id": "backgroundless-pins",
-        "reason": "Redundancy of features you can disable 'FVTT Backgroundless Pins' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
       },
       {
         "id": "journal-thumbnail",
-        "reason": "Redundancy of features you can disable 'Thumbnails for Journal Entries' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
       },
       {
         "id": "gmtext-in-notes",
-        "reason": "Redundancy of features you can disable 'GM-only tooltips for Notes' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
       },
       {
         "id": "revealed-notes-manager",
-        "reason": "Redundancy of features you can disable 'Revealed Notes Manager' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
       },
       {
         "id": "journal-sidebar-images",
-        "description": "Redundancy of features you can disable 'Journal Sidebar Images' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
       },
       {
         "id": "map-note-hover-display",
-        "reason": "Redundancy of features you can disable 'Map Note Hover Display' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
       },
       {
         "id": "one-click-note-creation",
-        "reason": "Redundancy of features you can disable 'One click note creation' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
       },
       {
         "id": "jal",
-        "reason": "Redundancy of features you can disable 'Journal Anchor Links' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
       },
       {
         "id": "disguise-unreachable-links",
-        "reason": "Redundancy of features you can disable 'Disguise Unreachable Links' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
       },
       {
         "id": "journal-directory-pages",
-        "reason": "Redundancy of features you can disable 'Journal Directory Pages' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
       },
       {
         "id": "player-pin-defaults",
-        "reason": "Redundancy of features you can disable 'Player Pin Defaults' module if you want, BUT IS NOT MANDATORY"
+        "reason": "Pin Cushion implements the same functionality. Disable the separate module to avoid duplicate hooks."
+      },
+      {
+        "id": "more-pin-options",
+        "type": "module",
+        "reason": "Pin Cushion implements these features internally. Do not enable both modules."
+      },
+      {
+        "id": "poi-teleport",
+        "type": "module",
+        "reason": "Pin Cushion implements these features internally. Do not enable both modules."
+      },
+      {
+        "id": "journal-splitter",
+        "type": "module",
+        "reason": "Pin Cushion implements these features internally. Do not enable both modules."
+      },
+      {
+        "id": "advance-map-pin",
+        "type": "module",
+        "reason": "Pin Cushion implements these features internally. Do not enable both modules."
       }
     ]
   },

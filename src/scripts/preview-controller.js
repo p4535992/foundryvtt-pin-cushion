@@ -1,0 +1,93 @@
+import CONSTANTS from "./constants.js";
+import { AdvancedPins } from "./advanced-pins.js";
+import { PinCushionHUD } from "./applications/pin-cushion-hud.js";
+import Logger from "./logger.js";
+
+/** Owns delayed previews, including renders which finish after their pin is no longer hovered. */
+export function registerPreviewHooks(state) {
+  let generation = 0;
+  let currentNote;
+  let hideTimer;
+  const cancelDismiss = () => {
+    clearTimeout(hideTimer);
+    hideTimer = undefined;
+  };
+  const close = () => {
+    generation++;
+    currentNote = undefined;
+    clearTimeout(state.hoverTimer);
+    state.hoverTimer = undefined;
+    cancelDismiss();
+    const hud = state.hud;
+    state.hud = null;
+    if (hud) void hud.close({ animate: false }).catch((error) => Logger.error(error.message, false));
+  };
+  const dismiss = (note) => {
+    cancelDismiss();
+    if (currentNote !== note) return;
+    if (note.document.getFlag(CONSTANTS.MODULE_ID, "tooltipForceRemove") || !AdvancedPins.overlay(note) || !state.hud)
+      return close();
+    const delay = Math.max(
+      0,
+      Math.min(5000, Number(note.document.getFlag(CONSTANTS.MODULE_ID, "overlayHideDelay") ?? 300)),
+    );
+    hideTimer = setTimeout(close, delay);
+  };
+  Hooks.on("canvasTearDown", close);
+  Hooks.on("deleteNote", (doc) => {
+    if (currentNote?.document === doc) close();
+  });
+  Hooks.on("updateNote", (doc) => {
+    if (currentNote?.document === doc) close();
+  });
+  for (const hook of [
+    "updateJournalEntry",
+    "updateJournalEntryPage",
+    "deleteJournalEntry",
+    "deleteJournalEntryPage",
+    "updateUser",
+    "updateSetting",
+  ])
+    Hooks.on(hook, close);
+  Hooks.on("sightRefresh", () => {
+    if (currentNote && !currentNote.isVisible) close();
+  });
+  for (const hook of ["updateToken", "createToken", "deleteToken", "updateActor"]) {
+    Hooks.on(hook, () => {
+      if (currentNote && !currentNote.isVisible) close();
+    });
+  }
+  Hooks.on("hoverNote", (note, hovered) => {
+    const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
+    if (!hovered) {
+      dismiss(note);
+      return;
+    }
+    if (currentNote === note && state.hud) {
+      cancelDismiss();
+      return;
+    }
+    close();
+    const disabled = flags.doNotShowJournalPreview ?? !game.settings.get(CONSTANTS.MODULE_ID, "enableTooltipByDefault");
+    if ((disabled && !AdvancedPins.overlay(note)) || !note.isVisible) return;
+    currentNote = note;
+    const requested = generation;
+    state.hoverTimer = setTimeout(
+      async () => {
+        if (requested !== generation || note.destroyed || !note.isVisible) return;
+        const hud = new PinCushionHUD(note);
+        hud.cancelDismiss = cancelDismiss;
+        hud.dismiss = () => dismiss(note);
+        state.hud = hud;
+        try {
+          await hud.render({ force: true });
+          if (requested !== generation || !note.isVisible) await hud.close({ animate: false });
+        } catch (error) {
+          if (state.hud === hud) close();
+          Logger.error(error.message, false);
+        }
+      },
+      game.settings.get(CONSTANTS.MODULE_ID, "previewDelay"),
+    );
+  });
+}

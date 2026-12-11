@@ -215,15 +215,7 @@ export function createResourcesPlugin({
     },
     async writeBundle() {
       await syncStaticResources({ sourceRoot, targetRoot, expectedId: id });
-      for (const name of [
-        "README.md",
-        "CHANGELOG.md",
-        "LICENSE",
-        "LICENSE.template",
-        "LICENSE.more-pin-options",
-        "THIRD_PARTY_NOTICES.md",
-        "wiki",
-      ]) {
+      for (const name of ["README.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "wiki"]) {
         await copyTree(path.join(projectRoot, name), path.join(targetRoot, name));
       }
       const lock = path.join(targetRoot, `${id}.lock`);

@@ -23,7 +23,6 @@
 The `main` branch targets Foundry v14 and is under development. Networking now uses the template's native Foundry queries, with a positional compatibility wrapper; socketlib is neither required nor optional. `lib-wrapper` remains required for note overrides. The UI uses ApplicationV2 and v14 canvas APIs. Broader world-upgrade and module compatibility checks remain before a release, so the development manifest does not declare a verified Foundry version. Use published releases for existing worlds. Contributions are welcome.
 
 See the [native socket API](wiki/socket-api.md) and [development guide](wiki/development.md).
-If you are looking for something similar on FVTT 14 this project is a good alternative if you need only he pins map [Advance-Map-Pin](https://foundryvtt.com/packages/advance-map-pin) or a minimal module that contains the bits&pieces of pin cushion like hiding background, always show label, text effects for labels on [more-pin-options](https://foundryvtt.com/packages/more-pin-options)
 
 Adds additional functionality around Map Pins
 
@@ -31,9 +30,9 @@ Adds additional functionality around Map Pins
 
 ### NOTE
 
-In compliance with the licenses, some piece of code of some feature has been inserted by other projects that I describe in detail in the "Credits" department of this README, **I invite you to support these developers**.
+Other open-source projects inspired several Pin Cushion features, now implemented within Pin Cushion. Feature-inspiration credits are listed in [Acknowledgements](#acknowledgements). The adapted Module Template infrastructure retains its license in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). **Please support the original developers.**
 
-My aim is not to take credit for their work, I just don't want to install 100 modules for 100 features which then collide with each other, every single external feature can be disabled in the settings of this module to allow the use of modules between them .
+Pin Cushion manages these features internally. Overlapping feature modules are listed in `relationships.conflicts`, including their v14 versions; disable them before enabling Pin Cushion. Optional feature settings control the built-in implementations.
 
 ## Installation
 
@@ -114,7 +113,7 @@ This module add many new settings for many use case on the Note config dialog, h
 
 - **Changes the dropdown of map pin icons into a filepicker so users can select any icons they like**
 - **Adds the ability to double-click the canvas while on the Notes Layer and create a map pin (and corresponding Journal Entry)**
-- **Adds a preview of the associated Journal Entry when you hover over a map pin**
+- **Adds a native ApplicationV2 preview of the associated Journal Entry when you hover over a map pin**. Existing placement choices (including corner alternatives), color palettes, font size and width remain available without PowerTip. Smart placement keeps previews within the viewport when enabled.
 - **Removes the background box from map notes**
 
 ![img](./wiki/img/backgroundless-pins-preview.gif)
@@ -161,9 +160,43 @@ This module add many new settings for many use case on the Note config dialog, h
 ### Optional label effects
 
 Enable **Enable label effects** in the module settings, then enable **Customize this label** in a pin's
-configuration to set its stroke and shadow. Both options start disabled. If More Pin Options is active,
-its label styling takes precedence. The adapted renderer credits [neovatar / More Pin Options](https://github.com/neovatar/more-pin-options);
-see [third-party notices](THIRD_PARTY_NOTICES.md) and [the MIT notice](LICENSE.more-pin-options).
+configuration to set its stroke and shadow. Both options start disabled. Pin Cushion implements the renderer internally, with
+[neovatar / More Pin Options](https://github.com/neovatar/more-pin-options) credited for feature inspiration.
+
+### Built-in scene navigation
+
+Enable **Enable scene navigation from pins**. As GM, drag a world scene onto the current map,
+or use **Pin Cushion: Add pin to current scene** in the scene context menu. Pin Cushion creates
+and links a scene journal when necessary. In pin configuration, choose a destination scene or
+use the scene associated with the linked journal. Right-click the pin to view the destination;
+GMs can also activate it or toggle its navigation visibility. Players need Observer permission
+on the destination scene. These actions do not move tokens between scenes.
+
+### Built-in journal tools
+
+Enable **Enable journal splitting and joining**. GM context actions on a journal or text page
+open a preview of heading-based splits into pages or journals in a new folder. The source remains
+intact by default. Optional trimming saves a full backup page first and redirects world journal
+UUID heading links; secret headings do not become public page titles. Source changes detected
+after preview require a fresh preview. Compendium editing is not supported.
+
+The journal-folder context menu can combine its direct journal entries into a new journal.
+Original entries remain untouched, and copied pages retain their effective permissions and
+source-relative links. Subfolders are not included.
+
+### Built-in advanced pin controls
+
+Enable **Enable advanced pin controls**, then configure individual pins as GM. Add rich text with
+the native editor and an image, choose placement/background and the dismissal delay, and set a
+world-wide maximum overlay width. The overlay stays open while the pointer is over it.
+Custom overlay content is intended for viewers of the pin; linked journal previews continue to
+respect journal permissions, and unrevealed secret sections are filtered for players.
+
+Per-player display can include or exclude selected users, even for an unlinked pin. GM-only,
+reveal-state and vision filters still apply. An optional distance limit measures from an owned
+token in scene units on gridded maps. These controls affect display, not document access.
+Labels can have minimum/maximum screen sizes and disappear on hover. Borders and player icons
+can be hidden independently; hidden player icons appear faded to GMs.
 
 # Development and v14 preparation
 
@@ -197,35 +230,41 @@ Any issues, bugs, or feature requests are always welcome to be reported directly
 
 ## License
 
-Imported template tooling retains its MIT notice in [LICENSE.template](LICENSE.template). See [third-party notices](THIRD_PARTY_NOTICES.md). Pin Cushion retains its existing GPLv3 license.
+Pin Cushion: [GPLv3](LICENSE). Third-party licenses and notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-- [FVTT-Backgroundless-Pins](https://github.com/schultzcole/FVTT-Backgroundless-Pins) ([GPLv3 License](https://github.com/schultzcole/FVTT-Backgroundless-Pins/blob/master/LICENSE))
-- [foundryvtt-journal-thumbnail](https://github.com/J-Guenther/foundryvtt-journal-thumbnail) ([MIT](https://github.com/J-Guenther/foundryvtt-journal-thumbnail/blob/main/LICENSE))
-- [Point of Interest Teleporter](https://github.com/zeel01/poi-teleport) ([MIT](https://github.com/zeel01/poi-teleport/blob/master/LICENSE))
-- [vtt-gmtext-in-notes](https://github.com/farling42/fvtt-gmtext-in-notes) ([MIT](https://github.com/farling42/fvtt-gmtext-in-notes/blob/master/LICENSE))
-- [fvtt-revealed-notes-manager](https://github.com/farling42/fvtt-revealed-notes-manager) ([MIT](https://github.com/farling42/fvtt-revealed-notes-manager/blob/master/LICENSE))
-- [journal-sidebar-images](https://github.com/jessev14/journal-sidebar-images) ([MIT](https://github.com/jessev14/journal-sidebar-images/blob/master/LICENSE))
-- [jquery-powertip](https://github.com/stevenbenner/jquery-powertip) ([MIT](https://github.com/stevenbenner/jquery-powertip/blob/master/LICENSE.txt))
-- [Pin Fixer](https://github.com/zeel01/pin-fixer) ([MIT](https://github.com/zeel01/pin-fixer/blob/master/LICENSE))
-- [fvtt-revealed-notes-manager](https://github.com/farling42/fvtt-one-click-note-creation) ([MIT](https://github.com/farling42/fvtt-one-click-note-creation/blob/master/LICENSE))
-- [Journal Anchor Links](https://github.com/aMediocreDad/jal) ([Foundry License](https://foundryvtt.com/article/license/))
-- [Player Pin Defaults](https://github.com/ClipplerBlood/player-pin-defaults) ([???]())
-- [journal-directory-pages](https://github.com/xaukael/journal-directory-pages/) ([???]())
+- [FVTT-Backgroundless-Pins](https://github.com/schultzcole/FVTT-Backgroundless-Pins) ([GPLv3 License](https://github.com/schultzcole/FVTT-Backgroundless-Pins/blob/master/LICENSE)) for feature inspiration
+- [foundryvtt-journal-thumbnail](https://github.com/J-Guenther/foundryvtt-journal-thumbnail) ([MIT](https://github.com/J-Guenther/foundryvtt-journal-thumbnail/blob/main/LICENSE)) for feature inspiration
+- [Point of Interest Teleporter](https://github.com/zeel01/poi-teleport) ([MIT](https://github.com/zeel01/poi-teleport/blob/master/LICENSE)) for feature inspiration
+- [vtt-gmtext-in-notes](https://github.com/farling42/fvtt-gmtext-in-notes) ([MIT](https://github.com/farling42/fvtt-gmtext-in-notes/blob/master/LICENSE)) for feature inspiration
+- [fvtt-revealed-notes-manager](https://github.com/farling42/fvtt-revealed-notes-manager) ([MIT](https://github.com/farling42/fvtt-revealed-notes-manager/blob/master/LICENSE)) for feature inspiration
+- [journal-sidebar-images](https://github.com/jessev14/journal-sidebar-images) ([MIT](https://github.com/jessev14/journal-sidebar-images/blob/master/LICENSE)) for feature inspiration
+- [jquery-powertip](https://github.com/stevenbenner/jquery-powertip) ([MIT](https://github.com/stevenbenner/jquery-powertip/blob/master/LICENSE.txt)) for feature inspiration
+- [Pin Fixer](https://github.com/zeel01/pin-fixer) ([MIT](https://github.com/zeel01/pin-fixer/blob/master/LICENSE)) for feature inspiration
+- [fvtt-one-click-note-creation](https://github.com/farling42/fvtt-one-click-note-creation) ([MIT](https://github.com/farling42/fvtt-one-click-note-creation/blob/master/LICENSE)) for feature inspiration
+- [Journal Anchor Links](https://github.com/aMediocreDad/jal) ([Foundry module-development license](https://github.com/aMediocreDad/jal/blob/main/LICENSE)) for feature inspiration
+- [Player Pin Defaults](https://github.com/ClipplerBlood/player-pin-defaults) ([MIT declared in its manifest](https://github.com/ClipplerBlood/player-pin-defaults/blob/master/src/module.json)) for feature inspiration
+- [journal-directory-pages](https://github.com/xaukael/journal-directory-pages/) (no license declared in its README or manifest) for feature inspiration
 
 This package is under an [GPLv3 License](LICENSE) and the [Foundry Virtual Tabletop Limited License Agreement for module development](https://foundryvtt.com/article/license/).
 
 ## Acknowledgements
 
-- Thank you to [schultzcole](https://github.com/schultzcole) for the module [FVTT-Backgroundless-Pins](https://github.com/schultzcole/FVTT-Backgroundless-Pins) inspiration
-- Thank you to [J-Guenther](https://github.com/J-Guenther) for the module [foundryvtt-journal-thumbnail](https://github.com/J-Guenther/foundryvtt-journal-thumbnail) inspiration
-- Thank you to [zeel](https://github.com/zeel01) for the module [Point of Interest Teleporter](https://github.com/zeel01/poi-teleport)
-- Thank you to [farling42](https://github.com/farling42) and the module [vtt-gmtext-in-notes](https://github.com/farling42/fvtt-gmtext-in-notes)
-- Thank you to [farling42](https://github.com/farling42) and the module [fvtt-revealed-notes-manager](https://github.com/farling42/fvtt-revealed-notes-manager)
-- Thank you to [jessev14](https://github.com/jessev14) and the module [journal-sidebar-images](https://github.com/jessev14/journal-sidebar-images)
-- Thank you to [stevenbenner](https://github.com/stevenbenner) and the javascript project [jquery-powertip](https://github.com/stevenbenner/jquery-powertip)
-- Thank you to [zeel](https://github.com/zeel01) for the module [Pin Fixer](https://github.com/zeel01/pin-fixer)
-- Thank you to [farling42](https://github.com/farling42) and the module [fvtt-one-click-note-creation](https://github.com/farling42/fvtt-one-click-note-creation)
-- Thank you to [Friendly Lambda](https://gitlab.com/friendlylambda/) and the module [map-note-hover-display](https://gitlab.com/friendlylambda/map-note-hover-display)
-- Thank you to [aMediocreDad](https://github.com/aMediocreDad) and the module [Journal Anchor Links](https://github.com/aMediocreDad/jal)
-- Thank you to [ClipplerBlood](https://github.com/ClipplerBlood) and the module [Player Pin Defaults](https://github.com/ClipplerBlood/player-pin-defaults)
-- Thank you to [xaukael](https://github.com/xaukael/) and the module [journal-directory-pages](https://github.com/xaukael/journal-directory-pages/)
+Pin Cushion implements the features internally, with adaptations and independent implementations distinguished in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+- Thank you to [schultzcole](https://github.com/schultzcole) for the module [FVTT-Backgroundless-Pins](https://github.com/schultzcole/FVTT-Backgroundless-Pins) for feature inspiration
+- Thank you to [J-Guenther](https://github.com/J-Guenther) for the module [foundryvtt-journal-thumbnail](https://github.com/J-Guenther/foundryvtt-journal-thumbnail) for feature inspiration
+- Thank you to [zeel](https://github.com/zeel01) for the module [Point of Interest Teleporter](https://github.com/zeel01/poi-teleport) for feature inspiration
+- Thank you to [farling42](https://github.com/farling42) and the module [vtt-gmtext-in-notes](https://github.com/farling42/fvtt-gmtext-in-notes) for feature inspiration
+- Thank you to [farling42](https://github.com/farling42) and the module [fvtt-revealed-notes-manager](https://github.com/farling42/fvtt-revealed-notes-manager) for feature inspiration
+- Thank you to [jessev14](https://github.com/jessev14) and the module [journal-sidebar-images](https://github.com/jessev14/journal-sidebar-images) for feature inspiration
+- Thank you to [stevenbenner](https://github.com/stevenbenner) and the javascript project [jquery-powertip](https://github.com/stevenbenner/jquery-powertip) for feature inspiration
+- Thank you to [zeel](https://github.com/zeel01) for the module [Pin Fixer](https://github.com/zeel01/pin-fixer) for feature inspiration
+- Thank you to [farling42](https://github.com/farling42) and the module [fvtt-one-click-note-creation](https://github.com/farling42/fvtt-one-click-note-creation) for feature inspiration
+- Thank you to [Friendly Lambda](https://gitlab.com/friendlylambda/) and the module [map-note-hover-display](https://gitlab.com/friendlylambda/map-note-hover-display) for feature inspiration
+- Thank you to [aMediocreDad](https://github.com/aMediocreDad) and the module [Journal Anchor Links](https://github.com/aMediocreDad/jal) for feature inspiration
+- Thank you to [ClipplerBlood](https://github.com/ClipplerBlood) and the module [Player Pin Defaults](https://github.com/ClipplerBlood/player-pin-defaults) for feature inspiration
+- Thank you to [xaukael](https://github.com/xaukael/) and the module [journal-directory-pages](https://github.com/xaukael/journal-directory-pages/) for feature inspiration
+- [neovatar / More Pin Options](https://github.com/neovatar/more-pin-options) for feature inspiration
+- [Josh Olsen and BeneosBattlemaps / POI Teleporter](https://github.com/BeneosBattlemaps/Beneos-Point-Of-Interest-Teleporter) for feature inspiration
+- [Senyi Labs / Journal Splitter](https://github.com/senyilabs/foundry-journal-splitter) for feature inspiration
+- [bb46003 / Advance Map Pin](https://github.com/bb46003/Advance-Map-Pin) for feature inspiration

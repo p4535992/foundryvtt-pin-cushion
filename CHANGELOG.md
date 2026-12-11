@@ -4,12 +4,24 @@
 
 ### Added
 
+- Internal scene navigation from journal pins, scene-journal creation and scene-to-pin drag and drop.
+- Optional GM journal tools: preview heading splits into pages or journals, preserve sources by default, save a backup when trimming, and combine a folder while retaining page permissions.
+- Independent rich text/image overlays, per-player pin display, distance limits and bounded label scaling with native v14 controls.
+
 - Reproducible template-based tooling with a committed npm lockfile, build/package checks, isolated release preparation, manual stable/prerelease workflows, and upstream provenance.
 - Local Foundry configuration, explicit linking/launch commands, and local migration notes.
 - Native Foundry v14 query service, the template's positional compatibility wrapper, guarded module aliases and transport tests.
-- Optional per-pin label stroke and shadow effects, adapted from More Pin Options with MIT attribution. Disabled by default; More Pin Options takes precedence when active.
+- Optional per-pin label stroke and shadow effects, implemented internally with More Pin Options credited for feature inspiration. Disabled by default and managed internally.
 
 ### Changed
+
+- Remove bundled PowerTip JavaScript, styles and unused PIXI/DOM tooltip code. Native previews retain saved palettes, all twelve placements, smart placement and mouse positioning.
+- Reimplement journal segmentation with a DOM walk, preserve stable link targets during creation, and insert pages using available sort gaps.
+- Replace legacy note-form integration with native v14 controls and bind dragged headings to their returned preview document.
+- Rework player defaults, label effects and permission-aware journal content selection within Pin Cushion; retain feature-inspiration credits in the README.
+
+- Keep overlapping feature modules, including their v14 versions, in manifest conflicts. Pin Cushion handles all feature execution internally.
+- Keep the incorporated Module Template notice in THIRD_PARTY_NOTICES.md, included and required in distribution packages. Remove historical adaptation notices for rewritten feature implementations; retain their README credits.
 
 - Use ApplicationV2 preview rendering and reset dialogs, v14 note configuration methods and native canvas icons.
 - Keep research, migration plans and verification notes in ignored `.local/notes/` instead of the published wiki.
@@ -17,11 +29,11 @@
 
 - `dev` now builds once; use `hot` for the development proxy and `watch` for continuous builds.
 - Follow template source naming: `lang/`, `scripts/applications/`, lowercase hyphenated filenames, `logger.js`, `handlebars-helpers.js`, `.hbs` templates and `styles/module.scss`.
-- Existing styles are bundled into `styles/module.css`; all six translations, PowerTip and saved module flags are preserved.
+- Existing styles are bundled into `styles/module.css`; all six translations and saved module flags are preserved.
 - Remove socketlib completely, including its manifest dependency, ready hook and runtime checks. `api.socket` uses native queries; `api.socket.compat` accepts positional calls.
 - Remote folder/reveal actions now require authenticated GMs and return JSON data. Folder creation uses the requesting GM's name and the v14 `JournalEntry` folder type. Reveal data respects an explicit `false` without writing scene documents.
 - Replace the unused Svelte/React build stack and obsolete lint/release setup. Installation no longer installs Git hooks automatically.
-- Development now requires Foundry v14; verified compatibility is unset until UI/canvas migration and live runtime checks are complete. No new release version has been selected.
+- Development now requires Foundry v14; verified compatibility is unset until UI/canvas migration and live runtime checks are complete. Development metadata is aligned to 14.0.0; this does not publish or certify a release.
 
 ### Fixed
 

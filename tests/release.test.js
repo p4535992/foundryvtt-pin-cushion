@@ -61,6 +61,7 @@ function fixture(t, version = TAG) {
     "README.md": "# Example Module\n",
     "CHANGELOG.md": `# Changelog\n\n## [Unreleased]\n\n## [${version}] - 2026-11-19\n\n### Added\n\n- Add the example module.\n\n## [1.2.2] - 2026-10-01\n\n### Fixed\n\n- Repair a previous version.\n`,
     LICENSE: "MIT License\n",
+    "THIRD_PARTY_NOTICES.md": "# Third-party notices\nFixture component notice.\n",
     "wiki/api.md": "# Module API\n",
     "wiki/runtime.md": "# Runtime\n",
   };
@@ -161,11 +162,18 @@ test("packaging emits an id directory, exact-release URLs, identical manifests, 
   assert.ok([...entries.keys()].every((name) => name.startsWith("example-module/")));
   assert.ok(entries.get("example-module/module.json").equals(external));
   assert.equal(entries.get("example-module/wiki/api.md").toString("utf8"), "# Module API\n");
+  assert.equal(
+    entries.get("example-module/THIRD_PARTY_NOTICES.md").toString("utf8"),
+    "# Third-party notices\nFixture component notice.\n",
+  );
+  const withoutNotices = new Map(collectModuleFiles(input.moduleDirectory));
+  withoutNotices.delete("THIRD_PARTY_NOTICES.md");
+  assert.throws(() => verifyModuleFiles(withoutNotices), /THIRD_PARTY_NOTICES/u);
   assert.equal(entries.has("module.json"), false);
   assert.equal(entries.has("example-module/package.json"), false);
   assert.ok(fs.readFileSync(path.join(input.moduleDirectory, "module.json")).equals(original));
   assert.equal(result.manifest.compatibility.verified, undefined);
-  assert.equal(verifyPackage({ ...result, tag: TAG, repository: REPOSITORY }).fileCount, 11);
+  assert.equal(verifyPackage({ ...result, tag: TAG, repository: REPOSITORY }).fileCount, 12);
   assert.match(
     fs.readFileSync(path.join(input.artifactDirectory, "changelog-section.md"), "utf8"),
     /Add the example module/u,
@@ -189,7 +197,7 @@ test("prerelease packaging verifies pinned manifests and rejects a stable-feed s
   assert.equal(result.manifest.version, "1.2.3-rc.1");
   assert.equal(result.manifest.manifest, urls.attachedManifest);
   assert.equal(result.manifest.download, urls.download);
-  assert.equal(verifyPackage({ ...result, tag: input.tag, repository: input.repository }).fileCount, 11);
+  assert.equal(verifyPackage({ ...result, tag: input.tag, repository: input.repository }).fileCount, 12);
 
   const archive = decodeZip(fs.readFileSync(result.zipPath));
   const bytes = Buffer.from(JSON.stringify({ ...result.manifest, manifest: urls.stableManifest }));

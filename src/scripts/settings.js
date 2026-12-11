@@ -2,6 +2,17 @@ import { PinCushion } from "./applications/pin-cushion.js";
 import CONSTANTS from "./constants.js";
 
 export const registerSettings = function () {
+    for (const key of ["enableSceneNavigation", "enableJournalTools", "enableAdvancedPins"]) {
+        game.settings.register(CONSTANTS.MODULE_ID, key, {
+            name: `pin-cushion.Features.${key}.Name`, hint: `pin-cushion.Features.${key}.Hint`,
+            scope: "world", config: true, type: Boolean, default: false,
+            onChange: () => { for (const note of canvas.notes?.placeables ?? []) note.renderFlags.set({redraw: true}); },
+        });
+    }
+    game.settings.register(CONSTANTS.MODULE_ID, "overlayMaxWidth", {
+        name: "pin-cushion.Advanced.OverlayMaxWidth", scope: "world", config: true, type: Number,
+        default: 400, range: { min: 150, max: 1200, step: 10 },
+    });
     game.settings.register(CONSTANTS.MODULE_ID, "enableLabelEffects", {
         name: "pin-cushion.LabelEffects.SettingName",
         hint: "pin-cushion.LabelEffects.SettingHint",

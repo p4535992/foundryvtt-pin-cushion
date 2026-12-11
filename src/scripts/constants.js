@@ -3,7 +3,7 @@ export const MODULE_ID = "pin-cushion";
 /** Display name of the module. */
 export const MODULE_TITLE = "Pin Cushion";
 /** Development version; keep synchronized with both JSON metadata files. */
-export const MODULE_VERSION = "13.0.2";
+export const MODULE_VERSION = "14.0.0";
 /** Foundry-relative root of installed resources. */
 export const MODULE_PATH = `modules/${MODULE_ID}`;
 
@@ -13,7 +13,7 @@ const CONSTANTS = {
   PATH: `${MODULE_PATH}/`,
   MODULE_TITLE,
   PATH_TRANSPARENT: `${MODULE_PATH}/assets/transparent.png`,
-  PATH_PDF_THUMBNAIL: `${MODULE_PATH}/assets/file-pdf-solid.svg`,
+  PATH_PDF_THUMBNAIL: "icons/svg/book.svg",
   FLAGS: {
     USE_PIN_REVEALED: "usePinIsRevealed",
     PIN_IS_REVEALED: "pinIsRevealed",
@@ -43,7 +43,7 @@ const CONSTANTS = {
     TOOLTIP_CUSTOM_DESCRIPTION: "tooltipCustomDescription",
     TOOLTIP_SHOW_DESCRIPTION: "tooltipShowDescription",
     TOOLTIP_SHOW_TITLE: "tooltipShowTitle",
-    // Added from player pin defaults
+    // Saved player-default fields from earlier Pin Cushion versions
     PLAYER_PIN_DEFAULTS_ORIGINAL_TEXT: "playerPinDefaultsOriginalText",
     PLAYER_PIN_DEFAULTS_IS_DEFAULTED: "playerPinDefaultsIsDefaulted",
     PLAYER_PIN_DEFAULTS_CHARACTER_NAME: "playerPinDefaultsCharacterName",

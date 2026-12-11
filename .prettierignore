@@ -17,12 +17,11 @@ foundryconfig.json
 .github/ISSUE_TEMPLATE/
 .github/FUNDING.yml
 
-# Preserve vendored PowerTip and legacy runtime layout during v14 preparation.
+# Preserve legacy runtime layout during v14 preparation.
 src/module.js
 src/scripts/applications/
 src/scripts/pixi/
 src/scripts/lib/
-src/scripts/libs/
 src/scripts/api.js
 src/scripts/logger.js
 src/scripts/settings.js

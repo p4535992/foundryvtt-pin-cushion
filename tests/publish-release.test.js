@@ -43,6 +43,7 @@ function artifactFixture(t, version = VERSION) {
     "README.md": "# Publication Fixture\n",
     "CHANGELOG.md": `# Changelog\n\n## [${version}] - 2026-11-19\n\n### Added\n\n- Add the publication fixture.\n`,
     LICENSE: "MIT License\n",
+    "THIRD_PARTY_NOTICES.md": "# Third-party notices\nFixture component notice.\n",
     "wiki/api.md": "# Module API\n",
   };
   for (const [filename, content] of Object.entries(files)) {

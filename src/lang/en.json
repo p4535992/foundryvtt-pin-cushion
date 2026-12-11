@@ -208,7 +208,7 @@
         "UIWarningLackOfFlags" :"Note do not contain module flags, edit it for proper HUD display",
         "LabelEffects": {
             "SettingName": "Enable label effects",
-            "SettingHint": "Add optional stroke and shadow controls to map pins. More Pin Options takes precedence when active.",
+            "SettingHint": "Add optional stroke and shadow controls managed by Pin Cushion.",
             "Title": "Label effects",
             "Enabled": "Customize this label",
             "StrokeColor": "Stroke color",
@@ -220,6 +220,92 @@
             "ShadowDistance": "Shadow distance",
             "ShadowBlur": "Shadow blur",
             "ShadowAngle": "Shadow angle (degrees)"
+        },
+        "Features": {
+            "enableSceneNavigation": {
+                "Name": "Enable scene navigation from pins",
+                "Hint": "Right-click a linked pin to view its scene. GMs can create scene journals and drag scenes onto the map as pins."
+            },
+            "enableJournalTools": {
+                "Name": "Enable journal splitting and joining",
+                "Hint": "GM journal context actions split text by headings or combine a folder. Source pages are preserved by default."
+            },
+            "enableAdvancedPins": {
+                "Name": "Enable advanced pin controls",
+                "Hint": "Per-player display, bounded label sizes and rich text/image overlays. Configure each pin as GM."
+            }
+        },
+        "Navigation": {
+            "Title": "Pin scene navigation",
+            "Destination": "Destination scene",
+            "FromJournal": "Find scene linked to this journal",
+            "Hint": "Right-click the pin to navigate. Players must have Observer permission on the destination scene.",
+            "view": "View scene",
+            "activate": "Activate scene for everyone",
+            "navigation": "Toggle in navigation",
+            "CreateNotes": "Pin Cushion: Create scene journal",
+            "AddPin": "Pin Cushion: Add pin to current scene",
+            "Denied": "You do not have permission to perform this scene action.",
+            "Unavailable": "Scene navigation is disabled or the destination is unavailable.",
+            "InvalidDestination": "Choose a different world scene and a point within the current map."
+        },
+        "JournalTools": {
+            "Title": "Pin Cushion: Split journal",
+            "Page": "Source page",
+            "Level": "Heading level",
+            "Target": "Create",
+            "Pages": "Pages in this journal",
+            "Entries": "Journals in a new folder",
+            "Nest": "Nest new pages under the source page",
+            "Trim": "Replace source content with the introduction (save a backup)",
+            "KeepHint": "Unchecked: keep the complete source page. Trimming saves a full backup and redirects world journal UUID heading links to the new pages.",
+            "Preview": "Pages to create",
+            "Split": "Pin Cushion: Split by headings",
+            "Join": "Pin Cushion: Combine folder into journal",
+            "JoinHint": "Create one journal from the listed journals, preserving all originals and each page's permissions. Only this folder's direct entries are included.",
+            "Denied": "Only GMs can use enabled journal tools on owned world documents.",
+            "Changed": "The source changed after preview. Open the preview again before continuing.",
+            "Busy": "Another journal operation is running for this document.",
+            "NoHeadings": "Choose an HTML text page with headings at the selected level.",
+            "Incomplete": "Some documents could not be created. The source has been retained; review the new documents before trying again.",
+            "Backup": "split backup",
+            "Done": "Created {count} journal sections."
+        },
+        "Advanced": {
+            "Title": "Advanced pin display",
+            "VisibilityTitle": "Player display",
+            "Visibility": {
+                "all": "Use normal pin visibility",
+                "selected": "Show to selected players",
+                "except": "Show to everyone except selected players"
+            },
+            "VisibilityHint": "Selected-player rules can show an unlinked pin. GM-only, reveal state, distance and vision filters still apply. These are display controls, not journal permissions.",
+            "Users": "Selected players",
+            "Distance": "Maximum distance from an owned token (scene units; 0 = unlimited, ignored on gridless maps)",
+            "LabelScale": "Bound label size when zooming",
+            "LabelMin": "Minimum label size (screen pixels)",
+            "LabelMax": "Maximum label size (screen pixels)",
+            "HideLabel": "Hide label while hovering",
+            "HideBorder": "Hide icon border",
+            "HideIcon": "Hide icon for players (faded for GMs)",
+            "OverlayEnabled": "Use custom rich overlay",
+            "OverlayText": "Overlay text",
+            "OverlayImage": "Overlay image",
+            "OverlayHint": "This custom content is shown to viewers of the pin, independently of linked journal permissions. Unrevealed secret sections remain hidden from players.",
+            "OverlayPosition": "Overlay placement",
+            "Position": {
+                "n": "Above",
+                "s": "Below",
+                "e": "Right",
+                "w": "Left",
+                "ne": "Above right",
+                "nw": "Above left",
+                "se": "Below right",
+                "sw": "Below left"
+            },
+            "OverlayBackground": "Overlay background",
+            "OverlayHideDelay": "Overlay dismissal delay (milliseconds)",
+            "OverlayMaxWidth": "Maximum rich overlay width (pixels)"
         }
     }
 }

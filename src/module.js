@@ -1,53 +1,38 @@
 import "./styles/module.scss";
-import "./styles/jquery.powertip.css";
-import "./styles/jquery.powertip-blue.css";
-import "./styles/jquery.powertip-dark.css";
-import "./styles/jquery.powertip-default.css";
-import "./styles/jquery.powertip-green.css";
-import "./styles/jquery.powertip-light.css";
-import "./styles/jquery.powertip-orange.css";
-import "./styles/jquery.powertip-purple.css";
-import "./styles/jquery.powertip-red.css";
-import "./styles/jquery.powertip-yellow.css";
 /* ------------------------------------ */
 /* Other Hooks							*/
 /* ------------------------------------ */
 import API from "./scripts/api.js";
+import { AdvancedPins } from "./scripts/advanced-pins.js";
+import { SceneNavigation } from "./scripts/scene-navigation.js";
+import { JournalTools } from "./scripts/journals/journal-tools.js";
 import CONSTANTS from "./scripts/constants.js";
-import { stripQueryStringAndHashFromPath, retrieveFirstImageFromJournalId } from "./scripts/lib/lib.js";
+import { retrieveFirstImageFromJournalId } from "./scripts/lib/lib.js";
 import { registerSettings } from "./scripts/settings.js";
 import { registerSocketHandlers } from "./scripts/socket/handlers.js";
 import { moduleSocket } from "./scripts/socket/module-socket.js";
 import { registerModuleApi, registerModuleSocket } from "./scripts/module-registry.js";
-import { PinCushionHUD } from "./scripts/applications/pin-cushion-hud.js";
+import { registerPreviewHooks } from "./scripts/preview-controller.js";
 import { PinCushion } from "./scripts/applications/pin-cushion.js";
 import Logger from "./scripts/logger.js";
 import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
-// Import { ActionConfig } from "/modules/monks-active-tiles/apps/action-config.js";
-// import { MonksActiveTiles } from "/modules/monks-active-tiles/monks-active-tiles.js";
-// import { PinCushionContainer } from "./scripts/applications/pin-cushion-container.js";
-// import { PinCushionHUDV2 } from "./scripts/applications/pin-cushion-hud-v2.js";
-// import { noteControl } from "./scripts/applications/note-control.js";
-
-/* -------------------------------------------------------------------------- */
-/*                                    Hooks                                   */
-/* -------------------------------------------------------------------------- */
-
-/* ------------------------------------ */
-/* Initialize module					*/
-/* ------------------------------------ */
 Hooks.once("init", () => {
     globalThis.PinCushion = PinCushion;
     registerSettings();
+    AdvancedPins.registerHooks();
+    SceneNavigation.registerHooks();
+    JournalTools.registerHooks();
     registerHandlebarsHelpers();
     registerSocketHandlers();
     if (!game.modules.get("lib-wrapper")?.active) throw Logger.error("Requires the libWrapper module.");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype._onClickLeft2", PinCushion._onDoubleClick, "OVERRIDE");
+    libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype._onDropData", PinCushion._onDropData, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.documents.NoteDocument.prototype.prepareData", PinCushion._onPrepareNoteData, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.NoteConfig.prototype._prepareContext", PinCushion._noteConfigGetData, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.NoteConfig.prototype._processFormData", PinCushion._noteConfigGetSubmitData, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.documents.NoteDocument.prototype.label", PinCushion._labelWithNoteGM, "WRAPPER");
     const note = "foundry.canvas.placeables.Note.prototype";
+    libWrapper.register(CONSTANTS.MODULE_ID, `${note}._onClickRight`, PinCushion._onClickRight, "MIXED");
     for (const [method, handler] of [
         ["_refreshTooltip", PinCushion._addDrawTooltip2],
         ["_getTextStyle", PinCushion._getTextStyle],
@@ -56,6 +41,7 @@ Hooks.once("init", () => {
         ["isVisible", PinCushion._isVisible],
         ["_drawControlIcon", PinCushion._drawControlIcon],
         ["_canControl", PinCushion._canControl],
+        ["_canHUD", PinCushion._canHUD],
     ]) libWrapper.register(CONSTANTS.MODULE_ID, `${note}.${method}`, handler, "WRAPPER");
 });
 
@@ -97,642 +83,120 @@ Hooks.once("ready", function () {
         // The canonical API remains available if a Foundry build cannot expose the legacy alias safely.
         Logger.warn(`Use api.socket on this Foundry build: ${error.message}`);
     }
-    // Instantiate PinCushion instance for central socket request handling
-    // game.pinCushion = new PinCushion();
 
-    // 2024-05-01... work but i don't like...
-    /*
-    libWrapper.register(
-        CONSTANTS.MODULE_ID,
-        "CONFIG.Note.objectClass.prototype._drawTooltip",
-        PinCushion.drawTooltipHandler,
-        "MIXED",
-    );
-    */
 });
 
-/**
- * Hook on note config render to inject filepicker and remove selector
- * Update Note config window with a text box to allow entry of GM-text.
- * Also replace single-line of "Text Label" with a textarea to allow multi-line text.
- * @param {NoteConfig} app    The Application instance being rendered (NoteConfig)
- * @param {jQuery} html       The inner HTML of the document that will be displayed and may be modified
- * @param {object] data       The object of data used when rendering the application (from NoteConfig#getData)
- */
-Hooks.on("renderNoteConfig", async (app, html, noteData) => {
-    const noteElement = app.document;
-    const $html = ensureJquery(html);
+/** Extend the v14 form using its draft context; opening or cancelling never updates the document. */
+Hooks.on("renderNoteConfig", async (app, html, context) => {
+    const root = html instanceof HTMLElement ? html : html[0];
+    const body = root.querySelector(".form-body");
+    if (!body) return;
+    const doc = app.document;
+    const settings = key => game.settings.get(CONSTANTS.MODULE_ID, key);
+    const flags = doc.flags[CONSTANTS.MODULE_ID] ?? {};
+    let icon = context.icon.selected || context.icon.custom || context.source.texture.src;
+    if (settings("showJournalImageByDefault") && !flags.cushionIcon) {
+        icon = retrieveFirstImageFromJournalId(doc.entryId, doc.pageId, false) || icon;
+    }
+    if (icon === "icons/svg/book.svg") icon = settings("defaultNoteImageOnCreate") || icon;
+    icon = flags.cushionIcon || icon;
+    PinCushion._replaceIconSelector(app, root, context, icon);
+    if (settings("noteGM")) PinCushion._addNoteGM(app, root, context);
 
-    const selector = '.form-body.standard-form.scrollable';
-
-  // Jeśli to nie jest pierwsze renderowanie, to przywróć scroll z zapisanego miejsca
-  if (app._savedScrollTop !== undefined) {
-    const el = $html.find(selector)[0];
-    if (el) el.scrollTop = app._savedScrollTop;
-  }
-
-  // Podłącz listener do zapisywania scrolla przy przewijaniu
-  const scrollableEl = $html.find(selector)[0];
-  if (scrollableEl) {
-    scrollableEl.addEventListener("scroll", () => {
-      app._savedScrollTop = scrollableEl.scrollTop;
-    });
-  }
-    // TODO THIS CODE CAN B DONE MUCH BETTER...
-    const showJournalImageByDefault = game.settings.get(CONSTANTS.MODULE_ID, "showJournalImageByDefault");
-
-    if (
-        showJournalImageByDefault && noteData.document.entryId && !noteElement.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.CUSHION_ICON)
-    ) {
-        // Journal id
-        const journal = game.journal.get(noteData.document.entryId);
-        if (journal) {
-            const journalEntryImage = retrieveFirstImageFromJournalId(journal.id, noteElement?.pageId, false);
-            if (journalEntryImage) {
-                foundry.utils.setProperty(
-                    noteData.source.texture,
-                    "src",
-                    stripQueryStringAndHashFromPath(journalEntryImage),
-                );
+    if (settings("enableJournalAnchorLink")) {
+        body.querySelector(".pin-cushion-anchor")?.remove();
+        const group = document.createElement("div");
+        group.className = "form-group pin-cushion-anchor";
+        const label = document.createElement("label");
+        label.textContent = Logger.i18n("pin-cushion.PageSection");
+        const select = document.createElement("select");
+        select.name = "flags.anchor.slug";
+        const populate = () => {
+            const page = game.journal.get(root.querySelector('[name="entryId"]').value)?.pages.get(root.querySelector('[name="pageId"]').value);
+            const content = document.createElement("template");
+            content.innerHTML = page?.text?.content ?? "";
+            const headings = CONFIG.JournalEntryPage.documentClass.buildTOC([...content.content.children]);
+            select.replaceChildren(new Option("", ""));
+            for (const [slug, heading] of Object.entries(headings)) {
+                if (!page.isOwner && heading.element?.closest(".secret:not(.revealed)")) continue;
+                select.add(new Option(heading.text, slug, false, slug === doc.flags.anchor?.slug));
             }
-        } else {
-            Logger.warn(`The journal with id '${noteData.document.entryId}' do not exists anymore`);
-        }
+        };
+        // Core updates page choices on the same bubbling change; refresh afterwards.
+        root.addEventListener("change", event => {
+            if (["entryId", "pageId"].includes(event.target.name)) queueMicrotask(populate);
+        });
+        group.append(label, select);
+        root.querySelector('[name="pageId"]').closest(".form-group").after(group);
+        populate();
     }
-
-    const defaultNoteImageOnCreate = game.settings.get(CONSTANTS.MODULE_ID, "defaultNoteImageOnCreate");
-
-    let tmp = noteData.source.texture.src;
-    if (showJournalImageByDefault && tmp !== noteElement.texture.src) {
-        // Use the journal image selected above in the form without changing the saved note.
-    } else if (noteData.icon.custom) {
-        tmp = stripQueryStringAndHashFromPath(noteData.icon.custom);
-    } else if (noteElement.texture.src) {
-        tmp = stripQueryStringAndHashFromPath(noteElement.texture.src);
-    } else if (noteData.document.texture.src) {
-        tmp = stripQueryStringAndHashFromPath(noteData.document.texture.src);
-    }
-    // TODO find a better method for the double check
-    if (tmp === "icons/svg/book.svg" && noteData.icon.custom) {
-        tmp = stripQueryStringAndHashFromPath(noteData.icon.custom);
-    }
-    if (tmp === "icons/svg/book.svg" && defaultNoteImageOnCreate) {
-        tmp = stripQueryStringAndHashFromPath(defaultNoteImageOnCreate);
-    }
-    if (tmp === "icons/svg/book.svg" && noteData.document.texture.src) {
-        tmp = stripQueryStringAndHashFromPath(noteData.document.texture.src);
-    }
-    const pinCushionIcon = foundry.utils.getProperty(
-        noteElement.flags,
-        `${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.CUSHION_ICON}`,
-    );
-    if (pinCushionIcon) {
-        tmp = stripQueryStringAndHashFromPath(pinCushionIcon);
-    }
-
-    PinCushion._replaceIconSelector(app, $html, noteData, tmp);
-    // Causes a bug when attempting to place an journal entry onto the canvas in Foundry 9.
-    // await app.object.setFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.CUSHION_ICON, tmp);
-
-
-    const enableNoteGM = game.settings.get(CONSTANTS.MODULE_ID, "noteGM");
-    if (enableNoteGM) {
-        PinCushion._addNoteGM(app, $html, noteData);
-    }
-
-    const enableJournalAnchorLink = game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink");
-    if (enableJournalAnchorLink && !game.modules.get("jal")?.active) {
-        function getOptions(page, current) {
-            let options = "<option></option>";
-            for (const key in page?.toc) {
-                const section = page.toc[key];
-                options += `<option value="${section.slug}"${section.slug === current ? " selected" : ""}>${
-                    section.text
-                }</option>`;
-            }
-            return options;
-        }
-        // <select name="flags.anchor.slug">${getOptions(noteData.document.page, noteData.document.flags.anchor?.slug)}</select>
-        // let anchorData = getProperty(noteData.document.flags, `${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.JAL_ANCHOR}`); // noteData.document.flags.anchor;
-        let anchorData = foundry.utils.getProperty(noteData.document.flags, "anchor"); // NoteData.document.flags.anchor;
-        let pageData = noteData.document.page;
-        // Let select = $(`
-        // <div class='form-group'>
-        // 	<label>${Logger.i18n(`${CONSTANTS.MODULE_ID}.PageSection`)}</label>
-        // 	<div class='form-fields'>
-        // 		<select name="flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.JAL_ANCHOR}.slug">
-        // 			${getOptions(pageData, anchorData?.slug)}
-        // 		</select>
-        // 	</div>
-        // </div>`);
-        let select = $(`
-		<div class='form-group'>
-			<label>${Logger.i18n(`${CONSTANTS.MODULE_ID}.PageSection`)}</label>
-			<div class='form-fields'>
-				<select name="flags.anchor.slug">
-					${getOptions(pageData, anchorData?.slug)}
-				</select>
-			</div>
-		</div>`);
-
-        const pageid = $html.find("select[name='pageId']");
-        pageid.parent().parent().after(select);
-
-        // On change of page or journal entry
-        function _updateSectionList() {
-            const newjournalid = app.form.elements.entryId?.value;
-            const newpageid = app.form.elements.pageId?.value;
-            const journal = game.journal.get(newjournalid);
-            const newpage = journal?.pages.get(newpageid);
-            Logger.log(`selected page changed to ${newpageid}`);
-            // GetOptions(newpage, data.document.flags.anchor?.slug))
-            Logger.log(`new options =${getOptions(newpage, anchorData?.slug)}`);
-            // App.form.elements["flags.anchor.slug"].innerHTML = getOptions(newpage, data.document.flags.anchor?.slug);
-            // app.form.elements[`flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.JAL_ANCHOR}.slug`].innerHTML = getOptions(
-            app.form.elements["flags.anchor.slug"].innerHTML = getOptions(newpage, anchorData?.slug);
-            // App.form.elements["flags.anchor.slug"].innerHTML
-            Logger.log(
-                // "new innerHtml" + app.form.elements[`flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.JAL_ANCHOR}.slug`].innerHTML
-                `new innerHtml${app.form.elements["flags.anchor.slug"].innerHTML}`,
-            );
-        }
-        $html.find("select[name='entryId']").change(_updateSectionList);
-        pageid.change(_updateSectionList);
-    }
-
-    // PinCushion._addShowImageField(app, html, noteData);
-    // PinCushion._addPinIsTransparentField(app, html, noteData);
-    // PinCushion._addShowOnlyToGMField(app, html, noteData);
-    // PinCushion._addBackgroundField(app, html, noteData);
-    // PinCushion._addHideLabel(app, html, noteData);
-
-    // const enablePlayerIcon = game.settings.get(CONSTANTS.MODULE_ID, "playerIconAutoOverride");
-    // if (enablePlayerIcon) {
-    // 	PinCushion._addPlayerIconField(app, html, noteData);
-    // }
-
-    // const enableNoteTintColorLink = game.settings.get(CONSTANTS.MODULE_ID, "revealedNotes");
-    // if (enableNoteTintColorLink) {
-    //	PinCushion._addNoteTintColorLink(app, html, noteData);
-    // }
-
-    // PinCushion._addPreviewAsTextSnippet(app, html, noteData);
-    // PinCushion._addDoNotShowJournalPreview(app, html, noteData);
-
-    // PinCushion._addTooltipHandler(app, html, noteData);
-
-    // TODO
-    // PinCushion._addAboveFog(app, html, data);
-
-    // Force a recalculation of the height (for the additional field)
-    if (!app.minimized) {
-        let pos = app.position;
-        pos.height = "auto";
-        app.setPosition(pos);
-    }
-
-    // Advanced pin controls remain GM-only; player defaults use the native form fields.
-    if (!game.user.isGM) {
-        return;
-    }
-
-    // ====================================
-    // General
-    // ====================================
-    const showImageExplicitSource = stripQueryStringAndHashFromPath(
-        noteElement.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.SHOW_IMAGE_EXPLICIT_SOURCE) ?? "",
-    );
-    const showImage = noteElement.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.SHOW_IMAGE) ?? false;
-    const pinIsTransparent = noteElement.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_IS_TRANSPARENT) ?? false;
-    const showOnlyToGM = noteElement.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.SHOW_ONLY_TO_GM) ?? false;
-
-    const hasBackground =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.HAS_BACKGROUND)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.HAS_BACKGROUND)) ?? 0;
-    const ratio =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.RATIO_WIDTH)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.RATIO_WIDTH)) ?? 1;
-    const textAlwaysVisible =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TEXT_ALWAYS_VISIBLE)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TEXT_ALWAYS_VISIBLE)) ?? false;
-    const hideLabel =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.HIDE_LABEL)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.HIDE_LABEL)) ?? false;
-
-    const numberWsSuffixOnNameplate =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.NUMBER_WS_SUFFIX_ON_NAMEPLATE)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.NUMBER_WS_SUFFIX_ON_NAMEPLATE)) ?? 0;
-
-    const numberHsSuffixOnNameplate =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.NUMBER_HS_SUFFIX_ON_NAMEPLATE)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.NUMBER_HS_SUFFIX_ON_NAMEPLATE)) ?? 0;
-    // ====================================
-    // enablePlayerIcon
-    // ====================================
-    const enablePlayerIcon = game.settings.get(CONSTANTS.MODULE_ID, "playerIconAutoOverride");
-    // Adds fields to set player-only note icons
-    // Get default values set by GM
-    const defaultState = game.settings.get(CONSTANTS.MODULE_ID, "playerIconAutoOverride") ?? "";
-    const defaultPath = game.settings.get(CONSTANTS.MODULE_ID, "playerIconPathDefault") ?? "";
-
-    const playerIconState =
-        foundry.utils.getProperty(
-            noteData,
-            `document.flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PLAYER_ICON_STATE}`,
-        ) ?? defaultState;
-    const playerIconPath = stripQueryStringAndHashFromPath(
-        foundry.utils.getProperty(
-            noteData,
-            `document.flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PLAYER_ICON_PATH}`,
-        ) ?? defaultPath,
-    );
-
-    // ====================================
-    // revealedNotes
-    // ====================================
-    const enableNoteTintColorLink = game.settings.get(CONSTANTS.MODULE_ID, "revealedNotes");
-    let pinIsRevealed =
-        foundry.utils.getProperty(
-            noteData,
-            `document.flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PIN_IS_REVEALED}`,
-        ) ?? true;
-    // Check box for REVEALED state
-    let usePinIsRevealed =
-        foundry.utils.getProperty(
-            noteData,
-            `document.flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.USE_PIN_REVEALED}`,
-        ) ?? false;
-
-    // ====================================
-    // Tooltip
-    // ====================================
-
-    let doNotShowJournalPreviewS = String(
-        app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.DO_NOT_SHOW_JOURNAL_PREVIEW)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.DO_NOT_SHOW_JOURNAL_PREVIEW),
-    );
-    if (doNotShowJournalPreviewS !== "true" && doNotShowJournalPreviewS !== "false") {
-        if (game.settings.get(CONSTANTS.MODULE_ID, "enableTooltipByDefault")) {
-            doNotShowJournalPreviewS = "false";
-        } else {
-            doNotShowJournalPreviewS = "true";
-        }
-    }
-    const doNotShowJournalPreview = String(doNotShowJournalPreviewS) === "true";
-
-    const previewAsTextSnippet =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PREVIEW_AS_TEXT_SNIPPET)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PREVIEW_AS_TEXT_SNIPPET)) ?? false;
-
-    const tooltipPlacement =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_PLACEMENT)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_PLACEMENT)) ?? "e";
-
-    const tooltipColor =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_COLOR)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_COLOR)) ?? "";
-
-    const tooltipForceRemove =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_FORCE_REMOVE)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_FORCE_REMOVE)) ?? false;
-
-    const tooltipSmartPlacement =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_SMART_PLACEMENT)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_SMART_PLACEMENT)) ?? false;
-
-    const tooltipFollowMouse =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_FOLLOW_MOUSE)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_FOLLOW_MOUSE)) ?? false;
-
-    const tooltipPlacementHtml = `
-		<select
-		id="pin-cushion-tooltip-placement"
-		style="width: 100%;"
-		name="flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.TOOLTIP_PLACEMENT}">
-		<option
-			value="nw-alt"
-			${tooltipPlacement === "nw-alt" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.north-west-alt")}
-		</option>
-		<option
-			value="nw"
-			${tooltipPlacement === "nw" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.north-west")}
-		</option>
-		<option
-			value="n"
-			${tooltipPlacement === "n" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.north")}
-			</option>
-		<option
-			value="ne"
-			${tooltipPlacement === "ne" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.north-east")}
-			</option>
-		<option
-			value="ne-alt"
-			${tooltipPlacement === "ne-alt" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.north-east-alt")}
-			</option>
-		<option
-			value="w"
-			${tooltipPlacement === "w" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.west")}
-			</option>
-		<option
-			value="e"
-			${tooltipPlacement === "e" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.east")}
-			</option>
-		<option
-			value="sw-alt"
-			${tooltipPlacement === "sw-alt" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.south-west-alt")}
-			</option>
-		<option
-			value="sw"
-			${tooltipPlacement === "sw" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.south-west")}
-		</option>
-		<option
-			value="s"
-			${tooltipPlacement === "s" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.south")}
-		</option>
-		<option
-			value="se"
-			${tooltipPlacement === "se" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.south-east")}
-		</option>
-		<option
-			value="se-alt"
-			${tooltipPlacement === "se-alt" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Placement.choices.south-east-alt")}
-		</option>
-		</select>
-	`;
-    const tooltipColorHtml = `
-<select
-    id="pin-cushion-tooltip-color"
-    style="width: 100%;"
-    name="flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.TOOLTIP_COLOR}">
-    <option value="" ${tooltipColor === "" ? "selected" : ""}>
-        ${Logger.i18n("pin-cushion.Tooltip.Color.choices.default")}
-    </option>
-    <option value="blue" ${tooltipColor === "blue" ? "selected" : ""}>
-        ${Logger.i18n("pin-cushion.Tooltip.Color.choices.blue")}
-    </option>
-    <option value="dark" ${tooltipColor === "dark" ? "selected" : ""}>
-    ${Logger.i18n("pin-cushion.Tooltip.Color.choices.dark")}
-		</option>
-		<option
-		value="green"
-		${tooltipColor === "green" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Color.choices.green")}
-		</option>
-		<option
-		value="light"
-		${tooltipColor === "light" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Color.choices.light")}
-		</option>
-		<option
-		value="orange"
-		${tooltipColor === "orange" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Color.choices.orange")}
-		</option>
-		<option value="purple"
-		${tooltipColor === "purple" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Color.choices.purple")}
-		</option>
-		<option
-		value="red"
-		${tooltipColor === "red" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Color.choices.red")}
-		</option>
-		<option
-		value="yellow"
-		${tooltipColor === "yellow" ? "selected" : ""}>
-			${Logger.i18n("pin-cushion.Tooltip.Color.choices.yellow")}
-		</option>
-	</select>
-	`;
-
-    const tooltipCustomDescription =
-        (app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_CUSTOM_DESCRIPTION)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_CUSTOM_DESCRIPTION)) ?? "";
-
-    let tooltipShowDescriptionS = String(
-        app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_SHOW_DESCRIPTION)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_SHOW_DESCRIPTION),
-    );
-    if (tooltipShowDescriptionS !== "true" && tooltipShowDescriptionS !== "false") {
-        tooltipShowDescriptionS = "true";
-    }
-    const tooltipShowDescription = String(tooltipShowDescriptionS) === "true";
-
-    let tooltipShowTitleS = String(
-        app.document
-            ? app.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_SHOW_TITLE)
-            : app.object.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.TOOLTIP_SHOW_TITLE),
-    );
-    if (tooltipShowTitleS !== "true" && tooltipShowTitleS !== "false") {
-        tooltipShowTitleS = "true";
-    }
-    const tooltipShowTitle = String(tooltipShowTitleS) === "true";
-
-    // ====================================
-    // Other
-    // ====================================
-    const enableBackgroundlessPins = game.settings.get(CONSTANTS.MODULE_ID, "enableBackgroundlessPins");
-
-    let pinCushionData = foundry.utils.mergeObject(
-        {
-            yesUploadFile: game.user.can("FILES_BROWSE"),
-            noUploadFile: !game.user.can("FILES_BROWSE"),
-            showImageExplicitSource: showImageExplicitSource,
-
-            showImage: showImage,
-            pinIsTransparent: pinIsTransparent,
-            showOnlyToGM: showOnlyToGM,
-            hasBackground: hasBackground,
-            ratio: ratio,
-            textAlwaysVisible: textAlwaysVisible,
-            hideLabel: hideLabel,
-            numberWsSuffixOnNameplate: numberWsSuffixOnNameplate,
-            numberHsSuffixOnNameplate: numberHsSuffixOnNameplate,
-            enablePlayerIcon: enablePlayerIcon,
-            playerIconState: playerIconState,
-            playerIconPath: playerIconPath,
-
-            enableNoteTintColorLink: enableNoteTintColorLink,
-            pinIsRevealed: pinIsRevealed,
-            usePinIsRevealed: usePinIsRevealed,
-
-            previewAsTextSnippet: previewAsTextSnippet,
-            doNotShowJournalPreview: doNotShowJournalPreview,
-
-            tooltipPlacement: tooltipPlacement,
-            tooltipColor: tooltipColor,
-            tooltipForceRemove: tooltipForceRemove,
-            tooltipSmartPlacement: tooltipSmartPlacement,
-            tooltipFollowMouse: tooltipFollowMouse,
-
-            enableBackgroundlessPins: enableBackgroundlessPins,
-            enableNoteGM: enableNoteGM,
-
-            tooltipColorHtml: tooltipColorHtml,
-            tooltipPlacementHtml: tooltipPlacementHtml,
-
-            tooltipCustomDescription: tooltipCustomDescription,
-            tooltipShowDescription: tooltipShowDescription,
-            tooltipShowTitle: tooltipShowTitle,
-        },
-        noteElement.flags[CONSTANTS.MODULE_ID] || {},
-    );
-    // PinCushionData.entity = JSON.stringify(entity);
-    pinCushionData.enableLabelEffects = game.settings.get(CONSTANTS.MODULE_ID, "enableLabelEffects")
-        && !game.modules.get("more-pin-options")?.active;
-    for (const [key, value] of Object.entries({
+    if (!game.user.isGM) return;
+    const data = {
+        ratio: 1, numberWsSuffixOnNameplate: 0, numberHsSuffixOnNameplate: 0,
+        pinIsRevealed: true, tooltipPlacement: "e", tooltipColor: "",
+        doNotShowJournalPreview: !settings("enableTooltipByDefault"),
+        tooltipShowTitle: true, tooltipShowDescription: true,
+        visibilityMode: "all", overlayPosition: "se", overlayBackground: "#171923",
+        overlayHideDelay: 300, labelMinSize: 12, labelMaxSize: 48, visibleDistance: 0,
         labelStrokeColor: "#000000", labelStrokeAlpha: 1, labelStrokeThickness: 4,
         labelShadowColor: "#000000", labelShadowAlpha: 0.8, labelShadowDistance: 4,
         labelShadowBlur: 2, labelShadowAngle: 45,
-    })) pinCushionData[key] ??= value;
-    let noteHtml = await renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/note-config.hbs`, pinCushionData);
-
-    const body = $html.find(".form-body.standard-form.scrollable");
-    body.find(".pin-cushion-options").remove();
-    noteHtml = `<div class="pin-cushion-options">${noteHtml}</div>`;
-
-    if (body.length) {
-        body.append(noteHtml);
-    } else {
-        console.warn("form-body container not found in NoteConfig HTML");
-    }
-
-    // START LISTENERS
-    $html.find('input[name="flags.pin-cushion.showImage"]').on("change", event => {
-        $html.find(".pin-cushion-image-source").prop("hidden", !event.currentTarget.checked);
-    });
-    function activateFilePickerCompat(app, html, selector) {
-        const button = html.find(selector);
-
-        if (foundry.utils.isNewerVersion(game.version, "12")) {
-            // Foundry v13+
-            button.on("click", event => {
-                foundry.applications.apps.FilePicker.implementation.fromButton(event.currentTarget);
-            });
-        } else {
-            // Foundry v12
-            button.on("click", app._activateFilePicker.bind(app));
+        ...flags,
+        playerIconState: flags.PlayerIconState ?? settings("playerIconAutoOverride"),
+        playerIconPath: flags.PlayerIconPath ?? settings("playerIconPathDefault"),
+        yesUploadFile: game.user.can("FILES_BROWSE"), noUploadFile: !game.user.can("FILES_BROWSE"),
+        enablePlayerIcon: settings("playerIconAutoOverride"), enableNoteTintColorLink: settings("revealedNotes"),
+        enableBackgroundlessPins: settings("enableBackgroundlessPins"), enableNoteGM: settings("noteGM"),
+        enableAdvancedPins: settings("enableAdvancedPins"), enableSceneNavigation: settings("enableSceneNavigation"),
+        enableLabelEffects: settings("enableLabelEffects"),
+    };
+    const selectHtml = (name, choices, prefix) => {
+        const select = document.createElement("select");
+        select.name = `flags.${CONSTANTS.MODULE_ID}.${name}`;
+        for (const [value, key] of Object.entries(choices)) {
+            const option = new Option(Logger.i18n(`${prefix}.${key}`), value);
+            if (value === data[name]) option.setAttribute("selected", "");
+            select.add(option);
         }
-    }
-    activateFilePickerCompat(app, $html, 'button[data-target="flags.pin-cushion.showImageExplicitSource"]');
-    activateFilePickerCompat(app, $html, 'button[data-target="flags.pin-cushion.PlayerIconPath"]');
-    const input = $html.find('input[name="flags.pin-cushion.showImageExplicitSource"]');
-    const img = $html.find(".pin-cushion-explicit-icon");
-
-    input.on("change", () => {
-        img.attr("src", input.val().trim());
+        return select.outerHTML;
+    };
+    data.tooltipPlacementHtml = selectHtml("tooltipPlacement", {
+        "nw-alt": "north-west-alt", nw: "north-west", n: "north", ne: "north-east", "ne-alt": "north-east-alt",
+        w: "west", e: "east", "sw-alt": "south-west-alt", sw: "south-west", s: "south", se: "south-east", "se-alt": "south-east-alt",
+    }, "pin-cushion.Tooltip.Placement.choices");
+    data.tooltipColorHtml = selectHtml("tooltipColor", Object.fromEntries(
+        ["", "blue", "dark", "green", "light", "orange", "purple", "red", "yellow"].map(key => [key, key || "default"])
+    ), "pin-cushion.Tooltip.Color.choices");
+    data.sceneChoices = game.scenes.contents.map(scene => ({id: scene.id, name: scene.name, selected: data.destinationSceneId === scene.id}));
+    data.userChoices = game.users.filter(user => !user.isGM).map(user => ({id: user.id, name: user.name, selected: data.visibleUsers?.includes(user.id)}));
+    data.advancedVisibilityModes = Object.fromEntries(["all", "selected", "except"].map(key => [key, `pin-cushion.Advanced.Visibility.${key}`]));
+    data.overlayPositions = Object.fromEntries(["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(key => [key, `pin-cushion.Advanced.Position.${key}`]));
+    const content = await foundry.applications.handlebars.renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/note-config.hbs`, data);
+    if (!root.isConnected) return;
+    const panel = document.createElement("div");
+    panel.className = "pin-cushion-options";
+    panel.innerHTML = content;
+    body.querySelector(".pin-cushion-options")?.remove();
+    body.append(panel);
+    panel.addEventListener("change", event => {
+        const field = event.target;
+        if (field.name === "flags.pin-cushion.showImage") panel.querySelector(".pin-cushion-image-source").hidden = !field.checked;
+        if (["flags.pin-cushion.showImageExplicitSource", "flags.pin-cushion.PlayerIconPath"].includes(field.name)) {
+            const image = field.closest(".form-fields")?.querySelector("img");
+            if (image) { image.src = field.value; image.hidden = !field.value; }
+        }
     });
-
-    const iconCustomSelectorExplicit = $html.find(
-        `input[name='flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.SHOW_IMAGE_EXPLICIT_SOURCE}']`,
-    );
-    if (iconCustomSelectorExplicit?.length > 0) {
-        iconCustomSelectorExplicit.on("change", function () {
-            const p = iconCustomSelectorExplicit.parent().find(".pin-cushion-explicit-icon");
-            p[0].src = this.value;
-        });
-    }
-
-    const iconCustomPlayerIconPath = $html.find(
-        `input[name='flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.PLAYER_ICON_PATH}']`,
-    );
-    if (iconCustomPlayerIconPath?.length > 0) {
-        iconCustomPlayerIconPath.on("change", function () {
-            const p = iconCustomPlayerIconPath.parent().find(".pin-cushion-journal-icon");
-            p[0].src = this.value;
-        });
-    }
-
-    const iconCustomPageIcon = $html.find("select[name='pageId']");
-    if (iconCustomPageIcon?.length > 0) {
-        iconCustomPageIcon.on("change", function () {
-            const p = iconCustomPageIcon.parent().find(".pin-cushion-page-icon");
-            const pageId = this.value;
-            if ($html.find("select[name='entryId']").length > 0) {
-                const entryId = $html.find("select[name='entryId']")[0].value;
-                const firstImageFromPage = retrieveFirstImageFromJournalId(entryId, pageId, true);
-                if (firstImageFromPage) {
-                    p[0].src = firstImageFromPage;
-                }
-            }
-        });
-    }
-    // ENDS LISTENERS
-    // app.options.tabs = [{ navSelector: ".tabs", contentSelector: "form", initial: "basic" }];
-    // app.options.height = "auto";
-    // app._tabs = app._createTabHandlers();
-    // const el = $html[0];
-    // app._tabs.forEach((t) => t.bind(el));
-    //
-    //   app.setPosition();
-    /*
-// Force a recalculation of the height
-if (!app.minimized) {
-let pos = app.position;
-pos.height = "auto";
-app.setPosition(pos);
-}
-*/
+    panel.addEventListener("click", event => {
+        const button = event.target.closest("button[data-target]");
+        if (button) foundry.applications.apps.FilePicker.implementation.fromButton(button);
+    });
+    if (!app.minimized) app.setPosition({height: "auto"});
 });
 
 /**
  * Hook on render HUD
  */
-const closePreview = () => {
-    clearTimeout(API.pinCushion.hoverTimer);
-    API.pinCushion.hoverTimer = undefined;
-    const hud = API.pinCushion.hud;
-    API.pinCushion.hud = null;
-    if (hud) void hud.close();
-};
-Hooks.on("canvasTearDown", closePreview);
-Hooks.on("deleteNote", (document) => {
-    if (API.pinCushion.hud?.object?.document === document) closePreview();
-});
-Hooks.on("hoverNote", (note, hovered) => {
-    closePreview();
-    const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
-    if (!hovered && flags.tooltipForceRemove) document.querySelector("#powerTip")?.remove();
-    if (!hovered || flags.doNotShowJournalPreview || !note.isVisible) return;
-    API.pinCushion.hoverTimer = setTimeout(async () => {
-        if (note.destroyed || !note.isVisible) return;
-        const hud = new PinCushionHUD(note);
-        API.pinCushion.hud = hud;
-        try {
-            await hud.render({force: true});
-            if (API.pinCushion.hud !== hud) await hud.close();
-        } catch (error) {
-            Logger.error(error.message, false);
-        }
-    }, game.settings.get(CONSTANTS.MODULE_ID, "previewDelay"));
-});
+registerPreviewHooks(API.pinCushion);
 
 /**
  * Hook on render Journal Directory
@@ -754,83 +218,22 @@ Hooks.on("renderJournalEntrySheet", (app, html) => {
     PinCushion._renderJournalThumbnail(app, html);
 });
 
-Hooks.on("renderSettingsConfig", (app, html) => {
-    // Add colour pickers to the Configure Game Settings: Module Settings menu
-    const $html = ensureJquery(html);
-    let name;
-    let colour;
-    name = `${CONSTANTS.MODULE_ID}.revealedNotesTintColorLink`;
-    colour = game.settings.get(CONSTANTS.MODULE_ID, "revealedNotesTintColorLink");
-    $("<input>")
-        .attr("type", "color")
-        .attr("data-edit", name)
-        .val(colour)
-        .insertAfter($(`input[name="${name}"]`, $html).addClass("color"));
-
-    name = `${CONSTANTS.MODULE_ID}.revealedNotesTintColorNotLink`;
-    colour = game.settings.get(CONSTANTS.MODULE_ID, "revealedNotesTintColorNotLink");
-    $("<input>")
-        .attr("type", "color")
-        .attr("data-edit", name)
-        .val(colour)
-        .insertAfter($(`input[name="${name}"]`, $html).addClass("color"));
-
-    name = `${CONSTANTS.MODULE_ID}.revealedNotesTintColorRevealed`;
-    colour = game.settings.get(CONSTANTS.MODULE_ID, "revealedNotesTintColorRevealed");
-    $("<input>")
-        .attr("type", "color")
-        .attr("data-edit", name)
-        .val(colour)
-        .insertAfter($(`input[name="${name}"]`, $html).addClass("color"));
-
-    name = `${CONSTANTS.MODULE_ID}.revealedNotesTintColorNotRevealed`;
-    colour = game.settings.get(CONSTANTS.MODULE_ID, "revealedNotesTintColorNotRevealed");
-    $("<input>")
-        .attr("type", "color")
-        .attr("data-edit", name)
-        .val(colour)
-        .insertAfter($(`input[name="${name}"]`, $html).addClass("color"));
-});
-
-// This runs only on canvas drop and after the renderNoteConfig hook above.
-// It ensures that we have fill the html of the NoteConfig window with the correct data on first drop.
-Hooks.on("dropCanvasData", (canvas, data) => {
-    const enableJournalAnchorLink = game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink");
-    if (enableJournalAnchorLink && !game.modules.get("jal")?.active) {
-        if (!(data.type === "JournalEntryPage" && data.anchor)) {
-            return;
-        }
-        const { anchor } = data;
-
-        Hooks.once("renderNoteConfig", (_, html, { label }) => {
-            $(html).find("[name='text']").val(`${label}: ${anchor.name}`);
-            $(html).find(`option[value="${CSS.escape(anchor.slug)}"]`).attr("selected", true);
-        });
+Hooks.on("renderSettingsConfig", (_app, html) => {
+    const root = html instanceof HTMLElement ? html : html[0];
+    for (const suffix of ["Link", "NotLink", "Revealed", "NotRevealed"]) {
+        const field = root.querySelector(`input[name="${CONSTANTS.MODULE_ID}.revealedNotesTintColor${suffix}"]`);
+        if (!field) continue;
+        const picker = document.createElement("input");
+        picker.type = "color";
+        picker.value = field.value || "#ffffff";
+        picker.addEventListener("input", () => { field.value = picker.value; field.dispatchEvent(new Event("change", {bubbles: true})); });
+        field.addEventListener("change", () => { if (/^#[0-9a-f]{6}$/i.test(field.value)) picker.value = field.value; });
+        field.after(picker);
     }
 });
 
-// Why doesn't this just exist in core foundry?
 Hooks.on("activateNote", (note, options) => {
-    const enableJournalAnchorLink = game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink");
-    if (enableJournalAnchorLink && !game.modules.get("jal")?.active) {
-        // Let anchorData = foundry.utils.getProperty(note, `document.flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.JAL_ANCHOR}`);
-        let anchorData = foundry.utils.getProperty(note, "document.flags.anchor.slug");
-        options.anchor = anchorData;
-        // Options.anchor = note.document.flags.anchor?.slug;
+    if (game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink") && note.document.flags.anchor?.slug) {
+        options.anchor = note.document.flags.anchor.slug;
     }
 });
-function ensureJquery(html) {
-    // If it's already jQuery, return it
-    if (html instanceof jQuery) return html;
-
-    // If it's an HTMLElement, convert it
-    if (html instanceof HTMLElement) return $(html);
-
-    // If it's something else, wrap it anyway (fallback)
-    return $(html);
-}
-
-
-async function renderTemplate(path, data) {
-    return foundry.applications.handlebars.renderTemplate(path, data);
-}
