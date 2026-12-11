@@ -5,6 +5,7 @@ import "./styles/module.scss";
 import API from "./scripts/api.js";
 import { AdvancedPins } from "./scripts/advanced-pins.js";
 import { TextPins } from "./scripts/text-pins.js";
+import { PinCategories } from "./scripts/pin-categories.js";
 import { SceneNavigation } from "./scripts/scene-navigation.js";
 import { JournalTools } from "./scripts/journals/journal-tools.js";
 import CONSTANTS from "./scripts/constants.js";
@@ -20,6 +21,7 @@ import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
 Hooks.once("init", () => {
     globalThis.PinCushion = PinCushion;
     registerSettings();
+    PinCategories.registerHooks();
     AdvancedPins.registerHooks();
     SceneNavigation.registerHooks();
     JournalTools.registerHooks();

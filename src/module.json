@@ -78,6 +78,15 @@
   "bugs": "https://github.com/p4535992/foundryvtt-pin-cushion/issues",
   "relationships": {
     "systems": [],
+    "recommends": [
+      {
+        "id": "tagger",
+        "type": "module",
+        "manifest": "https://github.com/fantasycalendar/FoundryVTT-Tagger/releases/latest/download/module.json",
+        "compatibility": { "minimum": "1.6.0" },
+        "reason": "Optional: enables personal map-pin category filters using Tagger tags."
+      }
+    ],
     "requires": [
       {
         "id": "lib-wrapper",

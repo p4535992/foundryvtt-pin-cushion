@@ -75,3 +75,18 @@ $preview-palettes: (
 .pin-cushion-hud :is(h1, h2, h3, h4, h5, h6, a) { color: inherit; }
 
 .pin-cushion-hud[data-theme="dark"] { --pin-preview-text: #fff; }
+/* Personal Tagger filters in the native v14 note filter dialog. */
+.pin-cushion-category-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 16rem;
+  overflow-y: auto;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+}

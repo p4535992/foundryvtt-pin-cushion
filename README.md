@@ -32,6 +32,8 @@ Other open-source projects inspired several Pin Cushion features, now implemente
 
 Pin Cushion manages these features internally. Overlapping feature modules are listed in `relationships.conflicts`, including their v14 versions; disable them before enabling Pin Cushion. Optional feature settings control the built-in implementations.
 
+[Tagger](https://foundryvtt.com/packages/tagger) 1.6.0 or later is an optional integration for pin categories. With Tagger active, the v14 Map Notes legend's filter dialog includes personal category controls. Tagger owns the tags; Pin Cushion filters their visibility on the map. This feature is unavailable when Tagger is inactive.
+
 ## Installation
 
 It's always easiest to install modules from the in game add-on browser.
@@ -70,6 +72,7 @@ This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) li
 - [Label stroke and shadow effects](wiki/features/label-effects.md)
 - [Different label text for GMs and players](wiki/features/gm-labels.md)
 - [Text-only pins linked to journals](wiki/features/text-only-pins.md)
+- [Pin categories and personal map filters with Tagger](wiki/features/pin-categories.md)
 - [Curved, stretched and rotated text pins](wiki/features/curved-text-pins.md)
 - [Priority for overlapping text pins and icons](wiki/features/pin-priority.md)
 - [Native journal previews on pin hover](wiki/features/journal-previews.md)

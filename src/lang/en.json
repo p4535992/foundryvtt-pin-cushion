@@ -221,6 +221,13 @@
             "ShadowBlur": "Shadow blur",
             "ShadowAngle": "Shadow angle (degrees)"
         },
+        "Categories": {
+            "Title": "Pin Cushion: Tagger categories",
+            "Hint": "Show pins matching any checked tag (case-sensitive). Saved for you and this scene. Edit tags in Tagger. Permissions and other map filters still apply.",
+            "All": "Show all categories",
+            "None": "Hide all categories",
+            "Untagged": "Untagged pins"
+        },
         "Features": {
             "enableTextPins": {
                 "Name": "Enable text-only map pins",

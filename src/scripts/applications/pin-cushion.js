@@ -2,6 +2,7 @@ import API from "../api.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { SceneNavigation } from "../scene-navigation.js";
 import { TextPins } from "../text-pins.js";
+import { PinCategories } from "../pin-categories.js";
 import CONSTANTS from "../constants.js";
 import { isRealNumber, retrieveFirstImageFromJournalId, stripQueryStringAndHashFromPath } from "../lib/lib.js";
 import Logger from "../logger.js";
@@ -357,6 +358,7 @@ export class PinCushion {
 
     static _isVisible(wrapped, ...args) {
         const visible = wrapped(...args);
+        if (!PinCategories.allows(this)) return false;
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
         if (game.user.isGM) return visible;
         if (flags.showOnlyToGM || !AdvancedPins.allowsUser(this)) return false;
