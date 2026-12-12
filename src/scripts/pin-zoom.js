@@ -1,5 +1,6 @@
 import CONSTANTS from "./constants.js";
 import { noteProfiles } from "./note-config-panel.js";
+import { sceneOutline, sceneScale } from "./note-defaults.js";
 
 const t = (key) => game.i18n.localize(`pin-cushion.PinZoom.${key}`);
 const positive = (value, fallback) => (Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : fallback);
@@ -13,6 +14,11 @@ const defaultCeiling = (scene) =>
 export class PinZoom {
   static settings(scene) {
     return scene?.flags?.[CONSTANTS.MODULE_ID]?.pinZoom ?? {};
+  }
+
+  static dragLocked(scene) {
+    const zoom = this.settings(scene);
+    return scene?.getFlag(CONSTANTS.MODULE_ID, "lockPinDrag") ?? Boolean(zoom.enable && zoom.pinLocker);
   }
 
   static iconScale(note) {
@@ -57,6 +63,7 @@ export class PinZoom {
     }
     const group = root.querySelector(".pin-cushion-zoom");
     if (!group || group.querySelector("input")) return;
+    this.#sceneDefaults(app, root);
     const config = this.settings(app.document);
     const fields = {};
     for (const [key, fallback] of Object.entries({
@@ -65,7 +72,6 @@ export class PinZoom {
       maxScale: 1,
       zoomFloor: 0.1,
       zoomCeil: defaultCeiling(app.document),
-      pinLocker: false,
       hudScale: 1,
     })) {
       const field =
@@ -99,6 +105,81 @@ export class PinZoom {
     refresh();
   }
 
+  static #sceneDefaults(app, root) {
+    const id = CONSTANTS.MODULE_ID;
+    const scene = app.document;
+    const flags = scene.flags[id] ?? {};
+    const F = foundry.data.fields;
+    const tr = (key) => game.i18n.localize(`pin-cushion.Defaults.${key}`);
+    const add = (section, key, field, value) => {
+      const group = field.toFormGroup(
+        { label: tr(key), hint: tr(key + "Hint") },
+        {
+          id: `${app.id}-pc-${key}`,
+          name: `flags.${id}.${key}`,
+          value,
+          disabled: !app.isEditable,
+          ...(field instanceof F.NumberField ? { type: "number" } : {}),
+        },
+      );
+      root.querySelector(`[data-pc-defaults="${section}"]`).append(group);
+      return group;
+    };
+    const select = (section, key, keys, value, inherited) => {
+      const choices = Object.fromEntries(keys.map((k) => [k, tr(k)]));
+      if (inherited) choices[keys[0]] = game.i18n.format("pin-cushion.Defaults.WorldValue", { value: inherited });
+      return add(section, key, new F.StringField({ required: true, choices }), value);
+    };
+    const number = (min, max) => new F.NumberField({ min, max, integer: true, nullable: true });
+    const reveal = (selectGroup, value, groups) => {
+      const control = selectGroup.querySelector("select");
+      const refresh = () => {
+        for (const group of groups) group.hidden = control.value !== value;
+      };
+      control.addEventListener("change", refresh);
+      refresh();
+    };
+    select(
+      "preview",
+      "previewMode",
+      ["inherit", "show", "hide"],
+      flags.previewMode ?? "inherit",
+      tr(game.settings.get(id, "enableTooltipByDefault") ? "show" : "hide"),
+    );
+    add("creation", "newPinIcon", new F.FilePathField({ categories: ["IMAGE"] }), flags.newPinIcon ?? "");
+    add("creation", "newPinSize", number(32, undefined), flags.newPinSize ?? null);
+    add("interaction", "lockPinDrag", new F.BooleanField(), this.dragLocked(scene));
+    if (game.settings.get(id, "enableLabelEffects")) {
+      const outline = sceneOutline(scene);
+      const mode = select("label", "outlineMode", ["native", "none", "custom"], outline.mode);
+      reveal(mode, "custom", [
+        add("label", "labelStrokeColor", new F.ColorField(), outline.color),
+        add("label", "labelStrokeThickness", number(0, 32), outline.width),
+      ]);
+    }
+    if (game.settings.get(id, "enableAdvancedPins")) {
+      const scale = sceneScale(scene);
+      const mode = select(
+        "label",
+        "labelScaleMode",
+        ["world", "native", "bounded"],
+        scale.mode,
+        tr(game.settings.get(id, "enableAutoScaleNamePlatesNote") ? "autoScale" : "native"),
+      );
+      const min = add("label", "labelMinSize", number(4, 256), scale.min);
+      const max = add("label", "labelMaxSize", number(4, 256), scale.max);
+      reveal(mode, "bounded", [min, max]);
+      const validate = () => {
+        const upper = max.querySelector("input");
+        upper.setCustomValidity(
+          !max.hidden && upper.valueAsNumber < min.querySelector("input").valueAsNumber ? t("RangeError") : "",
+        );
+      };
+      for (const field of [mode, min, max]) field.addEventListener("input", validate);
+      mode.addEventListener("change", validate);
+    }
+  }
+
   static registerHooks() {
     const sheet = foundry.applications.sheets.SceneConfig;
     const id = CONSTANTS.MODULE_ID;
@@ -120,7 +201,16 @@ export class PinZoom {
       if (this.settings(canvas.scene).enable) refresh();
     });
     Hooks.on("updateScene", (scene, changes) => {
-      if (scene === canvas.scene && changes.flags) refresh();
+      if (scene !== canvas.scene || !changes.flags) return;
+      refresh();
+      const defaults = changes.flags[id] ?? {};
+      if (
+        ["outlineMode", "labelStrokeColor", "labelStrokeThickness"].some(
+          (k) => k in defaults || `-=${k}` in defaults,
+        ) ||
+        `-=${id}` in changes.flags
+      )
+        canvas.notes?.setAllRenderFlags({ refreshTooltip: true });
     });
     Hooks.on("renderPoiTpHUD", (hud) => this.#scaleBeneosHud(hud));
   }

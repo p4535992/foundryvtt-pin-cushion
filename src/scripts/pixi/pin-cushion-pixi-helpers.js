@@ -70,6 +70,7 @@ export class PinCushionPixiHelpers {
         }
         const showTitle = flags.tooltipShowTitle ?? true;
         const showDescription = flags.tooltipShowDescription ?? true;
+        const anchor = game.settings.get(CONSTANTS.MODULE_ID, "personalPreviewAnchor");
         const heading = document.createElement("h3");
         heading.textContent = title;
         return {
@@ -86,7 +87,7 @@ export class PinCushionPixiHelpers {
             theme: flags.tooltipColor || "default",
             smartPlacement: overlay || Boolean(flags.tooltipSmartPlacement),
             followMouse,
-            useMouse: !overlay && game.settings.get(CONSTANTS.MODULE_ID, "tooltipUseMousePositionForCoordinates"),
+            useMouse: !overlay && (anchor === "mouse" || (anchor === "inherit" && game.settings.get(CONSTANTS.MODULE_ID, "tooltipUseMousePositionForCoordinates"))),
             background: overlay && /^#[0-9a-f]{6}$/i.test(flags.overlayBackground ?? "") ? flags.overlayBackground : null,
             fontSize: previewSizeOverride(doc, "previewFontSize")
                 ?? (game.settings.get(CONSTANTS.MODULE_ID, "fontSize") || (canvas.grid?.size ?? 100) / 5),

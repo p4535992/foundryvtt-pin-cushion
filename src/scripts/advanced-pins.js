@@ -1,8 +1,11 @@
 import CONSTANTS from "./constants.js";
 import { TextPins } from "./text-pins.js";
+import { scaleMode, sceneScale } from "./note-defaults.js";
 
 /** Independent implementation of per-user pin display and bounded label scaling. */
 export class AdvancedPins {
+  static #originalScale = new WeakMap();
+
   static get enabled() {
     return game.settings.get(CONSTANTS.MODULE_ID, "enableAdvancedPins");
   }
@@ -31,10 +34,18 @@ export class AdvancedPins {
     return this.enabled && Boolean(note.document.getFlag(CONSTANTS.MODULE_ID, "overlayEnabled"));
   }
 
-  static labelMode(flags) {
-    if (["inherit", "hover", "always"].includes(flags.labelMode)) return flags.labelMode;
-    if (typeof flags.textAlwaysVisible === "boolean") return flags.textAlwaysVisible ? "always" : "hover";
-    return "inherit";
+  static labelMode(flags, scene) {
+    if (flags.labelVisibility) return flags.labelVisibility;
+    if (flags.hideLabel) return "never";
+    const mode =
+      flags.labelMode ??
+      (typeof flags.textAlwaysVisible === "boolean" ? (flags.textAlwaysVisible ? "always" : "hover") : "inherit");
+    if (this.enabled && flags.hideLabelOnHover) {
+      return mode === "always" || (mode === "inherit" && scene?.getFlag(CONSTANTS.MODULE_ID, "labelsAlwaysVisible"))
+        ? "away"
+        : "never";
+    }
+    return mode;
   }
 
   static privatePageAvailable(page) {
@@ -55,22 +66,37 @@ export class AdvancedPins {
   }
 
   static applyAppearance(note) {
-    if (!this.enabled) {
-      TextPins.applyAppearance(note);
-      return;
-    }
     const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
     if (note.tooltip) {
-      if (flags.hideLabelOnHover && note.hover) note.tooltip.visible = false;
-      if (flags.labelScaleEnabled) {
-        const zoom = canvas.stage.scale.x;
+      const scene = note.document.parent;
+      const defaults = sceneScale(scene);
+      const override = scaleMode(flags);
+      const mode = this.enabled ? (override === "inherit" ? defaults.mode : override) : "world";
+      const zoom = canvas.stage.scale.x;
+      let scale;
+      if (mode === "bounded") {
         const base = note.document.fontSize || 32;
-        const min = Math.max(4, Math.min(256, Number(flags.labelMinSize) || 12));
-        const max = Math.max(min, Math.min(256, Number(flags.labelMaxSize) || 48));
-        note.tooltip.scale.set(Math.max(min, Math.min(max, base * zoom)) / (base * zoom));
+        const min = Math.max(
+          4,
+          Math.min(256, Number(override === "bounded" ? flags.labelMinSize : defaults.min) || 12),
+        );
+        const max = Math.max(
+          min,
+          Math.min(256, Number(override === "bounded" ? flags.labelMaxSize : defaults.max) || 48),
+        );
+        scale = Math.max(min, Math.min(max, base * zoom)) / (base * zoom);
+      } else if (mode === "world" && game.settings.get(CONSTANTS.MODULE_ID, "enableAutoScaleNamePlatesNote")) {
+        scale = Math.max(0.8, scene.dimensions.size / (100 * Math.max(Number.EPSILON, zoom)));
+      }
+      if (scale !== undefined) {
+        if (!this.#originalScale.has(note.tooltip)) this.#originalScale.set(note.tooltip, note.tooltip.scale.clone());
+        note.tooltip.scale.set(scale);
+      } else if (this.#originalScale.has(note.tooltip)) {
+        note.tooltip.scale.copyFrom(this.#originalScale.get(note.tooltip));
+        this.#originalScale.delete(note.tooltip);
       }
     }
-    if (note.controlIcon) {
+    if (this.enabled && note.controlIcon) {
       if (flags.hideBorder) note.controlIcon.border.alpha = 0;
       if (flags.hideIconForPlayers) {
         note.controlIcon.icon.alpha = game.user.isGM ? 0.4 : 0;

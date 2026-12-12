@@ -12,7 +12,11 @@
         </div>
         {{/if}}
         {{#unless activeOverlay}}
-        {{> pcNoteToggle key="doNotShowJournalPreview" label="pin-cushion.DoNotShowJournalPreview" value=doNotShowJournalPreview hint="pin-cushion.NoteHelp.doNotShowJournalPreview"}}
+        <div class="form-group">
+            <label>{{localize "pin-cushion.Defaults.previewMode"}}</label>
+            <div class="form-fields"><select name="flags.pin-cushion.previewMode" data-scene-preview="{{#if scenePreview}}show{{else}}hide{{/if}}">{{selectOptions previewModes selected=previewMode}}</select></div>
+            <p class="hint">{{localize "pin-cushion.Defaults.previewModeHint"}}</p>
+        </div>
         {{/unless}}
     </div>
 </details>

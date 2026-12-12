@@ -60,7 +60,8 @@
 .pin-cushion-pages[hidden] { display: none; }
 .pin-cushion-pages-toggle { flex: 0 0 24px; width: 24px; }
 .scene-config .sheet-tabs [data-tab="pin-cushion"] span { white-space: nowrap; }
-.pin-cushion-zoom .form-group[hidden] { display: none; }
+.pin-cushion-zoom .form-group[hidden],
+[data-pc-defaults] .form-group[hidden] { display: none; }
 #pin-cushion-navigation-control {
     position: fixed;
     z-index: var(--z-index-app, 100);

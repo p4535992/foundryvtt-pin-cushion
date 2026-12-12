@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Scene defaults for journal previews, label outlines and label scaling can be overridden on individual notes. Combine label visibility controls into one menu and manage the drag lock independently of zoom.
+- Set the starting icon and size for new pins per scene, and personalize preview delay and cursor anchoring per user. Foundry now manages the map-note display toggle at startup.
+
 ### Added
 
 - Show journal thumbnails in compendiums by default, with a world setting to turn them off and shared left/right and GM/player preferences (#103).

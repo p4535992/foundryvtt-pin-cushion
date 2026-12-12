@@ -2,6 +2,7 @@ import API from "../api.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { SceneNavigation } from "../scene-navigation.js";
 import { PinZoom } from "../pin-zoom.js";
+import { outlineMode, sceneOutline, shadowEnabled } from "../note-defaults.js";
 import { SimpleFog } from "../simple-fog.js";
 import { TextPins } from "../text-pins.js";
 import { prioritizeTokenAtPoint } from "../note-hit-area.js";
@@ -109,23 +110,7 @@ export class PinCushion {
     }
 
     static autoScaleNotes(canvas) {
-        const enableAutoScaleNamePlatesNote = game.settings.get(CONSTANTS.MODULE_ID, "enableAutoScaleNamePlatesNote");
-        if (enableAutoScaleNamePlatesNote) {
-            if (canvas.notes) {
-                for (let note of canvas.notes.placeables) {
-                    note.tooltip.scale.set(
-                        PinCushion._calculateAutoScale(canvas.scene.dimensions.size, canvas.stage.scale.x),
-                    );
-                    AdvancedPins.applyAppearance(note);
-                }
-            }
-        }
-    }
-
-    static _calculateAutoScale(sceneDimensionSize, zoomStage) {
-        // Keep labels readable as the grid shrinks on screen, with a floor at 80%.
-        const pixelsPerHundred = 100 * Math.max(Number.EPSILON, zoomStage);
-        return Math.max(0.8, sceneDimensionSize / pixelsPerHundred);
+        for (const note of canvas.notes?.placeables ?? []) AdvancedPins.applyAppearance(note);
     }
 
     /**
@@ -385,7 +370,12 @@ export class PinCushion {
     static _getTextStyle(wrapped, ...args) {
         const base = wrapped(...args);
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
-        if (!game.settings.get(CONSTANTS.MODULE_ID, "enableLabelEffects") || !flags.labelEffectsEnabled) return base;
+        if (!game.settings.get(CONSTANTS.MODULE_ID, "enableLabelEffects")) return base;
+        const choice = outlineMode(flags);
+        const scene = sceneOutline(this.document.parent);
+        const mode = choice === "inherit" ? scene.mode : choice;
+        const shadow = shadowEnabled(flags);
+        if (mode === "native" && !shadow) return base;
         const values = {};
         for (const [key, fallback, maximum] of [
             ["StrokeAlpha", 1, 1], ["StrokeThickness", 4, 32],
@@ -401,10 +391,13 @@ export class PinCushion {
             return /^#[0-9a-f]{6}$/i.test(value ?? "") ? value : "#000000";
         });
         const style = base.clone ? base.clone() : new PIXI.TextStyle(base);
+        if (mode === "none") style.strokeThickness = 0;
+        if (mode === "custom") {
+            style.stroke = choice === "inherit" ? scene.color : `${colors[0]}${Math.round(values.StrokeAlpha * 255).toString(16).padStart(2, "0")}`;
+            style.strokeThickness = choice === "inherit" ? scene.width : values.StrokeThickness;
+        }
         Object.assign(style, {
-            stroke: `${colors[0]}${Math.round(values.StrokeAlpha * 255).toString(16).padStart(2, "0")}`,
-            strokeThickness: values.StrokeThickness,
-            dropShadow: Boolean(flags.labelShadowEnabled),
+            dropShadow: shadow,
             dropShadowColor: colors[1], dropShadowAlpha: values.ShadowAlpha,
             dropShadowDistance: values.ShadowDistance, dropShadowBlur: values.ShadowBlur,
             dropShadowAngle: values.ShadowAngle / 180 * Math.PI,
@@ -422,8 +415,9 @@ export class PinCushion {
         const result = wrapped(...args);
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
         if (this.tooltip) {
-            const mode = AdvancedPins.labelMode(flags);
-            if (flags.hideLabel) this.tooltip.visible = false;
+            const mode = AdvancedPins.labelMode(flags, this.document.parent);
+            if (mode === "never") this.tooltip.visible = false;
+            else if (mode === "away") this.tooltip.visible = !this.hover;
             else if (mode === "always" || (mode === "inherit" && this.document.parent?.getFlag(CONSTANTS.MODULE_ID, "labelsAlwaysVisible"))) this.tooltip.visible = true;
         }
         if (this.controlIcon) {
@@ -465,8 +459,7 @@ export class PinCushion {
 
     static _canDrag(wrapped, ...args) {
         const allowed = wrapped(...args);
-        const config = PinZoom.settings(this.document.parent);
-        return allowed && !(config.enable && config.pinLocker && !this.layer.active);
+        return allowed && (this.layer.active || !PinZoom.dragLocked(this.document.parent));
     }
 
     static _onClickRight(wrapped, event, ...args) {
@@ -545,6 +538,10 @@ export class PinCushion {
             && "entryId" in data && data.entryId !== this.document.entryId)
             foundry.utils.setProperty(data, "flags.anchor.slug", "");
         const flags = data.flags?.[CONSTANTS.MODULE_ID];
+        const previous = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
+        // A legacy hover rule can depend on the scene. Keep that relationship on an unrelated edit.
+        if (flags && !previous.labelVisibility && previous.hideLabelOnHover &&
+            flags.labelVisibility === AdvancedPins.labelMode(previous, this.document.parent)) delete flags.labelVisibility;
         if (flags?.overlayGMOnly) {
             // The GM overlay comes from a private journal. Never submit the inactive public editor's draft.
             delete flags.overlayHtml;
@@ -562,6 +559,14 @@ export class PinCushion {
         if (original !== undefined) noteData.source.text = original;
         if (!this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_IS_DEFAULTED)) {
             const defaults = PinCushion._getPinDefaults();
+            if (!this.document.id) {
+                const scene = this.document.parent;
+                if (scene?.getFlag(CONSTANTS.MODULE_ID, "newPinSize")) delete defaults.data.iconSize;
+                if (scene?.getFlag(CONSTANTS.MODULE_ID, "newPinIcon")) {
+                    if (defaults.data.texture) delete defaults.data.texture.src;
+                    delete defaults.icon;
+                }
+            }
             foundry.utils.mergeObject(noteData.source, defaults.data);
             foundry.utils.mergeObject(noteData.icon, defaults.icon ?? {});
         }

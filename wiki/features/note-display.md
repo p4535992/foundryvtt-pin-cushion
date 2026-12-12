@@ -1,8 +1,3 @@
-# Show map notes by default
+# Map note display
 
-Enable the core map-note display toggle automatically when Pin Cushion starts. Individual note permissions, reveal states and visibility filters still determine which notes each user can see.
-
-## TODO
-
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.
+Use Foundry’s **Toggle Notes Display** or the Pin Cushion shortcut **Shift + N** to show or hide your map notes. Foundry remembers your choice. [Using map pins on the Token and Map Notes layers](token-layer-integration.md)

@@ -10,13 +10,10 @@
     <div class="pin-cushion-section-fields">
         <div data-native-section="label"></div>
         {{#unless textOnly}}
-        {{> pcNoteToggle key="hideLabel" label="pin-cushion.HideLabel" value=hideLabel hint="pin-cushion.NoteHelp.hideLabel"}}
-        <div class="pin-cushion-dependent-fields" data-show-when="hideLabel" data-values="false">
-            <div class="form-group">
-                <label>{{localize "pin-cushion.ScenePins.LabelMode"}}</label>
-                <div class="form-fields"><select name="flags.pin-cushion.labelMode">{{selectOptions labelModes selected=labelMode localize=true}}</select></div>
-                <p class="hint">{{localize "pin-cushion.ScenePins.LabelHint"}}</p>
-            </div>
+        <div class="form-group">
+            <label>{{localize "pin-cushion.Defaults.labelVisibility"}}</label>
+            <div class="form-fields"><select name="flags.pin-cushion.labelVisibility">{{selectOptions labelModes selected=labelVisibility}}</select></div>
+            <p class="hint">{{localize "pin-cushion.Defaults.labelVisibilityHint"}}</p>
         </div>
         {{/unless}}
     </div>

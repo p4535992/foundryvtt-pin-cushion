@@ -128,21 +128,19 @@
             <p class="hint pin-cushion-label-text-hint" {{#unless textOnly}}hidden{{/unless}}>{{localize "pin-cushion.LabelPosition.TextOnlyHint"}}</p>
         </div>
         <div class="pin-cushion-dependent-fields" data-show-when="textOnly" data-values="false">
-            {{> pcNoteToggle key="hideLabel" label="pin-cushion.HideLabel" value=hideLabel hint="pin-cushion.NoteHelp.hideLabel"}}
-            <div class="pin-cushion-dependent-fields" data-show-when="hideLabel" data-values="false">
-                <div class="form-group">
-                    <label>{{localize "pin-cushion.ScenePins.LabelMode"}}</label>
-                    <div class="form-fields"><select name="flags.pin-cushion.labelMode">{{selectOptions labelModes selected=labelMode localize=true}}</select></div>
-                    <p class="hint">{{localize "pin-cushion.ScenePins.LabelHint"}}</p>
-                </div>
-                {{#if enableAdvancedPins}}
-                    {{> pcNoteToggle key="hideLabelOnHover" label="pin-cushion.Advanced.HideLabel" value=hideLabelOnHover hint="pin-cushion.NoteHelp.hideLabelOnHover"}}
-                {{/if}}
+            <div class="form-group">
+                <label>{{localize "pin-cushion.Defaults.labelVisibility"}}</label>
+                <div class="form-fields"><select name="flags.pin-cushion.labelVisibility">{{selectOptions labelModes selected=labelVisibility}}</select></div>
+                <p class="hint">{{localize "pin-cushion.Defaults.labelVisibilityHint"}}</p>
             </div>
         </div>
         {{#if enableAdvancedPins}}
-            {{> pcNoteToggle key="labelScaleEnabled" label="pin-cushion.Advanced.LabelScale" value=labelScaleEnabled hint="pin-cushion.NoteHelp.labelScaleEnabled"}}
-            <div class="pin-cushion-dependent-fields" data-show-when="labelScaleEnabled">
+            <div class="form-group">
+                <label>{{localize "pin-cushion.Defaults.labelScaleMode"}}</label>
+                <div class="form-fields"><select name="flags.pin-cushion.labelScaleMode">{{selectOptions scaleModes selected=labelScaleMode}}</select></div>
+                <p class="hint">{{localize "pin-cushion.Defaults.labelScaleModeHint"}}</p>
+            </div>
+            <div class="pin-cushion-dependent-fields" data-show-when="labelScaleMode" data-values="bounded">
                 <div class="form-group">
                     <label>{{localize "pin-cushion.Advanced.LabelMin"}}</label>
                     <div class="form-fields">{{numberInput labelMinSize name="flags.pin-cushion.labelMinSize" min=4 max=256}}</div>
@@ -157,11 +155,11 @@
         {{/if}}
         {{#if enableLabelEffects}}
             <div class="form-group">
-                <label>{{localize "pin-cushion.LabelEffects.Enabled"}}</label>
-                <div class="form-fields"><input type="checkbox" name="flags.pin-cushion.labelEffectsEnabled" data-dtype="Boolean" {{checked labelEffectsEnabled}} ></div>
-                <p class="hint">{{localize "pin-cushion.NoteHelp.labelEffectsEnabled"}}</p>
+                <label>{{localize "pin-cushion.Defaults.outlineMode"}}</label>
+                <div class="form-fields"><select name="flags.pin-cushion.outlineMode">{{selectOptions outlineModes selected=outlineMode}}</select></div>
+                <p class="hint">{{localize "pin-cushion.Defaults.outlineModeHint"}}</p>
             </div>
-            <div class="pin-cushion-dependent-fields" data-show-when="labelEffectsEnabled" {{#unless labelEffectsEnabled}}hidden{{/unless}}>
+            <div class="pin-cushion-dependent-fields" data-show-when="outlineMode" data-values="custom">
                 <div class="form-group">
                     <label>{{localize "pin-cushion.LabelEffects.StrokeColor"}}</label>
                     <div class="form-fields"><input type="color" name="flags.pin-cushion.labelStrokeColor" data-dtype="String" value="{{labelStrokeColor}}" ></div>
@@ -177,37 +175,37 @@
                     <div class="form-fields"><input type="number" name="flags.pin-cushion.labelStrokeThickness" data-dtype="Number" value="{{labelStrokeThickness}}" min="0" max="32" step="1"></div>
                     <p class="hint">{{localize "pin-cushion.NoteHelp.labelStrokeThickness"}}</p>
                 </div>
+            </div>
+            <div class="form-group">
+                <label>{{localize "pin-cushion.LabelEffects.ShadowEnabled"}}</label>
+                <div class="form-fields"><input type="checkbox" name="flags.pin-cushion.labelShadowEnabled" data-dtype="Boolean" {{checked labelShadowEnabled}} ></div>
+                <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowEnabled"}}</p>
+            </div>
+            <div class="pin-cushion-dependent-fields" data-show-when="labelShadowEnabled" {{#unless labelShadowEnabled}}hidden{{/unless}}>
                 <div class="form-group">
-                    <label>{{localize "pin-cushion.LabelEffects.ShadowEnabled"}}</label>
-                    <div class="form-fields"><input type="checkbox" name="flags.pin-cushion.labelShadowEnabled" data-dtype="Boolean" {{checked labelShadowEnabled}} ></div>
-                    <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowEnabled"}}</p>
+                    <label>{{localize "pin-cushion.LabelEffects.ShadowColor"}}</label>
+                    <div class="form-fields"><input type="color" name="flags.pin-cushion.labelShadowColor" data-dtype="String" value="{{labelShadowColor}}" ></div>
+                    <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowColor"}}</p>
                 </div>
-                <div class="pin-cushion-dependent-fields" data-show-when="labelShadowEnabled" {{#unless labelShadowEnabled}}hidden{{/unless}}>
-                    <div class="form-group">
-                        <label>{{localize "pin-cushion.LabelEffects.ShadowColor"}}</label>
-                        <div class="form-fields"><input type="color" name="flags.pin-cushion.labelShadowColor" data-dtype="String" value="{{labelShadowColor}}" ></div>
-                        <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowColor"}}</p>
-                    </div>
-                    <div class="form-group">
-                        <label>{{localize "pin-cushion.LabelEffects.ShadowAlpha"}}</label>
-                        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowAlpha" data-dtype="Number" value="{{labelShadowAlpha}}" min="0" max="1" step="0.05"></div>
-                        <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowAlpha"}}</p>
-                    </div>
-                    <div class="form-group">
-                        <label>{{localize "pin-cushion.LabelEffects.ShadowDistance"}}</label>
-                        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowDistance" data-dtype="Number" value="{{labelShadowDistance}}" min="0" max="64" step="1"></div>
-                        <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowDistance"}}</p>
-                    </div>
-                    <div class="form-group">
-                        <label>{{localize "pin-cushion.LabelEffects.ShadowBlur"}}</label>
-                        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowBlur" data-dtype="Number" value="{{labelShadowBlur}}" min="0" max="32" step="1"></div>
-                        <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowBlur"}}</p>
-                    </div>
-                    <div class="form-group">
-                        <label>{{localize "pin-cushion.LabelEffects.ShadowAngle"}}</label>
-                        <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowAngle" data-dtype="Number" value="{{labelShadowAngle}}" min="0" max="360" step="1"></div>
-                        <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowAngle"}}</p>
-                    </div>
+                <div class="form-group">
+                    <label>{{localize "pin-cushion.LabelEffects.ShadowAlpha"}}</label>
+                    <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowAlpha" data-dtype="Number" value="{{labelShadowAlpha}}" min="0" max="1" step="0.05"></div>
+                    <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowAlpha"}}</p>
+                </div>
+                <div class="form-group">
+                    <label>{{localize "pin-cushion.LabelEffects.ShadowDistance"}}</label>
+                    <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowDistance" data-dtype="Number" value="{{labelShadowDistance}}" min="0" max="64" step="1"></div>
+                    <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowDistance"}}</p>
+                </div>
+                <div class="form-group">
+                    <label>{{localize "pin-cushion.LabelEffects.ShadowBlur"}}</label>
+                    <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowBlur" data-dtype="Number" value="{{labelShadowBlur}}" min="0" max="32" step="1"></div>
+                    <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowBlur"}}</p>
+                </div>
+                <div class="form-group">
+                    <label>{{localize "pin-cushion.LabelEffects.ShadowAngle"}}</label>
+                    <div class="form-fields"><input type="number" name="flags.pin-cushion.labelShadowAngle" data-dtype="Number" value="{{labelShadowAngle}}" min="0" max="360" step="1"></div>
+                    <p class="hint">{{localize "pin-cushion.NoteHelp.labelShadowAngle"}}</p>
                 </div>
             </div>
         {{/if}}
@@ -253,8 +251,12 @@
             </div>
         {{/if}}
         <div class="pin-cushion-dependent-fields" data-show-when="overlayEnabled" data-values="false">
-            {{> pcNoteToggle key="doNotShowJournalPreview" label="pin-cushion.DoNotShowJournalPreview" value=doNotShowJournalPreview hint="pin-cushion.NoteHelp.doNotShowJournalPreview"}}
-            <div class="pin-cushion-dependent-fields" data-show-when="doNotShowJournalPreview" data-values="false">
+            <div class="form-group">
+                <label>{{localize "pin-cushion.Defaults.previewMode"}}</label>
+                <div class="form-fields"><select name="flags.pin-cushion.previewMode" data-scene-preview="{{#if scenePreview}}show{{else}}hide{{/if}}">{{selectOptions previewModes selected=previewMode}}</select></div>
+                <p class="hint">{{localize "pin-cushion.Defaults.previewModeHint"}}</p>
+            </div>
+            <div class="pin-cushion-dependent-fields" data-show-when="previewMode" data-values="show">
                 {{> pcNoteToggle key="showImage" label="pin-cushion.ShowImage" value=showImage hint="pin-cushion.NoteHelp.showImage"}}
                 <div class="pin-cushion-dependent-fields" data-show-when="showImage">
                     <div class="form-group">

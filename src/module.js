@@ -6,6 +6,7 @@ import API from "./scripts/api.js";
 import { AdvancedPins } from "./scripts/advanced-pins.js";
 import { TextPins } from "./scripts/text-pins.js";
 import { PinCategories } from "./scripts/pin-categories.js";
+import { notePreviewMode, scenePreview, outlineMode, sceneOutline, scaleMode, sceneScale, shadowEnabled, sceneCreationDefaults } from "./scripts/note-defaults.js";
 import { PinZoom } from "./scripts/pin-zoom.js";
 import { SimpleFog } from "./scripts/simple-fog.js";
 import { SceneNavigation } from "./scripts/scene-navigation.js";
@@ -39,6 +40,21 @@ Hooks.once("init", () => {
     if (!game.modules.get("lib-wrapper")?.active) throw Logger.error("Requires the libWrapper module.");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype._onClickLeft2", PinCushion._onDoubleClick, "OVERRIDE");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype._onDropData", PinCushion._onDropData, "WRAPPER");
+    libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype.paletteCreateData", function(wrapped) {
+        const palette = wrapped();
+        const fields = CONFIG.Note.documentClass.schema.fields;
+        // The v14 palette supplies schema defaults even before anyone edits it.
+        const explicit = {
+            iconSize: palette.iconSize === fields.iconSize.getInitialValue() ? undefined : palette.iconSize,
+            texture: {src: palette.texture?.src === fields.texture.fields.src.getInitialValue() ? undefined : palette.texture?.src},
+        };
+        const defaults = sceneCreationDefaults(canvas.scene, explicit);
+        return Object.keys(defaults).length ? foundry.utils.mergeObject(palette, defaults, {inplace: false}) : palette;
+    }, "WRAPPER");
+    Hooks.on("preCreateNote", (doc, data) => {
+        const defaults = sceneCreationDefaults(doc.parent, data);
+        if (Object.keys(defaults).length) doc.updateSource(defaults);
+    });
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.documents.NoteDocument.prototype.prepareData", PinCushion._onPrepareNoteData, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.NoteConfig.prototype._prepareContext", PinCushion._noteConfigGetData, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.NoteConfig.prototype._processFormData", PinCushion._noteConfigGetSubmitData, "WRAPPER");
@@ -62,23 +78,6 @@ Hooks.once("init", () => {
 
 Hooks.once("setup", function () {
     registerModuleApi(API);
-
-    const forceToShowNotes = game.settings.get(CONSTANTS.MODULE_ID, "forceToShowNotes");
-    if (forceToShowNotes) {
-        // Automatically flag journal notes to show on the map without having to have your players turn it on themselves.
-        game.settings.set("core", "notesDisplayToggle", true);
-    }
-
-    const enableAutoScaleNamePlatesNote = game.settings.get(CONSTANTS.MODULE_ID, "enableAutoScaleNamePlatesNote");
-    if (enableAutoScaleNamePlatesNote) {
-        Hooks.once("canvasReady", () => {
-            Hooks.on("canvasPan", (c) => {
-                if (game.scenes.get(c.scene.id).isView) {
-                    PinCushion.autoScaleNotes(c);
-                }
-            });
-        });
-    }
 });
 
 /* ------------------------------------ */
@@ -113,10 +112,10 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     const settings = key => game.settings.get(CONSTANTS.MODULE_ID, key);
     const flags = context.source.flags?.[CONSTANTS.MODULE_ID] ?? doc.flags[CONSTANTS.MODULE_ID] ?? {};
     let icon = context.icon.selected || context.icon.custom || context.source.texture.src;
-    if (!doc.id && settings("showJournalImageByDefault") && !flags.cushionIcon) {
+    if (!doc.id && !doc.parent?.getFlag(CONSTANTS.MODULE_ID, "newPinIcon") && settings("showJournalImageByDefault") && !flags.cushionIcon) {
         icon = retrieveFirstImageFromJournalId(doc.entryId, doc.pageId, false) || icon;
     }
-    if (!doc.id && icon === "icons/svg/book.svg") icon = settings("defaultNoteImageOnCreate") || icon;
+    if (!doc.id && !doc.parent?.getFlag(CONSTANTS.MODULE_ID, "newPinIcon") && icon === "icons/svg/book.svg") icon = settings("defaultNoteImageOnCreate") || icon;
     icon = flags.cushionIcon || icon;
     PinCushion._replaceIconSelector(app, root, context, icon);
     if (!compact && settings("noteGM")) PinCushion._addNoteGM(app, root, context);
@@ -170,7 +169,6 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         textOnly: false, textWidth: 0, textBend: 0, textRotation: 0,
         ratio: 1, fontIconColor: "#ffffff",
         pinIsRevealed: true, tooltipPlacement: "e", tooltipColor: "",
-        doNotShowJournalPreview: !settings("enableTooltipByDefault"),
         tooltipShowTitle: true, tooltipShowDescription: true,
         visibilityMode: "all", overlayPosition: "se", overlayBackground: "#171923",
         overlayHideDelay: 300, labelMinSize: 12, labelMaxSize: 48, visibleDistance: 0,
@@ -178,7 +176,11 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         labelShadowColor: "#000000", labelShadowAlpha: 0.8, labelShadowDistance: 4,
         labelShadowBlur: 2, labelShadowAngle: 45,
         ...flags, canManage,
-        labelMode: AdvancedPins.labelMode(flags),
+        labelVisibility: AdvancedPins.labelMode(flags, doc.parent),
+        previewMode: notePreviewMode(flags),
+        outlineMode: outlineMode(flags),
+        labelShadowEnabled: shadowEnabled(flags),
+        labelScaleMode: scaleMode(flags),
         pinZoomEnabled: PinZoom.settings(doc.parent).enable,
         minZoomLevel: flags.minZoomLevel ?? 0,
         maxZoomLevel: flags.maxZoomLevel ?? 0,
@@ -223,7 +225,19 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     }
     data.advancedVisibilityModes = Object.fromEntries(["all", "selected", "except"].map(key => [key, `pin-cushion.Advanced.Visibility.${key}`]));
     data.overlayPositions = Object.fromEntries(["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(key => [key, `pin-cushion.Advanced.Position.${key}`]));
-    data.labelModes = Object.fromEntries(["inherit", "hover", "always"].map(key => [key, `pin-cushion.ScenePins.${key}`]));
+    const t = key => game.i18n.localize(`pin-cushion.Defaults.${key}`);
+    const inherited = value => game.i18n.format("pin-cushion.Defaults.Inherited", {value});
+    const options = keys => Object.fromEntries(keys.map(key => [key, t(key)]));
+    const outline = sceneOutline(doc.parent);
+    const scale = sceneScale(doc.parent);
+    data.scenePreview = scenePreview(doc.parent);
+    data.previewModes = {inherit: inherited(t(data.scenePreview ? "show" : "hide")), ...options(["show", "hide"])};
+    const sceneLabel = doc.parent?.getFlag(CONSTANTS.MODULE_ID, "labelsAlwaysVisible") ? "always" : "hover";
+    data.labelModes = {inherit: inherited(t(sceneLabel)), ...options(["hover", "always", "away", "never"])};
+    data.outlineModes = {inherit: inherited(outline.mode === "custom" ? `${outline.color} · ${outline.width} px` : t(outline.mode)), ...options(["native", "none", "custom"])};
+    const worldScale = t(settings("enableAutoScaleNamePlatesNote") ? "autoScale" : "native");
+    const sceneScaleLabel = scale.mode === "bounded" ? `${scale.min}–${scale.max} px` : scale.mode === "world" ? worldScale : t("native");
+    data.scaleModes = {inherit: inherited(sceneScaleLabel), world: game.i18n.format("pin-cushion.Defaults.WorldValue", {value: worldScale}), ...options(["native", "bounded"])};
     // Players edit their own note's appearance. GM-only sharing and management controls stay on GM sheets.
     const layout = !canManage && !compact ? "appearance" : profile;
     const content = await renderNotePanel(layout, data);

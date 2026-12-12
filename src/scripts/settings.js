@@ -37,15 +37,6 @@ export const registerSettings = function () {
         restricted: true,
     });
 
-    game.settings.register(CONSTANTS.MODULE_ID, "forceToShowNotes", {
-        name: `pin-cushion.SETTINGS.forceToShowNotesN`,
-        hint: `pin-cushion.SETTINGS.forceToShowNotesH`,
-        scope: "world",
-        config: true,
-        default: true,
-        type: Boolean,
-    });
-
     game.settings.register(CONSTANTS.MODULE_ID, "previewMaxLength", {
         name: `pin-cushion.SETTINGS.PreviewMaxLengthN`,
         hint: `pin-cushion.SETTINGS.PreviewMaxLengthH`,
@@ -156,6 +147,7 @@ export const registerSettings = function () {
         hint: `pin-cushion.SETTINGS.enableAutoScaleNamePlatesNoteH`,
         scope: "world",
         type: Boolean,
+        onChange: () => { if (canvas?.ready) PinCushion.autoScaleNotes(canvas); },
         default: false,
         config: true,
     });
@@ -327,6 +319,16 @@ export const registerSettings = function () {
         type: Boolean,
     });
 
+    game.settings.register(CONSTANTS.MODULE_ID, "personalPreviewDelay", {
+        name: "pin-cushion.Defaults.PersonalDelay", hint: "pin-cushion.Defaults.PersonalDelayHint",
+        scope: "user", config: true, type: Number, default: 0, range: {min: 0, max: 3000, step: 100},
+    });
+    game.settings.register(CONSTANTS.MODULE_ID, "personalPreviewAnchor", {
+        name: "pin-cushion.Defaults.PersonalAnchor", hint: "pin-cushion.Defaults.PersonalAnchorHint",
+        scope: "user", config: true, type: String, default: "inherit",
+        choices: {inherit: "pin-cushion.NoteProfiles.Inherit", mouse: "pin-cushion.Defaults.Mouse", pin: "pin-cushion.Defaults.Pin"},
+    });
+
     // DEPRECATED ON V11
     //   game.settings.register(CONSTANTS.MODULE_ID, "oneClickNoteCreation", {
     //     name: `pin-cushion.SETTINGS.oneClickNoteCreationN`,
@@ -479,7 +481,7 @@ class ResetSettingsDialog extends foundry.applications.api.DialogV2 {
                     callback: async () => {
                         if (!game.user.isGM) return;
                         const settings = game.settings.storage.get("world").filter(
-                            setting => setting.key.startsWith(`${CONSTANTS.MODULE_ID}.`),
+                            setting => setting.key.startsWith(`${CONSTANTS.MODULE_ID}.`) && !setting.user,
                         );
                         for (const setting of settings) await setting.delete();
                         for (const note of canvas.notes?.placeables ?? []) note.renderFlags.set({redraw: true});

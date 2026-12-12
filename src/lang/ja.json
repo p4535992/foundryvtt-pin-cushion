@@ -225,11 +225,9 @@
         "SETTINGS.tooltipUseMousePositionForCoordinatesN": "プレビュー表示にマウス位置を使用する",
         "SETTINGS.tooltipUseMousePositionForCoordinatesH": "地点メモにマウスを合わせたときのプレビュー表示を、地点メモの位置でなく現在のマウス位置を基準に表示します。この方式はより動的です。",
 
-        "SETTINGS.forceToShowNotesN": "地点メモの強制表示",
-        "SETTINGS.forceToShowNotesH": "クライアントの表示設定を操作し、標準で地点メモがマップに表示されるようにします。",
 
         "SETTINGS.enableTooltipByDefaultN": "デフォルトでツールチップを有効にする",
-        "SETTINGS.enableTooltipByDefaultH": "キャンバス上で資料を作成するとき、ツールチップ機能がデフォルトで有効になります。この設定は既存の資料を変更しないため、既に作成された資料については手動で変更する必要があります。",
+        "SETTINGS.enableTooltipByDefaultH": "ワールド設定を継承するシーンとマップノートにジャーナルのプレビューを表示します。",
 
         "SETTINGS.reset.name": "設定のリセット",
         "SETTINGS.reset.label": "設定のリセット",

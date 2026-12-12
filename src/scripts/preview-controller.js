@@ -2,6 +2,7 @@ import CONSTANTS from "./constants.js";
 import { AdvancedPins } from "./advanced-pins.js";
 import { SimpleFog } from "./simple-fog.js";
 import { PinCushionHUD } from "./applications/pin-cushion-hud.js";
+import { showsPreview } from "./note-defaults.js";
 import Logger from "./logger.js";
 
 /** Owns delayed previews, including renders which finish after their pin is no longer hovered. */
@@ -57,7 +58,8 @@ export function registerPreviewHooks(state) {
     if (currentNote?.document.parent !== scene) return;
     if (!currentNote.isVisible) return close();
     const flags = changes.flags?.[CONSTANTS.MODULE_ID];
-    if (flags && ["previewFontSize", "previewMaxWidth"].some(key => key in flags || `-=${key}` in flags)) {
+    if (flags && !AdvancedPins.overlay(currentNote) && !showsPreview(currentNote.document)) return close();
+    if (flags && ["previewFontSize", "previewMaxWidth"].some((key) => key in flags || `-=${key}` in flags)) {
       if (state.hud?.rendered) void state.hud.render().catch((error) => Logger.error(error.message, false));
     }
   });
@@ -81,11 +83,10 @@ export function registerPreviewHooks(state) {
       return;
     }
     close();
-    const disabled = flags.doNotShowJournalPreview ?? !game.settings.get(CONSTANTS.MODULE_ID, "enableTooltipByDefault");
     if (!note.isVisible) return;
     if (AdvancedPins.overlay(note)) {
       if (flags.overlayGMOnly && !AdvancedPins.privateOverlayPage(note)) return;
-    } else if (disabled) return;
+    } else if (!showsPreview(note.document)) return;
     currentNote = note;
     const requested = generation;
     state.hoverTimer = setTimeout(
@@ -103,7 +104,8 @@ export function registerPreviewHooks(state) {
           Logger.error(error.message, false);
         }
       },
-      game.settings.get(CONSTANTS.MODULE_ID, "previewDelay"),
+      game.settings.get(CONSTANTS.MODULE_ID, "personalPreviewDelay") ||
+        game.settings.get(CONSTANTS.MODULE_ID, "previewDelay"),
     );
   });
 }

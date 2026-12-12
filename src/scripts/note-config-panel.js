@@ -124,13 +124,27 @@ export function prepareNotePanel(app, panel) {
       const reversed = maxZoom.valueAsNumber > 0 && maxZoom.valueAsNumber < minZoom.valueAsNumber;
       maxZoom.setCustomValidity(reversed ? game.i18n.localize("pin-cushion.PinZoom.RangeError") : "");
     }
+    const preview = fieldFor("previewMode");
+    const previewMode = preview?.value === "inherit" ? preview.dataset.scenePreview : preview?.value;
+    const minSize = fieldFor("labelMinSize");
+    const maxSize = fieldFor("labelMaxSize");
+    if (maxSize && minSize)
+      maxSize.setCustomValidity(
+        fieldFor("labelScaleMode")?.value === "bounded" && maxSize.valueAsNumber < minSize.valueAsNumber
+          ? game.i18n.localize("pin-cushion.PinZoom.RangeError")
+          : "",
+      );
     for (const group of dependents) {
       const field = fieldFor(group.dataset.showWhen);
-      const value = field?.type === "checkbox" ? field.checked : (field?.value ?? false);
+      const value =
+        group.dataset.showWhen === "previewMode"
+          ? previewMode
+          : field?.type === "checkbox"
+            ? field.checked
+            : (field?.value ?? false);
       group.hidden = !(group.dataset.values ?? "true").split(" ").includes(String(value));
     }
-    if (previewOptions)
-      previewOptions.hidden = fieldFor("doNotShowJournalPreview").checked && !fieldFor("overlayEnabled")?.checked;
+    if (previewOptions) previewOptions.hidden = previewMode === "hide" && !fieldFor("overlayEnabled")?.checked;
   };
   refresh();
   panel.addEventListener("change", refresh);

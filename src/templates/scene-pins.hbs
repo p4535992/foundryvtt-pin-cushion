@@ -8,7 +8,7 @@
         </div>
         <p id="{{rootId}}-note-profile-hint" class="hint">{{localize "pin-cushion.NoteProfiles.SceneHint"}}</p>
     </div>
-    <fieldset>
+    <fieldset data-pc-defaults="label">
         <legend>{{localize "pin-cushion.NoteConfig.Label"}}</legend>
         <div class="form-group">
             <label for="{{rootId}}-pin-labels">{{localize "pin-cushion.ScenePins.Always"}}</label>
@@ -18,7 +18,7 @@
             <p class="hint" id="{{rootId}}-pin-labels-hint">{{localize "pin-cushion.ScenePins.AlwaysHint"}}</p>
         </div>
     </fieldset>
-    <fieldset>
+    <fieldset data-pc-defaults="preview">
         <legend>{{localize "pin-cushion.NoteConfig.Preview"}}</legend>
         <div class="form-group">
             <label for="{{rootId}}-preview-font">{{localize "pin-cushion.PreviewSize.Font"}}</label>
@@ -31,6 +31,8 @@
             <p class="hint" id="{{rootId}}-preview-width-hint">{{localize "pin-cushion.PreviewSize.SceneWidthHint"}}</p>
         </div>
     </fieldset>
+    <fieldset data-pc-defaults="creation"><legend>{{localize "pin-cushion.Defaults.Creation"}}</legend></fieldset>
+    <fieldset data-pc-defaults="interaction"><legend>{{localize "pin-cushion.Defaults.Interaction"}}</legend></fieldset>
     <fieldset class="pin-cushion-zoom">
         <legend>{{localize "pin-cushion.PinZoom.Title"}}</legend>
     </fieldset>
