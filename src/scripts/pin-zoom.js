@@ -1,4 +1,5 @@
 import CONSTANTS from "./constants.js";
+import { noteProfiles } from "./note-config-panel.js";
 
 const t = (key) => game.i18n.localize(`pin-cushion.PinZoom.${key}`);
 const positive = (value, fallback) => (Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : fallback);
@@ -48,6 +49,12 @@ export class PinZoom {
   }
 
   static renderSceneConfig(app, root) {
+    const profile = root.querySelector('[name="flags.pin-cushion.noteConfigProfile"]');
+    if (profile?.options.length === 1) {
+      const current = app.document.getFlag(CONSTANTS.MODULE_ID, "noteConfigProfile");
+      for (const [value, key] of Object.entries(noteProfiles))
+        profile.add(new Option(game.i18n.localize(key), value, false, value === current));
+    }
     const group = root.querySelector(".pin-cushion-zoom");
     if (!group || group.querySelector("input")) return;
     const config = this.settings(app.document);

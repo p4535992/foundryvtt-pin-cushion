@@ -2,6 +2,61 @@ import CONSTANTS from "./constants.js";
 import { AdvancedPins } from "./advanced-pins.js";
 
 const openSections = new WeakMap();
+export const noteProfiles = {
+  essentials: "pin-cushion.NoteProfiles.Essentials",
+  appearance: "pin-cushion.NoteProfiles.Appearance",
+  standard: "pin-cushion.NoteProfiles.Standard",
+  full: "pin-cushion.NoteProfiles.Full",
+};
+
+export function noteProfile(scene) {
+  const override = scene?.getFlag(CONSTANTS.MODULE_ID, "noteConfigProfile");
+  if (Object.hasOwn(noteProfiles, override)) return override;
+  const world = game.settings.get(CONSTANTS.MODULE_ID, "noteConfigProfile");
+  return Object.hasOwn(noteProfiles, world) ? world : "full";
+}
+
+export async function renderNotePanel(profile, data) {
+  const base = `modules/${CONSTANTS.MODULE_ID}/templates`;
+  const templates = foundry.applications.handlebars;
+  const partials = { pcNoteIconPicker: `${base}/note-icon-picker.hbs` };
+  if (["appearance", "standard"].includes(profile)) partials.pcNoteAppearance = `${base}/note-appearance.hbs`;
+  if (profile !== "essentials") partials.pcNoteToggle = `${base}/note-toggle.hbs`;
+  await templates.loadTemplates(partials);
+  return templates.renderTemplate(`${base}/note-config-${profile}.hbs`, data);
+}
+
+export function filterNativeNoteFields(body, profile) {
+  body.closest("form").dataset.pcNoteProfile = profile;
+  const hide = (selector, group, hidden) => {
+    const row = body.querySelector(selector)?.closest(group);
+    row?.classList.toggle("pin-cushion-filtered", hidden);
+  };
+  hide('input[id$="-author"]', ".form-group", profile !== "full");
+  hide('[name="pageId"]', ".form-group", profile !== "full");
+  hide('[name="x"]', "fieldset", profile !== "full");
+  for (const name of ["iconSize", "textColor", "fontFamily", "fontSize", "textAnchor"])
+    hide(`[name="${name}"]`, ".form-group", profile === "essentials");
+}
+
+/** Reuse the native widgets so Foundry retains its draft, validation and change listeners. */
+export function placeNativeNoteSections(body, panel, previous) {
+  for (const [section, field] of [
+    ["icon", "iconSize"],
+    ["label", "text"],
+  ]) {
+    const fieldset = body.querySelector(`[name="${field}"]`)?.closest("fieldset");
+    if (!fieldset) continue;
+    const slot = panel.querySelector(`[data-native-section="${section}"]`);
+    if (slot) {
+      fieldset.classList.add("pin-cushion-native-fields");
+      slot.replaceWith(fieldset);
+    } else if (previous?.contains(fieldset)) {
+      fieldset.classList.remove("pin-cushion-native-fields");
+      previous.before(fieldset);
+    }
+  }
+}
 
 /** Add accessible help to a Pin Cushion field inserted into the native part of the sheet. */
 export function addNoteFieldHint(app, group, control, key) {
@@ -74,7 +129,8 @@ export function prepareNotePanel(app, panel) {
       const value = field?.type === "checkbox" ? field.checked : (field?.value ?? false);
       group.hidden = !(group.dataset.values ?? "true").split(" ").includes(String(value));
     }
-    previewOptions.hidden = fieldFor("doNotShowJournalPreview").checked && !fieldFor("overlayEnabled")?.checked;
+    if (previewOptions)
+      previewOptions.hidden = fieldFor("doNotShowJournalPreview").checked && !fieldFor("overlayEnabled")?.checked;
   };
   refresh();
   panel.addEventListener("change", refresh);

@@ -117,10 +117,15 @@
         padding: 0.15rem;
     }
     [data-font-results] button { min-width: 0; height: 2rem; }
+    [data-font-results] img { width: 1.5rem; height: 1.5rem; object-fit: contain; border: 0; }
     [data-font-browse] { min-width: 0; height: auto; overflow-wrap: anywhere; }
     [data-font-results] i, [data-font-browse] i { color: var(--pc-icon-color); text-shadow: 0 0 2px #555; }
     [aria-pressed="true"], button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 }
+.form-body .pin-cushion-filtered,
+form[data-pc-note-profile]:not([data-pc-note-profile="full"]) fieldset.tagger,
+.pin-cushion-native-fields > legend { display: none; }
+.pin-cushion-options .pin-cushion-native-fields { border: 0; margin: 0; padding: 0; }
 .pin-cushion-options prose-mirror .editor-content { min-height: 120px; }
 
 .pin-cushion-dependent-fields { display: contents; }

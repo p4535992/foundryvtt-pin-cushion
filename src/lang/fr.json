@@ -1,5 +1,17 @@
 {
     "pin-cushion": {
+        "NoteProfiles": {
+            "Title": "Niveau de détail de la fiche de note",
+            "WorldHint": "Choisissez les commandes par défaut des notes de carte. Rouvrez la note pour voir la présentation. Les réglages enregistrés restent actifs.",
+            "SceneHint": "Choisissez la présentation des notes de cette scène. Rouvrez la note après enregistrement.",
+            "Inherit": "Utiliser le réglage du monde",
+            "Essentials": "Essentiel — nom, icône et couleur",
+            "Appearance": "Apparence — ajoute la taille et le style du libellé",
+            "Standard": "Standard — ajoute la visibilité et les aperçus",
+            "Full": "Complet — toutes les commandes",
+            "Sharing": "Visibilité et aperçus",
+            "Images": "Images de note Foundry"
+        },
         "Navigation": {
             "Go": "Aller à la scène",
             "Title": "Navigation entre scènes"
@@ -45,12 +57,12 @@
             "Hint": "Affiche un aperçu à côté des entrées de journal des compendiums. La position et la visibilité pour le MJ et les joueurs suivent les réglages des vignettes de journal."
         },
         "FontIcon": {
-            "Title": "Icône Font Awesome",
+            "Title": "Icône de la note",
             "Choose": "Parcourir les icônes",
             "UseImage": "Utiliser l’image de la note",
-            "Hint": "Choisissez un symbole pour ce repère. Vous pouvez revenir à l’image de la note à tout moment.",
+            "Hint": "Choisissez un symbole Font Awesome ou une image de note Foundry.",
             "Search": "Rechercher une icône par nom",
-            "Style": "Style d’icône",
+            "Style": "Collection d’icônes",
             "Solid": "Plein",
             "Regular": "Normal",
             "Brands": "Marques",

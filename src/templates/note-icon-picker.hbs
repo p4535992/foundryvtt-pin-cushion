@@ -1,0 +1,30 @@
+<div class="pin-cushion-font-picker" data-font-picker>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.FontIcon.Title"}}</label>
+        <div class="form-fields">
+            <input type="hidden" name="flags.pin-cushion.fontIcon" value="{{fontIcon}}" data-font-value>
+            <button type="button" data-font-browse aria-expanded="false"><i aria-hidden="true"></i> <span></span></button>
+            <button type="button" data-font-clear hidden>{{localize "pin-cushion.FontIcon.UseImage"}}</button>
+        </div>
+        <p class="hint">{{localize "pin-cushion.FontIcon.Hint"}}</p>
+    </div>
+    <div data-font-browser hidden>
+        <div class="pin-cushion-font-filters">
+            <input type="search" aria-label="{{localize 'pin-cushion.FontIcon.Search'}}" placeholder="{{localize 'pin-cushion.FontIcon.Search'}}" autocomplete="off" spellcheck="false">
+            <select aria-label="{{localize 'pin-cushion.FontIcon.Style'}}">
+                <option value="solid">{{localize "pin-cushion.FontIcon.Solid"}}</option>
+                <option value="regular">{{localize "pin-cushion.FontIcon.Regular"}}</option>
+                <option value="images">{{localize "pin-cushion.NoteProfiles.Images"}}</option>
+                <option value="brands">{{localize "pin-cushion.FontIcon.Brands"}}</option>
+            </select>
+        </div>
+        <p class="hint" data-font-status role="status"></p>
+        <div data-font-results role="group" aria-label="{{localize 'pin-cushion.FontIcon.Title'}}"></div>
+        <button type="button" data-font-more>{{localize "pin-cushion.FontIcon.More"}}</button>
+    </div>
+    <div class="form-group">
+        <label>{{localize "pin-cushion.FontIcon.Color"}}</label>
+        <div class="form-fields"><input type="color" name="flags.pin-cushion.fontIconColor" value="{{fontIconColor}}"></div>
+        <p class="hint">{{localize "pin-cushion.FontIcon.ColorHint"}}</p>
+    </div>
+</div>

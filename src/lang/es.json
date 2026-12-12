@@ -2,6 +2,18 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "NoteProfiles": {
+            "Title": "Detalle de la ficha de nota",
+            "WorldHint": "Elige los controles predeterminados de las notas del mapa. Vuelve a abrir la nota para ver el diseño. Se conservan los ajustes guardados.",
+            "SceneHint": "Elige el diseño para esta escena. Vuelve a abrir la nota tras guardar.",
+            "Inherit": "Usar el ajuste del mundo",
+            "Essentials": "Esencial — nombre, icono y color",
+            "Appearance": "Apariencia — añade tamaño y estilo de etiqueta",
+            "Standard": "Estándar — añade visibilidad y vistas previas",
+            "Full": "Completo — todos los controles",
+            "Sharing": "Visibilidad y vistas previas",
+            "Images": "Imágenes de notas de Foundry"
+        },
         "Navigation": {
             "Go": "Ir a la escena",
             "Title": "Navegación de escenas"
@@ -47,12 +59,12 @@
             "Hint": "Muestra una vista previa junto a las entradas de diario de los compendios. Usa la posición y la visibilidad para el DJ o los jugadores configuradas para las miniaturas del diario."
         },
         "FontIcon": {
-            "Title": "Icono de Font Awesome",
+            "Title": "Icono de la nota",
             "Choose": "Explorar iconos",
             "UseImage": "Usar imagen de la nota",
-            "Hint": "Elige un símbolo para este marcador. Puedes volver a la imagen de la nota en cualquier momento.",
+            "Hint": "Elige un símbolo de Font Awesome o una imagen de nota de Foundry.",
             "Search": "Buscar iconos por nombre",
-            "Style": "Estilo de icono",
+            "Style": "Colección de iconos",
             "Solid": "Sólido",
             "Regular": "Normal",
             "Brands": "Marcas",

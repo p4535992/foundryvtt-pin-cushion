@@ -1,0 +1,19 @@
+<legend>Pin Cushion</legend>
+{{> pcNoteAppearance}}
+{{#if canManage}}
+<details data-section="visibility-preview">
+    <summary>{{localize "pin-cushion.NoteProfiles.Sharing"}}</summary>
+    <div class="pin-cushion-section-fields">
+        {{> pcNoteToggle key="showOnlyToGM" label="pin-cushion.ShowOnlyToGM" value=showOnlyToGM hint="pin-cushion.NoteHelp.showOnlyToGM"}}
+        {{#if enableNoteTintColorLink}}
+        {{> pcNoteToggle key="usePinIsRevealed" label="pin-cushion.UseRevealState" value=usePinIsRevealed hint="pin-cushion.NoteHelp.usePinIsRevealed"}}
+        <div class="pin-cushion-dependent-fields" data-show-when="usePinIsRevealed">
+            {{> pcNoteToggle key="pinIsRevealed" label="pin-cushion.RevealedToPlayer" value=pinIsRevealed hint="pin-cushion.NoteHelp.pinIsRevealed"}}
+        </div>
+        {{/if}}
+        {{#unless activeOverlay}}
+        {{> pcNoteToggle key="doNotShowJournalPreview" label="pin-cushion.DoNotShowJournalPreview" value=doNotShowJournalPreview hint="pin-cushion.NoteHelp.doNotShowJournalPreview"}}
+        {{/unless}}
+    </div>
+</details>
+{{/if}}

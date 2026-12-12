@@ -528,6 +528,10 @@ export class PinCushion {
 
     static _noteConfigGetSubmitData(wrapped, ...args) {
         const data = wrapped(...args);
+        // Core clears the page when changing journal. A heading from the old page cannot follow it.
+        if (this.document.flags.anchor?.slug && !this.form.elements.namedItem("flags.anchor.slug")
+            && "entryId" in data && data.entryId !== this.document.entryId)
+            foundry.utils.setProperty(data, "flags.anchor.slug", "");
         const flags = data.flags?.[CONSTANTS.MODULE_ID];
         if (flags?.overlayGMOnly) {
             // The GM overlay comes from a private journal. Never submit the inactive public editor's draft.

@@ -1,7 +1,12 @@
 import { PinCushion } from "./applications/pin-cushion.js";
 import CONSTANTS from "./constants.js";
+import { noteProfiles } from "./note-config-panel.js";
 
 export const registerSettings = function () {
+    game.settings.register(CONSTANTS.MODULE_ID, "noteConfigProfile", {
+        name: "pin-cushion.NoteProfiles.Title", hint: "pin-cushion.NoteProfiles.WorldHint",
+        scope: "world", config: true, type: String, choices: noteProfiles, default: "full",
+    });
     for (const key of ["enableSceneNavigation", "enableJournalTools", "enableAdvancedPins", "enableTextPins"]) {
         game.settings.register(CONSTANTS.MODULE_ID, key, {
             name: `pin-cushion.Features.${key}.Name`, hint: `pin-cushion.Features.${key}.Hint`,

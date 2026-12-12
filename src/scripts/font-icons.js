@@ -2,6 +2,7 @@ import CONSTANTS from "./constants.js";
 
 // Only index the Font Awesome sheet shipped by Foundry, including its grouped aliases.
 let catalog;
+const imageListeners = new WeakMap();
 function getCatalog() {
   if (catalog) return catalog;
   const icons = new Map();
@@ -52,6 +53,12 @@ function findIcon(value) {
 /** Search in the note sheet without submitting search/filter inputs as document fields. */
 export function prepareFontIconPicker(panel) {
   const picker = panel.querySelector("[data-font-picker]");
+  const form = panel.closest("form");
+  const presets = form.elements.namedItem("icon.selected");
+  const custom = form.elements.namedItem("icon.custom");
+  const images = Array.from(presets?.options ?? [])
+    .filter((option) => option.value)
+    .map((option) => ({ name: option.label, src: option.value }));
   const get = (selector) => picker.querySelector(selector);
   const localize = (key) => game.i18n.localize(`${CONSTANTS.MODULE_ID}.FontIcon.${key}`);
   const value = get("[data-font-value]");
@@ -72,34 +79,71 @@ export function prepareFontIconPicker(panel) {
   browse.setAttribute("aria-controls", browser.id);
   let limit = 48;
 
+  // Keep the native image field as the submit and preview source for both presets and files.
+  if (presets && custom) {
+    if (presets.value) custom.value = presets.value;
+    presets.value = "";
+    presets.closest(".form-group").hidden = true;
+    custom.closest(".form-group").hidden = false;
+    const previous = imageListeners.get(custom);
+    if (previous) custom.removeEventListener("change", previous);
+    const useImage = () => {
+      value.value = "";
+      showSelection();
+    };
+    custom.addEventListener("change", useImage);
+    imageListeners.set(custom, useImage);
+  }
+  function showColors() {
+    const browsingFonts = !browser.hidden && family.value !== "images";
+    color.closest(".form-group").hidden = !value.value && !browsingFonts;
+    const tint = form.elements.namedItem("texture.tint")?.closest(".form-group");
+    if (tint) tint.hidden = !!value.value;
+  }
   function showSelection() {
     const icon = findIcon(value.value);
     browse.querySelector("i").className = icon?.className ?? "fa-solid fa-icons";
     browse.querySelector("span").textContent = icon?.name ?? localize("Choose");
     clear.hidden = !value.value;
     picker.style.setProperty("--pc-icon-color", color.value);
+    showColors();
   }
   function showResults() {
     const query = search.value.trim().toLowerCase().replace(/^fa-/, "").replace(/\s+/g, "-");
-    const matches = Array.from(getCatalog().values()).filter(
-      (icon) => icon.brands === (family.value === "brands") && icon.name.includes(query),
-    );
+    const imageMode = family.value === "images";
+    const matches = imageMode
+      ? images.filter(
+          (image) =>
+            image.name.toLowerCase().replace(/\s+/g, "-").includes(query) || image.src.toLowerCase().includes(query),
+        )
+      : Array.from(getCatalog().values()).filter(
+          (icon) => icon.brands === (family.value === "brands") && icon.name.includes(query),
+        );
     const tiles = document.createDocumentFragment();
-    for (const { name } of matches.slice(0, limit)) {
+    for (const entry of matches.slice(0, limit)) {
+      const { name } = entry;
       const button = document.createElement("button");
       button.type = "button";
-      button.dataset.fontChoice = `${family.value}:${name}`;
-      button.setAttribute("aria-pressed", String(button.dataset.fontChoice === value.value));
+      if (imageMode) button.dataset.imageChoice = entry.src;
+      else button.dataset.fontChoice = `${family.value}:${name}`;
+      button.setAttribute(
+        "aria-pressed",
+        String(imageMode ? !value.value && custom?.value === entry.src : button.dataset.fontChoice === value.value),
+      );
       button.setAttribute("aria-label", name);
       button.title = name;
-      const icon = document.createElement("i");
-      icon.className = `fa-${family.value} fa-${name}`;
+      const icon = document.createElement(imageMode ? "img" : "i");
+      if (imageMode) {
+        icon.src = entry.src;
+        icon.alt = "";
+      } else icon.className = `fa-${family.value} fa-${name}`;
       icon.setAttribute("aria-hidden", "true");
       button.append(icon);
       tiles.append(button);
     }
     const firstNew = results.childElementCount;
     results.replaceChildren(tiles);
+    showColors();
     more.hidden = limit >= matches.length;
     get("[data-font-status]").textContent = matches.length
       ? game.i18n.format(`${CONSTANTS.MODULE_ID}.FontIcon.Count`, {
@@ -117,7 +161,10 @@ export function prepareFontIconPicker(panel) {
       limit = 48;
       showResults();
       search.focus();
-    } else browse.focus();
+    } else {
+      showColors();
+      browse.focus();
+    }
   }
   function choose(choice) {
     value.value = choice;
@@ -128,6 +175,13 @@ export function prepareFontIconPicker(panel) {
   browse.addEventListener("click", () => setOpen(browser.hidden));
   clear.addEventListener("click", () => choose(""));
   results.addEventListener("click", (event) => {
+    const image = event.target.closest("[data-image-choice]");
+    if (image && custom) {
+      custom.value = image.dataset.imageChoice;
+      custom.dispatchEvent(new Event("change", { bubbles: true }));
+      setOpen(false);
+      return;
+    }
     const tile = event.target.closest("[data-font-choice]");
     if (tile) choose(tile.dataset.fontChoice);
   });

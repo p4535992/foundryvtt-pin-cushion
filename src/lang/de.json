@@ -1,5 +1,17 @@
 {
     "pin-cushion": {
+        "NoteProfiles": {
+            "Title": "Detailgrad des Notizbogens",
+            "WorldHint": "Wählt die Standardfelder für Kartennotizen. Notiz erneut öffnen, um das Layout zu sehen. Gespeicherte Einstellungen gelten weiterhin.",
+            "SceneHint": "Layout für diese Szene auswählen. Notiz nach dem Speichern erneut öffnen.",
+            "Inherit": "Welteinstellung verwenden",
+            "Essentials": "Grundlagen — Name, Symbol und Farbe",
+            "Appearance": "Aussehen — zusätzlich Größe und Beschriftung",
+            "Standard": "Standard — zusätzlich Sichtbarkeit und Vorschau",
+            "Full": "Vollständig — alle Einstellungen",
+            "Sharing": "Sichtbarkeit und Vorschau",
+            "Images": "Foundry-Notizbilder"
+        },
         "Navigation": {
             "Go": "Zur Szene",
             "Title": "Szenennavigation"
@@ -45,12 +57,12 @@
             "Hint": "Zeigt Vorschaubilder neben Journaleinträgen in Kompendien. Position und Sichtbarkeit für Spielleitung und Spieler richten sich nach den Einstellungen für Journal-Vorschaubilder."
         },
         "FontIcon": {
-            "Title": "Font-Awesome-Symbol",
+            "Title": "Notizsymbol",
             "Choose": "Symbole durchsuchen",
             "UseImage": "Notizbild verwenden",
-            "Hint": "Wähle ein Symbol für diese Markierung. Du kannst jederzeit zum Notizbild zurückkehren.",
+            "Hint": "Wähle ein Font-Awesome-Symbol oder ein Foundry-Notizbild.",
             "Search": "Symbole nach Namen suchen",
-            "Style": "Symbolstil",
+            "Style": "Symbolsammlung",
             "Solid": "Gefüllt",
             "Regular": "Regulär",
             "Brands": "Marken",

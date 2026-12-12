@@ -1,4 +1,13 @@
 <section class="tab scrollable {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+    <div class="form-group">
+        <label for="{{rootId}}-note-profile">{{localize "pin-cushion.NoteProfiles.Title"}}</label>
+        <div class="form-fields">
+            <select id="{{rootId}}-note-profile" name="flags.pin-cushion.noteConfigProfile" aria-describedby="{{rootId}}-note-profile-hint">
+                <option value="inherit">{{localize "pin-cushion.NoteProfiles.Inherit"}}</option>
+            </select>
+        </div>
+        <p id="{{rootId}}-note-profile-hint" class="hint">{{localize "pin-cushion.NoteProfiles.SceneHint"}}</p>
+    </div>
     <fieldset>
         <legend>{{localize "pin-cushion.NoteConfig.Label"}}</legend>
         <div class="form-group">

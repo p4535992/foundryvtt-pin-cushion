@@ -1,5 +1,17 @@
 {
     "pin-cushion": {
+        "NoteProfiles": {
+            "Title": "Note sheet detail",
+            "WorldHint": "Choose the default editing controls for map notes. Reopen a note to use the new layout. Saved settings still apply.",
+            "SceneHint": "Use a different note sheet layout on this scene. Reopen a note after saving.",
+            "Inherit": "Use world setting",
+            "Essentials": "Essentials — name, icon and color",
+            "Appearance": "Appearance — add sizing and label style",
+            "Standard": "Standard — add visibility and previews",
+            "Full": "Full — all controls",
+            "Sharing": "Visibility and previews",
+            "Images": "Foundry note images"
+        },
         "ScenePins": {
             "Always": "Always show pin labels",
             "AlwaysHint": "Show labels between hovers on pins that inherit this scene’s setting.",
@@ -41,12 +53,12 @@
             "Hint": "Show previews beside entries in journal compendiums. Uses the journal thumbnail position and the GM or player visibility setting."
         },
         "FontIcon": {
-            "Title": "Font Awesome icon",
+            "Title": "Pin icon",
             "Choose": "Browse icons",
             "UseImage": "Use note image",
-            "Hint": "Choose a symbol for this pin. You can switch back to the note image at any time.",
+            "Hint": "Choose a Font Awesome symbol or a Foundry note image.",
             "Search": "Search icons by name",
-            "Style": "Icon style",
+            "Style": "Icon collection",
             "Solid": "Solid",
             "Regular": "Regular",
             "Brands": "Brands",

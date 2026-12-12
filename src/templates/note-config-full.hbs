@@ -1,16 +1,9 @@
-{{#*inline "pcToggle"}}
-<div class="form-group">
-    <label>{{localize label}}</label>
-    <div class="form-fields"><input type="checkbox" name="flags.pin-cushion.{{key}}" data-dtype="Boolean" {{checked value}}></div>
-    {{#if hint}}<p class="hint">{{localize hint}}</p>{{/if}}
-</div>
-{{/inline}}
 <legend>Pin Cushion</legend>
 
 <details data-section="visibility" open>
     <summary>{{localize "pin-cushion.NoteConfig.Visibility"}}</summary>
     <div class="pin-cushion-section-fields">
-        {{> pcToggle key="showOnlyToGM" label="pin-cushion.ShowOnlyToGM" value=showOnlyToGM hint="pin-cushion.NoteHelp.showOnlyToGM"}}
+        {{> pcNoteToggle key="showOnlyToGM" label="pin-cushion.ShowOnlyToGM" value=showOnlyToGM hint="pin-cushion.NoteHelp.showOnlyToGM"}}
         {{#if pinZoomEnabled}}
         <div class="form-group">
             <label>{{localize "pin-cushion.PinZoom.minZoomLevel"}}</label>
@@ -24,9 +17,9 @@
         </div>
         {{/if}}
         {{#if enableNoteTintColorLink}}
-            {{> pcToggle key="usePinIsRevealed" label="pin-cushion.UseRevealState" value=usePinIsRevealed hint="pin-cushion.NoteHelp.usePinIsRevealed"}}
+            {{> pcNoteToggle key="usePinIsRevealed" label="pin-cushion.UseRevealState" value=usePinIsRevealed hint="pin-cushion.NoteHelp.usePinIsRevealed"}}
             <div class="pin-cushion-dependent-fields" data-show-when="usePinIsRevealed">
-                {{> pcToggle key="pinIsRevealed" label="pin-cushion.RevealedToPlayer" value=pinIsRevealed hint="pin-cushion.NoteHelp.pinIsRevealed"}}
+                {{> pcNoteToggle key="pinIsRevealed" label="pin-cushion.RevealedToPlayer" value=pinIsRevealed hint="pin-cushion.NoteHelp.pinIsRevealed"}}
             </div>
         {{/if}}
         {{#if enableAdvancedPins}}
@@ -58,56 +51,28 @@
 <details data-section="icon">
     <summary>{{localize "pin-cushion.NoteConfig.Icon"}}</summary>
     <div class="pin-cushion-section-fields">
-        <div class="pin-cushion-font-picker" data-font-picker>
-            <div class="form-group">
-                <label>{{localize "pin-cushion.FontIcon.Title"}}</label>
-                <div class="form-fields">
-                    <input type="hidden" name="flags.pin-cushion.fontIcon" value="{{fontIcon}}" data-font-value>
-                    <button type="button" data-font-browse aria-expanded="false"><i aria-hidden="true"></i> <span></span></button>
-                    <button type="button" data-font-clear hidden>{{localize "pin-cushion.FontIcon.UseImage"}}</button>
-                </div>
-                <p class="hint">{{localize "pin-cushion.FontIcon.Hint"}}</p>
-            </div>
-            <div data-font-browser hidden>
-                <div class="pin-cushion-font-filters">
-                    <input type="search" aria-label="{{localize 'pin-cushion.FontIcon.Search'}}" placeholder="{{localize 'pin-cushion.FontIcon.Search'}}" autocomplete="off" spellcheck="false">
-                    <select aria-label="{{localize 'pin-cushion.FontIcon.Style'}}">
-                        <option value="solid">{{localize "pin-cushion.FontIcon.Solid"}}</option>
-                        <option value="regular">{{localize "pin-cushion.FontIcon.Regular"}}</option>
-                        <option value="brands">{{localize "pin-cushion.FontIcon.Brands"}}</option>
-                    </select>
-                </div>
-                <p class="hint" data-font-status role="status"></p>
-                <div data-font-results role="group" aria-label="{{localize 'pin-cushion.FontIcon.Title'}}"></div>
-                <button type="button" data-font-more>{{localize "pin-cushion.FontIcon.More"}}</button>
-            </div>
-            <div class="form-group">
-                <label>{{localize "pin-cushion.FontIcon.Color"}}</label>
-                <div class="form-fields"><input type="color" name="flags.pin-cushion.fontIconColor" value="{{fontIconColor}}"></div>
-                <p class="hint">{{localize "pin-cushion.FontIcon.ColorHint"}}</p>
-            </div>
-        </div>
+        {{> pcNoteIconPicker}}
         <div class="form-group">
             <label>{{localize "pin-cushion.HasBackgroundRatio"}}</label>
             <div class="form-fields">{{numberInput ratio name="flags.pin-cushion.ratio" min=1 max=10 step=0.1}}</div>
             <p class="hint">{{localize "pin-cushion.NoteHelp.ratio"}}</p>
         </div>
         {{#if enableBackgroundlessPins}}
-            {{> pcToggle key="hasBackground" label="pin-cushion.HasBackground" value=hasBackground hint="pin-cushion.NoteHelp.hasBackground"}}
+            {{> pcNoteToggle key="hasBackground" label="pin-cushion.HasBackground" value=hasBackground hint="pin-cushion.NoteHelp.hasBackground"}}
         {{/if}}
-        {{> pcToggle key="pinIsTransparent" label="pin-cushion.PinIsTransparent" value=pinIsTransparent hint="pin-cushion.NoteHelp.pinIsTransparent"}}
+        {{> pcNoteToggle key="pinIsTransparent" label="pin-cushion.PinIsTransparent" value=pinIsTransparent hint="pin-cushion.NoteHelp.pinIsTransparent"}}
         {{#if enableAdvancedPins}}
-            {{> pcToggle key="hideBorder" label="pin-cushion.Advanced.HideBorder" value=hideBorder hint="pin-cushion.NoteHelp.hideBorder"}}
-            {{> pcToggle key="hideIconForPlayers" label="pin-cushion.Advanced.HideIcon" value=hideIconForPlayers hint="pin-cushion.NoteHelp.hideIconForPlayers"}}
+            {{> pcNoteToggle key="hideBorder" label="pin-cushion.Advanced.HideBorder" value=hideBorder hint="pin-cushion.NoteHelp.hideBorder"}}
+            {{> pcNoteToggle key="hideIconForPlayers" label="pin-cushion.Advanced.HideIcon" value=hideIconForPlayers hint="pin-cushion.NoteHelp.hideIconForPlayers"}}
         {{/if}}
         {{#if enablePlayerIcon}}
-            {{> pcToggle key="PlayerIconState" label="pin-cushion.UsePlayerIcon" value=playerIconState hint="pin-cushion.PlayerIconHint"}}
+            {{> pcNoteToggle key="PlayerIconState" label="pin-cushion.UsePlayerIcon" value=playerIconState hint="pin-cushion.PlayerIconHint"}}
             <div class="pin-cushion-dependent-fields" data-show-when="PlayerIconState">
                 <div class="form-group">
                     <label>{{localize "pin-cushion.NoteConfig.PlayerIcon"}}</label>
                     <div class="form-fields"><img class="pin-cushion-journal-icon" alt="" {{#if playerIconPath}}src="{{playerIconPath}}"{{else}}hidden{{/if}}>
-                        <input type="text" name="flags.pin-cushion.PlayerIconPath" class="icon-path" value="{{playerIconPath}}">
-                        {{#if yesUploadFile}}{{filePicker type="image" target="flags.pin-cushion.PlayerIconPath"}}{{/if}}</div>
+                        {{#if yesUploadFile}}<file-picker type="image" name="flags.pin-cushion.PlayerIconPath" class="icon-path" value="{{playerIconPath}}"></file-picker>
+                        {{else}}<input type="text" name="flags.pin-cushion.PlayerIconPath" class="icon-path" value="{{playerIconPath}}">{{/if}}</div>
                     <p class="hint">{{localize "pin-cushion.NoteHelp.PlayerIconPath"}}</p>
                 </div>
             </div>
@@ -119,7 +84,7 @@
     <summary>{{localize "pin-cushion.NoteConfig.Label"}}</summary>
     <div class="pin-cushion-section-fields">
         {{#if enableTextPins}}
-            {{> pcToggle key="textOnly" label="pin-cushion.TextPins.Enabled" value=textOnly hint="pin-cushion.TextPins.Hint"}}
+            {{> pcNoteToggle key="textOnly" label="pin-cushion.TextPins.Enabled" value=textOnly hint="pin-cushion.TextPins.Hint"}}
             <div class="pin-cushion-dependent-fields" data-show-when="textOnly">
                 <div class="form-group">
                     <label>{{localize "pin-cushion.TextPins.Width"}}</label>
@@ -163,7 +128,7 @@
             <p class="hint pin-cushion-label-text-hint" {{#unless textOnly}}hidden{{/unless}}>{{localize "pin-cushion.LabelPosition.TextOnlyHint"}}</p>
         </div>
         <div class="pin-cushion-dependent-fields" data-show-when="textOnly" data-values="false">
-            {{> pcToggle key="hideLabel" label="pin-cushion.HideLabel" value=hideLabel hint="pin-cushion.NoteHelp.hideLabel"}}
+            {{> pcNoteToggle key="hideLabel" label="pin-cushion.HideLabel" value=hideLabel hint="pin-cushion.NoteHelp.hideLabel"}}
             <div class="pin-cushion-dependent-fields" data-show-when="hideLabel" data-values="false">
                 <div class="form-group">
                     <label>{{localize "pin-cushion.ScenePins.LabelMode"}}</label>
@@ -171,12 +136,12 @@
                     <p class="hint">{{localize "pin-cushion.ScenePins.LabelHint"}}</p>
                 </div>
                 {{#if enableAdvancedPins}}
-                    {{> pcToggle key="hideLabelOnHover" label="pin-cushion.Advanced.HideLabel" value=hideLabelOnHover hint="pin-cushion.NoteHelp.hideLabelOnHover"}}
+                    {{> pcNoteToggle key="hideLabelOnHover" label="pin-cushion.Advanced.HideLabel" value=hideLabelOnHover hint="pin-cushion.NoteHelp.hideLabelOnHover"}}
                 {{/if}}
             </div>
         </div>
         {{#if enableAdvancedPins}}
-            {{> pcToggle key="labelScaleEnabled" label="pin-cushion.Advanced.LabelScale" value=labelScaleEnabled hint="pin-cushion.NoteHelp.labelScaleEnabled"}}
+            {{> pcNoteToggle key="labelScaleEnabled" label="pin-cushion.Advanced.LabelScale" value=labelScaleEnabled hint="pin-cushion.NoteHelp.labelScaleEnabled"}}
             <div class="pin-cushion-dependent-fields" data-show-when="labelScaleEnabled">
                 <div class="form-group">
                     <label>{{localize "pin-cushion.Advanced.LabelMin"}}</label>
@@ -258,7 +223,7 @@
             </div>
 
             <div class="pin-cushion-dependent-fields" data-show-when="overlayEnabled" {{#unless overlayEnabled}}hidden{{/unless}}>
-                {{> pcToggle key="overlayGMOnly" label="pin-cushion.ScenePins.GMOnly" value=overlayGMOnly hint="pin-cushion.ScenePins.GMHint"}}
+                {{> pcNoteToggle key="overlayGMOnly" label="pin-cushion.ScenePins.GMOnly" value=overlayGMOnly hint="pin-cushion.ScenePins.GMHint"}}
                 <div class="form-group" data-show-when="overlayGMOnly" {{#unless overlayGMOnly}}hidden{{/unless}}>
                     <label>{{localize "pin-cushion.ScenePins.PrivatePage"}}</label>
                     <div class="form-fields"><select name="flags.pin-cushion.overlayPage">
@@ -288,9 +253,9 @@
             </div>
         {{/if}}
         <div class="pin-cushion-dependent-fields" data-show-when="overlayEnabled" data-values="false">
-            {{> pcToggle key="doNotShowJournalPreview" label="pin-cushion.DoNotShowJournalPreview" value=doNotShowJournalPreview hint="pin-cushion.NoteHelp.doNotShowJournalPreview"}}
+            {{> pcNoteToggle key="doNotShowJournalPreview" label="pin-cushion.DoNotShowJournalPreview" value=doNotShowJournalPreview hint="pin-cushion.NoteHelp.doNotShowJournalPreview"}}
             <div class="pin-cushion-dependent-fields" data-show-when="doNotShowJournalPreview" data-values="false">
-                {{> pcToggle key="showImage" label="pin-cushion.ShowImage" value=showImage hint="pin-cushion.NoteHelp.showImage"}}
+                {{> pcNoteToggle key="showImage" label="pin-cushion.ShowImage" value=showImage hint="pin-cushion.NoteHelp.showImage"}}
                 <div class="pin-cushion-dependent-fields" data-show-when="showImage">
                     <div class="form-group">
                         <label>{{localize "pin-cushion.ShowImageExplicitSource"}}</label>
@@ -305,25 +270,25 @@
                         <div class="form-fields"><textarea name="flags.pin-cushion.tooltipCustomDescription">{{tooltipCustomDescription}}</textarea></div>
                         <p class="hint">{{localize "pin-cushion.NoteHelp.tooltipCustomDescription"}}</p>
                     </div>
-                    {{> pcToggle key="previewAsTextSnippet" label="pin-cushion.PreviewAsTextSnippet" value=previewAsTextSnippet hint="pin-cushion.NoteHelp.previewAsTextSnippet"}}
+                    {{> pcNoteToggle key="previewAsTextSnippet" label="pin-cushion.PreviewAsTextSnippet" value=previewAsTextSnippet hint="pin-cushion.NoteHelp.previewAsTextSnippet"}}
                 </div>
                 <div class="form-group">
                     <label>{{localize "pin-cushion.Tooltip.Placement.title"}}</label>
                     <div class="form-fields">{{{tooltipPlacementHtml}}}</div>
                     <p class="hint">{{localize "pin-cushion.NoteHelp.tooltipPlacement"}}</p>
                 </div>
-                {{> pcToggle key="tooltipSmartPlacement" label="pin-cushion.Tooltip.SmartPlacement.title" value=tooltipSmartPlacement hint="pin-cushion.NoteHelp.tooltipSmartPlacement"}}
+                {{> pcNoteToggle key="tooltipSmartPlacement" label="pin-cushion.Tooltip.SmartPlacement.title" value=tooltipSmartPlacement hint="pin-cushion.NoteHelp.tooltipSmartPlacement"}}
             </div>
         </div>
         <div class="pin-cushion-dependent-fields" data-preview-options>
-            {{> pcToggle key="tooltipShowTitle" label="pin-cushion.TooltipShowTitle" value=tooltipShowTitle hint="pin-cushion.NoteHelp.tooltipShowTitle"}}
-            {{> pcToggle key="tooltipShowDescription" label="pin-cushion.TooltipShowDescription" value=tooltipShowDescription hint="pin-cushion.NoteHelp.tooltipShowDescription"}}
+            {{> pcNoteToggle key="tooltipShowTitle" label="pin-cushion.TooltipShowTitle" value=tooltipShowTitle hint="pin-cushion.NoteHelp.tooltipShowTitle"}}
+            {{> pcNoteToggle key="tooltipShowDescription" label="pin-cushion.TooltipShowDescription" value=tooltipShowDescription hint="pin-cushion.NoteHelp.tooltipShowDescription"}}
             <div class="form-group">
                 <label>{{localize "pin-cushion.Tooltip.Color.title"}}</label>
                 <div class="form-fields">{{{tooltipColorHtml}}}</div>
                 <p class="hint">{{localize "pin-cushion.NoteHelp.tooltipColor"}}</p>
             </div>
-            {{> pcToggle key="tooltipForceRemove" label="pin-cushion.Tooltip.ForceRemove.title" value=tooltipForceRemove hint="pin-cushion.NoteHelp.tooltipForceRemove"}}
+            {{> pcNoteToggle key="tooltipForceRemove" label="pin-cushion.Tooltip.ForceRemove.title" value=tooltipForceRemove hint="pin-cushion.NoteHelp.tooltipForceRemove"}}
         </div>
     </div>
 </details>

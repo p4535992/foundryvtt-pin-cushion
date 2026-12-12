@@ -20,7 +20,7 @@ import { registerPreviewHooks } from "./scripts/preview-controller.js";
 import { PinCushion } from "./scripts/applications/pin-cushion.js";
 import { getLabelOffsets } from "./scripts/label-offsets.js";
 import { prepareFontIconPicker } from "./scripts/font-icons.js";
-import { addNoteFieldHint, prepareNotePanel } from "./scripts/note-config-panel.js";
+import { addNoteFieldHint, filterNativeNoteFields, noteProfile, placeNativeNoteSections, prepareNotePanel, renderNotePanel } from "./scripts/note-config-panel.js";
 import Logger from "./scripts/logger.js";
 import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
 Hooks.once("init", () => {
@@ -105,19 +105,22 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     const body = root.querySelector(".form-body");
     if (!body) return;
     const doc = app.document;
+    const profile = noteProfile(doc.parent);
+    const compact = profile !== "full";
+    filterNativeNoteFields(body, profile);
     const settings = key => game.settings.get(CONSTANTS.MODULE_ID, key);
     const flags = context.source.flags?.[CONSTANTS.MODULE_ID] ?? doc.flags[CONSTANTS.MODULE_ID] ?? {};
     let icon = context.icon.selected || context.icon.custom || context.source.texture.src;
-    if (settings("showJournalImageByDefault") && !flags.cushionIcon) {
+    if (!doc.id && settings("showJournalImageByDefault") && !flags.cushionIcon) {
         icon = retrieveFirstImageFromJournalId(doc.entryId, doc.pageId, false) || icon;
     }
-    if (icon === "icons/svg/book.svg") icon = settings("defaultNoteImageOnCreate") || icon;
+    if (!doc.id && icon === "icons/svg/book.svg") icon = settings("defaultNoteImageOnCreate") || icon;
     icon = flags.cushionIcon || icon;
     PinCushion._replaceIconSelector(app, root, context, icon);
-    if (settings("noteGM")) PinCushion._addNoteGM(app, root, context);
+    if (!compact && settings("noteGM")) PinCushion._addNoteGM(app, root, context);
 
-    if (settings("enableJournalAnchorLink")) {
-        body.querySelector(".pin-cushion-anchor")?.remove();
+    body.querySelector(".pin-cushion-anchor")?.remove();
+    if (!compact && settings("enableJournalAnchorLink")) {
         const group = document.createElement("div");
         group.className = "form-group pin-cushion-anchor";
         const label = document.createElement("label");
@@ -144,9 +147,10 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         root.querySelector('[name="pageId"]').closest(".form-group").after(group);
         populate();
     }
-    if (!game.user.isGM) return;
+    if (!app.isEditable) return;
+    const canManage = game.user.isGM;
     const sortGroup = body.querySelector('[name="sort"]')?.closest(".form-group");
-    if (sortGroup && !sortGroup.querySelector(".pin-cushion-priority")) {
+    if (canManage && !compact && sortGroup && !sortGroup.querySelector(".pin-cushion-priority")) {
         const hint = document.createElement("p");
         hint.className = "hint pin-cushion-priority";
         hint.textContent = Logger.i18n("pin-cushion.TextPins.PriorityHint");
@@ -164,7 +168,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         labelStrokeColor: "#000000", labelStrokeAlpha: 1, labelStrokeThickness: 4,
         labelShadowColor: "#000000", labelShadowAlpha: 0.8, labelShadowDistance: 4,
         labelShadowBlur: 2, labelShadowAngle: 45,
-        ...flags,
+        ...flags, canManage,
         labelMode: AdvancedPins.labelMode(flags),
         pinZoomEnabled: PinZoom.settings(doc.parent).enable,
         minZoomLevel: flags.minZoomLevel ?? 0,
@@ -186,6 +190,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         enableTagger: PinCategories.available,
     };
     data.textOnly = data.enableTextPins && Boolean(flags.textOnly);
+    data.activeOverlay = data.enableAdvancedPins && data.overlayEnabled;
     const selectHtml = (name, choices, prefix) => {
         const select = document.createElement("select");
         select.name = `flags.${CONSTANTS.MODULE_ID}.${name}`;
@@ -203,17 +208,22 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     data.tooltipColorHtml = selectHtml("tooltipColor", Object.fromEntries(
         ["", "blue", "dark", "green", "light", "orange", "purple", "red", "yellow"].map(key => [key, key || "default"])
     ), "pin-cushion.Tooltip.Color.choices");
-    data.sceneChoices = game.scenes.filter(scene => SceneNavigation.canView(scene)).map(scene => ({id: scene.id, name: scene.name, selected: data.destinationSceneId === scene.id}));
-    data.userChoices = game.users.filter(user => !user.isGM).map(user => ({id: user.id, name: user.name, selected: data.visibleUsers?.includes(user.id)}));
+    if (!compact && canManage) {
+        data.sceneChoices = game.scenes.filter(scene => SceneNavigation.canView(scene)).map(scene => ({id: scene.id, name: scene.name, selected: data.destinationSceneId === scene.id}));
+        data.userChoices = game.users.filter(user => !user.isGM).map(user => ({id: user.id, name: user.name, selected: data.visibleUsers?.includes(user.id)}));
+    }
     data.advancedVisibilityModes = Object.fromEntries(["all", "selected", "except"].map(key => [key, `pin-cushion.Advanced.Visibility.${key}`]));
     data.overlayPositions = Object.fromEntries(["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(key => [key, `pin-cushion.Advanced.Position.${key}`]));
     data.labelModes = Object.fromEntries(["inherit", "hover", "always"].map(key => [key, `pin-cushion.ScenePins.${key}`]));
-    const content = await foundry.applications.handlebars.renderTemplate(`modules/${CONSTANTS.MODULE_ID}/templates/note-config.hbs`, data);
-    if (!root.isConnected) return;
+    // Players edit their own note's appearance. GM-only sharing and management controls stay on GM sheets.
+    const layout = !canManage && !compact ? "appearance" : profile;
+    const content = await renderNotePanel(layout, data);
+    if (!body.isConnected || body.closest("form")?.dataset.pcNoteProfile !== profile) return;
     const panel = document.createElement("fieldset");
     panel.className = "pin-cushion-options";
     panel.innerHTML = content;
     const previousPanel = body.querySelector(".pin-cushion-options");
+    placeNativeNoteSections(body, panel, previousPanel);
     const tagSection = panel.querySelector('[data-section="tagger"]');
     if (tagSection) {
         // Tagger's synchronous renderNoteConfig hook creates its editor before our awaited template is ready.
@@ -230,6 +240,8 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
                 input.setAttribute("aria-describedby", hint.id);
             }
         } else tagSection.remove();
+    } else if (previousPanel?.querySelector("fieldset.tagger")) {
+        previousPanel.before(previousPanel.querySelector("fieldset.tagger"));
     }
     previousPanel?.remove();
     body.append(panel);
@@ -237,8 +249,9 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     prepareFontIconPicker(panel);
     const anchorSelect = root.querySelector('select[name="textAnchor"]');
     // Keep the native field for submission and preview; the preset buttons are its visible control.
-    if (anchorSelect) anchorSelect.closest(".form-group").hidden = true;
-    else panel.querySelector(".pin-cushion-label-presets").hidden = true;
+    const presets = panel.querySelector(".pin-cushion-label-presets");
+    if (anchorSelect) anchorSelect.closest(".form-group").hidden = !!presets;
+    else if (presets) presets.hidden = true;
     panel.addEventListener("change", event => {
         const field = event.target;
         if (field.name === "flags.pin-cushion.textOnly") {
@@ -275,8 +288,6 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
             (preset ? anchorSelect : x).dispatchEvent(new Event("change", {bubbles: true}));
             return;
         }
-        const button = event.target.closest("button[data-target]");
-        if (button) foundry.applications.apps.FilePicker.implementation.fromButton(button);
     });
     if (!app.minimized) app.setPosition({height: "auto"});
 });

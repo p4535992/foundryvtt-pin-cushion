@@ -1,5 +1,17 @@
 {
     "pin-cushion": {
+        "NoteProfiles": {
+            "Title": "Detalhes da ficha de nota",
+            "WorldHint": "Escolha os controles padrão das notas do mapa. Reabra a nota para ver o layout. Os ajustes salvos continuam ativos.",
+            "SceneHint": "Escolha o layout das notas desta cena. Reabra a nota depois de salvar.",
+            "Inherit": "Usar configuração do mundo",
+            "Essentials": "Essencial — nome, ícone e cor",
+            "Appearance": "Aparência — inclui tamanho e estilo do rótulo",
+            "Standard": "Padrão — inclui visibilidade e prévias",
+            "Full": "Completo — todos os controles",
+            "Sharing": "Visibilidade e prévias",
+            "Images": "Imagens de notas do Foundry"
+        },
         "Navigation": {
             "Go": "Ir para a cena",
             "Title": "Navegação entre cenas"
@@ -45,12 +57,12 @@
             "Hint": "Mostra uma prévia ao lado das entradas de diário nos compêndios. Usa a posição e a visibilidade para o mestre ou os jogadores definidas nas opções de miniaturas do diário."
         },
         "FontIcon": {
-            "Title": "Ícone do Font Awesome",
+            "Title": "Ícone da nota",
             "Choose": "Procurar ícones",
             "UseImage": "Usar imagem da nota",
-            "Hint": "Escolha um símbolo para este marcador. Você pode voltar à imagem da nota a qualquer momento.",
+            "Hint": "Escolha um símbolo do Font Awesome ou uma imagem de nota do Foundry.",
             "Search": "Buscar ícones por nome",
-            "Style": "Estilo do ícone",
+            "Style": "Coleção de ícones",
             "Solid": "Sólido",
             "Regular": "Regular",
             "Brands": "Marcas",
