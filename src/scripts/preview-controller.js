@@ -36,6 +36,7 @@ export function registerPreviewHooks(state) {
     hideTimer = setTimeout(close, delay);
   };
   Hooks.on("canvasTearDown", close);
+  Hooks.on(`${CONSTANTS.MODULE_ID}.openNavigation`, close);
   Hooks.on(`${CONSTANTS.MODULE_ID}.categoryFilterChanged`, close);
   Hooks.on("deleteNote", (doc) => {
     if (currentNote?.document === doc) close();

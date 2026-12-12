@@ -1,5 +1,9 @@
 {
     "pin-cushion": {
+        "Navigation": {
+            "Go": "Ir para a cena",
+            "Title": "Navegação entre cenas"
+        },
         "ScenePins": {
             "Always": "Sempre mostrar os rótulos",
             "AlwaysHint": "Mostra os rótulos mesmo sem passar o ponteiro nos marcadores que herdam a configuração da cena.",
@@ -29,7 +33,7 @@
             "pinLocker": "Bloquear arraste em outras camadas",
             "pinLockerHint": "Permite mover notas apenas na camada de notas do mapa.",
             "hudScale": "Escala do menu das notas",
-            "hudScaleHint": "Tamanho na tela das prévias e do menu do Beneos. Use 1 para o tamanho normal.",
+            "hudScaleHint": "Tamanho na tela das prévias e do controle de navegação entre cenas. Use 1 para o tamanho normal.",
             "minZoomLevel": "Ocultar abaixo do zoom",
             "minZoomLevelHint": "Fora da camada de notas, oculta a nota abaixo deste zoom. Use 0 para remover o limite.",
             "maxZoomLevel": "Ocultar acima do zoom",

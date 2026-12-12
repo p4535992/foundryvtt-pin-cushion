@@ -29,7 +29,7 @@
             "pinLocker": "Lock dragging on other layers",
             "pinLockerHint": "Move pins only while the Map Notes layer is active.",
             "hudScale": "Pin HUD scale",
-            "hudScaleHint": "Size of journal previews and the Beneos teleporter menu on screen. Use 1 for their normal size.",
+            "hudScaleHint": "Screen size of journal previews and the scene navigation control. Use 1 for normal size.",
             "minZoomLevel": "Hide below zoom",
             "minZoomLevelHint": "Hide this pin below this zoom outside the Map Notes layer. Use 0 for no lower limit.",
             "maxZoomLevel": "Hide above zoom",
@@ -346,7 +346,7 @@
             },
             "enableSceneNavigation": {
                 "Name": "Enable scene navigation from pins",
-                "Hint": "Use Pin Cushion’s teleporter when Beneos Point of Interest Teleporter is inactive. GMs can drag scenes onto the map. Right-click a pin to view its scene."
+                "Hint": "Use Pin Cushion’s teleporter when Beneos Point of Interest Teleporter is inactive. GMs can drag scenes onto the map. Right-click a linked pin for GM scene controls or a player travel button."
             },
             "enableJournalTools": {
                 "Name": "Enable journal splitting and joining",
@@ -358,7 +358,8 @@
             }
         },
         "Navigation": {
-            "Title": "Pin scene navigation",
+            "Go": "Go to Scene",
+            "Title": "Pin Scene Navigation",
             "Destination": "Destination scene",
             "FromJournal": "Find scene linked to this journal",
             "Hint": "Right-click the pin to navigate. Players must have Observer permission on the destination scene.",

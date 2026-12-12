@@ -1,5 +1,9 @@
 {
     "pin-cushion": {
+        "Navigation": {
+            "Go": "Aller à la scène",
+            "Title": "Navigation entre scènes"
+        },
         "ScenePins": {
             "Always": "Toujours afficher les libellés",
             "AlwaysHint": "Affiche les libellés même hors survol pour les repères qui héritent du réglage de la scène.",
@@ -29,7 +33,7 @@
             "pinLocker": "Verrouiller le déplacement sur les autres calques",
             "pinLockerHint": "Les notes peuvent être déplacées sur le calque des notes de carte.",
             "hudScale": "Échelle du menu des notes",
-            "hudScaleHint": "Taille des aperçus et du menu Beneos à l’écran. 1 correspond à la taille normale.",
+            "hudScaleHint": "Taille des aperçus et de la commande de navigation entre scènes à l’écran. 1 correspond à la taille normale.",
             "minZoomLevel": "Masquer sous ce zoom",
             "minZoomLevelHint": "Hors du calque des notes, masque la note sous ce seuil. Utilisez 0 pour supprimer la limite.",
             "maxZoomLevel": "Masquer au-dessus de ce zoom",

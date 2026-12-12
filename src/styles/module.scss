@@ -61,6 +61,32 @@
 .pin-cushion-pages-toggle { flex: 0 0 24px; width: 24px; }
 .scene-config .sheet-tabs [data-tab="pin-cushion"] span { white-space: nowrap; }
 .pin-cushion-zoom .form-group[hidden] { display: none; }
+#pin-cushion-navigation-control {
+    position: fixed;
+    z-index: var(--z-index-app, 100);
+    transform-origin: top left;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    width: auto;
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: .3rem .6rem;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 5px;
+    background: rgb(25 22 20 / 93%);
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 1px 5px #0009;
+    i { margin: 0; }
+    &:hover, &:focus-visible { outline: 2px solid #ffc978; }
+}
+.pin-cushion-navigation-dialog .form-footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    button { height: auto; min-height: 2.25rem; white-space: normal; }
+}
 
 .pin-cushion-options {
     min-width: 0;

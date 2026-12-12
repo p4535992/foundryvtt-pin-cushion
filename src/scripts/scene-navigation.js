@@ -1,6 +1,8 @@
 /* global PointOfInterestTeleporter */
 import CONSTANTS from "./constants.js";
 import { SimpleFog } from "./simple-fog.js";
+import { PinZoom } from "./pin-zoom.js";
+import { TextPins } from "./text-pins.js";
 
 // Native scene navigation inspired by POI Teleporter; feature-inspiration credits are recorded in README.md.
 const pendingJournals = new Map();
@@ -12,6 +14,9 @@ const t = (key) => game.i18n.localize(`pin-cushion.Navigation.${key}`);
 const report = (error) => ui.notifications.error(error.message);
 
 export class SceneNavigation {
+  static #control;
+  static #dialog;
+
   static get external() {
     return Boolean(game.modules.get("poi-teleport")?.active);
   }
@@ -19,15 +24,16 @@ export class SceneNavigation {
   static destinations(note) {
     const doc = note.document ?? note;
     const destinationId = doc.getFlag(CONSTANTS.MODULE_ID, "destinationSceneId");
-    if (this.external && provider()?.resolveDestinationScene) {
-      const poi = provider();
-      const scene =
-        game.scenes.get(destinationId) ??
-        poi.resolveDestinationScene(poi.resolveNoteJournal(doc.entryId, doc.pageId), doc.pageId);
+    if (destinationId) {
+      const scene = game.scenes.get(destinationId);
       return scene ? [scene] : [];
     }
-    const explicit = game.scenes.get(destinationId);
-    if (explicit) return [explicit];
+    if (this.external && provider()?.resolveDestinationScene) {
+      const poi = provider();
+      if (poi._attached?.get(note)?.contentType) return [];
+      const scene = poi.resolveDestinationScene(poi.resolveNoteJournal(doc.entryId, doc.pageId), doc.pageId);
+      return scene ? [scene] : [];
+    }
     const entryId = doc.entryId || (doc.pageId && game.journal.find((entry) => entry.pages.has(doc.pageId))?.id);
     if (!entryId) return [];
     const matches = game.scenes.filter((scene) => scene.journal?.id === entryId);
@@ -40,13 +46,20 @@ export class SceneNavigation {
   }
 
   static canOpen(note) {
-    return (
-      !this.external &&
-      enabled() &&
-      !note.isPreview &&
-      note.isVisible &&
-      this.destinations(note).some((scene) => this.canView(scene))
-    );
+    return this.#choices(note).length > 0;
+  }
+
+  static #choices(note) {
+    if (
+      (!this.external && !enabled()) ||
+      !canvas.ready ||
+      note?.destroyed ||
+      note?.document?.parent !== canvas.scene ||
+      note.isPreview ||
+      !note.isVisible
+    )
+      return [];
+    return this.destinations(note).filter((scene) => this.canView(scene));
   }
 
   static async act(sceneId, action) {
@@ -61,36 +74,149 @@ export class SceneNavigation {
     throw new Error(t("Unavailable"));
   }
 
-  static open(note, event) {
-    if (!this.canOpen(note)) return false;
-    const scenes = this.destinations(note).filter((scene) => this.canView(scene));
+  static async #perform(note, sceneId, action) {
+    const permitted = () =>
+      (action === "view" || game.user.isGM) && this.#choices(note).some((scene) => scene.id === sceneId);
+    if (!permitted()) throw new Error(t("Denied"));
+    if (!this.external) return this.act(sceneId, action);
+    const poi = provider();
+    let teleporter = poi?._attached?.get(note);
+    if (teleporter?.scene?.id !== sceneId && poi?.checkNote) {
+      // The scene may have been linked after Beneos first checked this note.
+      await poi.checkNote(note);
+      if (!permitted()) throw new Error(t("Denied"));
+      teleporter = poi._attached?.get(note);
+    }
+    const method = { view: "viewScene", activate: "activateScene", preload: "preLoadScene", navigation: "toggleNav" }[
+      action
+    ];
+    if (teleporter?.scene?.id === sceneId && typeof teleporter[method] === "function") return teleporter[method]();
+    throw new Error(t("Unavailable"));
+  }
+
+  static #closeControl() {
+    if (!this.#control) return;
+    this.#control.listeners.abort();
+    this.#control.button.remove();
+    this.#control = undefined;
+  }
+
+  static #closeDialog() {
+    const current = this.#dialog;
+    this.#dialog = undefined;
+    if (current) void current.dialog.close();
+  }
+
+  static #position() {
+    if (!this.#control) return;
+    const { note, button, manager } = this.#control;
+    if (manager !== game.user.isGM || !this.canOpen(note)) return this.#closeControl();
+    const bounds = TextPins.display(note)?.getBounds();
+    if (!bounds) return this.#closeControl();
+    const rect = canvas.app.view.getBoundingClientRect();
+    const sx = rect.width / canvas.app.screen.width;
+    const sy = rect.height / canvas.app.screen.height;
+    const left = rect.left + bounds.x * sx;
+    const right = left + bounds.width * sx;
+    const center = rect.top + (bounds.y + bounds.height / 2) * sy;
+    if (right < rect.left || left > rect.right || center < rect.top || center > rect.bottom)
+      return this.#closeControl();
+    button.style.scale = String(PinZoom.hudScale(note.document.parent));
+    const { width, height } = button.getBoundingClientRect();
+    button.style.left = `${Math.max(rect.left + 4, right + 8 + width <= rect.right ? right + 8 : left - width - 8)}px`;
+    button.style.top = `${Math.max(rect.top + 4, Math.min(rect.bottom - height - 4, center - height / 2))}px`;
+  }
+
+  static open(note) {
+    const scenes = this.#choices(note);
     if (!scenes.length) return false;
+    this.#closeControl();
+    this.#closeDialog();
+    Hooks.callAll(`${CONSTANTS.MODULE_ID}.openNavigation`);
+    const manager = game.user.isGM; // Foundry includes assistant GMs in isGM.
+    const button = document.createElement("button");
+    button.id = "pin-cushion-navigation-control";
+    button.type = "button";
+    const label = t(manager ? "Title" : "Go");
+    button.setAttribute("aria-label", label);
+    const icon = document.createElement("i");
+    icon.className = manager ? "fa-solid fa-route" : "fa-solid fa-arrow-right";
+    icon.setAttribute("aria-hidden", "true");
+    button.append(icon);
+    if (manager) {
+      button.dataset.tooltip = label;
+      button.setAttribute("aria-haspopup", "dialog");
+    } else button.append(document.createTextNode(label));
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    this.#control = { note, button, listeners, manager };
+    document.body.append(button);
+    this.#position();
+    button.focus({ preventScroll: true });
+    button.addEventListener(
+      "click",
+      () => {
+        const rect = button.getBoundingClientRect();
+        this.#closeControl();
+        if (manager !== game.user.isGM) return;
+        if (manager) this.#openDialog(note, rect);
+        else void this.#perform(note, scenes[0].id, "view").catch(report);
+      },
+      { signal },
+    );
+    document.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (!button.contains(event.target)) this.#closeControl();
+      },
+      { capture: true, signal },
+    );
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key === "Escape") this.#closeControl();
+      },
+      { signal },
+    );
+    window.addEventListener("resize", () => this.#position(), { signal });
+    return true;
+  }
+
+  static #openDialog(note, rect) {
+    const scenes = this.#choices(note);
+    if (!game.user.isGM || !scenes.length) return;
     const escape = foundry.utils.escapeHTML;
     const options = scenes
       .map((scene) => `<option value="${scene.id}">${escape(scene.navName || scene.name)}</option>`)
       .join("");
-    const actions = game.user.isGM ? ["view", "activate", "preload", "navigation"] : ["view"];
+    const actions = ["view", "activate", "preload", "navigation"];
     const dialog = new foundry.applications.api.DialogV2({
+      classes: ["pin-cushion-navigation-dialog"],
       window: { title: t("Title") },
-      position: { width: 360, left: event?.clientX ?? event?.client?.x, top: event?.clientY ?? event?.client?.y },
-      content: `<div class="form-group"><label>${t("Destination")}</label><select name="destination">${options}</select></div>`,
+      position: {
+        width: 420,
+        left: Math.max(0, Math.min(rect.left, window.innerWidth - 420)),
+        top: Math.max(0, Math.min(rect.top, window.innerHeight - 190)),
+      },
+      content: `<div class="form-group"><label for="pin-cushion-destination">${t("Destination")}</label><select id="pin-cushion-destination" name="destination">${options}</select></div>`,
       buttons: actions.map((action) => ({
         action,
         label: action === "preload" ? "SCENE.Preload" : t(action),
         callback: (_event, button) => {
-          if (!note.destroyed && note.isVisible)
-            return this.act(button.form.elements.destination.value, action).catch(report);
+          return this.#perform(note, button.form.elements.destination.value, action).catch(report);
         },
       })),
     });
-    if (!game.user.isGM && game.modules.get("simplefog")?.active) {
-      const hook = Hooks.on(SimpleFog.changed, () => {
-        if (note.destroyed || !note.isVisible) void dialog.close();
-      });
-      dialog.addEventListener("close", () => Hooks.off(SimpleFog.changed, hook), { once: true });
-    }
+    this.#dialog = { note, dialog };
+    dialog.addEventListener("render", () => dialog.element.setAttribute("aria-label", t("Title")), { once: true });
+    dialog.addEventListener(
+      "close",
+      () => {
+        if (this.#dialog?.dialog === dialog) this.#dialog = undefined;
+      },
+      { once: true },
+    );
     dialog.render({ force: true });
-    return true;
   }
 
   static ensureJournal(scene) {
@@ -155,7 +281,7 @@ export class SceneNavigation {
     return note;
   }
 
-  /** Let Beneos own the listener and HUD even for old pins whose preview journal differs from their destination. */
+  /** Bind Beneos actions even when the preview journal differs from the explicit destination. */
   static async checkExternalNote(wrapped, note, ...args) {
     if (!note?.document) return wrapped(note, ...args);
     const request = {};
@@ -171,8 +297,7 @@ export class SceneNavigation {
       this.detach(note);
       return;
     }
-    const native = this.resolveDestinationScene(this.resolveNoteJournal(doc.entryId, doc.pageId), doc.pageId);
-    if (native === target) return;
+    if (this._attached?.get(note)?.scene === target) return;
     this.detach(note);
     if (!(await this.waitFor(note, "mouseInteractionManager", 60))) return;
     if (!note.destroyed && pendingChecks.get(note) === request && game.scenes.get(id) === target)
@@ -180,11 +305,52 @@ export class SceneNavigation {
   }
 
   static registerHooks() {
+    const close = () => {
+      this.#closeControl();
+      this.#closeDialog();
+    };
+    const refresh = () => {
+      this.#position();
+      if (this.#dialog && (!game.user.isGM || !this.canOpen(this.#dialog.note))) this.#closeDialog();
+    };
+    for (const hook of [
+      "canvasPan",
+      "sightRefresh",
+      "updateScene",
+      "deleteScene",
+      "updateUser",
+      "updateSetting",
+      SimpleFog.changed,
+      `${CONSTANTS.MODULE_ID}.categoryFilterChanged`,
+    ])
+      Hooks.on(hook, refresh);
+    Hooks.on("refreshNote", (note) => {
+      if (note === this.#control?.note || note === this.#dialog?.note) refresh();
+    });
+    Hooks.on("canvasTearDown", close);
+    Hooks.on("deleteNote", (doc) => {
+      if (doc === this.#control?.note.document || doc === this.#dialog?.note.document) close();
+    });
     Hooks.on(SimpleFog.changed, () => {
       const hud = canvas.hud?.poiTp;
       if (hud?.rendered && hud.object && !SimpleFog.allows(hud.object.document)) void hud.close();
     });
     if (this.external && provider()?.checkNote) {
+      // Beneos listens directly on PIXI rightdown. For scene pins Foundry's normal Note click opens our control.
+      libWrapper.register(
+        CONSTANTS.MODULE_ID,
+        "PointOfInterestTeleporter.prototype._contextMenu",
+        function (wrapped, ...args) {
+          if (
+            !this.scene &&
+            !this.note.document.getFlag(CONSTANTS.MODULE_ID, "destinationSceneId") &&
+            (this.contentType || game.user.isGM) &&
+            this.note.isVisible
+          )
+            return wrapped(...args); // Let Beneos handle handouts and GM diagnostics for missing content.
+        },
+        "MIXED",
+      );
       libWrapper.register(
         CONSTANTS.MODULE_ID,
         "PointOfInterestTeleporter.checkNote",

@@ -2,6 +2,10 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "Navigation": {
+            "Go": "Ir a la escena",
+            "Title": "Navegación de escenas"
+        },
         "ScenePins": {
             "Always": "Mostrar siempre las etiquetas",
             "AlwaysHint": "Muestra las etiquetas sin pasar el cursor en los marcadores que heredan el ajuste de la escena.",
@@ -31,7 +35,7 @@
             "pinLocker": "Bloquear el arrastre en otras capas",
             "pinLockerHint": "Solo permite mover notas desde la capa de notas del mapa.",
             "hudScale": "Escala del menú de notas",
-            "hudScaleHint": "Tamaño en pantalla de la vista previa y del menú de Beneos. 1 es el tamaño normal.",
+            "hudScaleHint": "Tamaño en pantalla de la vista previa y del control de navegación entre escenas. 1 es el tamaño normal.",
             "minZoomLevel": "Ocultar por debajo del zoom",
             "minZoomLevelHint": "Fuera de la capa de notas se aplica este mínimo. Usa 0 para quitar el límite.",
             "maxZoomLevel": "Ocultar por encima del zoom",

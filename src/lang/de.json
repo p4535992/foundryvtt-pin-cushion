@@ -1,5 +1,9 @@
 {
     "pin-cushion": {
+        "Navigation": {
+            "Go": "Zur Szene",
+            "Title": "Szenennavigation"
+        },
         "ScenePins": {
             "Always": "Pin-Beschriftungen immer anzeigen",
             "AlwaysHint": "Zeigt die Beschriftung auch ohne Mauszeiger, wenn der Pin die Szeneneinstellung übernimmt.",
@@ -29,7 +33,7 @@
             "pinLocker": "Verschieben auf anderen Ebenen sperren",
             "pinLockerHint": "Notizen lassen sich nur auf der aktiven Notizebene verschieben.",
             "hudScale": "Menügröße",
-            "hudScaleHint": "Bildschirmgröße der Journalvorschau und des Beneos-Menüs. 1 ist die normale Größe.",
+            "hudScaleHint": "Bildschirmgröße der Journalvorschau und der Szenennavigation. 1 ist die normale Größe.",
             "minZoomLevel": "Unterhalb dieses Zooms ausblenden",
             "minZoomLevelHint": "Außerhalb der Notizebene gilt diese untere Zoomgrenze. 0 hebt sie auf.",
             "maxZoomLevel": "Oberhalb dieses Zooms ausblenden",

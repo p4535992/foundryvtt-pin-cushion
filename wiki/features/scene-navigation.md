@@ -1,8 +1,12 @@
 # Scene navigation from journal pins
 
-Right-click a linked pin to navigate to a destination scene. Built-in scene navigation is enabled by default and can be disabled in module settings. With it enabled, players need Observer permission on the target scene. GMs can also activate or preload it, or toggle its navigation visibility.
+**GMs and assistant GMs** can right-click a visible scene pin to show a route icon beside it. Click the icon to open **Pin Scene Navigation**. Choose a destination to view it yourself, activate it for everyone, preload it, or toggle its entry in scene navigation.
 
-When Beneos Point of Interest Teleporter 14.4.0 or later is active, it supplies the right-click menu, scene actions and drag-and-drop, even if the built-in setting is off. Leave the destination at **Find scene linked to this journal** to use the scene’s journal and page. Choose a scene explicitly to use that destination while keeping the pin’s existing journal for previews. Existing explicit destinations work without editing the note. For these pins, Pin Cushion checks the player’s Observer permission before handing the destination to Beneos.
+**Players** can right-click the pin and click **Go to Scene** to travel individually. The button appears only when the player has at least Observer permission on a destination. Other users stay on their current scene.
+
+On the note sheet, choose a specific destination to keep the current journal for previews. **Find scene linked to this journal** uses the linked journal and page. If the built-in teleporter finds several matching scenes, the player button goes to the first one they can view. Set an explicit destination to choose where that pin leads.
+
+With Beneos Point of Interest Teleporter active, the same Pin Cushion controls use Beneos scene links and actions. Beneos also handles scene drops. Without Beneos, the built-in teleporter is enabled by default and can be disabled in Pin Cushion’s module settings.
 
 ## TODO
 
