@@ -282,6 +282,9 @@
         </div>
         <div class="pin-cushion-dependent-fields" data-preview-options>
             {{> pcNoteToggle key="tooltipShowTitle" label="pin-cushion.TooltipShowTitle" value=tooltipShowTitle hint="pin-cushion.NoteHelp.tooltipShowTitle"}}
+            <div class="pin-cushion-dependent-fields" data-show-when="tooltipShowTitle">
+                {{> pcNoteToggle key="tooltipPreferNoteLabel" label="pin-cushion.NoteConfig.PreferNoteLabel" value=tooltipPreferNoteLabel hint="pin-cushion.NoteHelp.tooltipPreferNoteLabel"}}
+            </div>
             {{> pcNoteToggle key="tooltipShowDescription" label="pin-cushion.TooltipShowDescription" value=tooltipShowDescription hint="pin-cushion.NoteHelp.tooltipShowDescription"}}
             <div class="form-group">
                 <label>{{localize "pin-cushion.Tooltip.Color.title"}}</label>

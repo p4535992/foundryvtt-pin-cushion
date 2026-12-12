@@ -129,7 +129,8 @@
             "previewAsTextSnippet": "Mostra um trecho sem formatação até o limite definido para o mundo.",
             "tooltipPlacement": "Escolha a posição inicial da prévia em relação ao marcador.",
             "tooltipSmartPlacement": "Tenta outro lado quando a prévia ultrapassa a borda da tela.",
-            "tooltipShowTitle": "Exibe o rótulo da nota como título da prévia.",
+            "tooltipShowTitle": "Exibe um título acima do conteúdo da prévia.",
+            "tooltipPreferNoteLabel": "Usa o rótulo deste marcador como título da prévia. O mestre vê seu próprio rótulo.",
             "tooltipShowDescription": "Exibe o conteúdo da prévia abaixo do título.",
             "tooltipColor": "Escolha a paleta de cores da prévia.",
             "tooltipForceRemove": "Fecha a prévia ao sair do marcador, impedindo o uso de seus links.",
@@ -147,6 +148,7 @@
             "DistanceHint": "Distância máxima de um token do jogador, em unidades da cena. Use 0 para alcance ilimitado. Aplica-se a cenas com grade."
         },
         "NoteConfig": {
+            "PreferNoteLabel": "Usar o rótulo do mapa como título",
             "Visibility": "Visibilidade",
             "Icon": "Ícone",
             "Label": "Rótulo",

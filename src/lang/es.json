@@ -131,7 +131,8 @@
             "previewAsTextSnippet": "Muestra un extracto de texto sin formato hasta el límite configurado para el mundo.",
             "tooltipPlacement": "Elige la posición inicial de la vista previa respecto al marcador.",
             "tooltipSmartPlacement": "Prueba otro lado si la vista previa se sale de la pantalla.",
-            "tooltipShowTitle": "Usa la etiqueta de la nota como título de la vista previa.",
+            "tooltipShowTitle": "Muestra un encabezado sobre el contenido de la vista previa.",
+            "tooltipPreferNoteLabel": "Usa la etiqueta de este marcador como título de la vista previa. El DJ ve su propia etiqueta.",
             "tooltipShowDescription": "Muestra el contenido de la vista previa bajo el título.",
             "tooltipColor": "Elige la paleta de colores de esta vista previa.",
             "tooltipForceRemove": "Cierra la vista previa al salir del marcador e impide usar sus enlaces.",
@@ -149,6 +150,7 @@
             "DistanceHint": "Distancia máxima desde un token propio, en unidades de escena. Usa 0 para alcance ilimitado. Se aplica a escenas con cuadrícula."
         },
         "NoteConfig": {
+            "PreferNoteLabel": "Usar la etiqueta del mapa como título",
             "Visibility": "Visibilidad",
             "Icon": "Icono",
             "Label": "Etiqueta",

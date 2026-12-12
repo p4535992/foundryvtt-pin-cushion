@@ -129,7 +129,8 @@
             "previewAsTextSnippet": "ワールドのプレビュー文字数の上限まで、書式なしの抜粋を表示します。",
             "tooltipPlacement": "ピンを基準としたジャーナルプレビューの表示位置を選びます。",
             "tooltipSmartPlacement": "プレビューが画面からはみ出る場合、別の表示位置を試します。",
-            "tooltipShowTitle": "ノートのラベルをプレビューの見出しに表示します。",
+            "tooltipShowTitle": "プレビューの本文の上に見出しを表示します。",
+            "tooltipPreferNoteLabel": "このピンのラベルをプレビューのタイトルに使います。GM には設定済みの GM 用ラベルが表示されます。",
             "tooltipShowDescription": "見出しの下にプレビューの本文を表示します。",
             "tooltipColor": "このプレビューの配色を選びます。",
             "tooltipForceRemove": "ピンから離れるとプレビューを閉じるため、内部のリンクを操作できなくなります。",
@@ -147,6 +148,7 @@
             "DistanceHint": "所有トークンからの最大距離をシーンの単位で指定します。0 は無制限です。グリッドのあるシーンに適用されます。"
         },
         "NoteConfig": {
+            "PreferNoteLabel": "マップ上のラベルをタイトルに使う",
             "Visibility": "表示範囲",
             "Icon": "アイコン",
             "Label": "ラベル",

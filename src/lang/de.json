@@ -129,7 +129,8 @@
             "previewAsTextSnippet": "Zeigt einen Klartextauszug bis zur eingestellten Vorschaulänge der Welt.",
             "tooltipPlacement": "Bestimmt die bevorzugte Position der Journalvorschau relativ zum Pin.",
             "tooltipSmartPlacement": "Wechselt die Seite, wenn die Vorschau über den Bildschirmrand ragen würde.",
-            "tooltipShowTitle": "Zeigt die Beschriftung der Notiz als Vorschautitel.",
+            "tooltipShowTitle": "Zeigt eine Überschrift über dem Vorschauinhalt.",
+            "tooltipPreferNoteLabel": "Verwendet die Beschriftung dieses Pins als Vorschautitel. Die Spielleitung sieht ihre eigene Beschriftung.",
             "tooltipShowDescription": "Zeigt den Vorschauinhalt unter dem Titel an.",
             "tooltipColor": "Wählt die Farbpalette für diese Vorschau.",
             "tooltipForceRemove": "Schließt die Vorschau beim Verlassen des Pins. Links sind dann nicht anklickbar.",
@@ -147,6 +148,7 @@
             "DistanceHint": "Maximaler Abstand zu einem eigenen Token in Szeneneinheiten. 0 bedeutet unbegrenzt. Gilt für Szenen mit Raster."
         },
         "NoteConfig": {
+            "PreferNoteLabel": "Kartenbeschriftung als Titel verwenden",
             "Visibility": "Sichtbarkeit",
             "Icon": "Symbol",
             "Label": "Beschriftung",

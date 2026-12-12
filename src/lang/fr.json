@@ -129,7 +129,8 @@
             "previewAsTextSnippet": "Affiche un extrait en texte brut selon la longueur définie pour le monde.",
             "tooltipPlacement": "Choisissez la position initiale de l’aperçu par rapport au repère.",
             "tooltipSmartPlacement": "Essaie un autre côté si l’aperçu dépasse de l’écran.",
-            "tooltipShowTitle": "Affiche l’étiquette de la note comme titre de l’aperçu.",
+            "tooltipShowTitle": "Affiche un titre au-dessus du contenu de l’aperçu.",
+            "tooltipPreferNoteLabel": "Utilise l’étiquette de ce repère comme titre de l’aperçu. Le MJ voit sa propre étiquette.",
             "tooltipShowDescription": "Affiche le contenu de l’aperçu sous le titre.",
             "tooltipColor": "Choisissez la palette de couleurs de cet aperçu.",
             "tooltipForceRemove": "Ferme l’aperçu dès que le pointeur quitte le repère, empêchant l’utilisation de ses liens.",
@@ -147,6 +148,7 @@
             "DistanceHint": "Distance maximale depuis un pion du joueur, en unités de scène. Utilisez 0 pour une portée illimitée. S’applique aux scènes avec grille."
         },
         "NoteConfig": {
+            "PreferNoteLabel": "Utiliser l’étiquette de la carte comme titre",
             "Visibility": "Visibilité",
             "Icon": "Icône",
             "Label": "Étiquette",

@@ -125,7 +125,8 @@
             "previewAsTextSnippet": "Show a plain-text excerpt up to the world’s preview length limit.",
             "tooltipPlacement": "Choose where the journal preview first appears relative to the pin.",
             "tooltipSmartPlacement": "Try another side when the preview would extend beyond the screen.",
-            "tooltipShowTitle": "Display the note’s label as the preview heading.",
+            "tooltipShowTitle": "Show a heading above the preview content.",
+            "tooltipPreferNoteLabel": "Use this pin’s map label as the preview title, including the GM label for GMs.",
             "tooltipShowDescription": "Display the preview body below its heading.",
             "tooltipColor": "Choose the color palette used by this preview.",
             "tooltipForceRemove": "Close the preview on leaving the pin, preventing interaction with its links.",
@@ -134,6 +135,7 @@
             "pageSection": "Open the linked journal page at this heading."
         },
         "NoteConfig": {
+            "PreferNoteLabel": "Use map label as title",
             "Visibility": "Visibility",
             "Icon": "Icon",
             "Label": "Label",

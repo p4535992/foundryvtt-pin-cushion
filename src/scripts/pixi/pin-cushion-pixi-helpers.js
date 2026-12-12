@@ -11,7 +11,15 @@ export class PinCushionPixiHelpers {
         const access = page ?? entry;
         const canRead = !access || access.testUserPermission(game.user, "OBSERVER");
         const canSeeImage = !access || access.testUserPermission(game.user, "LIMITED");
-        const title = doc.label;
+        let title = doc.label;
+        if (entry) {
+            if (!entry.testUserPermission(game.user, "OBSERVER")) {
+                title = doc.text || game.i18n.localize("NOTE.Unknown");
+            } else if (!flags.tooltipPreferNoteLabel || (!doc.text && !canRead)) {
+                // Foundry can derive an empty pin label from a restricted page's name.
+                title = entry.name;
+            }
+        }
         const overlay = AdvancedPins.overlay(note);
         const followMouse = !overlay && Boolean(flags.tooltipFollowMouse);
         let content = "";
