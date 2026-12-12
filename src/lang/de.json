@@ -1,5 +1,21 @@
 {
     "pin-cushion": {
+        "Shortcuts": {
+            "toggleNotesDisplay": {
+                "Name": "Kartennotizen ein- oder ausblenden",
+                "Hint": "Blende deine Kartennotizen ein oder aus, ohne die Ebene zu wechseln."
+            },
+            "toggleGMOnly": {
+                "Name": "SL-Beschränkung umschalten",
+                "Hint": "Beschränke die Sichtbarkeit des Pins unter dem Mauszeiger oder des einzeln ausgewählten Pins auf die Spielleitung oder hebe die Beschränkung auf."
+            },
+            "editNote": {
+                "Name": "Pin bearbeiten",
+                "Hint": "Öffne die Einstellungen für den Pin unter dem Mauszeiger oder den einzeln ausgewählten Pin."
+            },
+            "GMOnlyEnabled": "{name} ist jetzt nur für die Spielleitung sichtbar.",
+            "GMOnlyDisabled": "Die SL-Beschränkung für {name} wurde aufgehoben."
+        },
         "NoteProfiles": {
             "Title": "Detailgrad des Notizbogens",
             "WorldHint": "Wählt die Standardfelder für Kartennotizen. Notiz erneut öffnen, um das Layout zu sehen. Gespeicherte Einstellungen gelten weiterhin.",

@@ -1,5 +1,21 @@
 {
     "pin-cushion": {
+        "Shortcuts": {
+            "toggleNotesDisplay": {
+                "Name": "Alternar exibição de notas do mapa",
+                "Hint": "Mostre ou oculte suas notas do mapa sem mudar de camada."
+            },
+            "toggleGMOnly": {
+                "Name": "Alternar restrição de visibilidade do mestre",
+                "Hint": "Aplique ou remova a restrição de visibilidade exclusiva do mestre no marcador sob o ponteiro ou no único marcador selecionado."
+            },
+            "editNote": {
+                "Name": "Editar marcador",
+                "Hint": "Abra a configuração do marcador sob o ponteiro ou do único marcador selecionado."
+            },
+            "GMOnlyEnabled": "{name} agora está visível apenas para o mestre.",
+            "GMOnlyDisabled": "A restrição de visibilidade exclusiva do mestre foi removida de {name}."
+        },
         "NoteProfiles": {
             "Title": "Detalhes da ficha de nota",
             "WorldHint": "Escolha os controles padrão das notas do mapa. Reabra a nota para ver o layout. Os ajustes salvos continuam ativos.",

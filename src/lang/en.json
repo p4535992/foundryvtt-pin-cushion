@@ -1,5 +1,21 @@
 {
     "pin-cushion": {
+        "Shortcuts": {
+            "toggleNotesDisplay": {
+                "Name": "Toggle map note display",
+                "Hint": "Show or hide your map notes without switching canvas layers."
+            },
+            "toggleGMOnly": {
+                "Name": "Toggle GM-only pin",
+                "Hint": "Add or remove the GM-only restriction on the pin under the pointer or the single selected pin."
+            },
+            "editNote": {
+                "Name": "Edit pin",
+                "Hint": "Open the configuration sheet for the pin under the pointer or the single selected pin."
+            },
+            "GMOnlyEnabled": "{name} is now GM-only.",
+            "GMOnlyDisabled": "GM-only restriction removed from {name}."
+        },
         "NoteProfiles": {
             "Title": "Note sheet detail",
             "WorldHint": "Choose the default editing controls for map notes. Reopen a note to use the new layout. Saved settings still apply.",

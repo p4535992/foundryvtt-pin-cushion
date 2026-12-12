@@ -1,5 +1,21 @@
 {
     "pin-cushion": {
+        "Shortcuts": {
+            "toggleNotesDisplay": {
+                "Name": "Afficher ou masquer les notes de carte",
+                "Hint": "Affichez ou masquez vos notes de carte sans changer de calque."
+            },
+            "toggleGMOnly": {
+                "Name": "Basculer la visibilité réservée au MJ",
+                "Hint": "Appliquez ou retirez la restriction MJ pour le repère sous le pointeur ou l’unique repère sélectionné."
+            },
+            "editNote": {
+                "Name": "Modifier un repère",
+                "Hint": "Ouvrez la configuration du repère sous le pointeur ou de l’unique repère sélectionné."
+            },
+            "GMOnlyEnabled": "{name} est désormais réservé au MJ.",
+            "GMOnlyDisabled": "La restriction MJ de {name} a été levée."
+        },
         "NoteProfiles": {
             "Title": "Niveau de détail de la fiche de note",
             "WorldHint": "Choisissez les commandes par défaut des notes de carte. Rouvrez la note pour voir la présentation. Les réglages enregistrés restent actifs.",

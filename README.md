@@ -94,6 +94,7 @@ This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) li
 - [Preview delay, visibility and dismissal controls](wiki/features/preview-timing.md)
 - [Public overlays and GM-only journal overlays](wiki/features/rich-overlays.md)
 - [Show map notes by default](wiki/features/note-display.md)
+- [Keyboard shortcuts for map notes](wiki/features/note-shortcuts.md)
 - [GM-only pin visibility](wiki/features/gm-only-pins.md)
 - [Hide player pins under Simple Fog](wiki/features/simple-fog.md)
 - [Per-player pin visibility](wiki/features/player-visibility.md)

@@ -1,5 +1,21 @@
 {
     "pin-cushion": {
+        "Shortcuts": {
+            "toggleNotesDisplay": {
+                "Name": "マップノートの表示を切り替える",
+                "Hint": "レイヤーを切り替えずに、自分の画面でマップノートの表示と非表示を切り替えます。"
+            },
+            "toggleGMOnly": {
+                "Name": "GM 専用の表示を切り替える",
+                "Hint": "ポインターの下のピン、または単独で選択したピンの GM 専用設定を切り替えます。"
+            },
+            "editNote": {
+                "Name": "ピンを編集",
+                "Hint": "ポインターの下のピン、または単独で選択したピンの設定を開きます。"
+            },
+            "GMOnlyEnabled": "{name} を GM 専用に設定しました。",
+            "GMOnlyDisabled": "{name} の GM 専用設定を解除しました。"
+        },
         "NoteProfiles": {
             "Title": "ノート設定の表示項目",
             "WorldHint": "マップノートの標準の編集項目を選びます。ノートを開き直すと反映されます。保存済みの設定は引き続き有効です。",

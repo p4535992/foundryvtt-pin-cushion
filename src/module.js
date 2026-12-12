@@ -13,6 +13,7 @@ import { JournalTools } from "./scripts/journals/journal-tools.js";
 import CONSTANTS from "./scripts/constants.js";
 import { retrieveFirstImageFromJournalId } from "./scripts/lib/lib.js";
 import { registerSettings } from "./scripts/settings.js";
+import { registerNoteKeybindings } from "./scripts/note-keybindings.js";
 import { registerSocketHandlers } from "./scripts/socket/handlers.js";
 import { moduleSocket } from "./scripts/socket/module-socket.js";
 import { registerModuleApi, registerModuleSocket } from "./scripts/module-registry.js";
@@ -26,6 +27,7 @@ import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
 Hooks.once("init", () => {
     globalThis.PinCushion = PinCushion;
     registerSettings();
+    registerNoteKeybindings();
     PinCategories.registerHooks();
     PinZoom.registerHooks();
     SimpleFog.registerHooks();
@@ -296,6 +298,10 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
  * Hook on render HUD
  */
 registerPreviewHooks(API.pinCushion);
+Hooks.on("updateNote", (doc, changes) => {
+    const flags = changes.flags?.[CONSTANTS.MODULE_ID];
+    if (flags && CONSTANTS.FLAGS.SHOW_ONLY_TO_GM in flags) doc.object?.renderFlags.set({refreshVisibility: true});
+});
 
 /**
  * Hook on render Journal Directory

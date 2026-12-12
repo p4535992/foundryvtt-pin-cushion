@@ -2,6 +2,22 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "Shortcuts": {
+            "toggleNotesDisplay": {
+                "Name": "Alternar la visualización de notas",
+                "Hint": "Muestra u oculta tus notas del mapa sin cambiar de capa."
+            },
+            "toggleGMOnly": {
+                "Name": "Alternar la restricción de solo DJ",
+                "Hint": "Aplica o quita la restricción de solo DJ al marcador bajo el puntero o al único marcador seleccionado."
+            },
+            "editNote": {
+                "Name": "Editar marcador",
+                "Hint": "Abre la configuración del marcador bajo el puntero o del único marcador seleccionado."
+            },
+            "GMOnlyEnabled": "{name} ahora es visible solo para el DJ.",
+            "GMOnlyDisabled": "Se ha quitado la restricción de solo DJ de {name}."
+        },
         "NoteProfiles": {
             "Title": "Detalle de la ficha de nota",
             "WorldHint": "Elige los controles predeterminados de las notas del mapa. Vuelve a abrir la nota para ver el diseño. Se conservan los ajustes guardados.",
