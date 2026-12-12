@@ -480,6 +480,11 @@ export class PinCushion {
             return;
         }
 
+        // Kingmaker's hex inspector handles the GM's double-click on empty regional hexes.
+        const kingmaker = game.modules.get("pf2e-kingmaker");
+        const region = kingmaker?.active && kingmaker.region;
+        if (game.user.isGM && region?.active && region.hud?.enabled && region.hoveredHex) return;
+
         // Silently return when note creation permissions are missing
         if (!game.user.can("NOTE_CREATE")) return;
 

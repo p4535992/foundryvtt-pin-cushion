@@ -44,12 +44,12 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     }
     this.element.style.maxHeight = `${window.innerHeight - 20}px`;
     this.element.style.overflowY = "auto";
-    for (const image of this.element.querySelectorAll("img")) image.addEventListener("load", () => this.setPosition(), { once: true });
-    this.setPosition();
-    this._panHook ??= Hooks.on("canvasPan", () => this.setPosition());
     this._listeners?.abort();
     this._listeners = new AbortController();
     const signal = this._listeners.signal;
+    for (const image of this.element.querySelectorAll("img")) image.addEventListener("load", () => this.setPosition(), { once: true, signal });
+    this.setPosition();
+    this._panHook ??= Hooks.on("canvasPan", () => this.setPosition());
     this.element.addEventListener("mouseenter", () => this.cancelDismiss?.(), { signal });
     this.element.addEventListener("mouseleave", () => this.dismiss?.(), { signal });
     this.element.addEventListener("focusin", () => this.cancelDismiss?.(), { signal });
@@ -65,6 +65,7 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
   }
 
   setPosition(position = {}) {
+    if (!this.element) return this.position;
     if (!this.object || !canvas.ready) return super.setPosition(position);
     const view = canvas.app.view.getBoundingClientRect();
     const usePointer = (this.data?.useMouse || this.data?.followMouse) && Number.isFinite(this.pointer?.x);
@@ -103,12 +104,25 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
       }
     }
     if (this.element) this.element.dataset.placement = target.name;
-    return super.setPosition({
+    const placed = super.setPosition({
       ...position,
       width: width / scale, scale,
       left: smart ? Math.max(10, Math.min(target.left, window.innerWidth - width - 10)) : target.left,
       top: smart ? Math.max(10, Math.min(target.top, window.innerHeight - height - 10)) : target.top,
     });
+    // Foundry clamps windows to the viewport. A long interactive preview can then cover its own pin.
+    if (!this.data?.interactive || !bounds || !this.element?.isConnected) return placed;
+    const panel = this.element.getBoundingClientRect();
+    const clickX = view.left + point.x, clickY = view.top + point.y;
+    if (clickX < panel.left || clickX > panel.right || clickY < panel.top || clickY > panel.bottom) return placed;
+
+    const above = Math.max(0, clickY - 12), below = Math.max(0, document.documentElement.clientHeight - clickY - 12);
+    let useAbove = target.name.startsWith("n") || (!target.name.startsWith("s") && above > below);
+    if ((useAbove ? above : below) < Math.min(120, panel.height)) useAbove = above > below;
+    const available = useAbove ? above : below;
+    if (!available) return placed;
+    this.element.style.maxHeight = `${available / scale}px`;
+    return super.setPosition({ top: useAbove ? clickY - 12 - Math.min(available, panel.height) : clickY + 12 });
   }
 
   _onClose(options) {
