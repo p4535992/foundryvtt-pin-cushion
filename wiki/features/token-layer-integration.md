@@ -8,6 +8,8 @@ Choose the **Select** tool. If the pins are hidden, press **Shift + N** or use F
 
 **Pin Cushion** adds these actions while you stay on the Token layer.
 
+If a visible pin overlaps a token, clicking the shared area selects the token when you have permission to control it. You can still click any part of the pin outside the token. If the entire pin lies inside the token, switch to **Map Notes** to use it. This also applies to text-only pins.
+
 | What you want to do      | How to do it                                                                                                                                                                                                                                            |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Read a preview           | Hover over the pin. If previews are enabled, Pin Cushion shows the journal content available to you. [Journal previews](journal-previews.md)                                                                                                            |

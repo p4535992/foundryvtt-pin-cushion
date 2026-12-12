@@ -1,5 +1,6 @@
 import CONSTANTS from "./constants.js";
 import { getLabelOffsets } from "./label-offsets.js";
+import { prioritizeTokenAtPoint } from "./note-hit-area.js";
 
 /** Text-only notes reuse the core label texture and the core note interaction manager. */
 export class TextPins {
@@ -98,6 +99,7 @@ export class TextPins {
         return strips.some((strip) => strip.contains(point.x, point.y));
       },
     };
+    prioritizeTokenAtPoint(control);
     this.applyAppearance(note);
   }
 

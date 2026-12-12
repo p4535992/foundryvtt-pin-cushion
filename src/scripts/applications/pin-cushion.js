@@ -4,6 +4,7 @@ import { SceneNavigation } from "../scene-navigation.js";
 import { PinZoom } from "../pin-zoom.js";
 import { SimpleFog } from "../simple-fog.js";
 import { TextPins } from "../text-pins.js";
+import { prioritizeTokenAtPoint } from "../note-hit-area.js";
 import { getLabelOffsets } from "../label-offsets.js";
 import { refreshFontIcon } from "../font-icons.js";
 import { addNoteFieldHint } from "../note-config-panel.js";
@@ -602,6 +603,7 @@ export class PinCushion {
      */
     static _drawControlIcon(wrapped, ...args) {
         const icon = wrapped(...args);
+        prioritizeTokenAtPoint(icon);
         if (this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_IS_TRANSPARENT)) icon.texture = PIXI.Texture.EMPTY;
         return icon;
     }

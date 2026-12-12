@@ -48,6 +48,8 @@
 
 ### Fixed
 
+- Give tokens priority under the pointer on the Token layer when they overlap a journal pin. The exposed part of a pin and pins on the Map Notes layer remain clickable (#122).
+
 - Share the GM's preview text size and maximum width with all players. Scenes and individual pins can override either value (#118).
 - Automatically align note labels to the stretched icon width (#99). Add position presets and four arrow controls with live preview, fine adjustment and reset; preserve legacy offsets without requiring space-count fields.
 - Preserve readable enriched links in native previews and keep saved preview palettes independent of Dorako UI themes (#94).
