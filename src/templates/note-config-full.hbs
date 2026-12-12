@@ -281,6 +281,16 @@
             </div>
         </div>
         <div class="pin-cushion-dependent-fields" data-preview-options>
+            <div class="form-group">
+                <label>{{localize "pin-cushion.PreviewSize.Font"}}</label>
+                <div class="form-fields"><input type="number" min="1" step="1" name="flags.pin-cushion.previewFontSize" value="{{previewFontSize}}" placeholder="{{localize "pin-cushion.PreviewSize.SceneDefault"}}"></div>
+                <p class="hint">{{localize "pin-cushion.PreviewSize.NoteFontHint"}}</p>
+            </div>
+            <div class="form-group">
+                <label>{{localize "pin-cushion.PreviewSize.Width"}}</label>
+                <div class="form-fields"><input type="number" min="1" step="1" name="flags.pin-cushion.previewMaxWidth" value="{{previewMaxWidth}}" placeholder="{{localize "pin-cushion.PreviewSize.SceneDefault"}}"></div>
+                <p class="hint">{{localize "pin-cushion.PreviewSize.NoteWidthHint"}}</p>
+            </div>
             {{> pcNoteToggle key="tooltipShowTitle" label="pin-cushion.TooltipShowTitle" value=tooltipShowTitle hint="pin-cushion.NoteHelp.tooltipShowTitle"}}
             <div class="pin-cushion-dependent-fields" data-show-when="tooltipShowTitle">
                 {{> pcNoteToggle key="tooltipPreferNoteLabel" label="pin-cushion.NoteConfig.PreferNoteLabel" value=tooltipPreferNoteLabel hint="pin-cushion.NoteHelp.tooltipPreferNoteLabel"}}

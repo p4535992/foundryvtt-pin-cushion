@@ -42,6 +42,16 @@
             "ChoosePage": "Choose a private page",
             "PageHint": "Choose a text or image page from a journal with no player access. Edit GM content in that journal."
         },
+        "PreviewSize": {
+            "Font": "Preview text size (px)",
+            "Width": "Maximum preview width (px)",
+            "WorldDefault": "World default",
+            "SceneDefault": "Scene default",
+            "SceneFontHint": "Set the text size for hover previews in this scene. Leave empty to use the world setting.",
+            "SceneWidthHint": "Limit the width of previews in this scene. Leave empty to use the world width for journal previews or custom overlays.",
+            "NoteFontHint": "Set the preview text size for this pin. Leave empty to inherit from the scene.",
+            "NoteWidthHint": "Limit the preview width for this pin. Leave empty to inherit from the scene."
+        },
         "PinZoom": {
             "Title": "Map pin zoom",
             "enable": "Use scene pin zoom",

@@ -303,7 +303,7 @@ export const registerSettings = function () {
     game.settings.register(CONSTANTS.MODULE_ID, "fontSize", {
         name: `pin-cushion.SETTINGS.fontSizeN`,
         hint: `pin-cushion.SETTINGS.fontSizeH`,
-        scope: "client",
+        scope: "world",
         type: String,
         default: "",
         config: true,
@@ -312,7 +312,7 @@ export const registerSettings = function () {
     game.settings.register(CONSTANTS.MODULE_ID, "maxWidth", {
         name: `pin-cushion.SETTINGS.maxWidthN`,
         hint: `pin-cushion.SETTINGS.maxWidthH`,
-        scope: "client",
+        scope: "world",
         type: Number,
         default: 800,
         config: true,

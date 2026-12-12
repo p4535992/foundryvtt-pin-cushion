@@ -2,6 +2,13 @@ import CONSTANTS from "../constants.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { retrieveFirstImageFromJournalId, retrieveJournalPreviewPage } from "../lib/lib.js";
 
+function previewSizeOverride(doc, key) {
+    for (const flags of [doc.flags, doc.parent?.flags]) {
+        const pixels = Number(flags?.[CONSTANTS.MODULE_ID]?.[key]);
+        if (Number.isFinite(pixels) && pixels >= 1) return pixels;
+    }
+}
+
 export class PinCushionPixiHelpers {
     static async _manageContentHtmlFromNote(note) {
         const doc = note.document;
@@ -81,9 +88,11 @@ export class PinCushionPixiHelpers {
             followMouse,
             useMouse: !overlay && game.settings.get(CONSTANTS.MODULE_ID, "tooltipUseMousePositionForCoordinates"),
             background: overlay && /^#[0-9a-f]{6}$/i.test(flags.overlayBackground ?? "") ? flags.overlayBackground : null,
-            fontSize: game.settings.get(CONSTANTS.MODULE_ID, "fontSize") || (canvas.grid?.size ?? 100) / 5,
-            maxWidth: overlay ? Math.max(150, Math.min(1200, Number(game.settings.get(CONSTANTS.MODULE_ID, "overlayMaxWidth")) || 400))
-                : game.settings.get(CONSTANTS.MODULE_ID, "maxWidth") || 400,
+            fontSize: previewSizeOverride(doc, "previewFontSize")
+                ?? (game.settings.get(CONSTANTS.MODULE_ID, "fontSize") || (canvas.grid?.size ?? 100) / 5),
+            maxWidth: previewSizeOverride(doc, "previewMaxWidth") ?? (overlay
+                ? Math.max(150, Math.min(1200, Number(game.settings.get(CONSTANTS.MODULE_ID, "overlayMaxWidth")) || 400))
+                : game.settings.get(CONSTANTS.MODULE_ID, "maxWidth") || 400),
         };
     }
 }

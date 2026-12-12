@@ -18,6 +18,19 @@
             <p class="hint" id="{{rootId}}-pin-labels-hint">{{localize "pin-cushion.ScenePins.AlwaysHint"}}</p>
         </div>
     </fieldset>
+    <fieldset>
+        <legend>{{localize "pin-cushion.NoteConfig.Preview"}}</legend>
+        <div class="form-group">
+            <label for="{{rootId}}-preview-font">{{localize "pin-cushion.PreviewSize.Font"}}</label>
+            <div class="form-fields"><input id="{{rootId}}-preview-font" type="number" min="1" step="1" name="flags.pin-cushion.previewFontSize" value="{{source.flags.pin-cushion.previewFontSize}}" placeholder="{{localize "pin-cushion.PreviewSize.WorldDefault"}}" aria-describedby="{{rootId}}-preview-font-hint"></div>
+            <p class="hint" id="{{rootId}}-preview-font-hint">{{localize "pin-cushion.PreviewSize.SceneFontHint"}}</p>
+        </div>
+        <div class="form-group">
+            <label for="{{rootId}}-preview-width">{{localize "pin-cushion.PreviewSize.Width"}}</label>
+            <div class="form-fields"><input id="{{rootId}}-preview-width" type="number" min="1" step="1" name="flags.pin-cushion.previewMaxWidth" value="{{source.flags.pin-cushion.previewMaxWidth}}" placeholder="{{localize "pin-cushion.PreviewSize.WorldDefault"}}" aria-describedby="{{rootId}}-preview-width-hint"></div>
+            <p class="hint" id="{{rootId}}-preview-width-hint">{{localize "pin-cushion.PreviewSize.SceneWidthHint"}}</p>
+        </div>
+    </fieldset>
     <fieldset class="pin-cushion-zoom">
         <legend>{{localize "pin-cushion.PinZoom.Title"}}</legend>
     </fieldset>

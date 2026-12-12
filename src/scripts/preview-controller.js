@@ -53,7 +53,15 @@ export function registerPreviewHooks(state) {
     "updateSetting",
   ])
     Hooks.on(hook, close);
-  for (const hook of ["sightRefresh", "canvasPan", "updateScene", SimpleFog.changed])
+  Hooks.on("updateScene", (scene, changes) => {
+    if (currentNote?.document.parent !== scene) return;
+    if (!currentNote.isVisible) return close();
+    const flags = changes.flags?.[CONSTANTS.MODULE_ID];
+    if (flags && ["previewFontSize", "previewMaxWidth"].some(key => key in flags || `-=${key}` in flags)) {
+      if (state.hud?.rendered) void state.hud.render().catch((error) => Logger.error(error.message, false));
+    }
+  });
+  for (const hook of ["sightRefresh", "canvasPan", SimpleFog.changed])
     Hooks.on(hook, () => {
       if (currentNote && !currentNote.isVisible) close();
     });
