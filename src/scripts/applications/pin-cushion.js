@@ -508,15 +508,26 @@ export class PinCushion {
         API.pinCushion._createDialog(data);
     }
 
+    /** Compare TOC captions without mistaking two differently numbered sections for the same one. */
+    static #sameHeading(label, heading) {
+        const normalize = value => value.trim().replace(/\s+/gu, " ").normalize("NFC").toLowerCase();
+        const left = normalize(label);
+        const right = normalize(heading);
+        const number = /^\d+(?:\.\d+)*[.)](?!\d)\s*/u;
+        return left === right || left.replace(number, "") === right || right.replace(number, "") === left;
+    }
+
     /** Attach a heading to the exact preview returned by core drop handling, never to an unrelated form. */
     static async _onDropData(wrapped, event, data) {
         const note = await wrapped(event, data);
         if (!game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink")
             || data.type !== "JournalEntryPage" || !data.anchor?.slug || !note?.document || note.document.id) return note;
-        note.document.updateSource({
-            "flags.anchor.slug": data.anchor.slug,
-            text: `${note.document.label}: ${data.anchor.name ?? data.anchor.slug}`,
-        });
+        const doc = note.document;
+        const label = doc.text || doc.page?.name || doc.entry?.name || doc.label;
+        const heading = data.anchor.name?.trim().replace(/\s+/gu, " ") || data.anchor.slug;
+        const changes = {"flags.anchor.slug": data.anchor.slug};
+        if (!PinCushion.#sameHeading(label, heading)) changes.text = `${label}: ${heading}`;
+        doc.updateSource(changes);
         await note.sheet.render({force: true});
         return note;
     }

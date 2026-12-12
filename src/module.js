@@ -133,10 +133,17 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
             const page = game.journal.get(root.querySelector('[name="entryId"]').value)?.pages.get(root.querySelector('[name="pageId"]').value);
             const content = document.createElement("template");
             content.innerHTML = page?.text?.content ?? "";
+            if (!page?.isOwner) content.content.querySelectorAll(".secret:not(.revealed)").forEach(secret => secret.remove());
+            // Foundry numbers colliding anchors after including the visible page title in the TOC.
+            const title = page?.title.show ? document.createElement(`h${page.title.level}`) : null;
+            if (title) {
+                title.textContent = page.name;
+                content.content.prepend(title);
+            }
             const headings = CONFIG.JournalEntryPage.documentClass.buildTOC([...content.content.children]);
             select.replaceChildren(new Option("", ""));
             for (const [slug, heading] of Object.entries(headings)) {
-                if (!page.isOwner && heading.element?.closest(".secret:not(.revealed)")) continue;
+                if (heading.element === title) continue;
                 select.add(new Option(heading.text, slug, false, slug === doc.flags.anchor?.slug));
             }
         };
