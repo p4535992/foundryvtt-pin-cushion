@@ -331,7 +331,9 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
 /**
  * Hook on render HUD
  */
-registerPreviewHooks(API.pinCushion);
+const previews = registerPreviewHooks(API.pinCushion);
+API.view.showPreview = previews.show;
+API.view.closePreview = previews.close;
 Hooks.on("updateNote", (doc, changes) => {
     const flags = changes.flags?.[CONSTANTS.MODULE_ID];
     if (flags && CONSTANTS.FLAGS.SHOW_ONLY_TO_GM in flags) doc.object?.renderFlags.set({refreshVisibility: true});

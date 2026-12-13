@@ -84,6 +84,44 @@ function prepareSearch(root) {
   search.focus();
 }
 
+/** Resolve to a selected world document, null for Unlink, or undefined on cancellation. */
+export async function pickJournal(entry, page, addThumbnails) {
+  game.journal.initializeTree();
+  // DialogV2 accepts a trusted container; the template escapes all document names.
+  const content = document.createElement("div");
+  content.innerHTML = await foundry.applications.handlebars.renderTemplate(
+    `modules/${MODULE_ID}/templates/journal-link-picker.hbs`,
+    {
+      tree: directoryBranch(game.journal.tree, entry, page),
+      unlinked: !entry,
+    },
+  );
+  const target = await foundry.applications.api.DialogV2.prompt({
+    window: { title: t("Browse") },
+    position: { width: 480 },
+    modal: true,
+    rejectClose: false,
+    content,
+    render: (_event, dialog) => {
+      addThumbnails(ui.journal, dialog.element);
+      prepareSearch(dialog.element);
+    },
+    ok: {
+      label: t("Choose"),
+      callback: (_event, submit) => submit.form.querySelector('input[name="target"]:checked')?.value ?? null,
+    },
+  });
+  if (typeof target !== "string") return;
+  const picked = target ? foundry.utils.fromUuidSync(target) : null;
+  const pickedPage = picked?.documentName === "JournalEntryPage" ? picked : null;
+  const journal = pickedPage?.parent ?? picked;
+  if (target && (!journal?.visible || (pickedPage && !pickedPage.visible))) {
+    ui.notifications.warn(t("Unavailable"));
+    return;
+  }
+  return pickedPage ?? journal ?? null;
+}
+
 /** Keep Foundry's native form fields and preview lifecycle behind the searchable selector. */
 export function prepareJournalLinkPicker(form, addThumbnails) {
   const entryField = form.elements.entryId;
@@ -123,39 +161,10 @@ export function prepareJournalLinkPicker(form, addThumbnails) {
   button.addEventListener("click", async () => {
     const entry = currentEntry();
     const page = entry?.pages.get(pageField.value);
-    game.journal.initializeTree();
-    // DialogV2 accepts a trusted container; the template escapes all document names.
-    const content = document.createElement("div");
-    content.innerHTML = await foundry.applications.handlebars.renderTemplate(
-      `modules/${MODULE_ID}/templates/journal-link-picker.hbs`,
-      {
-        tree: directoryBranch(game.journal.tree, entry, page),
-        unlinked: !entry,
-      },
-    );
-    const target = await foundry.applications.api.DialogV2.prompt({
-      window: { title: t("Browse") },
-      position: { width: 480 },
-      modal: true,
-      rejectClose: false,
-      content,
-      render: (_event, dialog) => {
-        addThumbnails(ui.journal, dialog.element);
-        prepareSearch(dialog.element);
-      },
-      ok: {
-        label: t("Choose"),
-        callback: (_event, submit) => submit.form.querySelector('input[name="target"]:checked')?.value ?? null,
-      },
-    });
-    if (typeof target !== "string" || !button.isConnected) return;
-    const picked = target ? foundry.utils.fromUuidSync(target) : null;
+    const picked = await pickJournal(entry, page, addThumbnails);
+    if (picked === undefined || !button.isConnected) return;
     const pickedPage = picked?.documentName === "JournalEntryPage" ? picked : null;
     const journal = pickedPage?.parent ?? picked;
-    if (target && (!journal?.visible || (pickedPage && !pickedPage.visible))) {
-      ui.notifications.warn(t("Unavailable"));
-      return;
-    }
     if (entryField.value !== (journal?.id ?? "")) {
       if (journal && !Array.from(entryField.options).some((option) => option.value === journal.id))
         entryField.add(new Option(journal.name, journal.id));

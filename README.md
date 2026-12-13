@@ -22,7 +22,7 @@
 
 The `main` branch targets Foundry v14 and is under development. Networking uses native Foundry queries and the template’s positional compatibility wrapper. The UI uses ApplicationV2 and v14 canvas APIs. Broader world-upgrade and module compatibility checks remain before a release, so the development manifest does not declare a verified Foundry version. Use published releases for existing worlds. Contributions are welcome.
 
-See the [native socket API](wiki/socket-api.md) and [development guide](wiki/development.md).
+Macros and other modules can create and edit pins directly in JavaScript, including batches on a scene the GM is not viewing. See the [Pin Cushion API reference](wiki/api/api.md) and [development guide](wiki/development.md).
 
 Adds additional functionality around Map Pins
 
@@ -127,7 +127,7 @@ To install this module manually:
 - [Split journals by headings into pages or journal entries](wiki/features/journal-splitting.md)
 - [Combine a folder of journals into one journal](wiki/features/journal-combining.md)
 - [Reset module settings](wiki/features/settings-reset.md)
-- [Macro API and native Foundry communication](wiki/features/module-api.md)
+- [Macro API and native Foundry communication](wiki/api/api.md)
 
 # Development and v14 preparation
 

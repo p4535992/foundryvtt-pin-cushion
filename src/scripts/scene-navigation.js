@@ -46,10 +46,10 @@ export class SceneNavigation {
   }
 
   static canOpen(note) {
-    return this.#choices(note).length > 0;
+    return this.availableDestinations(note).length > 0;
   }
 
-  static #choices(note) {
+  static availableDestinations(note) {
     if (
       (!this.external && !enabled()) ||
       !canvas.ready ||
@@ -74,9 +74,10 @@ export class SceneNavigation {
     throw new Error(t("Unavailable"));
   }
 
-  static async #perform(note, sceneId, action) {
+  static async navigate(note, sceneId, action = "view") {
+    if (!["view", "activate", "preload", "navigation"].includes(action)) throw new Error(t("Unavailable"));
     const permitted = () =>
-      (action === "view" || game.user.isGM) && this.#choices(note).some((scene) => scene.id === sceneId);
+      (action === "view" || game.user.isGM) && this.availableDestinations(note).some((scene) => scene.id === sceneId);
     if (!permitted()) throw new Error(t("Denied"));
     if (!this.external) return this.act(sceneId, action);
     const poi = provider();
@@ -128,7 +129,7 @@ export class SceneNavigation {
   }
 
   static open(note) {
-    const scenes = this.#choices(note);
+    const scenes = this.availableDestinations(note);
     if (!scenes.length) return false;
     this.#closeControl();
     this.#closeDialog();
@@ -160,7 +161,7 @@ export class SceneNavigation {
         this.#closeControl();
         if (manager !== game.user.isGM) return;
         if (manager) this.#openDialog(note, rect);
-        else void this.#perform(note, scenes[0].id, "view").catch(report);
+        else void this.navigate(note, scenes[0].id, "view").catch(report);
       },
       { signal },
     );
@@ -183,7 +184,7 @@ export class SceneNavigation {
   }
 
   static #openDialog(note, rect) {
-    const scenes = this.#choices(note);
+    const scenes = this.availableDestinations(note);
     if (!game.user.isGM || !scenes.length) return;
     const escape = foundry.utils.escapeHTML;
     const options = scenes
@@ -203,7 +204,7 @@ export class SceneNavigation {
         action,
         label: action === "preload" ? "SCENE.Preload" : t(action),
         callback: (_event, button) => {
-          return this.#perform(note, button.form.elements.destination.value, action).catch(report);
+          return this.navigate(note, button.form.elements.destination.value, action).catch(report);
         },
       })),
     });

@@ -6,15 +6,15 @@ import { outlineMode, sceneOutline, shadowEnabled } from "../note-defaults.js";
 import { SimpleFog } from "../simple-fog.js";
 import { TextPins } from "../text-pins.js";
 import { noteAtScreenPoint, prioritizeTokenAtPoint } from "../note-hit-area.js";
-import { pageOutline } from "../journals/page-preview.js";
 import { getLabelOffsets } from "../label-offsets.js";
-import { refreshFontIcon } from "../font-icons.js";
+import { initializeIconFile, refreshFontIcon } from "../font-icons.js";
 import { addNoteFieldHint } from "../note-config-panel.js";
 import { PinCategories } from "../pin-categories.js";
 import CONSTANTS from "../constants.js";
-import { isRealNumber, retrieveFirstImageFromJournalId, retrieveJournalThumbnail, stripQueryStringAndHashFromPath } from "../lib/lib.js";
+import { retrieveFirstImageFromJournalId, retrieveJournalThumbnail, stripQueryStringAndHashFromPath } from "../lib/lib.js";
 import Logger from "../logger.js";
 import { setNoteRevealed } from "../socket/handlers.js";
+import { journalLinkChanges } from "../journals/pin-link.js";
 
 /**
  * A class for managing additional Map Pin functionality
@@ -168,39 +168,10 @@ export class PinCushion {
             Logger.warn(Logger.i18n("pin-cushion.MissingPinName"), true);
             return;
         }
-        // Permissions the Journal Entry will be created with
-        const permission = {
-            [game.userId]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER,
-            default: Number(html.find("#cushion-permission").val()),
-        };
-
-        const defaultJournalPermission = game.settings.get(CONSTANTS.MODULE_ID, "defaultJournalPermission");
-        if (
-            isRealNumber(defaultJournalPermission) &&
-            !isRealNumber(permission.default) &&
-            defaultJournalPermission >= 0
-        ) {
-            permission.default = defaultJournalPermission;
-        }
-
-        // Get folder ID for Journal Entry
-        let folder;
-        const selectedFolder = html.find("#cushion-folder").val();
-        if (selectedFolder === "none") {
-            folder = undefined;
-        } else if (selectedFolder === "perUser") {
-            folder = PinCushion.getFolder(game.user.name, selectedFolder);
-            // A missing player folder leaves the journal at the root; remote folder creation requires a GM.
-        } else if (selectedFolder === "specificFolder") {
-            const settingSpecificFolder = game.settings.get(CONSTANTS.MODULE_ID, "specificFolder");
-            folder = PinCushion.getFolder(game.user.name, selectedFolder, settingSpecificFolder);
-        } else {
-            folder = selectedFolder; // Folder is already given as ID
-        }
-        const entry = await foundry.documents.JournalEntry.create({
-            name: `${input[0].value}`,
-            ownership: permission,
-            ...(folder && { folder }),
+        const entry = await PinCushion.createJournal({
+            name: input[0].value,
+            permission: Number(html.find("#cushion-permission").val()),
+            folder: html.find("#cushion-folder").val(),
         });
 
         if (!entry) {
@@ -218,6 +189,22 @@ export class PinCushion {
         }
 
         await canvas.activeLayer._onDropData(eventData, entryData);
+    }
+
+    static createJournal({name, permission = game.settings.get(CONSTANTS.MODULE_ID, "defaultJournalPermission"),
+        folder = game.settings.get(CONSTANTS.MODULE_ID, "defaultJournalFolder"), pages, renderSheet}) {
+        if (!game.user.can("JOURNAL_CREATE")) throw new Error("Journal creation is not permitted.");
+        if (typeof name !== "string" || !name.trim()) throw new TypeError("A journal name is required.");
+        if (![0, 1, 2, 3].includes(permission)) throw new TypeError("Invalid journal permission.");
+        if (pages !== undefined && !Array.isArray(pages)) throw new TypeError("pages must be an array of journal page data.");
+        const folderId = ["none", "perUser", "specificFolder"].includes(folder)
+            ? this.getFolder(game.user.name, folder, game.settings.get(CONSTANTS.MODULE_ID, "specificFolder")) : folder;
+        if (folderId && game.folders.get(folderId)?.type !== "JournalEntry") throw new Error("Invalid journal folder.");
+        return foundry.documents.JournalEntry.create({
+            name, ownership: {default: permission, [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER},
+            ...(folderId && {folder: folderId}),
+            ...(pages && {pages}),
+        }, renderSheet === false ? {renderSheet: false, activate: false} : renderSheet ? {renderSheet: true} : {});
     }
 
     /**
@@ -279,7 +266,7 @@ export class PinCushion {
         if (custom && selected) {
             if (explicitImageValue && explicitImageValue !== selected.value) {
                 selected.value = "";
-                custom.value = explicitImageValue;
+                initializeIconFile(custom,explicitImageValue);
             }
             custom.closest(".form-group").hidden = selected.value !== "";
             const group = custom.closest(".form-fields");
@@ -582,21 +569,15 @@ export class PinCushion {
             ui.notifications.warn("pin-cushion.LinkPicker.Unavailable", {localize: true});
             return false;
         }
-        let heading;
-        if (page && data.anchor?.slug && game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink")) {
-            heading = pageOutline(page)?.headings.find(node => node.slug === data.anchor.slug);
-            if (!heading || (!page.isOwner && heading.element.closest(".secret:not(.revealed)"))) {
-                ui.notifications.warn("pin-cushion.LinkPicker.Unavailable", {localize: true});
-                return false;
-            }
+        try {
+            const anchor = page && game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink") ? data.anchor?.slug : "";
+            const {changes, heading} = journalLinkChanges(note, {entryId: entry.id, pageId: page?.id ?? null, anchor});
+            void note.update(changes).then(() => ui.notifications.info("pin-cushion.LinkPicker.Linked", {
+                format: {target: foundry.utils.escapeHTML([entry.name, page?.name, heading?.text].filter(Boolean).join(" / "))}
+            })).catch(error => Logger.error(error.message, true));
+        } catch (error) {
+            ui.notifications.warn(error.message);
         }
-        const changes = {entryId: entry.id, pageId: page?.id ?? null};
-        if (heading || note.flags.anchor?.slug) changes["flags.anchor.slug"] = heading?.slug ?? "";
-        if ((note.entryId !== entry.id || note.pageId !== changes.pageId) && note.getFlag(CONSTANTS.MODULE_ID, "previewArtwork"))
-            changes[`flags.${CONSTANTS.MODULE_ID}.previewArtwork`] = "";
-        void note.update(changes).then(() => ui.notifications.info("pin-cushion.LinkPicker.Linked", {
-            format: {target: foundry.utils.escapeHTML([entry.name, page?.name, heading?.text].filter(Boolean).join(" / "))}
-        })).catch(error => Logger.error(error.message, true));
         return false;
     }
 
@@ -626,7 +607,7 @@ export class PinCushion {
         if (this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.CUSHION_ICON) !== undefined) {
             data[`flags.${CONSTANTS.MODULE_ID}.${CONSTANTS.FLAGS.CUSHION_ICON}`] = data["texture.src"] ?? data.texture?.src;
         }
-        return PinCushion.pinPlayerDefaultsGetSubmitData.call(this, data);
+        return PinCushion.pinPlayerDefaultsGetSubmitData(data, this.document);
     }
 
     static pinPlayerDefaultsGetData(noteData) {
@@ -649,18 +630,18 @@ export class PinCushion {
         return noteData;
     }
 
-    static pinPlayerDefaultsGetSubmitData(data) {
+    static pinPlayerDefaultsGetSubmitData(data, document) {
         if (!game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsEnabled") || game.user.isGM) return data;
         const field = name => `flags.${CONSTANTS.MODULE_ID}.${name}`;
         const original = CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_ORIGINAL_TEXT;
         if (game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsAddPlayerName")) {
             const character = CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_CHARACTER_NAME;
-            const name = this.document.getFlag(CONSTANTS.MODULE_ID, character) || game.user.character?.name || game.user.name;
+            const name = document?.getFlag(CONSTANTS.MODULE_ID, character) || game.user.character?.name || game.user.name;
             data[field(original)] = data.text ?? "";
             data[field(character)] = name;
             data.text = [data[field(original)], name].join("\n");
-        } else if (this.document.getFlag(CONSTANTS.MODULE_ID, original) !== undefined) {
-            data[field(`-=${original}`)] = null;
+        } else if (document?.getFlag(CONSTANTS.MODULE_ID, original) !== undefined) {
+            data[field(original)] = new foundry.data.operators.ForcedDeletion();
         }
         data[field(CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_IS_DEFAULTED)] = true;
         return data;

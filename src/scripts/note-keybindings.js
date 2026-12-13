@@ -15,19 +15,24 @@ function runOnce(target, action) {
   return true;
 }
 
+export async function setNotesDisplay(show) {
+  if (!globalThis.canvas?.ready) throw new Error("The canvas is not ready.");
+  if (typeof show !== "boolean") throw new TypeError("Expected a boolean display preference.");
+  const setting = canvas.notes.constructor.TOGGLE_SETTING;
+  await game.settings.set("core", setting, show);
+  // Foundry refreshes the layer on setting change, but caches the toolbar toggle separately.
+  const toggle = ui.controls.controls.notes?.tools.toggle;
+  if (toggle && toggle.active !== show) {
+    toggle.active = show;
+    if (ui.controls.control?.name === "notes") await ui.controls.render({ parts: ["tools"] });
+  }
+  return show;
+}
+
 function toggleDisplay() {
   if (!globalThis.canvas?.ready) return false;
   const setting = canvas.notes.constructor.TOGGLE_SETTING;
-  return runOnce(setting, async () => {
-    const show = !game.settings.get("core", setting);
-    await game.settings.set("core", setting, show);
-    // Foundry refreshes the layer on setting change, but caches the toolbar toggle separately.
-    const toggle = ui.controls.controls.notes?.tools.toggle;
-    if (toggle && toggle.active !== show) {
-      toggle.active = show;
-      if (ui.controls.control?.name === "notes") await ui.controls.render({ parts: ["tools"] });
-    }
-  });
+  return runOnce(setting, () => setNotesDisplay(!game.settings.get("core", setting)));
 }
 
 function targetNote() {

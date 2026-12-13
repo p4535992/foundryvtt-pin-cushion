@@ -28,17 +28,28 @@ function requireAccess(doc) {
 }
 
 export class JournalTools {
+  static findLinkedPins(document) {
+    const page = document?.documentName === "JournalEntryPage" ? document : null;
+    const journal = page?.parent ?? document;
+    if (!game.user.isGM || !journal || game.journal.get(journal.id) !== journal) throw new Error(t("Denied"));
+    return game.scenes.contents
+      .toSorted((a, b) => a.name.localeCompare(b.name))
+      .flatMap((scene) =>
+        scene.notes.filter((note) => note.entryId === journal.id && (!page || note.pageId === page.id)),
+      );
+  }
+
   static async showLinkedPins(document) {
     if (!document || !game.user.isGM || document.pack) return;
     const page = document.documentName === "JournalEntryPage" ? document : null;
     const journal = page?.parent ?? document;
     if (game.journal.get(journal.id) !== journal) return;
     const outlines = new Map();
+    const byScene = Map.groupBy(this.findLinkedPins(document), (note) => note.parent);
     const groups = [];
-    for (const scene of game.scenes.contents.toSorted((a, b) => a.name.localeCompare(b.name))) {
+    for (const [scene, notes] of byScene) {
       const options = [];
-      for (const note of scene.notes) {
-        if (note.entryId !== journal.id || (page && note.pageId !== page.id)) continue;
+      for (const note of notes) {
         const target = journal.pages.get(note.pageId);
         const slug = note.flags.anchor?.slug;
         let heading;
@@ -71,11 +82,17 @@ export class JournalTools {
     const note = foundry.utils.fromUuidSync(uuid);
     if (!note || note.entryId !== journal.id || (page && note.pageId !== page.id))
       return ui.notifications.warn("pin-cushion.JournalPins.MissingPin", { localize: true });
-    const scene = note.parent;
+    if (page && journal.sheet.rendered) await journal.sheet.minimize();
+    return this.showOnMap(note);
+  }
+
+  static async showOnMap(note) {
+    const scene = note?.parent;
+    if (!game.user.isGM || !scene || game.scenes.get(scene.id)?.notes.get(note.id) !== note)
+      throw new Error(t("Denied"));
     const level = Array.from(note.levels).find((id) => scene.levels.has(id));
     if (canvas.scene !== scene || (level && !note.levels.has(canvas.level?.id))) await scene.view({ level });
     if (canvas.scene !== scene || !canvas.ready) return;
-    if (page && journal.sheet.rendered) await journal.sheet.minimize();
     if (!canvas.notes.active) canvas.notes.activate();
     // On a freshly drawn scene the PIXI icon can still be waiting for its first position refresh.
     await canvas.animatePan({ x: note.x, y: note.y, scale: 1.5, duration: 250 });

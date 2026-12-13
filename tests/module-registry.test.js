@@ -5,8 +5,34 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readdirSync, readFileSync } from "node:fs";
+import { noteGroups, optionChanges, playerOptions } from "../src/scripts/pin-options.js";
 import { MODULE_ID } from "../src/scripts/constants.js";
 import { registerModuleApi, registerModuleSocket } from "../src/scripts/module-registry.js";
+
+test("the public pin specification covers every note sheet control", () => {
+  const templates = new URL("../src/templates/", import.meta.url);
+  const keys = new Set(["gmNote", "tooltipPlacement", "tooltipColor"]); // Controls built in the render hook.
+  for (const file of readdirSync(templates).filter((name) => /^note-.*\.hbs$/.test(name))) {
+    const form = readFileSync(new URL(file, templates), "utf8");
+    for (const match of form.matchAll(/(?:flags\.pin-cushion\.|pcNoteToggle key=")(\w+)/g)) keys.add(match[1]);
+  }
+  const bindings = Object.values(noteGroups)
+    .flatMap((group) => Object.values(group))
+    .filter((field) => field.flag);
+  assert.deepEqual(bindings.map((field) => field.key).sort(), [...keys].sort());
+  assert.deepEqual([...playerOptions].sort(), ["fontIcon", "fontIconColor", "labelVisibility"]);
+});
+
+test("option patches accept explicit false and zero and reject invalid fields before persistence", () => {
+  const group = Object.fromEntries(Object.entries(noteGroups.outline).map(([name, field]) => [name, field.type]));
+  assert.deepEqual(optionChanges({ width: 0 }, group, "outline"), { "outline.width": 0 });
+  assert.throws(() => optionChanges({ opacity: 1.2 }, group, "outline"), TypeError);
+  assert.throws(() => optionChanges({ width: 0, missing: 1 }, group, "outline"), TypeError);
+  assert.deepEqual(optionChanges({ enabled: false }, { enabled: noteGroups.shadow.enabled.type }, "shadow"), {
+    "shadow.enabled": false,
+  });
+});
 
 /**
  * Model the manifest serialization behavior exercised by the registry tests.

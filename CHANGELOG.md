@@ -34,7 +34,7 @@
 >
 > - **[Tagger](wiki/features/pin-categories.md) is optional.** When active, its tag editor appears in its own section of the Full note sheet.
 > - **Conflicting modules.** Disable the modules listed in the [manifest conflicts](src/module.json), including their v14 versions. Pin Cushion implements their overlapping features internally.
-> - **Migrating from socketlib.** Pin Cushion v14 uses native queries. The socketlib manifest dependency, ready hook and runtime checks have been removed. For positional calls, use [`api.socket.compat`](wiki/socket-api.md#positional-compatibility).
+> - **Migrating from socketlib.** Pin Cushion v14 uses native queries. The socketlib manifest dependency, ready hook and runtime checks have been removed. For positional calls, use [`api.socket.compat`](wiki/api/api.md#positional-compatibility).
 
 - Group the note sheet by visibility, icon, label, hover preview and scene navigation. Keep related player rules together and retain draft values when optional controls are hidden.
 

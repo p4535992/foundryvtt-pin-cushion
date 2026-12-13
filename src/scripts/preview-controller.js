@@ -72,7 +72,7 @@ export function registerPreviewHooks(state) {
       if (currentNote && !currentNote.isVisible) close();
     });
   }
-  Hooks.on("hoverNote", (note, hovered) => {
+  function hover(note, hovered) {
     const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
     if (!hovered) {
       dismiss(note);
@@ -107,5 +107,25 @@ export function registerPreviewHooks(state) {
       game.settings.get(CONSTANTS.MODULE_ID, "personalPreviewDelay") ||
         game.settings.get(CONSTANTS.MODULE_ID, "previewDelay"),
     );
-  });
+  }
+  Hooks.on("hoverNote", hover);
+  return {
+    show(ref) {
+      const doc = typeof ref === "string" ? foundry.utils.fromUuidSync(ref) : (ref?.document ?? ref);
+      const note = doc?.object;
+      if (
+        !canvas.ready ||
+        !canvas.notes.objects?.worldVisible ||
+        doc?.documentName !== "Note" ||
+        doc.parent !== canvas.scene ||
+        !note?.visible ||
+        !note.isVisible ||
+        note.isPreview
+      )
+        return false;
+      hover(note, true);
+      return currentNote === note;
+    },
+    close,
+  };
 }

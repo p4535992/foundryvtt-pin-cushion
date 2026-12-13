@@ -50,6 +50,28 @@ function findIcon(value) {
   return entry ? { ...entry, family, className: `fa-${family} fa-${name}` } : null;
 }
 
+/** Search the same installed Font Awesome catalog as the configuration sheet. */
+export function searchFontIcons(query = "", family = "solid") {
+  if (!["solid", "regular", "brands"].includes(family)) throw new TypeError("Unknown Font Awesome family.");
+  const term = query.trim().toLowerCase().replace(/^fa-/, "").replace(/\s+/g, "-");
+  return Array.from(getCatalog().values())
+    .filter((icon) => icon.brands === (family === "brands") && icon.name.includes(term))
+    .map(({ name }) => ({ name, value: `${family}:${name}` }));
+}
+
+/** Initialize the native picker without sending a draft edit to the note sheet. */
+export function initializeIconFile(picker, src) {
+  if (picker.value === src) return;
+  // The v14 file-picker setter dispatches a change. Initializing a field is not an edit to the live preview.
+  const stop = (event) => event.stopPropagation();
+  picker.addEventListener("change", stop);
+  try {
+    picker.value = src;
+  } finally {
+    picker.removeEventListener("change", stop);
+  }
+}
+
 /** Search in the note sheet without submitting search/filter inputs as document fields. */
 export function prepareFontIconPicker(panel) {
   const picker = panel.querySelector("[data-font-picker]");
@@ -81,7 +103,7 @@ export function prepareFontIconPicker(panel) {
 
   // Keep the native image field as the submit and preview source for both presets and files.
   if (presets && custom) {
-    if (presets.value) custom.value = presets.value;
+    if (presets.value) initializeIconFile(custom, presets.value);
     presets.value = "";
     presets.closest(".form-group").hidden = true;
     custom.closest(".form-group").hidden = false;
@@ -116,16 +138,14 @@ export function prepareFontIconPicker(panel) {
           (image) =>
             image.name.toLowerCase().replace(/\s+/g, "-").includes(query) || image.src.toLowerCase().includes(query),
         )
-      : Array.from(getCatalog().values()).filter(
-          (icon) => icon.brands === (family.value === "brands") && icon.name.includes(query),
-        );
+      : searchFontIcons(query, family.value);
     const tiles = document.createDocumentFragment();
     for (const entry of matches.slice(0, limit)) {
       const { name } = entry;
       const button = document.createElement("button");
       button.type = "button";
       if (imageMode) button.dataset.imageChoice = entry.src;
-      else button.dataset.fontChoice = `${family.value}:${name}`;
+      else button.dataset.fontChoice = entry.value;
       button.setAttribute(
         "aria-pressed",
         String(imageMode ? !value.value && custom?.value === entry.src : button.dataset.fontChoice === value.value),

@@ -468,6 +468,14 @@ export const registerSettings = function () {
         default: false,
     });
 };
+export async function resetWorldSettings() {
+    if (!game.user.isGM) throw new Error("Resetting Pin Cushion world settings requires a GM.");
+    const settings = game.settings.storage.get("world").filter(setting =>
+        setting.key.startsWith(`${CONSTANTS.MODULE_ID}.`) && !setting.user);
+    for (const setting of settings) await setting.delete();
+    for (const note of canvas.notes?.placeables ?? []) note.renderFlags.set({redraw:true});
+}
+
 class ResetSettingsDialog extends foundry.applications.api.DialogV2 {
     constructor(options = {}) {
         super({
@@ -478,14 +486,7 @@ class ResetSettingsDialog extends foundry.applications.api.DialogV2 {
                 {
                     action: "confirm",
                     label: game.i18n.localize(`${CONSTANTS.MODULE_ID}.dialogs.resetsettings.confirm`),
-                    callback: async () => {
-                        if (!game.user.isGM) return;
-                        const settings = game.settings.storage.get("world").filter(
-                            setting => setting.key.startsWith(`${CONSTANTS.MODULE_ID}.`) && !setting.user,
-                        );
-                        for (const setting of settings) await setting.delete();
-                        for (const note of canvas.notes?.placeables ?? []) note.renderFlags.set({redraw: true});
-                    },
+                    callback: resetWorldSettings,
                 },
                 {
                     action: "cancel",
