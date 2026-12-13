@@ -5,7 +5,8 @@ import { PinZoom } from "../pin-zoom.js";
 import { outlineMode, sceneOutline, shadowEnabled } from "../note-defaults.js";
 import { SimpleFog } from "../simple-fog.js";
 import { TextPins } from "../text-pins.js";
-import { prioritizeTokenAtPoint } from "../note-hit-area.js";
+import { noteAtScreenPoint, prioritizeTokenAtPoint } from "../note-hit-area.js";
+import { pageOutline } from "../journals/page-preview.js";
 import { getLabelOffsets } from "../label-offsets.js";
 import { refreshFontIcon } from "../font-icons.js";
 import { addNoteFieldHint } from "../note-config-panel.js";
@@ -545,6 +546,40 @@ export class PinCushion {
         return note;
     }
 
+    /** Consume a world journal drop only when the pointer hits an existing, visible map note. */
+    static relinkDroppedJournal(board, data) {
+        if (!board.ready || !["JournalEntry", "JournalEntryPage"].includes(data.type)
+            || typeof data.uuid !== "string" || !data.uuid.startsWith("JournalEntry.") || !board.notes.objects?.worldVisible) return;
+        const point = board.stage.toGlobal({x: data.x, y: data.y});
+        const pin = noteAtScreenPoint(point.x, point.y);
+        if (!pin?.visible || !pin.isVisible || !pin.document.id) return;
+        const note = board.scene.notes.get(pin.document.id);
+        const source = foundry.utils.fromUuidSync(data.uuid);
+        const page = source?.documentName === "JournalEntryPage" ? source : null;
+        const entry = page?.parent ?? source;
+        if (!note?.canUserModify(game.user, "update") || !source?.visible || !entry?.visible
+            || source.documentName !== data.type || game.journal.get(entry.id) !== entry) {
+            ui.notifications.warn("pin-cushion.LinkPicker.Unavailable", {localize: true});
+            return false;
+        }
+        let heading;
+        if (page && data.anchor?.slug && game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink")) {
+            heading = pageOutline(page)?.headings.find(node => node.slug === data.anchor.slug);
+            if (!heading || (!page.isOwner && heading.element.closest(".secret:not(.revealed)"))) {
+                ui.notifications.warn("pin-cushion.LinkPicker.Unavailable", {localize: true});
+                return false;
+            }
+        }
+        const changes = {entryId: entry.id, pageId: page?.id ?? null};
+        if (heading || note.flags.anchor?.slug) changes["flags.anchor.slug"] = heading?.slug ?? "";
+        if ((note.entryId !== entry.id || note.pageId !== changes.pageId) && note.getFlag(CONSTANTS.MODULE_ID, "previewArtwork"))
+            changes[`flags.${CONSTANTS.MODULE_ID}.previewArtwork`] = "";
+        void note.update(changes).then(() => ui.notifications.info("pin-cushion.LinkPicker.Linked", {
+            format: {target: foundry.utils.escapeHTML([entry.name, page?.name, heading?.text].filter(Boolean).join(" / "))}
+        })).catch(error => Logger.error(error.message, true));
+        return false;
+    }
+
     static async _noteConfigGetData(wrapped, ...args) {
         const context = await wrapped(...args);
         return PinCushion.pinPlayerDefaultsGetData.call(this, context);
@@ -552,14 +587,12 @@ export class PinCushion {
 
     static _noteConfigGetSubmitData(wrapped, ...args) {
         const data = wrapped(...args);
-        // Core clears the page when changing journal. A heading from the old page cannot follow it.
-        if (this.document.flags.anchor?.slug && !this.form.elements.namedItem("flags.anchor.slug")
-            && "entryId" in data && data.entryId !== this.document.entryId)
-            foundry.utils.setProperty(data, "flags.anchor.slug", "");
         const flags = data.flags?.[CONSTANTS.MODULE_ID];
         const previous = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
         const relinked = ("entryId" in data && data.entryId !== this.document.entryId)
             || ("pageId" in data && data.pageId !== this.document.pageId);
+        if (relinked && this.document.flags.anchor?.slug && !this.form.elements.namedItem("flags.anchor.slug"))
+            foundry.utils.setProperty(data, "flags.anchor.slug", "");
         if (previous.previewArtwork && relinked && (!flags?.previewArtwork || flags.previewArtwork === previous.previewArtwork))
             foundry.utils.setProperty(data, `flags.${CONSTANTS.MODULE_ID}.previewArtwork`, "");
         // A legacy hover rule can depend on the scene. Keep that relationship on an unrelated edit.
@@ -755,6 +788,11 @@ export class PinCushion {
                 const item = document.createElement("li");
                 const link = document.createElement("a");
                 link.textContent = page.name;
+                link.draggable = true;
+                link.addEventListener("dragstart", event => {
+                    event.dataTransfer.setData("text/plain", JSON.stringify(page.toDragData()));
+                    event.stopPropagation();
+                });
                 link.addEventListener("click", event => {
                     event.stopPropagation();
                     journal.sheet.render({force: true, pageId: page.id});

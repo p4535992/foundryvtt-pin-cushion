@@ -2,6 +2,15 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "LinkPicker": {
+            "Browse": "Elegir un diario o una página",
+            "Search": "Buscar carpetas, diarios y páginas",
+            "Unlinked": "Sin diario enlazado",
+            "Choose": "Usar selección",
+            "NoResults": "No hay diarios ni páginas coincidentes.",
+            "Unavailable": "No puedes usar este enlace o editar el marcador de destino.",
+            "Linked": "Marcador enlazado a {target}."
+        },
         "JournalPins": {
             "Illustration": "Ilustración de la página",
             "ChooseImage": "Elegir una ilustración",

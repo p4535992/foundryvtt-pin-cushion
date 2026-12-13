@@ -1,5 +1,14 @@
 {
     "pin-cushion": {
+        "LinkPicker": {
+            "Browse": "Choose a journal or page",
+            "Search": "Search folders, journals and pages",
+            "Unlinked": "No linked journal",
+            "Choose": "Use selection",
+            "NoResults": "No matching journals or pages.",
+            "Unavailable": "You cannot use this journal link or edit the target pin.",
+            "Linked": "Pin linked to {target}."
+        },
         "JournalPins": {
             "Illustration": "Page illustration",
             "ChooseImage": "Choose page illustration",

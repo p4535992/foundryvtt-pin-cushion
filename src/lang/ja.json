@@ -1,5 +1,14 @@
 {
     "pin-cushion": {
+        "LinkPicker": {
+            "Browse": "日誌またはページを選択",
+            "Search": "フォルダー、日誌、ページを検索",
+            "Unlinked": "リンクなし",
+            "Choose": "選択を適用",
+            "NoResults": "一致する日誌やページがありません。",
+            "Unavailable": "この日誌へのリンクを使用できないか、対象のピンを編集できません。",
+            "Linked": "ピンを「{target}」にリンクしました。"
+        },
         "JournalPins": {
             "Illustration": "ページの挿絵",
             "ChooseImage": "ページの挿絵を選択",

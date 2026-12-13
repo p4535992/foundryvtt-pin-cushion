@@ -12,6 +12,7 @@ import { SimpleFog } from "./scripts/simple-fog.js";
 import { SceneNavigation } from "./scripts/scene-navigation.js";
 import { JournalTools } from "./scripts/journals/journal-tools.js";
 import { pageOutline } from "./scripts/journals/page-preview.js";
+import { prepareJournalLinkPicker } from "./scripts/journals/link-picker.js";
 import CONSTANTS from "./scripts/constants.js";
 import { retrieveFirstImageFromJournalId } from "./scripts/lib/lib.js";
 import { registerSettings } from "./scripts/settings.js";
@@ -36,6 +37,7 @@ Hooks.once("init", () => {
     AdvancedPins.registerHooks();
     SceneNavigation.registerHooks();
     JournalTools.registerHooks();
+    Hooks.on("dropCanvasData", PinCushion.relinkDroppedJournal);
     registerHandlebarsHelpers();
     registerSocketHandlers();
     if (!game.modules.get("lib-wrapper")?.active) throw Logger.error("Requires the libWrapper module.");
@@ -130,12 +132,12 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         label.textContent = Logger.i18n("pin-cushion.PageSection");
         const select = document.createElement("select");
         select.name = "flags.anchor.slug";
-        const populate = () => {
+        const populate = (selected = "") => {
             const page = game.journal.get(root.querySelector('[name="entryId"]').value)?.pages.get(root.querySelector('[name="pageId"]').value);
             select.replaceChildren(new Option("", ""));
             for (const heading of pageOutline(page)?.headings ?? []) {
                 if (!page.isOwner && heading.element.closest(".secret:not(.revealed)")) continue;
-                select.add(new Option(heading.text, heading.slug, false, heading.slug === doc.flags.anchor?.slug));
+                select.add(new Option(heading.text, heading.slug, false, heading.slug === selected));
             }
         };
         // Core updates page choices on the same bubbling change; refresh afterwards.
@@ -145,9 +147,10 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         group.append(label, select);
         addNoteFieldHint(app, group, select, "pageSection");
         root.querySelector('[name="pageId"]').closest(".form-group").after(group);
-        populate();
+        populate(context.source.flags?.anchor?.slug ?? doc.flags.anchor?.slug);
     }
     if (!app.isEditable) return;
+    prepareJournalLinkPicker(body.closest("form"), PinCushion._addJournalThumbnail);
     const canManage = game.user.isGM;
     const sortGroup = body.querySelector('[name="sort"]')?.closest(".form-group");
     if (canManage && !compact && sortGroup && !sortGroup.querySelector(".pin-cushion-priority")) {
@@ -330,6 +333,7 @@ registerPreviewHooks(API.pinCushion);
 Hooks.on("updateNote", (doc, changes) => {
     const flags = changes.flags?.[CONSTANTS.MODULE_ID];
     if (flags && CONSTANTS.FLAGS.SHOW_ONLY_TO_GM in flags) doc.object?.renderFlags.set({refreshVisibility: true});
+    if (!doc.text && ("entryId" in changes || "pageId" in changes)) doc.object?.renderFlags.set({refreshTooltip: true});
 });
 
 /**

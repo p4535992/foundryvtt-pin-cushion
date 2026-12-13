@@ -7,6 +7,8 @@
 
 ### Added
 
+- Search the world journal folder tree from a note sheet, or drop a journal, page or heading onto an existing pin to change its link.
+
 - Preview the section linked to a pin, choose a preview illustration from its journal page, and find a journal’s map pins across scenes from the GM’s context menu.
 
 - Show journal thumbnails in compendiums by default, with a world setting to turn them off and shared left/right and GM/player preferences (#103).
@@ -53,7 +55,7 @@
 
 ### Fixed
 
-- Keep long interactive previews clear of their map pin so a double-click can open its journal. On the Kingmaker Stolen Lands map, the GM's hex inspector takes precedence over pin creation while enabled.
+- Keep long interactive previews clear of their map pin so a double-click can open its journal. On the supported regional map, enabling **Toggle Hex Controls** in the token toolbar lets the GM double-click an empty hex to edit it.
 - Give tokens priority under the pointer on the Token layer when they overlap a journal pin. The exposed part of a pin and pins on the Map Notes layer remain clickable (#122).
 
 - Share the GM's preview text size and maximum width with all players. Scenes and individual pins can override either value (#118).

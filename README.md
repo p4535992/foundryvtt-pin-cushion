@@ -43,7 +43,7 @@ Enable the modules you want to use in the world's module settings. The numbered-
 | [Simple Fog](https://github.com/mclemente/simplefog) 1.5.10+                                                           | Fog over a pin's centre hides it from players on the map and in the Map Notes legend. Erasing the fog restores pins the player is allowed to see.                                                 | Foundry and Pin Cushion apply their usual note visibility rules.                                                         |
 | [Journal Icon Numbers v1.10.2](https://github.com/tcflanag/journal_icon_numbers/releases/tag/v1.10.2)                  | With ColorSettings 3.0.4 enabled, GMs can edit numbered icons in all four note sheet profiles. GMs and players see the saved icon and can open Pin Cushion previews.                              | The note keeps its generated SVG as its image while the file remains available.                                          |
 | [Note Licker 1.1.0](https://github.com/MrPrimate/NoteLicker/releases/tag/1.1.0)                                        | GMs and players see numbered pins and can open Pin Cushion previews. The per-pin checkbox to disable numbering is missing in 1.1.0, including on Foundry's native sheet.                          | Foundry uses the saved note image. To keep a generated icon, save its SVG as the note image and keep the file available. |
-| [Pathfinder Kingmaker 2.4.0](https://foundryvtt.com/packages/pf2e-kingmaker)                                           | Double-click a visible Stolen Lands pin to open its journal page. On the Map Notes layer, a GM can double-click empty space to edit a hex with the inspector on or create a pin with it off.      | Pin Cushion uses its usual map note controls.                                                                            |
+| [Pathfinder Kingmaker 2.4.0](https://foundryvtt.com/packages/pf2e-kingmaker)                                           | GMs can turn on **Toggle Hex Controls** in the token toolbar and double-click an empty regional hex to edit it. Turn it off to create a pin on **Map Notes**. Existing pins open their page.      | Pin Cushion uses its usual map note controls.                                                                            |
 
 With Note Licker, turn off **Enable anchor links?** in its module settings to keep a single journal heading selector in Pin Cushion's Full profile. Numbered icons and previews still work.
 
@@ -73,6 +73,7 @@ This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) li
 ## Features
 
 - [Create map pins and linked journals with a double-click](wiki/features/pin-creation.md)
+- [Relink an existing pin using journal search or drag and drop](wiki/features/relink-journal-pins.md)
 - [Default journal permissions and folders](wiki/features/journal-creation-defaults.md)
 - [Custom pin icons, journal images and scene defaults for new pins](wiki/features/custom-pin-icons.md)
 - [Searchable Font Awesome pin icons and colors](wiki/features/font-awesome-icons.md)

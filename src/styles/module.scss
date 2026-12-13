@@ -234,3 +234,30 @@ select.pin-cushion-linked-pins {
     height: auto;
     width: 100%;
 }
+
+.pc-journal-browse {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+    span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+.pc-journal-picker {
+    display: grid;
+    gap: 0.5rem;
+
+    .pc-journal-results { max-height: min(52vh, 30rem); overflow: auto; }
+    ul { list-style: none; padding-inline-start: 1.15rem; margin: 0; }
+    .pc-journal-tree { padding-inline-start: 0; }
+    summary, label { cursor: pointer; padding: 0.25rem; overflow-wrap: anywhere; }
+    summary { font-weight: bold; }
+    label { display: flex; align-items: center; gap: 0.4rem; }
+    label:has(input:checked) { font-weight: bold; }
+    .directory-item { display: flex; gap: 0.25rem; align-items: center; }
+    .entry-name { flex: 1; min-width: 0; }
+    .pc-page-disclosure { flex: none; width: 1.5rem; height: 1.5rem; }
+    .pc-page-disclosure[aria-expanded="true"] i { transform: rotate(90deg); }
+}

@@ -1,3 +1,10 @@
+/** Resolve the frontmost interactive pin using PIXI's actual icon or text hit shape. */
+export function noteAtScreenPoint(x, y) {
+  let hit = canvas.app.renderer.events.rootBoundary.hitTest(x, y);
+  while (hit && !(hit instanceof foundry.canvas.placeables.Note)) hit = hit.parent;
+  return hit;
+}
+
 /** Let Foundry handle the token gesture when this part of a pin covers a token. */
 export function prioritizeTokenAtPoint(control) {
   const area = control.hitArea;

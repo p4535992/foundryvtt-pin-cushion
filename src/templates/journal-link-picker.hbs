@@ -1,0 +1,37 @@
+{{#*inline "pcJournalBranch"}}
+    {{#each folders}}
+        <li data-node data-name="{{name}}">
+            <details {{#if open}}open{{/if}}>
+                <summary><i class="fa-solid fa-folder" aria-hidden="true"></i> {{name}}</summary>
+                <ul>{{> pcJournalBranch this}}</ul>
+            </details>
+        </li>
+    {{/each}}
+    {{#each journals}}
+        <li data-node data-name="{{name}}">
+            <div class="directory-item document" data-entry-id="{{id}}">
+                {{#if pages.length}}
+                    <button type="button" class="icon pc-page-disclosure" aria-expanded="{{open}}" aria-label="{{localize 'pin-cushion.JournalPages'}} — {{name}}">
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                {{/if}}
+                <label class="entry-name"><input type="radio" name="target" value="{{uuid}}" {{checked selected}}> {{name}}</label>
+            </div>
+            {{#if pages.length}}
+                <ul {{#unless open}}hidden{{/unless}}>
+                    {{#each pages}}
+                        <li data-node data-name="{{name}}"><label><input type="radio" name="target" value="{{uuid}}" {{checked selected}}> {{name}}</label></li>
+                    {{/each}}
+                </ul>
+            {{/if}}
+        </li>
+    {{/each}}
+{{/inline}}
+<div class="pc-journal-picker">
+    <input type="search" autofocus placeholder="{{localize 'pin-cushion.LinkPicker.Search'}}" aria-label="{{localize 'pin-cushion.LinkPicker.Search'}}">
+    <div class="pc-journal-results">
+        <label><input type="radio" name="target" value="" {{checked unlinked}}> {{localize 'pin-cushion.LinkPicker.Unlinked'}}</label>
+        <ul class="pc-journal-tree">{{> pcJournalBranch tree}}</ul>
+        <p class="hint" data-no-results hidden>{{localize 'pin-cushion.LinkPicker.NoResults'}}</p>
+    </div>
+</div>

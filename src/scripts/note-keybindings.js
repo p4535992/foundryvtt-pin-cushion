@@ -1,5 +1,6 @@
 import CONSTANTS, { MODULE_ID } from "./constants.js";
 import Logger from "./logger.js";
+import { noteAtScreenPoint } from "./note-hit-area.js";
 
 const pending = new Set();
 const prefix = MODULE_ID + ".Shortcuts.";
@@ -33,9 +34,8 @@ function targetNote() {
   if (!globalThis.canvas?.ready || !canvas.app.view.matches(":hover") || !canvas.notes.objects.visible) return;
   const layer = canvas.notes;
   // Closing a sheet can leave layer.hover pointing at a pin the pointer has already left.
-  const { pointer, rootBoundary } = canvas.app.renderer.events;
-  let hit = rootBoundary.hitTest(pointer.global.x, pointer.global.y);
-  while (hit && !(hit instanceof foundry.canvas.placeables.Note)) hit = hit.parent;
+  const { x, y } = canvas.app.renderer.events.pointer.global;
+  const hit = noteAtScreenPoint(x, y);
   const note = hit ?? (layer.active && layer.controlled.length === 1 ? layer.controlled[0] : null);
   if (note?.visible && note.isVisible && !note.isPreview && note.document.canUserModify(game.user, "update"))
     return note.document;

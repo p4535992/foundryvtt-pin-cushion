@@ -1,5 +1,14 @@
 {
     "pin-cushion": {
+        "LinkPicker": {
+            "Browse": "Escolher um diário ou uma página",
+            "Search": "Pesquisar pastas, diários e páginas",
+            "Unlinked": "Nenhum diário vinculado",
+            "Choose": "Usar seleção",
+            "NoResults": "Nenhum diário ou página encontrado.",
+            "Unavailable": "Você não pode usar este vínculo ou editar o marcador de destino.",
+            "Linked": "Marcador vinculado a {target}."
+        },
         "JournalPins": {
             "Illustration": "Ilustração da página",
             "ChooseImage": "Escolher ilustração da página",
