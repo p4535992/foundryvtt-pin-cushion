@@ -191,81 +191,130 @@
             "Hint": "基準位置を選ぶとラベルが自動配置され、オフセットがリセットされます。矢印で5ピクセルずつ調整できます（Shiftキーを押しながらクリックすると1ピクセル）。矢印の間のボタンは基準位置を保ったままオフセットをリセットします。",
             "TextOnlyHint": "テキストのみのピンはマップ上の位置を中心に表示されます。矢印で5ピクセルずつ調整できます（Shiftキーを押しながらクリックすると1ピクセル）。矢印の間のボタンで元の位置に戻します。"
         },
-        "SETTINGS.AboutAppN": "Pin Cushionについて",
-        "SETTINGS.AboutAppH": "Pin Cushionの追加情報を表示します。",
-        "SETTINGS.ShowJournalPreviewN": "資料のプレビューを表示",
-        "SETTINGS.ShowJournalPreviewH": "マップピンにカーソルを置くと、資料のプレビューが表示されます。",
-        "SETTINGS.PreviewTypeN": "資料のプレビュー形式",
-        "SETTINGS.PreviewTypeH": "表示される資料のプレビュー形式を指定します（HTMLもしくはテキスト）",
-        "SETTINGS.PreviewMaxLengthN": "プレビューの最大長",
-        "SETTINGS.PreviewMaxLengthH": "**テキスト形式のみ** 何文字までプレビュー表示しますか？",
-        "SETTINGS.PreviewDelayN": "プレビューのディレイ値",
-        "SETTINGS.PreviewDelayH": "プレビューが表示されるまでの時間（ミリ秒）",
-        "SETTINGS.DefaultJournalPermissionN": "資料のデフォルト権限",
-        "SETTINGS.DefaultJournalPermissionH": "資料を新規作成したときのデフォルト権限です。",
-        "SETTINGS.DefaultJournalFolderN": "デフォルトの資料フォルダ",
-        "SETTINGS.DefaultJournalFolderH": "ダブルクリックで地点メモを作成したときに、資料が作成されるデフォルトフォルダを指定します。",
-        "SETTINGS.EnableBackgroundlessPinsN": "背景なしの地点メモを使用にする",
-        "SETTINGS.EnableBackgroundlessPinsH": "地点メモのアイコン背景を取り除きます。",
-        "SETTINGS.ShowJournalImageByDefaultN": "地点メモのデフォルトアイコンに資料の画像を使用する",
-        "SETTINGS.ShowJournalImageByDefaultH": "資料に画像が設定されている場合、それがデフォルトのアイコン画像になります。",
-        "SETTINGS.PlayerIconAutoOverrideN": "プレイヤー専用アイコンを使用にする",
-        "SETTINGS.PlayerIconAutoOverrideH": "新たに作成される地点メモでは、プレイヤー専用アイコンが自動で有効になります。",
-        "SETTINGS.PlayerIconPathDefaultN": "標準のプレイヤー専用アイコン",
-        "SETTINGS.PlayerIconPathDefaultH": "デフォルトで設定されるプレイヤー専用アイコンの画像を指定します。",
-        "SETTINGS.noteGMN": "GM用のラベル",
-        "SETTINGS.noteGMH": "GMとプレイヤーで異なるラベルを表示できるようにします。これによりGMには情報を秘匿しつつ、プレイヤーには公開情報を表示できます。",
-        "SETTINGS.revealedNotesN": "地点メモに公開プロパティを追加する",
-        "SETTINGS.revealedNotesH": "プレイヤーから地点メモが見えるか、またメモから資料を開けるかの設定項目を地点メモのプロパティに追加します（Foundry VTTの標準動作では、地点メモにリンクされた資料へのアクセス権によって可視/不可視が制御されます)。",
-        "SETTINGS.revealedNotesTintColorN": "（公開プロパティ有効時）正常な地点メモの色合い",
-        "SETTINGS.revealedNotesTintColorH": "これは地点メモから資料を開けるかどうかを、アイコンの色合いで示すための設定です（地点メモに資料がリンクされていない場合、常に“到達不可”の色合いになります）。",
-
-        "SETTINGS.revealedNotesTintColorLinkN": "（公開プロパティ有効時）リンク済の地点メモの色合い",
-        "SETTINGS.revealedNotesTintColorLinkH": "資料にリンクされた地点メモに使用されるアイコン色をRGBで指定します（空白の場合は変更なし)。これはプレイヤーのみで、GMの場合はインポート時に設定した最初の色が使用されます。",
-        "SETTINGS.revealedNotesTintColorNotLinkN": "（公開プロパティ有効時）未リンクの地点メモの色合い",
-        "SETTINGS.revealedNotesTintColorNotLinkH": "資料がリンクされていない地点メモに使用されるアイコン色をRGBで指定します（空白の場合は変更なし)。これはプレイヤーのみで、GMの場合はインポート時に設定した最初の色が使用されます。",
-
-        "SETTINGS.revealedNotesTintColorRevealedN": "（公開プロパティ有効時）公開された地点メモの色合い",
-        "SETTINGS.revealedNotesTintColorRevealedH": "プレイヤーに公開された地点メモの色合いをRGBで指定します（空白の場合は変更なし)。 これはプレイヤーのみで、GMの場合はインポート時に設定した最初の色が使用されます。",
-        "SETTINGS.revealedNotesTintColorNotRevealedN": "（公開プロパティ有効時）未公開の地点メモの色合い",
-        "SETTINGS.revealedNotesTintColorNotRevealedH": "プレイヤーに非公開の地点メモの色合いをRGBで指定します（空白の場合は変更なし)。",
-
-        "SETTINGS.SpecificFolderN": "指定フォルダの選択",
-        "SETTINGS.SpecificFolderH": "「デフォルトの資料フォルダ」で「指定フォルダ」を選んだときに使用されるフォルダを選択します。",
-        "SETTINGS.enableJournalThumbnailForGMsN": "サイドバーに資料の画像を表示する（GM）",
-        "SETTINGS.enableJournalThumbnailForGMsH": " ",
-        "SETTINGS.enableJournalThumbnailForPlayersN": "サイドバーに資料の画像を表示する（プレイヤー）",
-        "SETTINGS.enableJournalThumbnailForPlayersH": " ",
-        "SETTINGS.journalThumbnailPositionN": "（「サイドバーに資料の画像を表示する」有効時）サムネイルの位置",
-        "SETTINGS.journalThumbnailPositionH": "サムネイルを資料名の右か左のどちらに表示するかを指定します。",
-
-        "SETTINGS.fontSizeN": "文字サイズの上書き",
-        "SETTINGS.fontSizeH": "資料のプレビュー表示のベースとなる文字サイズを上書きします（例：1.5rem）。",
-        "SETTINGS.maxWidthN": "最大幅",
-        "SETTINGS.maxWidthH": "資料のプレビュー表示で強制的に折り返しが発生するまでの最大幅を指定します。",
-
-        "SETTINGS.tooltipUseMousePositionForCoordinatesN": "プレビュー表示にマウス位置を使用する",
-        "SETTINGS.tooltipUseMousePositionForCoordinatesH": "地点メモにマウスを合わせたときのプレビュー表示を、地点メモの位置でなく現在のマウス位置を基準に表示します。この方式はより動的です。",
-
-
-        "SETTINGS.enableTooltipByDefaultN": "デフォルトでツールチップを有効にする",
-        "SETTINGS.enableTooltipByDefaultH": "ワールド設定を継承するシーンとマップノートにジャーナルのプレビューを表示します。",
-
-        "SETTINGS.reset.name": "設定のリセット",
-        "SETTINGS.reset.label": "設定のリセット",
-        "SETTINGS.reset.hint": "すべての設定をアクティブなゲームシステムの標準状態にリセットします。",
-        "SETTINGS.debug.name": "デバッグの有効化",
-        "SETTINGS.debug.label": "デバッグメッセージをコンソールに表示します。",
-        "SETTINGS.debug.hint": " ",
-
-        "SETTINGS.dialogs.resetsettings.title": "モジュール設定のリセット",
-        "SETTINGS.dialogs.resetsettings.content": "モジュールのすべての設定をシステムのデフォルトにリセットします。<strong>この操作は元に戻せません！</strong>　よろしいですか？",
-        "SETTINGS.dialogs.resetsettings.confirm": "モジュール設定のリセット",
-        "SETTINGS.dialogs.resetsettings.cancel": "キャンセル",
-
-        "SETTINGS.oneClickNoteCreationN": "ワンクリックで資料を作成する",
-        "SETTINGS.oneClickNoteCreationH": "【この機能はコア機能の一部となったため、v10以降では不要です】左クリックだけで資料への接続なしにノートを作成できます（※要再読込）。",
-
+        "Settings": {
+            "showJournalPreview": {
+                "Name": "資料のプレビューを表示",
+                "Hint": "マップピンにカーソルを置くと、資料のプレビューが表示されます。"
+            },
+            "previewType": {
+                "Name": "資料のプレビュー形式",
+                "Hint": "表示される資料のプレビュー形式を指定します（HTMLもしくはテキスト）"
+            },
+            "previewMaxLength": {
+                "Name": "プレビューの最大長",
+                "Hint": "**テキスト形式のみ** 何文字までプレビュー表示しますか？"
+            },
+            "previewDelay": {
+                "Name": "プレビューのディレイ値",
+                "Hint": "プレビューが表示されるまでの時間（ミリ秒）"
+            },
+            "defaultJournalPermission": {
+                "Name": "資料のデフォルト権限",
+                "Hint": "資料を新規作成したときのデフォルト権限です。"
+            },
+            "defaultJournalFolder": {
+                "Name": "デフォルトの資料フォルダ",
+                "Hint": "ダブルクリックで地点メモを作成したときに、資料が作成されるデフォルトフォルダを指定します。"
+            },
+            "enableBackgroundlessPins": {
+                "Name": "背景なしの地点メモを使用にする",
+                "Hint": "地点メモのアイコン背景を取り除きます。"
+            },
+            "showJournalImageByDefault": {
+                "Name": "地点メモのデフォルトアイコンに資料の画像を使用する",
+                "Hint": "資料に画像が設定されている場合、それがデフォルトのアイコン画像になります。"
+            },
+            "playerIconAutoOverride": {
+                "Name": "プレイヤー専用アイコンを使用にする",
+                "Hint": "新たに作成される地点メモでは、プレイヤー専用アイコンが自動で有効になります。"
+            },
+            "playerIconPathDefault": {
+                "Name": "標準のプレイヤー専用アイコン",
+                "Hint": "デフォルトで設定されるプレイヤー専用アイコンの画像を指定します。"
+            },
+            "noteGM": {
+                "Name": "GM用のラベル",
+                "Hint": "GMとプレイヤーで異なるラベルを表示できるようにします。これによりGMには情報を秘匿しつつ、プレイヤーには公開情報を表示できます。"
+            },
+            "revealedNotes": {
+                "Name": "地点メモに公開プロパティを追加する",
+                "Hint": "プレイヤーから地点メモが見えるか、またメモから資料を開けるかの設定項目を地点メモのプロパティに追加します（Foundry VTTの標準動作では、地点メモにリンクされた資料へのアクセス権によって可視/不可視が制御されます)。"
+            },
+            "revealedNotesTintColor": {
+                "Name": "（公開プロパティ有効時）正常な地点メモの色合い",
+                "Hint": "これは地点メモから資料を開けるかどうかを、アイコンの色合いで示すための設定です（地点メモに資料がリンクされていない場合、常に“到達不可”の色合いになります）。"
+            },
+            "revealedNotesTintColorLink": {
+                "Name": "（公開プロパティ有効時）リンク済の地点メモの色合い",
+                "Hint": "資料にリンクされた地点メモに使用されるアイコン色をRGBで指定します（空白の場合は変更なし)。これはプレイヤーのみで、GMの場合はインポート時に設定した最初の色が使用されます。"
+            },
+            "revealedNotesTintColorNotLink": {
+                "Name": "（公開プロパティ有効時）未リンクの地点メモの色合い",
+                "Hint": "資料がリンクされていない地点メモに使用されるアイコン色をRGBで指定します（空白の場合は変更なし)。これはプレイヤーのみで、GMの場合はインポート時に設定した最初の色が使用されます。"
+            },
+            "revealedNotesTintColorRevealed": {
+                "Name": "（公開プロパティ有効時）公開された地点メモの色合い",
+                "Hint": "プレイヤーに公開された地点メモの色合いをRGBで指定します（空白の場合は変更なし)。 これはプレイヤーのみで、GMの場合はインポート時に設定した最初の色が使用されます。"
+            },
+            "revealedNotesTintColorNotRevealed": {
+                "Name": "（公開プロパティ有効時）未公開の地点メモの色合い",
+                "Hint": "プレイヤーに非公開の地点メモの色合いをRGBで指定します（空白の場合は変更なし)。"
+            },
+            "specificFolder": {
+                "Name": "指定フォルダの選択",
+                "Hint": "「デフォルトの資料フォルダ」で「指定フォルダ」を選んだときに使用されるフォルダを選択します。"
+            },
+            "enableJournalThumbnailForGMs": {
+                "Name": "サイドバーに資料の画像を表示する（GM）",
+                "Hint": " "
+            },
+            "enableJournalThumbnailForPlayers": {
+                "Name": "サイドバーに資料の画像を表示する（プレイヤー）",
+                "Hint": " "
+            },
+            "journalThumbnailPosition": {
+                "Name": "（「サイドバーに資料の画像を表示する」有効時）サムネイルの位置",
+                "Hint": "サムネイルを資料名の右か左のどちらに表示するかを指定します。"
+            },
+            "fontSize": {
+                "Name": "文字サイズの上書き",
+                "Hint": "資料のプレビュー表示のベースとなる文字サイズを上書きします（例：1.5rem）。"
+            },
+            "maxWidth": {
+                "Name": "最大幅",
+                "Hint": "資料のプレビュー表示で強制的に折り返しが発生するまでの最大幅を指定します。"
+            },
+            "tooltipUseMousePositionForCoordinates": {
+                "Name": "プレビュー表示にマウス位置を使用する",
+                "Hint": "地点メモにマウスを合わせたときのプレビュー表示を、地点メモの位置でなく現在のマウス位置を基準に表示します。この方式はより動的です。"
+            },
+            "enableTooltipByDefault": {
+                "Name": "デフォルトでツールチップを有効にする",
+                "Hint": "ワールド設定を継承するシーンとマップノートにジャーナルのプレビューを表示します。"
+            },
+            "reset": {
+                "Name": "設定のリセット",
+                "Label": "設定のリセット",
+                "Hint": "すべての設定をアクティブなゲームシステムの標準状態にリセットします。"
+            },
+            "debug": {
+                "Name": "デバッグの有効化",
+                "Label": "デバッグメッセージをコンソールに表示します。",
+                "Hint": " "
+            },
+            "dialogs": {
+                "resetSettings": {
+                    "Title": "モジュール設定のリセット",
+                    "Content": "モジュールのすべての設定をシステムのデフォルトにリセットします。<strong>この操作は元に戻せません！</strong>　よろしいですか？",
+                    "Confirm": "モジュール設定のリセット",
+                    "Cancel": "キャンセル"
+                }
+            },
+            "oneClickNoteCreation": {
+                "Name": "ワンクリックで資料を作成する",
+                "Hint": "【この機能はコア機能の一部となったため、v10以降では不要です】左クリックだけで資料への接続なしにノートを作成できます（※要再読込）。"
+            }
+        },
         "Tooltip.Placement.title": "プレビューの表示位置",
         "Tooltip.Placement.choices.north-west-alt": "北西2",
         "Tooltip.Placement.choices.north-west": "北西",

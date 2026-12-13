@@ -191,28 +191,157 @@
             "Hint": "Choisissez une position de départ pour aligner automatiquement l’étiquette et effacer ses décalages. Les flèches déplacent de 5 pixels, ou de 1 pixel avec Maj. Le bouton entre les flèches efface les décalages en conservant la position choisie.",
             "TextOnlyHint": "Les repères textuels restent centrés sur leur position sur la carte. Les flèches déplacent de 5 pixels, ou de 1 pixel avec Maj. Le bouton entre les flèches rétablit la position d’origine."
         },
-        "SETTINGS.AboutAppN": "À propos de Pin Cushion",
-        "SETTINGS.AboutAppH": "Informations supplémentaires sur Pin Cushion",
-        "SETTINGS.ShowJournalPreviewN": "Afficher l'aperçu du journal",
-        "SETTINGS.ShowJournalPreviewH": "Affiche d'un aperçu du journal lors du survol d'une épingle",
-        "SETTINGS.PreviewTypeN": "Type d'aperçu du journal",
-        "SETTINGS.PreviewTypeH": "Le type d'aperçu du journal à afficher (HTML ou extrait de texte)",
-        "SETTINGS.PreviewMaxLengthN": "Longueur maximale de l'aperçu",
-        "SETTINGS.PreviewMaxLengthH": "**APERCU DE TEXTE SEULEMENT** Combien de caractères l'aperçu du texte doit-il afficher ?",
-        "SETTINGS.PreviewDelayN": "Délai avant la prévisualisation",
-        "SETTINGS.PreviewDelayH": "Durée avant l'affichage de l'aperçu (en millisecondes)",
-        "SETTINGS.DefaultJournalPermissionN": "Permission des entrées du journal par défaut",
-        "SETTINGS.DefaultJournalPermissionH": "La permission par défaut des entrées du journal sera créée avec",
-        "SETTINGS.DefaultJournalFolderN": "Dossier d'entrée de journal par défaut",
-        "SETTINGS.DefaultJournalFolderH": "Le dossier par défaut dans lequel les entrées du journal seront créées lors de la création d'épingles de carte par un double-clic",
-        "SETTINGS.EnableBackgroundlessPinsN": "Activer la fonction Fond Transparent",
-        "SETTINGS.EnableBackgroundlessPinsH": "Supprime le cadre de fond des notes de carte.",
-        "SETTINGS.ShowJournalImageByDefaultN": "Afficher par défaut l'image de l'icône du journal sur la note de la carte.",
-        "SETTINGS.ShowJournalImageByDefaultH": "Si une image est placée sur le journal, par défaut, c'est la première image placée depuis Pin Cushion",
-        "SETTINGS.PlayerIconAutoOverrideN": "Activer par défaut les icônes réservées aux joueurs",
-        "SETTINGS.PlayerIconAutoOverrideH": "Les icônes réservées aux joueurs seront automatiquement activées pour les notes nouvellement créées.",
-        "SETTINGS.PlayerIconPathDefaultN": "Icône de note par défaut pour les joueurs (pas le MJ)",
-        "SETTINGS.PlayerIconPathDefaultH": "L'icône par défaut utilisée pour les icônes réservées aux joueurs (pas le MJ)",
+        "Settings": {
+            "showJournalPreview": {
+                "Name": "Afficher l'aperçu du journal",
+                "Hint": "Affiche d'un aperçu du journal lors du survol d'une épingle"
+            },
+            "previewType": {
+                "Name": "Type d'aperçu du journal",
+                "Hint": "Le type d'aperçu du journal à afficher (HTML ou extrait de texte)"
+            },
+            "previewMaxLength": {
+                "Name": "Longueur maximale de l'aperçu",
+                "Hint": "**APERCU DE TEXTE SEULEMENT** Combien de caractères l'aperçu du texte doit-il afficher ?"
+            },
+            "previewDelay": {
+                "Name": "Délai avant la prévisualisation",
+                "Hint": "Durée avant l'affichage de l'aperçu (en millisecondes)"
+            },
+            "defaultJournalPermission": {
+                "Name": "Permission des entrées du journal par défaut",
+                "Hint": "La permission par défaut des entrées du journal sera créée avec",
+                "Choices": {
+                    "NONE": "AUCUNE",
+                    "LIMITED": "LIMITÉE",
+                    "OBSERVER": "OBSERVATEUR",
+                    "OWNER": "PROPRIÉTAIRE",
+                    "INHERIT": "HÉRITÉE"
+                }
+            },
+            "defaultJournalFolder": {
+                "Name": "Dossier d'entrée de journal par défaut",
+                "Hint": "Le dossier par défaut dans lequel les entrées du journal seront créées lors de la création d'épingles de carte par un double-clic"
+            },
+            "enableBackgroundlessPins": {
+                "Name": "Activer la fonction Fond Transparent",
+                "Hint": "Supprime le cadre de fond des notes de carte."
+            },
+            "showJournalImageByDefault": {
+                "Name": "Afficher par défaut l'image de l'icône du journal sur la note de la carte.",
+                "Hint": "Si une image est placée sur le journal, par défaut, c'est la première image placée depuis Pin Cushion"
+            },
+            "playerIconAutoOverride": {
+                "Name": "Activer par défaut les icônes réservées aux joueurs",
+                "Hint": "Les icônes réservées aux joueurs seront automatiquement activées pour les notes nouvellement créées."
+            },
+            "playerIconPathDefault": {
+                "Name": "Icône de note par défaut pour les joueurs (pas le MJ)",
+                "Hint": "L'icône par défaut utilisée pour les icônes réservées aux joueurs (pas le MJ)"
+            },
+            "revealedNotesTintColor": {
+                "Hint": "Il s'agit d'une option permettant de définir la couleur de la teinte de l'icône de la note pour indiquer si le document lié est accessible ou non (si la note n'a pas de document lié, elle sera toujours affichée dans la teinte \"inaccessible\").",
+                "Name": "[Seulement si le réglage 'Activer l'état révélé sur les notes de la scène est activé] Choisissez la couleur de la teinte de l'état de la note révélée sur les notes de la scène."
+            },
+            "revealedNotesTintColorNotLink": {
+                "Name": "[Uniquement si le paramètre \"Activer l'état révélé sur les notes de scène\" est activé]. Teinte de l'icône non liée",
+                "Hint": "Pour les JOUEURS, la valeur RVB à utiliser pour teinter les notes de scène si elles n'ont pas un lien accessible (si elle est laissée vide, la teinte, le cas échéant, restera inchangée). Pour les MJ, il s'agit de la teinte de l'icône initiale définie lors de l'importation"
+            },
+            "revealedNotesTintColorRevealed": {
+                "Name": "[Uniquement si le paramètre \"Activer l'état révélé sur les notes de scène\". est activé] Teinte de l'icône révélée",
+                "Hint": "Pour les MJ, il s'agit de la valeur RVB à utiliser pour teinter les notes de scène si elles ont été révélées aux joueurs (si elle est laissée vide, la teinte, le cas échéant, restera inchangée). Pour les MJ, il s'agit de la teinte initiale de l'icône définie lors de l'importation"
+            },
+            "revealedNotesTintColorNotRevealed": {
+                "Name": "[Uniquement si le paramètre \"Activer l'état révélé sur les notes de scène\" est activé]. Teinte de l'icône non révélée",
+                "Hint": "Pour les MJ, la valeur RVB à utiliser pour teinter les notes de scène si elles n'ont pas été révélées aux joueurs (si elle est laissée vide, la teinte, le cas échéant, restera inchangée)"
+            },
+            "specificFolder": {
+                "Name": "Sélectionner un dossier spécifique",
+                "Hint": "N'a de sens que si le paramètre de module \"Dossier d'entrée de journal par défaut\" a pour valeur \"Dossier spécifique\""
+            },
+            "enableJournalThumbnailForGMs": {
+                "Name": "Activer les images du journal de la barre latérale pour les utilisateurs MJ",
+                "Hint": " "
+            },
+            "enableJournalThumbnailForPlayers": {
+                "Hint": " ",
+                "Name": "Activer les images du journal de la barre latérale pour les joueurs"
+            },
+            "maxWidth": {
+                "Name": "Largeur maximale",
+                "Hint": "La largeur maximale à laquelle l'affichage de l'entrée peut s'étendre avant de forcer l'enveloppement."
+            },
+            "reset": {
+                "Name": "Réinitialiser les réglages par défaut",
+                "Label": "Réinitialise les réglages par défaut",
+                "Hint": "Cela rétablira tous les réglages par défaut du système du jeu actif."
+            },
+            "debug": {
+                "Name": "Activer le débogage",
+                "Label": "Imprime les messages de débogage sur la console",
+                "Hint": " "
+            },
+            "dialogs": {
+                "resetSettings": {
+                    "Title": "Réinitialiser les paramètres du module",
+                    "Confirm": "Réinitialiser les paramètres du module",
+                    "Cancel": "Annuler",
+                    "Content": "Êtes-vous sûr de vouloir réinitialiser tous les paramètres du module aux valeurs par défaut du système actuel ? <strong>NE PEUT PAS ÊTRE ANNULÉ !</strong>"
+                }
+            },
+            "oneClickNoteCreation": {
+                "Name": "Création de notes en un clic",
+                "Hint": "CETTE FONCTIONNALITÉ N'EST PAS REQUISE POUR LA VERSION 10 DE FOUNDRY CAR ELLE FAIT DÉSORMAIS PARTIE DES FONCTIONNALITÉS DE BASE. Créez des notes directement sur le calque des notes d'un simple clic gauche sans avoir une entrée de journal connectée. REMARQUE : vous devez recharger le canevas."
+            },
+            "revealedNotesTintColorLink": {
+                "Name": "[Uniquement si le paramètre \"Activer l'état révélé sur les notes de scène\" est activé]. Teinte de l'icône liée",
+                "Hint": "Pour les JOUEURS, la valeur RVB à utiliser pour teinter les notes de scène si elles ont un lien accessible (si elle est laissée vide, la teinte, le cas échéant, restera inchangée). Pour les MJ, il s'agit de la teinte de l'icône initiale définie lors de l'importation"
+            },
+            "journalThumbnailPosition": {
+                "Name": "[Uniquement si le paramètre \"Activer les images du journal de la barre latérale pour les utilisateurs MJ\" ou \"Activer les images du journal de la barre latérale pour les utilisateurs joueurs\" est activé]. Position de la vignette",
+                "Hint": "Si la vignette est à gauche du titre de l'écriture du journal ou à droite"
+            },
+            "fontSize": {
+                "Name": "Remplacement de la taille du texte",
+                "Hint": "Remplace la taille de base du texte pour l'affichage des entrées du journal. Exemple : 1,5rem."
+            },
+            "tooltipUseMousePositionForCoordinates": {
+                "Name": "Utiliser la position de la souris pour afficher l'infobulle",
+                "Hint": "Lorsque vous survolez une note sur le canevas, l'infobulle est construite en fonction de la position actuelle de la souris et non de la position de l'icône du journal. Cette solution semble être plus dynamique."
+            },
+            "noteGM": {
+                "Name": "Étiquette MJ",
+                "Hint": "Ajoute la fonctionnalité pour les Notes d'être configurées pour que le MJ voit un texte différent de celui des joueurs. Ainsi les informations secrètes peuvent être Affichées pour le MJ lors que les joueurs verront l'information 'publique' de la Note."
+            },
+            "revealedNotes": {
+                "Name": "Activer l'état révélé sur les Notes de la scène.",
+                "Hint": "Lorsqu'il est activé, alors l'état 'révélé' sera utilisé pour déterminer si la Note est visible aux joueurs. (Par défaut, les notes dans Foundry VTT sont visibles pour les joueurs seulement si elles sont liées à un document qui est accessible au joueur)"
+            },
+            "enableTooltipByDefault": {
+                "Name": "Activer l'infobulle par défaut",
+                "Hint": "Afficher les aperçus du journal pour les scènes et les notes qui héritent du réglage du monde."
+            },
+            "enableJournalAnchorLink": {
+                "Name": "Activer la fonctionnalité de lier des ancres au journal",
+                "Hint": "Choisissez un titre de la page du journal pour ouvrir directement cette section depuis une note de carte."
+            },
+            "defaultNoteImageOnCreate": {
+                "Name": "Icône d'image par défaut lors de la création d'une note",
+                "Hint": "Définir le chemin d'accès à une image à utiliser comme icône par défaut lors de la création de la note sur le canevas."
+            },
+            "enableAutoScaleNamePlatesNote": {
+                "Name": "Activer la mise à l'échelle pour les plaques de la note sur le canevas",
+                "Hint": "Activer la mise à l'échelle automatique pour les plaques de la note sur le canevas"
+            },
+            "enableDragNoteOnTokenLayerIfGM": {
+                "Name": "Activer le glissement de note sur la couche de jeton si MJ",
+                "Hint": "Activer le glissement de note sur la couche de jeton si MJ"
+            },
+            "enableJournalDirectoryPages": {
+                "Name": "Affiche les pages dans le répertoire du journal",
+                "Hint": "Ajoute des éléments extensibles aux journaux de leur répertoire pour afficher les pages du journal"
+            }
+        },
         "Name": "Nom :",
         "None": "Aucun",
         "PerUser": "Par utilisateur",
@@ -227,27 +356,6 @@
         "AllowPlayerNotes": "Les joueurs ont également besoin de la permission Core Foundry \"{permission}\" pour créer des épingles de carte.",
         "MissingPinName": "Nom de l'épingle de la carte manquante !",
         "HasBackground": "Afficher le fond ?",
-        "SETTINGS.revealedNotesTintColorH": "Il s'agit d'une option permettant de définir la couleur de la teinte de l'icône de la note pour indiquer si le document lié est accessible ou non (si la note n'a pas de document lié, elle sera toujours affichée dans la teinte \"inaccessible\").",
-        "SETTINGS.revealedNotesTintColorNotLinkN": "[Uniquement si le paramètre \"Activer l'état révélé sur les notes de scène\" est activé]. Teinte de l'icône non liée",
-        "SETTINGS.revealedNotesTintColorRevealedN": "[Uniquement si le paramètre \"Activer l'état révélé sur les notes de scène\". est activé] Teinte de l'icône révélée",
-        "SETTINGS.revealedNotesTintColorNotRevealedN": "[Uniquement si le paramètre \"Activer l'état révélé sur les notes de scène\" est activé]. Teinte de l'icône non révélée",
-        "SETTINGS.revealedNotesTintColorNotRevealedH": "Pour les MJ, la valeur RVB à utiliser pour teinter les notes de scène si elles n'ont pas été révélées aux joueurs (si elle est laissée vide, la teinte, le cas échéant, restera inchangée)",
-        "SETTINGS.SpecificFolderN": "Sélectionner un dossier spécifique",
-        "SETTINGS.SpecificFolderH": "N'a de sens que si le paramètre de module \"Dossier d'entrée de journal par défaut\" a pour valeur \"Dossier spécifique\"",
-        "SETTINGS.enableJournalThumbnailForGMsN": "Activer les images du journal de la barre latérale pour les utilisateurs MJ",
-        "SETTINGS.enableJournalThumbnailForGMsH": " ",
-        "SETTINGS.enableJournalThumbnailForPlayersH": " ",
-        "SETTINGS.maxWidthN": "Largeur maximale",
-        "SETTINGS.reset.name": "Réinitialiser les réglages par défaut",
-        "SETTINGS.reset.label": "Réinitialise les réglages par défaut",
-        "SETTINGS.reset.hint": "Cela rétablira tous les réglages par défaut du système du jeu actif.",
-        "SETTINGS.debug.name": "Activer le débogage",
-        "SETTINGS.debug.label": "Imprime les messages de débogage sur la console",
-        "SETTINGS.debug.hint": " ",
-        "SETTINGS.dialogs.resetsettings.title": "Réinitialiser les paramètres du module",
-        "SETTINGS.dialogs.resetsettings.confirm": "Réinitialiser les paramètres du module",
-        "SETTINGS.dialogs.resetsettings.cancel": "Annuler",
-        "SETTINGS.oneClickNoteCreationN": "Création de notes en un clic",
         "Tooltip.Placement.title": "Placement de l'info-bulle",
         "Tooltip.Placement.choices.north-west": "Nord-Ouest",
         "Tooltip.Placement.choices.north": "Nord",
@@ -271,20 +379,6 @@
         "GMLabel": "Étiquette MJ",
         "PlayerLabel": "Étiquette du joueur",
         "ShowOnlyToGM": "Montrer uniquement au MJ ?",
-        "SETTINGS.revealedNotesTintColorLinkN": "[Uniquement si le paramètre \"Activer l'état révélé sur les notes de scène\" est activé]. Teinte de l'icône liée",
-        "SETTINGS.revealedNotesTintColorLinkH": "Pour les JOUEURS, la valeur RVB à utiliser pour teinter les notes de scène si elles ont un lien accessible (si elle est laissée vide, la teinte, le cas échéant, restera inchangée). Pour les MJ, il s'agit de la teinte de l'icône initiale définie lors de l'importation",
-        "SETTINGS.revealedNotesTintColorNotLinkH": "Pour les JOUEURS, la valeur RVB à utiliser pour teinter les notes de scène si elles n'ont pas un lien accessible (si elle est laissée vide, la teinte, le cas échéant, restera inchangée). Pour les MJ, il s'agit de la teinte de l'icône initiale définie lors de l'importation",
-        "SETTINGS.revealedNotesTintColorRevealedH": "Pour les MJ, il s'agit de la valeur RVB à utiliser pour teinter les notes de scène si elles ont été révélées aux joueurs (si elle est laissée vide, la teinte, le cas échéant, restera inchangée). Pour les MJ, il s'agit de la teinte initiale de l'icône définie lors de l'importation",
-        "SETTINGS.enableJournalThumbnailForPlayersN": "Activer les images du journal de la barre latérale pour les joueurs",
-        "SETTINGS.journalThumbnailPositionN": "[Uniquement si le paramètre \"Activer les images du journal de la barre latérale pour les utilisateurs MJ\" ou \"Activer les images du journal de la barre latérale pour les utilisateurs joueurs\" est activé]. Position de la vignette",
-        "SETTINGS.journalThumbnailPositionH": "Si la vignette est à gauche du titre de l'écriture du journal ou à droite",
-        "SETTINGS.fontSizeN": "Remplacement de la taille du texte",
-        "SETTINGS.fontSizeH": "Remplace la taille de base du texte pour l'affichage des entrées du journal. Exemple : 1,5rem.",
-        "SETTINGS.maxWidthH": "La largeur maximale à laquelle l'affichage de l'entrée peut s'étendre avant de forcer l'enveloppement.",
-        "SETTINGS.tooltipUseMousePositionForCoordinatesN": "Utiliser la position de la souris pour afficher l'infobulle",
-        "SETTINGS.tooltipUseMousePositionForCoordinatesH": "Lorsque vous survolez une note sur le canevas, l'infobulle est construite en fonction de la position actuelle de la souris et non de la position de l'icône du journal. Cette solution semble être plus dynamique.",
-        "SETTINGS.dialogs.resetsettings.content": "Êtes-vous sûr de vouloir réinitialiser tous les paramètres du module aux valeurs par défaut du système actuel ? <strong>NE PEUT PAS ÊTRE ANNULÉ !</strong>",
-        "SETTINGS.oneClickNoteCreationH": "CETTE FONCTIONNALITÉ N'EST PAS REQUISE POUR LA VERSION 10 DE FOUNDRY CAR ELLE FAIT DÉSORMAIS PARTIE DES FONCTIONNALITÉS DE BASE. Créez des notes directement sur le calque des notes d'un simple clic gauche sans avoir une entrée de journal connectée. REMARQUE : vous devez recharger le canevas.",
         "Tooltip.Placement.choices.north-west-alt": "Nord-Ouest Alt",
         "Tooltip.Placement.choices.north-east-alt": "Nord-Est Alt",
         "Tooltip.ForceRemove.title": "Forcer la suppression de l'info-bulle quand il n'y a pas de survol. Remarque : n'utilisez pas cette option si vous avez besoin d'une note interactive.",
@@ -292,9 +386,6 @@
         "ShowImage": "Afficher dans l'infobulle une image liée au lieu d'un texte ?",
         "ShowImageExplicitSource": "Sélectionner et afficher sur l'infobulle une image explicite au lieu d'une image liée",
         "PreviewAsTextSnippet": "Afficher l'aperçu sous forme d'extrait de texte",
-        "SETTINGS.noteGMN": "Étiquette MJ",
-        "SETTINGS.revealedNotesN": "Activer l'état révélé sur les Notes de la scène.",
-        "SETTINGS.revealedNotesTintColorN": "[Seulement si le réglage 'Activer l'état révélé sur les notes de la scène est activé] Choisissez la couleur de la teinte de l'état de la note révélée sur les notes de la scène.",
         "PerSpecificFolder": "Dossier spécifique",
         "Tooltip.Color.choices.blue": "Bleu",
         "Tooltip.Color.choices.dark": "Noir",
@@ -305,8 +396,6 @@
         "Tooltip.Color.choices.red": "Rouge",
         "Tooltip.Color.choices.yellow": "Jaune",
         "PinIsTransparent": "L'épingle est transparente ?",
-        "SETTINGS.noteGMH": "Ajoute la fonctionnalité pour les Notes d'être configurées pour que le MJ voit un texte différent de celui des joueurs. Ainsi les informations secrètes peuvent être Affichées pour le MJ lors que les joueurs verront l'information 'publique' de la Note.",
-        "SETTINGS.revealedNotesH": "Lorsqu'il est activé, alors l'état 'révélé' sera utilisé pour déterminer si la Note est visible aux joueurs. (Par défaut, les notes dans Foundry VTT sont visibles pour les joueurs seulement si elles sont liées à un document qui est accessible au joueur)",
         "WarningBackgroundlessPins": "AVERTISSEMENT : Le paramètre du module \"Activer la fonction Backgroundless Pins\" est désactivé",
         "WarningPlayerIconAutoOverride": "AVERTISSEMENT : Le paramètre du module \"Activer par défaut les icônes Uniquement aux Joueurs\" est désactivé",
         "WarningRevealedNotes": "AVERTISSEMENT : Le paramètre du module \"Activer l'état révélé sur les notes de scène\" est désactivé",
@@ -314,24 +403,7 @@
         "SubtitlePlayerIconAutoOverride": "Remplacement de l'icône du joueur",
         "SubtitleRevealedNotes": "État révélé des Notes sur la scène",
         "SubtitleTooltip": "Info-bulle",
-        "SETTINGS.enableTooltipByDefaultN": "Activer l'infobulle par défaut",
-        "SETTINGS.enableTooltipByDefaultH": "Afficher les aperçus du journal pour les scènes et les notes qui héritent du réglage du monde.",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.NONE": "AUCUNE",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.LIMITED": "LIMITÉE",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.OBSERVER": "OBSERVATEUR",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.OWNER": "PROPRIÉTAIRE",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.INHERIT": "HÉRITÉE",
-        "SETTINGS.enableJournalAnchorLinkN": "Activer la fonctionnalité de lier des ancres au journal",
-        "SETTINGS.enableJournalAnchorLinkH": "Choisissez un titre de la page du journal pour ouvrir directement cette section depuis une note de carte.",
         "PageSection": "Paragraphe de la page :",
-        "SETTINGS.defaultNoteImageOnCreateN": "Icône d'image par défaut lors de la création d'une note",
-        "SETTINGS.defaultNoteImageOnCreateH": "Définir le chemin d'accès à une image à utiliser comme icône par défaut lors de la création de la note sur le canevas.",
-        "SETTINGS.enableAutoScaleNamePlatesNoteN": "Activer la mise à l'échelle pour les plaques de la note sur le canevas",
-        "SETTINGS.enableDragNoteOnTokenLayerIfGMN": "Activer le glissement de note sur la couche de jeton si MJ",
-        "SETTINGS.enableDragNoteOnTokenLayerIfGMH": "Activer le glissement de note sur la couche de jeton si MJ",
-        "SETTINGS.enableAutoScaleNamePlatesNoteH": "Activer la mise à l'échelle automatique pour les plaques de la note sur le canevas",
-        "SETTINGS.enableJournalDirectoryPagesN": "Affiche les pages dans le répertoire du journal",
-        "SETTINGS.enableJournalDirectoryPagesH": "Ajoute des éléments extensibles aux journaux de leur répertoire pour afficher les pages du journal",
         "SubtitleGeneral": "Général",
         "TooltipShowDescription": "Afficher la description de l'infobulle ?",
         "TooltipShowTitle": "Afficher le titre de l'infobulle ?",

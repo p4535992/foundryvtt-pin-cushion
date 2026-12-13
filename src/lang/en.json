@@ -235,124 +235,199 @@
             "Hint": "Choose a starting position to align the label automatically and clear its offsets. Use the arrows to adjust by 5 pixels, or hold Shift for 1 pixel. The button between the arrows clears offsets while keeping the selected position.",
             "TextOnlyHint": "Text-only pins stay centred on their map position. Use the arrows to adjust by 5 pixels, or hold Shift for 1 pixel. The button between the arrows restores the original position."
         },
-        "SETTINGS.AboutAppN": "About Pin Cushion",
-        "SETTINGS.AboutAppH": "Displays additional info about Pin Cushion",
-        "SETTINGS.ShowJournalPreviewN": "Show Journal Preview",
-        "SETTINGS.ShowJournalPreviewH": "Shows a Journal preview when hovering over a map pin",
-        "SETTINGS.PreviewTypeN": "Journal Preview Type",
-        "SETTINGS.PreviewTypeH": "The type of Journal preview to show (HTML or Text snippet)",
-        "SETTINGS.PreviewMaxLengthN": "Preview Maximum Length",
-        "SETTINGS.PreviewMaxLengthH": "**TEXT PREVIEW ONLY** How many characters should the text preview show?",
-        "SETTINGS.PreviewDelayN": "Preview Delay",
-        "SETTINGS.PreviewDelayH": "How long before preview appears (in milliseconds)",
-        "SETTINGS.DefaultJournalPermissionN": "Default Journal Entry Permission",
-        "SETTINGS.DefaultJournalPermissionH": "The default permission journal entries will be created with",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.NONE": "NONE",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.LIMITED": "LIMITED",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.OBSERVER": "OBSERVER",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.OWNER": "OWNER",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.INHERIT": "INHERIT",
-
-        "SETTINGS.DefaultJournalFolderN": "Default Journal Entry Folder",
-        "SETTINGS.DefaultJournalFolderH": "The default folder journal entries will be created in when creating Map Pins with a double-click",
-
-        "SETTINGS.defaultNoteImageOnCreateN": "Default image icon for on creation of a note",
-        "SETTINGS.defaultNoteImageOnCreateH": "Set the path to a image to use as default icon during the creation of the note on the canvas.",
-
-        "SETTINGS.EnableBackgroundlessPinsN": "Enable feature Backgroundless Pins",
-        "SETTINGS.EnableBackgroundlessPinsH": "If enabled this setting will let you with a additional checkbox 'Has Background ?' on the note configuration panel remove or not the background box from map notes. WARNING: If you disable this module setting you simply have all your notes with background (the standard way), but the flags on the notes are not delete, so you can re-enable this when you want. YOU NEED TO REFRESH THE PAGE FOR APPLY THE SETTING.",
-        "SETTINGS.ShowJournalImageByDefaultN": "Show by default the icon image of the journal on the map note.",
-        "SETTINGS.ShowJournalImageByDefaultH": "If a image is set on the journal by default is the first image set from Pin Cushion",
-        "SETTINGS.PlayerIconAutoOverrideN": "Enable Player-Only Icons by default",
-        "SETTINGS.PlayerIconAutoOverrideH": "Newly created notes will have player-only icons enabled automatically.",
-        "SETTINGS.PlayerIconPathDefaultN": "Default Note Icon for Players (not GM)",
-        "SETTINGS.PlayerIconPathDefaultH": "The default icon used for player-only (not GM) icons",
-        "SETTINGS.noteGMN": "GM Label",
-        "SETTINGS.noteGMH": "Add the ability for Note tooltips to be configured so that GMs see different text to Players. So secret information can be displayed to GMs whilst players see the 'public' information about the Note.",
-        "SETTINGS.revealedNotesN": "Enable revealed state on scene Notes.",
-        "SETTINGS.revealedNotesH": "When enabled, then the 'revealed' state will be used to determine if the Note is visible to players. (The default Foundry VTT behavior is for Notes to be visible to players only if the linked document is accessible by the player.)",
-        "SETTINGS.revealedNotesTintColorN": "[Only if setting 'Enable revealed state on scene Notes.' is enabled] Set the tint color of the Note revealed state on scene Notes.",
-        "SETTINGS.revealedNotesTintColorH": "Is an option to set the tint color of the Note icon to indicate if the linked document is reachable or not (if the Note has no linked document, then it will always be displayed in the 'unreachable' tint).",
-
-        "SETTINGS.revealedNotesTintColorLinkN": "[Only if setting 'Enable revealed state on scene Notes.' is enabled] Linked Icon Tint",
-        "SETTINGS.revealedNotesTintColorLinkH": "For PLAYERs, the RGB value to be used to tint scene Notes if they have a reachable link (if left blank then the tint, if any, will remain unchanged).  For GMs, this is the initial Icon Tint set during import",
-        "SETTINGS.revealedNotesTintColorNotLinkN": "[Only if setting 'Enable revealed state on scene Notes.' is enabled] Not-linked Icon Tint",
-        "SETTINGS.revealedNotesTintColorNotLinkH": "For PLAYERs, the RGB value to be used to tint scene Notes if they do not have a reachable link (if left blank then the tint, if any, will remain unchanged).  For GMs, this is the initial Icon Tint set during import",
-
-        "SETTINGS.revealedNotesTintColorRevealedN": "[Only if setting 'Enable revealed state on scene Notes.' is enabled] Revealed Icon Tint",
-        "SETTINGS.revealedNotesTintColorRevealedH": "For GMs, the RGB value to be used to tint scene Notes if they have been revealed to players (if left blank then the tint, if any, will remain unchanged).  For GMs, this is the initial Icon Tint set during import",
-        "SETTINGS.revealedNotesTintColorNotRevealedN": "[Only if setting 'Enable revealed state on scene Notes.' is enabled] Not-revealed Icon Tint",
-        "SETTINGS.revealedNotesTintColorNotRevealedH": "For GMs, the RGB value to be used to tint scene Notes if they have not been revealed to players (if left blank then the tint, if any, will remain unchanged)",
-
-        "SETTINGS.SpecificFolderN": "Select Specific Folder",
-        "SETTINGS.SpecificFolderH": "Make sense only with the module setting 'Default Journal Entry Folder' set with value 'Specific folder'",
-        "SETTINGS.enableJournalThumbnailForGMsN": "Enable Sidebar Journal Images for GM Users",
-        "SETTINGS.enableJournalThumbnailForGMsH": " ",
-        "SETTINGS.enableJournalThumbnailForPlayersN": "Enable Sidebar Journal Images for Player Users",
-        "SETTINGS.enableJournalThumbnailForPlayersH": " ",
-        "SETTINGS.journalThumbnailPositionN": "[Only if setting 'Enable Sidebar Journal Images for GM Users' or 'Enable Sidebar Journal Images for Player Users' is enabled] Thumbnail Position",
-        "SETTINGS.journalThumbnailPositionH": "Whether the thumbnail is left of the journal entry title or right",
-
-        "SETTINGS.fontSizeN": "Text size override",
-        "SETTINGS.fontSizeH": "Override the base text size for the journal entry display. Example: 1.5rem.",
-        "SETTINGS.maxWidthN": "Maximum Width",
-        "SETTINGS.maxWidthH": "The maximum width the entry display can grow to before it'll force wrapping.",
-
-        "SETTINGS.tooltipUseMousePositionForCoordinatesN": "Default journal preview anchor at the cursor",
-        "SETTINGS.tooltipUseMousePositionForCoordinatesH": "Anchor ordinary journal previews at the pointer by default. Users can choose their own anchor.",
-
-
-        "SETTINGS.enableTooltipByDefaultN": "Enable Tooltip By Default",
-        "SETTINGS.enableTooltipByDefaultH": "Show journal previews on scenes and pins that inherit the world setting.",
-
-        "SETTINGS.reset.name": "Reset settings to default",
-        "SETTINGS.reset.label": "Reset Settings To Default",
-        "SETTINGS.reset.hint": "This will reset all of the settings of back to the active game system's default.",
-        "SETTINGS.debug.name": "Enable debugging",
-        "SETTINGS.debug.label": "Prints debug messages to the console",
-        "SETTINGS.debug.hint": " ",
-
-        "SETTINGS.dialogs.resetsettings.title": "Reset Module Settings",
-        "SETTINGS.dialogs.resetsettings.content": "Are you sure you want to reset all of the module settings to the current system's defaults? <strong>THIS CANNOT BE UNDONE!</strong>",
-        "SETTINGS.dialogs.resetsettings.confirm": "Reset Module Settings",
-        "SETTINGS.dialogs.resetsettings.cancel": "Cancel",
-
-        "SETTINGS.oneClickNoteCreationN": "One click note creation",
-        "SETTINGS.oneClickNoteCreationH": "THIS FEATURE IS NOT REQUIRED FOR FOUNDRY V10 SINCE IT IS NOW PART OF THE CORE FUNCTIONALITY. Create Notes directly on the Notes Layer with a simple left click without having a connected journal entry. NOTE: You need to reload the canvas.",
-
-        "SETTINGS.enableJournalAnchorLinkN": "Enable Journal Anchor Links Feature",
-        "SETTINGS.enableJournalAnchorLinkH": "Choose a heading from a journal page to open that section from a map pin.",
-
-
-        "SETTINGS.enableAutoScaleNamePlatesNoteN": "Enable autoscale for nameplates of the note on the canvas",
-        "SETTINGS.enableAutoScaleNamePlatesNoteH": "Enable autoscale for nameplates of the note on the canvas",
-        "SETTINGS.enableDragNoteOnTokenLayerIfGMN": "Enable drag note on token layer if GM",
-        "SETTINGS.enableDragNoteOnTokenLayerIfGMH": "Enable drag note on token layer if GM",
-        "SETTINGS.enableJournalDirectoryPagesN": "Shows Pages in the journal directory",
-        "SETTINGS.enableJournalDirectoryPagesH": "Adds expandable elements to the journals in their directory to show the journal's pages",
-
-        "SETTINGS.playerPinDefaults.enableN": "Player Pin Defaults: Shows Pages in the journal directory",
-        "SETTINGS.playerPinDefaults.enableH": "Adds expandable elements to the journals in their directory to show the journal's pages",
-
-        "SETTINGS.playerPinDefaults.globalN": "Player Pin Defaults: Player Notes Globally Visible",
-        "SETTINGS.playerPinDefaults.globalH": "When on, Globally Visited option is automatically applied, so all players can see this player's notes.",
-        "SETTINGS.playerPinDefaults.pinImageN": "Player Pin Defaults: Default Pin Image",
-        "SETTINGS.playerPinDefaults.pinImageH": "Link to an image that will be used as default icon for any player-made pins.",
-        "SETTINGS.playerPinDefaults.playerColorImageN": "Player Pin Defaults: Player Color as Default Pin Image Color",
-        "SETTINGS.playerPinDefaults.playerColorImageH": "When on, the player's color is used to tint the default image above, not used for the token option below.",
-        "SETTINGS.playerPinDefaults.playerTokenN": "Player Pin Defaults: Player Token as Pin Image",
-        "SETTINGS.playerPinDefaults.playerTokenH": "Sets the default pin token to the player's own token",
-        "SETTINGS.playerPinDefaults.imageSizeN": "Player Pin Defaults: Image Size",
-        "SETTINGS.playerPinDefaults.imageSizeH": "Default 100",
-        "SETTINGS.playerPinDefaults.fontSizeN": "Player Pin Defaults: Font Size",
-        "SETTINGS.playerPinDefaults.fontSizeH": "Default 32",
-        "SETTINGS.playerPinDefaults.anchorPointN": "Player Pin Defaults: Text Anchor Point",
-        "SETTINGS.playerPinDefaults.anchorPointH": " ",
-        "SETTINGS.playerPinDefaults.addPlayerNameN": "Player Pin Defaults: Player Name added to Text",
-        "SETTINGS.playerPinDefaults.addPlayerNameH": "When on, the format of the pin label is \"<pinlabel> /n <name of character>\" on two lines.",
-        "SETTINGS.playerPinDefaults.playerColorTextN": "Player Pin Defaults: Player Color as Text Color",
-        "SETTINGS.playerPinDefaults.playerColorTextH": "When on, the player's color is used to tint the text color",
-
+        "Settings": {
+            "showJournalPreview": {
+                "Name": "Show Journal Preview",
+                "Hint": "Shows a Journal preview when hovering over a map pin"
+            },
+            "previewType": {
+                "Name": "Journal Preview Type",
+                "Hint": "The type of Journal preview to show (HTML or Text snippet)"
+            },
+            "previewMaxLength": {
+                "Name": "Preview Maximum Length",
+                "Hint": "**TEXT PREVIEW ONLY** How many characters should the text preview show?"
+            },
+            "previewDelay": {
+                "Name": "Preview Delay",
+                "Hint": "How long before preview appears (in milliseconds)"
+            },
+            "defaultJournalPermission": {
+                "Name": "Default Journal Entry Permission",
+                "Hint": "The default permission journal entries will be created with",
+                "Choices": {
+                    "NONE": "NONE",
+                    "LIMITED": "LIMITED",
+                    "OBSERVER": "OBSERVER",
+                    "OWNER": "OWNER",
+                    "INHERIT": "INHERIT"
+                }
+            },
+            "defaultJournalFolder": {
+                "Name": "Default Journal Entry Folder",
+                "Hint": "The default folder journal entries will be created in when creating Map Pins with a double-click"
+            },
+            "defaultNoteImageOnCreate": {
+                "Name": "Default image icon for on creation of a note",
+                "Hint": "Set the path to a image to use as default icon during the creation of the note on the canvas."
+            },
+            "enableBackgroundlessPins": {
+                "Name": "Enable feature Backgroundless Pins",
+                "Hint": "If enabled this setting will let you with a additional checkbox 'Has Background ?' on the note configuration panel remove or not the background box from map notes. WARNING: If you disable this module setting you simply have all your notes with background (the standard way), but the flags on the notes are not delete, so you can re-enable this when you want. YOU NEED TO REFRESH THE PAGE FOR APPLY THE SETTING."
+            },
+            "showJournalImageByDefault": {
+                "Name": "Show by default the icon image of the journal on the map note.",
+                "Hint": "If a image is set on the journal by default is the first image set from Pin Cushion"
+            },
+            "playerIconAutoOverride": {
+                "Name": "Enable Player-Only Icons by default",
+                "Hint": "Newly created notes will have player-only icons enabled automatically."
+            },
+            "playerIconPathDefault": {
+                "Name": "Default Note Icon for Players (not GM)",
+                "Hint": "The default icon used for player-only (not GM) icons"
+            },
+            "noteGM": {
+                "Name": "GM Label",
+                "Hint": "Add the ability for Note tooltips to be configured so that GMs see different text to Players. So secret information can be displayed to GMs whilst players see the 'public' information about the Note."
+            },
+            "revealedNotes": {
+                "Name": "Enable revealed state on scene Notes.",
+                "Hint": "When enabled, then the 'revealed' state will be used to determine if the Note is visible to players. (The default Foundry VTT behavior is for Notes to be visible to players only if the linked document is accessible by the player.)"
+            },
+            "revealedNotesTintColor": {
+                "Name": "[Only if setting 'Enable revealed state on scene Notes.' is enabled] Set the tint color of the Note revealed state on scene Notes.",
+                "Hint": "Is an option to set the tint color of the Note icon to indicate if the linked document is reachable or not (if the Note has no linked document, then it will always be displayed in the 'unreachable' tint)."
+            },
+            "revealedNotesTintColorLink": {
+                "Name": "[Only if setting 'Enable revealed state on scene Notes.' is enabled] Linked Icon Tint",
+                "Hint": "For PLAYERs, the RGB value to be used to tint scene Notes if they have a reachable link (if left blank then the tint, if any, will remain unchanged).  For GMs, this is the initial Icon Tint set during import"
+            },
+            "revealedNotesTintColorNotLink": {
+                "Name": "[Only if setting 'Enable revealed state on scene Notes.' is enabled] Not-linked Icon Tint",
+                "Hint": "For PLAYERs, the RGB value to be used to tint scene Notes if they do not have a reachable link (if left blank then the tint, if any, will remain unchanged).  For GMs, this is the initial Icon Tint set during import"
+            },
+            "revealedNotesTintColorRevealed": {
+                "Name": "[Only if setting 'Enable revealed state on scene Notes.' is enabled] Revealed Icon Tint",
+                "Hint": "For GMs, the RGB value to be used to tint scene Notes if they have been revealed to players (if left blank then the tint, if any, will remain unchanged).  For GMs, this is the initial Icon Tint set during import"
+            },
+            "revealedNotesTintColorNotRevealed": {
+                "Name": "[Only if setting 'Enable revealed state on scene Notes.' is enabled] Not-revealed Icon Tint",
+                "Hint": "For GMs, the RGB value to be used to tint scene Notes if they have not been revealed to players (if left blank then the tint, if any, will remain unchanged)"
+            },
+            "specificFolder": {
+                "Name": "Select Specific Folder",
+                "Hint": "Make sense only with the module setting 'Default Journal Entry Folder' set with value 'Specific folder'"
+            },
+            "enableJournalThumbnailForGMs": {
+                "Name": "Enable Sidebar Journal Images for GM Users",
+                "Hint": " "
+            },
+            "enableJournalThumbnailForPlayers": {
+                "Name": "Enable Sidebar Journal Images for Player Users",
+                "Hint": " "
+            },
+            "journalThumbnailPosition": {
+                "Name": "[Only if setting 'Enable Sidebar Journal Images for GM Users' or 'Enable Sidebar Journal Images for Player Users' is enabled] Thumbnail Position",
+                "Hint": "Whether the thumbnail is left of the journal entry title or right"
+            },
+            "fontSize": {
+                "Name": "Text size override",
+                "Hint": "Override the base text size for the journal entry display. Example: 1.5rem."
+            },
+            "maxWidth": {
+                "Name": "Maximum Width",
+                "Hint": "The maximum width the entry display can grow to before it'll force wrapping."
+            },
+            "tooltipUseMousePositionForCoordinates": {
+                "Name": "Default journal preview anchor at the cursor",
+                "Hint": "Anchor ordinary journal previews at the pointer by default. Users can choose their own anchor."
+            },
+            "enableTooltipByDefault": {
+                "Name": "Enable Tooltip By Default",
+                "Hint": "Show journal previews on scenes and pins that inherit the world setting."
+            },
+            "reset": {
+                "Name": "Reset settings to default",
+                "Label": "Reset Settings To Default",
+                "Hint": "This will reset all of the settings of back to the active game system's default."
+            },
+            "debug": {
+                "Name": "Enable debugging",
+                "Label": "Prints debug messages to the console",
+                "Hint": " "
+            },
+            "dialogs": {
+                "resetSettings": {
+                    "Title": "Reset Module Settings",
+                    "Content": "Are you sure you want to reset all of the module settings to the current system's defaults? <strong>THIS CANNOT BE UNDONE!</strong>",
+                    "Confirm": "Reset Module Settings",
+                    "Cancel": "Cancel"
+                }
+            },
+            "oneClickNoteCreation": {
+                "Name": "One click note creation",
+                "Hint": "THIS FEATURE IS NOT REQUIRED FOR FOUNDRY V10 SINCE IT IS NOW PART OF THE CORE FUNCTIONALITY. Create Notes directly on the Notes Layer with a simple left click without having a connected journal entry. NOTE: You need to reload the canvas."
+            },
+            "enableJournalAnchorLink": {
+                "Name": "Enable Journal Anchor Links Feature",
+                "Hint": "Choose a heading from a journal page to open that section from a map pin."
+            },
+            "enableAutoScaleNamePlatesNote": {
+                "Name": "Enable autoscale for nameplates of the note on the canvas",
+                "Hint": "Enable autoscale for nameplates of the note on the canvas"
+            },
+            "enableDragNoteOnTokenLayerIfGM": {
+                "Name": "Enable drag note on token layer if GM",
+                "Hint": "Enable drag note on token layer if GM"
+            },
+            "enableJournalDirectoryPages": {
+                "Name": "Shows Pages in the journal directory",
+                "Hint": "Adds expandable elements to the journals in their directory to show the journal's pages"
+            },
+            "playerPinDefaults": {
+                "enable": {
+                    "Name": "Player Pin Defaults: Shows Pages in the journal directory",
+                    "Hint": "Adds expandable elements to the journals in their directory to show the journal's pages"
+                },
+                "global": {
+                    "Name": "Player Pin Defaults: Player Notes Globally Visible",
+                    "Hint": "When on, Globally Visited option is automatically applied, so all players can see this player's notes."
+                },
+                "pinImage": {
+                    "Name": "Player Pin Defaults: Default Pin Image",
+                    "Hint": "Link to an image that will be used as default icon for any player-made pins."
+                },
+                "playerColorImage": {
+                    "Name": "Player Pin Defaults: Player Color as Default Pin Image Color",
+                    "Hint": "When on, the player's color is used to tint the default image above, not used for the token option below."
+                },
+                "playerToken": {
+                    "Name": "Player Pin Defaults: Player Token as Pin Image",
+                    "Hint": "Sets the default pin token to the player's own token"
+                },
+                "imageSize": {
+                    "Name": "Player Pin Defaults: Image Size",
+                    "Hint": "Default 100"
+                },
+                "fontSize": {
+                    "Name": "Player Pin Defaults: Font Size",
+                    "Hint": "Default 32"
+                },
+                "anchorPoint": {
+                    "Name": "Player Pin Defaults: Text Anchor Point",
+                    "Hint": " "
+                },
+                "addPlayerName": {
+                    "Name": "Player Pin Defaults: Player Name added to Text",
+                    "Hint": "When on, the format of the pin label is \"<pinlabel> /n <name of character>\" on two lines."
+                },
+                "playerColorText": {
+                    "Name": "Player Pin Defaults: Player Color as Text Color",
+                    "Hint": "When on, the player's color is used to tint the text color"
+                }
+            }
+        },
         "Tooltip.Placement.title": "Tooltip Placement",
         "Tooltip.Placement.choices.north-west-alt": "North West Alt",
         "Tooltip.Placement.choices.north-west": "North West",

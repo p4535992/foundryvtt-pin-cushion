@@ -191,14 +191,23 @@
             "Hint": "Escolha uma posição inicial para alinhar o rótulo automaticamente e zerar os deslocamentos. As setas ajustam 5 pixels, ou 1 pixel com Shift. O botão entre as setas zera os deslocamentos e mantém a posição escolhida.",
             "TextOnlyHint": "Marcadores de texto ficam centralizados na sua posição no mapa. As setas ajustam 5 pixels, ou 1 pixel com Shift. O botão entre as setas restaura a posição original."
         },
-        "SETTINGS.ShowJournalPreviewN": "Exibir Prévia do Diárioo",
-        "SETTINGS.ShowJournalPreviewH": "Exibe uma prévia do Diário quando sobrepõe um marcador no mapa.",
-        "SETTINGS.PreviewTypeN": "Tipos de Prévias de Diário",
-        "SETTINGS.PreviewTypeH": "o tipo de prévia do diário a ser exibida (Trecho em HTML ou Texto)",
-        "SETTINGS.PreviewMaxLengthN": "Comprimento máximo da ´Prévia",
-        "SETTINGS.PreviewMaxLengthH": "**SOMENTE PRÉVIA EM TEXTO** Quanos caracteres devem ser exibidas na prévia?",
-        "SETTINGS.PreviewDelayN": "Atrazo da Prévia",
-        "SETTINGS.PreviewDelayH": "Quanto tempo de espera até a prévia aparecer (em milissegundos)",
-        "SETTINGS.AboutAppN": "Sobre o Pin Cushion"
+        "Settings": {
+            "showJournalPreview": {
+                "Name": "Exibir Prévia do Diárioo",
+                "Hint": "Exibe uma prévia do Diário quando sobrepõe um marcador no mapa."
+            },
+            "previewType": {
+                "Name": "Tipos de Prévias de Diário",
+                "Hint": "o tipo de prévia do diário a ser exibida (Trecho em HTML ou Texto)"
+            },
+            "previewMaxLength": {
+                "Name": "Comprimento máximo da ´Prévia",
+                "Hint": "**SOMENTE PRÉVIA EM TEXTO** Quanos caracteres devem ser exibidas na prévia?"
+            },
+            "previewDelay": {
+                "Name": "Atrazo da Prévia",
+                "Hint": "Quanto tempo de espera até a prévia aparecer (em milissegundos)"
+            }
+        }
     }
 }

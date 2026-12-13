@@ -192,66 +192,138 @@
             "TextOnlyHint": "Textmarkierungen bleiben auf ihrer Kartenposition zentriert. Die Pfeile verschieben sie um 5 Pixel, mit Umschalt um 1 Pixel. Die Taste zwischen den Pfeilen stellt die ursprüngliche Position wieder her."
         },
         "ShowImage": "Zeige in der Vorschau Text anstatt eines verknüpften Bildes?",
-        "SETTINGS.EnableBackgroundlessPinsH": "Ist diese Einstellung aktiviert, erscheint ein Optionsfeld in den Einstellungen der Notizbuchverknüpfung mit dem Namen \"Mit Hintergrund?\", um den Hintergrund einer Verknüpfung ein- oder auszuschalten. WARNUNG: Wenn Du diese Einstellung deaktivierst, setzen sich die Hintergründe all Deiner Notizbuch Einträge zurück, die Merker bleiben jedoch weiterhin erhalten. Dies ermöglicht, eine erneute Aktivierung der Funktion, ohne dass Einträge erneut mit der Option ausgestattet werden müssen.",
-        "SETTINGS.noteGMH": "Ermöglicht das Erstellen geheimer Notiz-Kurzinformationen die nur der SL einsehen kann, nicht aber die Spieler.",
-        "SETTINGS.revealedNotesH": "Ist diese Option aktiviert, wird der \"enthüllt\" Status einer Notizbuchverknüpfung genutzt um festzustellen, ob diese für Spieler sichtbar ist. (Das normale Verhalten von \"Foundry VTT\" ist, dass Notizbuchverknüpfungen nur sichtbar sind, wenn diese für Spieler zugänglich sind.)",
-        "SETTINGS.revealedNotesTintColorH": "Diese Option ermöglicht das Definieren von Einfärbungen der gesetzten Notizbuchverknüpfungen abhängig davon, ob die Verknüpften Notizbucheinträge verfügbar sind oder nicht (ist eine Notizbuchverknüpfung nicht an einen Notizbucheintrag gebunden, zeigt sie immer die \"nicht verfügbar\" Färbung an).",
-        "SETTINGS.revealedNotesTintColorRevealedN": "[Nur wenn die Option \"\"Enthüllt\" Status auf Notizbuchverknüpfungen\" aktiviert ist] \"Enthüllt\" Symbol Färbung",
-        "SETTINGS.revealedNotesTintColorRevealedH": "SL: Der eingetragene RGB Wert wird für Notizbuchverknüpfungen genutzt, die für Spieler als \"enthüllt\" gelten (wird kein Wert eingetragen, tritt keine Färbung auf).   Dies legt die Symbol Färbung während des Imports fest",
-        "SETTINGS.journalThumbnailPositionN": "[Nur Funktional wenn die Option \"SL Nutzer: Aktiviere Notizbuch Bilder in der Randleiste\" oder \"Spieler: Aktiviere Notizbuch Bilder in der Randleiste\" aktiv ist] Miniaturbild Position",
-        "SETTINGS.tooltipUseMousePositionForCoordinatesH": "Wenn du mit dem Mauszeiger eine Notizbuchverknüpfung überfliegst, erscheint die Notizbuchvorschau an der derzeitigen Mauszeigerposition, anstatt der Verknüpfungsposition. Diese Lösung wirkt dynamischer.",
-        "SETTINGS.reset.name": "Auf Standardeinstellungen zurücksetzen",
-        "SETTINGS.reset.label": "Auf Standardeinstellungen zurücksetzen",
-        "SETTINGS.reset.hint": "Dies wird alle Einstellungen auf die Standardeinstellungen des aktiven Spielsystems zurücksetzen.",
-        "SETTINGS.debug.label": "Zeige Fehlermeldungen in der Konsole an",
-        "SETTINGS.dialogs.resetsettings.title": "Moduleinstellungen zurücksetzen",
-        "SETTINGS.dialogs.resetsettings.content": "Bist Du sicher, dass alle Moduloptionen auf die Standardeinstellungen für das aktive Spielsystems zurückgesetzt werden sollen? <strong>DIES KANN NICHT RÜCKGÄNGIG GEMACHT WERDEN!</strong>",
-        "SETTINGS.oneClickNoteCreationH": "DIESE FUNKTION IST IN \"FOUNDRY VTT\" V10 NICHT MEHR NOTWENDIG, DA ES NUN TEIL DES KERNPROGRAMMS IST. Erstelle Notizen direkt auf der Notiz-ebene mit einem einfachen Linksklick, ohne einen Verknüpften Notizbuch Eintrag.",
+        "Settings": {
+            "enableBackgroundlessPins": {
+                "Hint": "Ist diese Einstellung aktiviert, erscheint ein Optionsfeld in den Einstellungen der Notizbuchverknüpfung mit dem Namen \"Mit Hintergrund?\", um den Hintergrund einer Verknüpfung ein- oder auszuschalten. WARNUNG: Wenn Du diese Einstellung deaktivierst, setzen sich die Hintergründe all Deiner Notizbuch Einträge zurück, die Merker bleiben jedoch weiterhin erhalten. Dies ermöglicht, eine erneute Aktivierung der Funktion, ohne dass Einträge erneut mit der Option ausgestattet werden müssen.",
+                "Name": "Nutze hintergrundlose Verknüpfungen"
+            },
+            "noteGM": {
+                "Hint": "Ermöglicht das Erstellen geheimer Notiz-Kurzinformationen die nur der SL einsehen kann, nicht aber die Spieler.",
+                "Name": "SL Bezeichnung"
+            },
+            "revealedNotes": {
+                "Hint": "Ist diese Option aktiviert, wird der \"enthüllt\" Status einer Notizbuchverknüpfung genutzt um festzustellen, ob diese für Spieler sichtbar ist. (Das normale Verhalten von \"Foundry VTT\" ist, dass Notizbuchverknüpfungen nur sichtbar sind, wenn diese für Spieler zugänglich sind.)",
+                "Name": "Ermögliche den \"enthüllt\" Status für Notizbuchverknüpfungen."
+            },
+            "revealedNotesTintColor": {
+                "Hint": "Diese Option ermöglicht das Definieren von Einfärbungen der gesetzten Notizbuchverknüpfungen abhängig davon, ob die Verknüpften Notizbucheinträge verfügbar sind oder nicht (ist eine Notizbuchverknüpfung nicht an einen Notizbucheintrag gebunden, zeigt sie immer die \"nicht verfügbar\" Färbung an).",
+                "Name": "[Nur wenn die Option \"Nutze den \"enthüllt\" Status von Notizbuchverknüpfungen.\" aktiviert ist] Lege die Färbung von Notizbuchverknüpfungen abhängig von ihrem Enthüllungsstatus fest."
+            },
+            "revealedNotesTintColorRevealed": {
+                "Name": "[Nur wenn die Option \"\"Enthüllt\" Status auf Notizbuchverknüpfungen\" aktiviert ist] \"Enthüllt\" Symbol Färbung",
+                "Hint": "SL: Der eingetragene RGB Wert wird für Notizbuchverknüpfungen genutzt, die für Spieler als \"enthüllt\" gelten (wird kein Wert eingetragen, tritt keine Färbung auf).   Dies legt die Symbol Färbung während des Imports fest"
+            },
+            "journalThumbnailPosition": {
+                "Name": "[Nur Funktional wenn die Option \"SL Nutzer: Aktiviere Notizbuch Bilder in der Randleiste\" oder \"Spieler: Aktiviere Notizbuch Bilder in der Randleiste\" aktiv ist] Miniaturbild Position",
+                "Hint": "Legt die Ausrichtung des Miniaturbildes rechts oder links des Notizbucheintrags fest"
+            },
+            "tooltipUseMousePositionForCoordinates": {
+                "Hint": "Wenn du mit dem Mauszeiger eine Notizbuchverknüpfung überfliegst, erscheint die Notizbuchvorschau an der derzeitigen Mauszeigerposition, anstatt der Verknüpfungsposition. Diese Lösung wirkt dynamischer.",
+                "Name": "Nutze die Mauszeigeposition als Ankerpunkt der Notizbuchvorschau"
+            },
+            "reset": {
+                "Name": "Auf Standardeinstellungen zurücksetzen",
+                "Label": "Auf Standardeinstellungen zurücksetzen",
+                "Hint": "Dies wird alle Einstellungen auf die Standardeinstellungen des aktiven Spielsystems zurücksetzen."
+            },
+            "debug": {
+                "Label": "Zeige Fehlermeldungen in der Konsole an",
+                "Name": "Fehlerdiagnose aktivieren",
+                "Hint": " "
+            },
+            "dialogs": {
+                "resetSettings": {
+                    "Title": "Moduleinstellungen zurücksetzen",
+                    "Content": "Bist Du sicher, dass alle Moduloptionen auf die Standardeinstellungen für das aktive Spielsystems zurückgesetzt werden sollen? <strong>DIES KANN NICHT RÜCKGÄNGIG GEMACHT WERDEN!</strong>",
+                    "Confirm": "Moduleinstellungen zurücksetzen",
+                    "Cancel": "Abbrechen"
+                }
+            },
+            "oneClickNoteCreation": {
+                "Hint": "DIESE FUNKTION IST IN \"FOUNDRY VTT\" V10 NICHT MEHR NOTWENDIG, DA ES NUN TEIL DES KERNPROGRAMMS IST. Erstelle Notizen direkt auf der Notiz-ebene mit einem einfachen Linksklick, ohne einen Verknüpften Notizbuch Eintrag.",
+                "Name": "Ein-Klick Notizerstellung"
+            },
+            "previewMaxLength": {
+                "Name": "Maximale Vorschaulänge",
+                "Hint": "**NUR TEXTVORSCHAU** Wie viele Buchstaben soll die Textvorschau anzeigen?"
+            },
+            "previewDelay": {
+                "Hint": "Zeitverzögerung bis die Vorschau erscheint (in Millisekunden)",
+                "Name": "Vorschauverzögerung"
+            },
+            "defaultJournalPermission": {
+                "Name": "Notizbuch Standardberechtigung",
+                "Hint": "Die Standardberechtigung mit der ein Notizbucheintrag erstellt wird",
+                "Choices": {
+                    "NONE": "Keine",
+                    "LIMITED": "Begrenzt",
+                    "OBSERVER": "Beobachter",
+                    "OWNER": "Besitzer",
+                    "INHERIT": "Erben"
+                }
+            },
+            "defaultJournalFolder": {
+                "Name": "Notizbuch Standardordner",
+                "Hint": "Der Standardordner in dem Notizbucheinträge, nach einem Doppelklick zum Erstellen von Notizbuchverknüpfungen, abgelegt werden"
+            },
+            "playerIconAutoOverride": {
+                "Name": "Nutze immer Spieler spezifische Symbole",
+                "Hint": "Neu erstellte Notizbuchverknüpfungen nutzen standardmäßig Spieler spezifischen Symbole."
+            },
+            "previewType": {
+                "Name": "Art der Notizbuchvorschau",
+                "Hint": "Die Art der Notizbuchvorschau (HTML oder Textschnipsel)"
+            },
+            "showJournalPreview": {
+                "Name": "Zeige Notizbuchvorschau",
+                "Hint": "Zeigt eine Vorschau beim Überfliegen einer Notizbuchverknüpfung an"
+            },
+            "showJournalImageByDefault": {
+                "Name": "Zeige das Miniaturbild des Notizbucheintrags automatisch auf der Notizbuchverknüpfung.",
+                "Hint": "Wird ein Bild in einem Notizbucheintrag genutzt, verwendet \"Pin Cushion\" dies für die Vorschau"
+            },
+            "playerIconPathDefault": {
+                "Name": "Standard Symbol der Notizbuchverknüpfungen für Spieler",
+                "Hint": "Das Standardsymbol für Spieler spezifische Notizbuchverknüpfungen"
+            },
+            "revealedNotesTintColorLink": {
+                "Name": "[Nur wenn die Option \"Nutze den \"enthüllt\" Status von Notizbuchverknüpfungen.\" aktiviert ist] Verknüpfte Symbole einfärben",
+                "Hint": "Spieler: Der eingetragene RGB Wert wird für Notizbuchverknüpfungen genutzt, die als \"verfügbar\" gelten (wird kein Wert eingetragen, tritt keine Färbung auf).   SL: Dies legt die Symbol Färbung während des Imports fest"
+            },
+            "revealedNotesTintColorNotLink": {
+                "Name": "[Nur wenn die Option \"Nutze den \"enthüllt\" Status von Notizbuchverknüpfungen.\" aktiviert ist] Unverknüpfte Symbole einfärben",
+                "Hint": "Spieler: Der eingetragene RGB Wert wird für Notizbuchverknüpfungen genutzt, die als \"nicht verfügbar\" gelten (wird kein Wert eingetragen, tritt keine Färbung auf).   SL: Dies legt die Symbol Färbung während des Imports fest"
+            },
+            "revealedNotesTintColorNotRevealed": {
+                "Name": "[Nur wenn die Option \"\"Enthüllt\" Status auf Notizbuchverknüpfungen\" aktiviert ist] \"Nicht enthüllt\" Symbol Färbung",
+                "Hint": "SL: Der eingetragene RGB Wert wird für Notizbuchverknüpfungen genutzt, die für Spieler als \"nicht enthüllt\" gelten (wird kein Wert eingetragen, tritt keine Färbung auf)"
+            },
+            "specificFolder": {
+                "Name": "Ordnerauswahl",
+                "Hint": "Nur sinnvoll in Kombination mit der \"Notizbuch Standardordner\" Option \"spezifischer Ordner\""
+            },
+            "enableJournalThumbnailForGMs": {
+                "Name": "SL Nutzer: Aktiviere Notizbuch Bilder in der Randleiste",
+                "Hint": " "
+            },
+            "enableJournalThumbnailForPlayers": {
+                "Name": "Spieler: Aktiviere Notizbuch Bilder in der Randleiste",
+                "Hint": " "
+            },
+            "fontSize": {
+                "Name": "Schriftgröße überschreiben",
+                "Hint": "Überschreibt die Schriftgröße der Notizbucheinträgsübersicht. Beispiel: 1.5rem."
+            },
+            "maxWidth": {
+                "Name": "Maximale Breite",
+                "Hint": "Die maximale Breite auf die ein Eintrag wachsen kann, bevor er geteilt wird."
+            },
+            "enableTooltipByDefault": {
+                "Name": "Aktiviere standardmäßig die Schnellinfo",
+                "Hint": "Zeigt Journalvorschauen für Szenen und Notizen an, die die Welteinstellung übernehmen."
+            }
+        },
         "Tooltip.ForceRemove.title": "Erzwinge das Ausblenden der Vorschau, wenn der Mauszeiger nicht mehr die über der Notizbuchverknüpfung schwebt.",
-        "SETTINGS.AboutAppN": "Über \"Pin Cushion\"",
-        "SETTINGS.PreviewMaxLengthN": "Maximale Vorschaulänge",
-        "SETTINGS.PreviewDelayH": "Zeitverzögerung bis die Vorschau erscheint (in Millisekunden)",
-        "SETTINGS.DefaultJournalPermissionN": "Notizbuch Standardberechtigung",
-        "SETTINGS.DefaultJournalFolderN": "Notizbuch Standardordner",
-        "SETTINGS.EnableBackgroundlessPinsN": "Nutze hintergrundlose Verknüpfungen",
-        "SETTINGS.PlayerIconAutoOverrideN": "Nutze immer Spieler spezifische Symbole",
-        "SETTINGS.noteGMN": "SL Bezeichnung",
-        "SETTINGS.PreviewTypeN": "Art der Notizbuchvorschau",
-        "SETTINGS.ShowJournalPreviewN": "Zeige Notizbuchvorschau",
-        "SETTINGS.ShowJournalPreviewH": "Zeigt eine Vorschau beim Überfliegen einer Notizbuchverknüpfung an",
-        "SETTINGS.PreviewTypeH": "Die Art der Notizbuchvorschau (HTML oder Textschnipsel)",
-        "SETTINGS.PreviewDelayN": "Vorschauverzögerung",
-        "SETTINGS.DefaultJournalFolderH": "Der Standardordner in dem Notizbucheinträge, nach einem Doppelklick zum Erstellen von Notizbuchverknüpfungen, abgelegt werden",
-        "SETTINGS.ShowJournalImageByDefaultN": "Zeige das Miniaturbild des Notizbucheintrags automatisch auf der Notizbuchverknüpfung.",
-        "SETTINGS.ShowJournalImageByDefaultH": "Wird ein Bild in einem Notizbucheintrag genutzt, verwendet \"Pin Cushion\" dies für die Vorschau",
-        "SETTINGS.PlayerIconAutoOverrideH": "Neu erstellte Notizbuchverknüpfungen nutzen standardmäßig Spieler spezifischen Symbole.",
-        "SETTINGS.PlayerIconPathDefaultN": "Standard Symbol der Notizbuchverknüpfungen für Spieler",
-        "SETTINGS.PlayerIconPathDefaultH": "Das Standardsymbol für Spieler spezifische Notizbuchverknüpfungen",
-        "SETTINGS.revealedNotesN": "Ermögliche den \"enthüllt\" Status für Notizbuchverknüpfungen.",
-        "SETTINGS.revealedNotesTintColorN": "[Nur wenn die Option \"Nutze den \"enthüllt\" Status von Notizbuchverknüpfungen.\" aktiviert ist] Lege die Färbung von Notizbuchverknüpfungen abhängig von ihrem Enthüllungsstatus fest.",
-        "SETTINGS.revealedNotesTintColorLinkN": "[Nur wenn die Option \"Nutze den \"enthüllt\" Status von Notizbuchverknüpfungen.\" aktiviert ist] Verknüpfte Symbole einfärben",
-        "SETTINGS.revealedNotesTintColorNotLinkN": "[Nur wenn die Option \"Nutze den \"enthüllt\" Status von Notizbuchverknüpfungen.\" aktiviert ist] Unverknüpfte Symbole einfärben",
-        "SETTINGS.revealedNotesTintColorLinkH": "Spieler: Der eingetragene RGB Wert wird für Notizbuchverknüpfungen genutzt, die als \"verfügbar\" gelten (wird kein Wert eingetragen, tritt keine Färbung auf).   SL: Dies legt die Symbol Färbung während des Imports fest",
-        "SETTINGS.revealedNotesTintColorNotLinkH": "Spieler: Der eingetragene RGB Wert wird für Notizbuchverknüpfungen genutzt, die als \"nicht verfügbar\" gelten (wird kein Wert eingetragen, tritt keine Färbung auf).   SL: Dies legt die Symbol Färbung während des Imports fest",
-        "SETTINGS.revealedNotesTintColorNotRevealedN": "[Nur wenn die Option \"\"Enthüllt\" Status auf Notizbuchverknüpfungen\" aktiviert ist] \"Nicht enthüllt\" Symbol Färbung",
-        "SETTINGS.revealedNotesTintColorNotRevealedH": "SL: Der eingetragene RGB Wert wird für Notizbuchverknüpfungen genutzt, die für Spieler als \"nicht enthüllt\" gelten (wird kein Wert eingetragen, tritt keine Färbung auf)",
-        "SETTINGS.SpecificFolderN": "Ordnerauswahl",
-        "SETTINGS.SpecificFolderH": "Nur sinnvoll in Kombination mit der \"Notizbuch Standardordner\" Option \"spezifischer Ordner\"",
-        "SETTINGS.enableJournalThumbnailForGMsN": "SL Nutzer: Aktiviere Notizbuch Bilder in der Randleiste",
-        "SETTINGS.enableJournalThumbnailForGMsH": " ",
-        "SETTINGS.enableJournalThumbnailForPlayersN": "Spieler: Aktiviere Notizbuch Bilder in der Randleiste",
-        "SETTINGS.enableJournalThumbnailForPlayersH": " ",
-        "SETTINGS.journalThumbnailPositionH": "Legt die Ausrichtung des Miniaturbildes rechts oder links des Notizbucheintrags fest",
-        "SETTINGS.fontSizeN": "Schriftgröße überschreiben",
-        "SETTINGS.fontSizeH": "Überschreibt die Schriftgröße der Notizbucheinträgsübersicht. Beispiel: 1.5rem.",
-        "SETTINGS.maxWidthN": "Maximale Breite",
-        "SETTINGS.maxWidthH": "Die maximale Breite auf die ein Eintrag wachsen kann, bevor er geteilt wird.",
-        "SETTINGS.tooltipUseMousePositionForCoordinatesN": "Nutze die Mauszeigeposition als Ankerpunkt der Notizbuchvorschau",
-        "SETTINGS.debug.name": "Fehlerdiagnose aktivieren",
-        "SETTINGS.debug.hint": " ",
-        "SETTINGS.dialogs.resetsettings.confirm": "Moduleinstellungen zurücksetzen",
-        "SETTINGS.dialogs.resetsettings.cancel": "Abbrechen",
-        "SETTINGS.oneClickNoteCreationN": "Ein-Klick Notizerstellung",
         "Tooltip.Placement.title": "Vorschauplatzierung",
         "Tooltip.Placement.choices.north": "Norden",
         "Tooltip.Placement.choices.north-east": "Nordosten",
@@ -303,9 +375,6 @@
         "PlayerLabel": "Spieler Bezeichnung",
         "PinIsTransparent": "Transparente Verknüpfung?",
         "ShowOnlyToGM": "Zeige nur dem SL?",
-        "SETTINGS.AboutAppH": "Zeigt zusätzliche Informationen über \"Pin Cushion\" an",
-        "SETTINGS.PreviewMaxLengthH": "**NUR TEXTVORSCHAU** Wie viele Buchstaben soll die Textvorschau anzeigen?",
-        "SETTINGS.DefaultJournalPermissionH": "Die Standardberechtigung mit der ein Notizbucheintrag erstellt wird",
         "CreateMissingFoldersC": "<b>Erstelle einen Notizbucheintrag für jeden Spieler?</b> <br>Dies stellt sicher, dass jeder Spieler einen eigenen Order besitzt um darin Einträge zu erstellen.",
         "WarningRevealedNotes": "WARNUNG: Die Moduleinstellung \"Ermögliche den \"enthüllt\" Status für Notizbuchverknüpfungen.\" ist deaktiviert",
         "InfoRevealedNotes": "Die Moduleinstellung \"Ermögliche den \"enthüllt\" Status für Notizbuchverknüpfungen.\" ist aktiviert. Überprüfe folgende Moduleinstellungen: <br/><ul><li>\"Lege die Färbung von Notizbuchverknüpfungen abhängig von ihrem Enthüllungsstatus fest.</li><li>\"Verknüpftes Symbol einfärben\"</li><li>\"Unverknüpfte Symbole einfärben</li><li>\"\"Enthüllt\" Symbol Färbung\"</li><li>\"Nicht enthüllt\" Symbol Färbung</li></ul>",
@@ -313,13 +382,6 @@
         "SubtitleRevealedNotes": "\"Enthüllt\" Status auf Notizbuchverknüpfungen",
         "SubtitleTooltip": "Vorschau",
         "WarningBackgroundlessPins": "WARNUNG: Die Moduleinstellung \"Nutze hintergrundlose Verknüpfungen\" ist deaktiviert",
-        "WarningPlayerIconAutoOverride": "WARNUNG: Die Moduleinstellung \"Nutze immer Spieler spezifische Symbole\" ist deaktiviert",
-        "SETTINGS.enableTooltipByDefaultN": "Aktiviere standardmäßig die Schnellinfo",
-        "SETTINGS.enableTooltipByDefaultH": "Zeigt Journalvorschauen für Szenen und Notizen an, die die Welteinstellung übernehmen.",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.NONE": "Keine",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.LIMITED": "Begrenzt",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.OBSERVER": "Beobachter",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.OWNER": "Besitzer",
-        "SETTINGS.DefaultJournalPermission.PERMISSION.INHERIT": "Erben"
+        "WarningPlayerIconAutoOverride": "WARNUNG: Die Moduleinstellung \"Nutze immer Spieler spezifische Symbole\" ist deaktiviert"
     }
 }
