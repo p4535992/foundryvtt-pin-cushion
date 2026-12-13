@@ -2,8 +2,14 @@
 
 ## [Unreleased]
 
-- Added an Italian translation for Pin Cushion’s interface.
-- GMs and assistant GMs see high-contrast borders around pins on the Map Notes layer. Color identifies the saved journal link. Solid, double and dashed outlines distinguish all players, limited access and hidden pins. The world setting **Show pin status borders** is on by default. Each GM can also hide their own borders from the toolbar legend.
+## [14.0.1] - 2026-12-13
+
+### Added
+
+- **Map Pin Presets** includes one system-independent compendium scene with 192 ready-to-link notes. Eight category panels organize 48 Font Awesome icons. Each icon comes in Small (32 px), Medium (Foundry’s default of 40 px), Large (64 px) and Huge (96 px). Each variant carries its category for use with Tagger.
+- Copy a preset to another scene and drop a journal or page onto it. The preset adopts the linked title and keeps its icon, color, size and category. A label you have already edited stays on the pin.
+- GMs and assistant GMs can read a pin’s link and player visibility from its border on the Map Notes layer. The border color identifies the link. Solid, double and dashed lines indicate all players, limited access and hidden pins. **Show pin status borders** is enabled by default for the world. Each GM can also hide their own borders from the toolbar legend.
+- Added Italian localization for the Pin Cushion interface.
 
 ## [14.0.0] - 2026-12-13
 

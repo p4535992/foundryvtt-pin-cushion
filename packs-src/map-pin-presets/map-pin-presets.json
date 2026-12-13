@@ -1,0 +1,5854 @@
+{
+  "_id": "PcPinAtlasScene1",
+  "_stats": {
+    "coreVersion": "14.371"
+  },
+  "name": "Map Pin Presets",
+  "navigation": false,
+  "width": 3672,
+  "height": 1988,
+  "padding": 0,
+  "grid": {
+    "type": 0,
+    "size": 100
+  },
+  "tokenVision": false,
+  "initialLevel": "PcPinAtlasLevel1",
+  "levels": [
+    {
+      "_id": "PcPinAtlasLevel1",
+      "name": "Map Pin Presets",
+      "elevation": {
+        "bottom": 0,
+        "top": 10
+      },
+      "background": {
+        "color": "#101E2B"
+      },
+      "_key": "!scenes.levels!PcPinAtlasScene1.PcPinAtlasLevel1"
+    }
+  ],
+  "_key": "!scenes!PcPinAtlasScene1",
+  "tiles": [
+    {
+      "_id": "PcPresetPanel001",
+      "name": "Settlements",
+      "texture": {
+        "src": "modules/pin-cushion/assets/map-pin-size-grid.svg",
+        "anchorX": 0,
+        "anchorY": 0
+      },
+      "x": 32,
+      "y": 36,
+      "width": 884,
+      "height": 946,
+      "locked": true,
+      "_key": "!scenes.tiles!PcPinAtlasScene1.PcPresetPanel001"
+    },
+    {
+      "_id": "PcPresetPanel002",
+      "name": "Travel & ports",
+      "texture": {
+        "src": "modules/pin-cushion/assets/map-pin-size-grid.svg",
+        "anchorX": 0,
+        "anchorY": 0
+      },
+      "x": 940,
+      "y": 36,
+      "width": 884,
+      "height": 946,
+      "locked": true,
+      "_key": "!scenes.tiles!PcPinAtlasScene1.PcPresetPanel002"
+    },
+    {
+      "_id": "PcPresetPanel003",
+      "name": "Lore & faith",
+      "texture": {
+        "src": "modules/pin-cushion/assets/map-pin-size-grid.svg",
+        "anchorX": 0,
+        "anchorY": 0
+      },
+      "x": 1848,
+      "y": 36,
+      "width": 884,
+      "height": 946,
+      "locked": true,
+      "_key": "!scenes.tiles!PcPinAtlasScene1.PcPresetPanel003"
+    },
+    {
+      "_id": "PcPresetPanel004",
+      "name": "Care & trades",
+      "texture": {
+        "src": "modules/pin-cushion/assets/map-pin-size-grid.svg",
+        "anchorX": 0,
+        "anchorY": 0
+      },
+      "x": 2756,
+      "y": 36,
+      "width": 884,
+      "height": 946,
+      "locked": true,
+      "_key": "!scenes.tiles!PcPinAtlasScene1.PcPresetPanel004"
+    },
+    {
+      "_id": "PcPresetPanel005",
+      "name": "Wilderness",
+      "texture": {
+        "src": "modules/pin-cushion/assets/map-pin-size-grid.svg",
+        "anchorX": 0,
+        "anchorY": 0
+      },
+      "x": 32,
+      "y": 1006,
+      "width": 884,
+      "height": 946,
+      "locked": true,
+      "_key": "!scenes.tiles!PcPinAtlasScene1.PcPresetPanel005"
+    },
+    {
+      "_id": "PcPresetPanel006",
+      "name": "Lairs & threats",
+      "texture": {
+        "src": "modules/pin-cushion/assets/map-pin-size-grid.svg",
+        "anchorX": 0,
+        "anchorY": 0
+      },
+      "x": 940,
+      "y": 1006,
+      "width": 884,
+      "height": 946,
+      "locked": true,
+      "_key": "!scenes.tiles!PcPinAtlasScene1.PcPresetPanel006"
+    },
+    {
+      "_id": "PcPresetPanel007",
+      "name": "Fortifications",
+      "texture": {
+        "src": "modules/pin-cushion/assets/map-pin-size-grid.svg",
+        "anchorX": 0,
+        "anchorY": 0
+      },
+      "x": 1848,
+      "y": 1006,
+      "width": 884,
+      "height": 946,
+      "locked": true,
+      "_key": "!scenes.tiles!PcPinAtlasScene1.PcPresetPanel007"
+    },
+    {
+      "_id": "PcPresetPanel008",
+      "name": "Exploration",
+      "texture": {
+        "src": "modules/pin-cushion/assets/map-pin-size-grid.svg",
+        "anchorX": 0,
+        "anchorY": 0
+      },
+      "x": 2756,
+      "y": 1006,
+      "width": 884,
+      "height": 946,
+      "locked": true,
+      "_key": "!scenes.tiles!PcPinAtlasScene1.PcPresetPanel008"
+    }
+  ],
+  "drawings": [
+    {
+      "_id": "PcPresetText0100",
+      "name": "Settlements",
+      "shape": {
+        "type": "r",
+        "width": 860,
+        "height": 48
+      },
+      "x": 44,
+      "y": 44,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Settlements",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "textColor": "#FFCF71",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0100",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0101",
+      "name": "Mark inhabited places, from a single hamlet to the seat of a kingdom.",
+      "shape": {
+        "type": "r",
+        "width": 844,
+        "height": 46
+      },
+      "x": 52,
+      "y": 91,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Mark inhabited places, from a single hamlet to the seat of a kingdom.",
+      "fontFamily": "Arial",
+      "fontSize": 22,
+      "textColor": "#E1E9F0",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0101",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0102",
+      "name": "Capital",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 226,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Capital",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0102",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0103",
+      "name": "City",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 350,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "City",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0103",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0104",
+      "name": "Town",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 474,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Town",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0104",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0105",
+      "name": "Village",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 598,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Village",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0105",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0106",
+      "name": "Hamlet",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 722,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Hamlet",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0106",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0107",
+      "name": "Outpost",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 846,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Outpost",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0107",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0200",
+      "name": "Travel & ports",
+      "shape": {
+        "type": "r",
+        "width": 860,
+        "height": 48
+      },
+      "x": 952,
+      "y": 44,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Travel & ports",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "textColor": "#72C9FF",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0200",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0201",
+      "name": "Trace a journey across water, roads and mountain passes.",
+      "shape": {
+        "type": "r",
+        "width": 844,
+        "height": 46
+      },
+      "x": 960,
+      "y": 91,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Trace a journey across water, roads and mountain passes.",
+      "fontFamily": "Arial",
+      "fontSize": 22,
+      "textColor": "#E1E9F0",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0201",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0202",
+      "name": "Port",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 226,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Port",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0202",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0203",
+      "name": "Shipyard",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 350,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Shipyard",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0203",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0204",
+      "name": "Ferry",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 474,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Ferry",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0204",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0205",
+      "name": "Bridge",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 598,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Bridge",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0205",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0206",
+      "name": "Mountain Pass",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 722,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Mountain Pass",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0206",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0207",
+      "name": "Stables",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 846,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Stables",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0207",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0300",
+      "name": "Lore & faith",
+      "shape": {
+        "type": "r",
+        "width": 860,
+        "height": 48
+      },
+      "x": 1860,
+      "y": 44,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Lore & faith",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "textColor": "#D4AFFC",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0300",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0301",
+      "name": "Mark places of learning, worship and discovery.",
+      "shape": {
+        "type": "r",
+        "width": 844,
+        "height": 46
+      },
+      "x": 1868,
+      "y": 91,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Mark places of learning, worship and discovery.",
+      "fontFamily": "Arial",
+      "fontSize": 22,
+      "textColor": "#E1E9F0",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0301",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0302",
+      "name": "Library",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 226,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Library",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0302",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0303",
+      "name": "Academy",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 350,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Academy",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0303",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0304",
+      "name": "Archive",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 474,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Archive",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0304",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0305",
+      "name": "Temple",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 598,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Temple",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0305",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0306",
+      "name": "Shrine",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 722,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Shrine",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0306",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0307",
+      "name": "Observatory",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 846,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Observatory",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0307",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0400",
+      "name": "Care & trades",
+      "shape": {
+        "type": "r",
+        "width": 860,
+        "height": 48
+      },
+      "x": 2768,
+      "y": 44,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Care & trades",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "textColor": "#67DDD4",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0400",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0401",
+      "name": "Show where travelers can find care, lodging, supplies and skilled trades.",
+      "shape": {
+        "type": "r",
+        "width": 844,
+        "height": 46
+      },
+      "x": 2776,
+      "y": 91,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Show where travelers can find care, lodging, supplies and skilled trades.",
+      "fontFamily": "Arial",
+      "fontSize": 22,
+      "textColor": "#E1E9F0",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0401",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0402",
+      "name": "Hospital",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 226,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Hospital",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0402",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0403",
+      "name": "Healer",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 350,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Healer",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0403",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0404",
+      "name": "Apothecary",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 474,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Apothecary",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0404",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0405",
+      "name": "Inn",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 598,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Inn",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0405",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0406",
+      "name": "Market",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 722,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Market",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0406",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0407",
+      "name": "Blacksmith",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 846,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Blacksmith",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0407",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0500",
+      "name": "Wilderness",
+      "shape": {
+        "type": "r",
+        "width": 860,
+        "height": 48
+      },
+      "x": 44,
+      "y": 1014,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Wilderness",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "textColor": "#A2DB83",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0500",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0501",
+      "name": "Mark natural landmarks, water sources and wild terrain.",
+      "shape": {
+        "type": "r",
+        "width": 844,
+        "height": 46
+      },
+      "x": 52,
+      "y": 1061,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Mark natural landmarks, water sources and wild terrain.",
+      "fontFamily": "Arial",
+      "fontSize": 22,
+      "textColor": "#E1E9F0",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0501",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0502",
+      "name": "Forest",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 1196,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Forest",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0502",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0503",
+      "name": "Grove",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 1320,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Grove",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0503",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0504",
+      "name": "Mountain",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 1444,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Mountain",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0504",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0505",
+      "name": "Waterfall",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 1568,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Waterfall",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0505",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0506",
+      "name": "Marsh",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 1692,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Marsh",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0506",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0507",
+      "name": "Spring",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 52,
+      "y": 1816,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Spring",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0507",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0600",
+      "name": "Lairs & threats",
+      "shape": {
+        "type": "r",
+        "width": 860,
+        "height": 48
+      },
+      "x": 952,
+      "y": 1014,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Lairs & threats",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "textColor": "#FF919A",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0600",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0601",
+      "name": "Locate creatures, hideouts and places haunted by the dead.",
+      "shape": {
+        "type": "r",
+        "width": 844,
+        "height": 46
+      },
+      "x": 960,
+      "y": 1061,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Locate creatures, hideouts and places haunted by the dead.",
+      "fontFamily": "Arial",
+      "fontSize": 22,
+      "textColor": "#E1E9F0",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0601",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0602",
+      "name": "Monster",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 1196,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Monster",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0602",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0603",
+      "name": "Dragon Lair",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 1320,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Dragon Lair",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0603",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0604",
+      "name": "Beast Den",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 1444,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Beast Den",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0604",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0605",
+      "name": "Bandit Hideout",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 1568,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Bandit Hideout",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0605",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0606",
+      "name": "Necropolis",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 1692,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Necropolis",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0606",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0607",
+      "name": "Haunted Ruins",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 960,
+      "y": 1816,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Haunted Ruins",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0607",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0700",
+      "name": "Fortifications",
+      "shape": {
+        "type": "r",
+        "width": 860,
+        "height": 48
+      },
+      "x": 1860,
+      "y": 1014,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Fortifications",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "textColor": "#AABEFF",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0700",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0701",
+      "name": "Mark defended sites, garrisons and entrances to fortified settlements.",
+      "shape": {
+        "type": "r",
+        "width": 844,
+        "height": 46
+      },
+      "x": 1868,
+      "y": 1061,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Mark defended sites, garrisons and entrances to fortified settlements.",
+      "fontFamily": "Arial",
+      "fontSize": 22,
+      "textColor": "#E1E9F0",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0701",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0702",
+      "name": "Castle",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 1196,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Castle",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0702",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0703",
+      "name": "Fort",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 1320,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Fort",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0703",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0704",
+      "name": "Watchtower",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 1444,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Watchtower",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0704",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0705",
+      "name": "City Gate",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 1568,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "City Gate",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0705",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0706",
+      "name": "Barracks",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 1692,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Barracks",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0706",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0707",
+      "name": "Prison",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 1868,
+      "y": 1816,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Prison",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0707",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0800",
+      "name": "Exploration",
+      "shape": {
+        "type": "r",
+        "width": 860,
+        "height": 48
+      },
+      "x": 2768,
+      "y": 1014,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Exploration",
+      "fontFamily": "Arial",
+      "fontSize": 38,
+      "textColor": "#FFAF71",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0800",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0801",
+      "name": "Mark discoveries, hazards and stopping places along an expedition.",
+      "shape": {
+        "type": "r",
+        "width": 844,
+        "height": 46
+      },
+      "x": 2776,
+      "y": 1061,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Mark discoveries, hazards and stopping places along an expedition.",
+      "fontFamily": "Arial",
+      "fontSize": 22,
+      "textColor": "#E1E9F0",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0801",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0802",
+      "name": "Dungeon",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 1196,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Dungeon",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0802",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0803",
+      "name": "Cave",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 1320,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Cave",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0803",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0804",
+      "name": "Treasure",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 1444,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Treasure",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0804",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0805",
+      "name": "Portal",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 1568,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Portal",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0805",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0806",
+      "name": "Trap",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 1692,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Trap",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0806",
+      "author": "PcPinAtlasAuthor"
+    },
+    {
+      "_id": "PcPresetText0807",
+      "name": "Campsite",
+      "shape": {
+        "type": "r",
+        "width": 182,
+        "height": 104
+      },
+      "x": 2776,
+      "y": 1816,
+      "fillType": 0,
+      "strokeWidth": 0,
+      "text": "Campsite",
+      "fontFamily": "Arial",
+      "fontSize": 26,
+      "textColor": "#F1F4F7",
+      "textAlpha": 1,
+      "_key": "!scenes.drawings!PcPinAtlasScene1.PcPresetText0807",
+      "author": "PcPinAtlasAuthor"
+    }
+  ],
+  "notes": [
+    {
+      "_id": "PcSizePreset1101",
+      "x": 332,
+      "y": 278,
+      "iconSize": 32,
+      "text": "Small Capital",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:crown",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Small Capital"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1101"
+    },
+    {
+      "_id": "PcPinPreset01001",
+      "x": 484,
+      "y": 278,
+      "iconSize": 40,
+      "text": "Medium Capital",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:crown",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Capital"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset01001"
+    },
+    {
+      "_id": "PcSizePreset1103",
+      "x": 636,
+      "y": 278,
+      "iconSize": 64,
+      "text": "Large Capital",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:crown",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Large Capital"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1103"
+    },
+    {
+      "_id": "PcSizePreset1104",
+      "x": 788,
+      "y": 278,
+      "iconSize": 96,
+      "text": "Huge Capital",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:crown",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Capital"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1104"
+    },
+    {
+      "_id": "PcSizePreset1201",
+      "x": 332,
+      "y": 402,
+      "iconSize": 32,
+      "text": "Small City",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:city",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Small City"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1201"
+    },
+    {
+      "_id": "PcPinPreset01002",
+      "x": 484,
+      "y": 402,
+      "iconSize": 40,
+      "text": "Medium City",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:city",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Medium City"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset01002"
+    },
+    {
+      "_id": "PcSizePreset1203",
+      "x": 636,
+      "y": 402,
+      "iconSize": 64,
+      "text": "Large City",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:city",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Large City"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1203"
+    },
+    {
+      "_id": "PcSizePreset1204",
+      "x": 788,
+      "y": 402,
+      "iconSize": 96,
+      "text": "Huge City",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:city",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Huge City"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1204"
+    },
+    {
+      "_id": "PcSizePreset1301",
+      "x": 332,
+      "y": 526,
+      "iconSize": 32,
+      "text": "Small Town",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:building",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Small Town"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1301"
+    },
+    {
+      "_id": "PcPinPreset01003",
+      "x": 484,
+      "y": 526,
+      "iconSize": 40,
+      "text": "Medium Town",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:building",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Town"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset01003"
+    },
+    {
+      "_id": "PcSizePreset1303",
+      "x": 636,
+      "y": 526,
+      "iconSize": 64,
+      "text": "Large Town",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:building",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Large Town"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1303"
+    },
+    {
+      "_id": "PcSizePreset1304",
+      "x": 788,
+      "y": 526,
+      "iconSize": 96,
+      "text": "Huge Town",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:building",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Town"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1304"
+    },
+    {
+      "_id": "PcSizePreset1401",
+      "x": 332,
+      "y": 650,
+      "iconSize": 32,
+      "text": "Small Village",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:house-chimney",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Small Village"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1401"
+    },
+    {
+      "_id": "PcPinPreset01004",
+      "x": 484,
+      "y": 650,
+      "iconSize": 40,
+      "text": "Medium Village",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:house-chimney",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Village"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset01004"
+    },
+    {
+      "_id": "PcSizePreset1403",
+      "x": 636,
+      "y": 650,
+      "iconSize": 64,
+      "text": "Large Village",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:house-chimney",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Large Village"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1403"
+    },
+    {
+      "_id": "PcSizePreset1404",
+      "x": 788,
+      "y": 650,
+      "iconSize": 96,
+      "text": "Huge Village",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:house-chimney",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Village"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1404"
+    },
+    {
+      "_id": "PcSizePreset1501",
+      "x": 332,
+      "y": 774,
+      "iconSize": 32,
+      "text": "Small Hamlet",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:house",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Small Hamlet"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1501"
+    },
+    {
+      "_id": "PcPinPreset01005",
+      "x": 484,
+      "y": 774,
+      "iconSize": 40,
+      "text": "Medium Hamlet",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:house",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Hamlet"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset01005"
+    },
+    {
+      "_id": "PcSizePreset1503",
+      "x": 636,
+      "y": 774,
+      "iconSize": 64,
+      "text": "Large Hamlet",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:house",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Large Hamlet"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1503"
+    },
+    {
+      "_id": "PcSizePreset1504",
+      "x": 788,
+      "y": 774,
+      "iconSize": 96,
+      "text": "Huge Hamlet",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:house",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Hamlet"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1504"
+    },
+    {
+      "_id": "PcSizePreset1601",
+      "x": 332,
+      "y": 898,
+      "iconSize": 32,
+      "text": "Small Outpost",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:flag",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Small Outpost"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1601"
+    },
+    {
+      "_id": "PcPinPreset01006",
+      "x": 484,
+      "y": 898,
+      "iconSize": 40,
+      "text": "Medium Outpost",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:flag",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Outpost"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset01006"
+    },
+    {
+      "_id": "PcSizePreset1603",
+      "x": 636,
+      "y": 898,
+      "iconSize": 64,
+      "text": "Large Outpost",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:flag",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Large Outpost"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1603"
+    },
+    {
+      "_id": "PcSizePreset1604",
+      "x": 788,
+      "y": 898,
+      "iconSize": 96,
+      "text": "Huge Outpost",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:flag",
+          "fontIconColor": "#FFCF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Outpost"
+        },
+        "tagger": {
+          "tags": ["Settlements"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset1604"
+    },
+    {
+      "_id": "PcSizePreset2101",
+      "x": 1240,
+      "y": 278,
+      "iconSize": 32,
+      "text": "Small Port",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:anchor",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Small Port"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2101"
+    },
+    {
+      "_id": "PcPinPreset02001",
+      "x": 1392,
+      "y": 278,
+      "iconSize": 40,
+      "text": "Medium Port",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:anchor",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Medium Port"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset02001"
+    },
+    {
+      "_id": "PcSizePreset2103",
+      "x": 1544,
+      "y": 278,
+      "iconSize": 64,
+      "text": "Large Port",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:anchor",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Large Port"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2103"
+    },
+    {
+      "_id": "PcSizePreset2104",
+      "x": 1696,
+      "y": 278,
+      "iconSize": 96,
+      "text": "Huge Port",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:anchor",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Huge Port"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2104"
+    },
+    {
+      "_id": "PcSizePreset2201",
+      "x": 1240,
+      "y": 402,
+      "iconSize": 32,
+      "text": "Small Shipyard",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:ship",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Small Shipyard"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2201"
+    },
+    {
+      "_id": "PcPinPreset02002",
+      "x": 1392,
+      "y": 402,
+      "iconSize": 40,
+      "text": "Medium Shipyard",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:ship",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Medium Shipyard"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset02002"
+    },
+    {
+      "_id": "PcSizePreset2203",
+      "x": 1544,
+      "y": 402,
+      "iconSize": 64,
+      "text": "Large Shipyard",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:ship",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Large Shipyard"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2203"
+    },
+    {
+      "_id": "PcSizePreset2204",
+      "x": 1696,
+      "y": 402,
+      "iconSize": 96,
+      "text": "Huge Shipyard",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:ship",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Huge Shipyard"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2204"
+    },
+    {
+      "_id": "PcSizePreset2301",
+      "x": 1240,
+      "y": 526,
+      "iconSize": 32,
+      "text": "Small Ferry",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:sailboat",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Small Ferry"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2301"
+    },
+    {
+      "_id": "PcPinPreset02003",
+      "x": 1392,
+      "y": 526,
+      "iconSize": 40,
+      "text": "Medium Ferry",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:sailboat",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Medium Ferry"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset02003"
+    },
+    {
+      "_id": "PcSizePreset2303",
+      "x": 1544,
+      "y": 526,
+      "iconSize": 64,
+      "text": "Large Ferry",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:sailboat",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Large Ferry"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2303"
+    },
+    {
+      "_id": "PcSizePreset2304",
+      "x": 1696,
+      "y": 526,
+      "iconSize": 96,
+      "text": "Huge Ferry",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:sailboat",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Huge Ferry"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2304"
+    },
+    {
+      "_id": "PcSizePreset2401",
+      "x": 1240,
+      "y": 650,
+      "iconSize": 32,
+      "text": "Small Bridge",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:bridge",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Small Bridge"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2401"
+    },
+    {
+      "_id": "PcPinPreset02004",
+      "x": 1392,
+      "y": 650,
+      "iconSize": 40,
+      "text": "Medium Bridge",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:bridge",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Medium Bridge"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset02004"
+    },
+    {
+      "_id": "PcSizePreset2403",
+      "x": 1544,
+      "y": 650,
+      "iconSize": 64,
+      "text": "Large Bridge",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:bridge",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Large Bridge"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2403"
+    },
+    {
+      "_id": "PcSizePreset2404",
+      "x": 1696,
+      "y": 650,
+      "iconSize": 96,
+      "text": "Huge Bridge",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:bridge",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Huge Bridge"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2404"
+    },
+    {
+      "_id": "PcSizePreset2501",
+      "x": 1240,
+      "y": 774,
+      "iconSize": 32,
+      "text": "Small Mountain Pass",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:road",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Small Mountain Pass"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2501"
+    },
+    {
+      "_id": "PcPinPreset02005",
+      "x": 1392,
+      "y": 774,
+      "iconSize": 40,
+      "text": "Medium Mountain Pass",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:road",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Medium Mountain Pass"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset02005"
+    },
+    {
+      "_id": "PcSizePreset2503",
+      "x": 1544,
+      "y": 774,
+      "iconSize": 64,
+      "text": "Large Mountain Pass",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:road",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Large Mountain Pass"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2503"
+    },
+    {
+      "_id": "PcSizePreset2504",
+      "x": 1696,
+      "y": 774,
+      "iconSize": 96,
+      "text": "Huge Mountain Pass",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:road",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Huge Mountain Pass"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2504"
+    },
+    {
+      "_id": "PcSizePreset2601",
+      "x": 1240,
+      "y": 898,
+      "iconSize": 32,
+      "text": "Small Stables",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:horse",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Small Stables"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2601"
+    },
+    {
+      "_id": "PcPinPreset02006",
+      "x": 1392,
+      "y": 898,
+      "iconSize": 40,
+      "text": "Medium Stables",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:horse",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Medium Stables"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset02006"
+    },
+    {
+      "_id": "PcSizePreset2603",
+      "x": 1544,
+      "y": 898,
+      "iconSize": 64,
+      "text": "Large Stables",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:horse",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Large Stables"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2603"
+    },
+    {
+      "_id": "PcSizePreset2604",
+      "x": 1696,
+      "y": 898,
+      "iconSize": 96,
+      "text": "Huge Stables",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:horse",
+          "fontIconColor": "#72C9FF",
+          "hasBackground": true,
+          "presetLabel": "Huge Stables"
+        },
+        "tagger": {
+          "tags": ["Travel & ports"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset2604"
+    },
+    {
+      "_id": "PcSizePreset3101",
+      "x": 2148,
+      "y": 278,
+      "iconSize": 32,
+      "text": "Small Library",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:book-open",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Small Library"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3101"
+    },
+    {
+      "_id": "PcPinPreset03001",
+      "x": 2300,
+      "y": 278,
+      "iconSize": 40,
+      "text": "Medium Library",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:book-open",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Medium Library"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset03001"
+    },
+    {
+      "_id": "PcSizePreset3103",
+      "x": 2452,
+      "y": 278,
+      "iconSize": 64,
+      "text": "Large Library",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:book-open",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Large Library"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3103"
+    },
+    {
+      "_id": "PcSizePreset3104",
+      "x": 2604,
+      "y": 278,
+      "iconSize": 96,
+      "text": "Huge Library",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:book-open",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Huge Library"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3104"
+    },
+    {
+      "_id": "PcSizePreset3201",
+      "x": 2148,
+      "y": 402,
+      "iconSize": 32,
+      "text": "Small Academy",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:graduation-cap",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Small Academy"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3201"
+    },
+    {
+      "_id": "PcPinPreset03002",
+      "x": 2300,
+      "y": 402,
+      "iconSize": 40,
+      "text": "Medium Academy",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:graduation-cap",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Medium Academy"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset03002"
+    },
+    {
+      "_id": "PcSizePreset3203",
+      "x": 2452,
+      "y": 402,
+      "iconSize": 64,
+      "text": "Large Academy",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:graduation-cap",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Large Academy"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3203"
+    },
+    {
+      "_id": "PcSizePreset3204",
+      "x": 2604,
+      "y": 402,
+      "iconSize": 96,
+      "text": "Huge Academy",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:graduation-cap",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Huge Academy"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3204"
+    },
+    {
+      "_id": "PcSizePreset3301",
+      "x": 2148,
+      "y": 526,
+      "iconSize": 32,
+      "text": "Small Archive",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:box-archive",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Small Archive"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3301"
+    },
+    {
+      "_id": "PcPinPreset03003",
+      "x": 2300,
+      "y": 526,
+      "iconSize": 40,
+      "text": "Medium Archive",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:box-archive",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Medium Archive"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset03003"
+    },
+    {
+      "_id": "PcSizePreset3303",
+      "x": 2452,
+      "y": 526,
+      "iconSize": 64,
+      "text": "Large Archive",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:box-archive",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Large Archive"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3303"
+    },
+    {
+      "_id": "PcSizePreset3304",
+      "x": 2604,
+      "y": 526,
+      "iconSize": 96,
+      "text": "Huge Archive",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:box-archive",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Huge Archive"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3304"
+    },
+    {
+      "_id": "PcSizePreset3401",
+      "x": 2148,
+      "y": 650,
+      "iconSize": 32,
+      "text": "Small Temple",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:place-of-worship",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Small Temple"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3401"
+    },
+    {
+      "_id": "PcPinPreset03004",
+      "x": 2300,
+      "y": 650,
+      "iconSize": 40,
+      "text": "Medium Temple",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:place-of-worship",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Medium Temple"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset03004"
+    },
+    {
+      "_id": "PcSizePreset3403",
+      "x": 2452,
+      "y": 650,
+      "iconSize": 64,
+      "text": "Large Temple",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:place-of-worship",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Large Temple"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3403"
+    },
+    {
+      "_id": "PcSizePreset3404",
+      "x": 2604,
+      "y": 650,
+      "iconSize": 96,
+      "text": "Huge Temple",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:place-of-worship",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Huge Temple"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3404"
+    },
+    {
+      "_id": "PcSizePreset3501",
+      "x": 2148,
+      "y": 774,
+      "iconSize": 32,
+      "text": "Small Shrine",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hands-praying",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Small Shrine"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3501"
+    },
+    {
+      "_id": "PcPinPreset03005",
+      "x": 2300,
+      "y": 774,
+      "iconSize": 40,
+      "text": "Medium Shrine",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hands-praying",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Medium Shrine"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset03005"
+    },
+    {
+      "_id": "PcSizePreset3503",
+      "x": 2452,
+      "y": 774,
+      "iconSize": 64,
+      "text": "Large Shrine",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hands-praying",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Large Shrine"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3503"
+    },
+    {
+      "_id": "PcSizePreset3504",
+      "x": 2604,
+      "y": 774,
+      "iconSize": 96,
+      "text": "Huge Shrine",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hands-praying",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Huge Shrine"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3504"
+    },
+    {
+      "_id": "PcSizePreset3601",
+      "x": 2148,
+      "y": 898,
+      "iconSize": 32,
+      "text": "Small Observatory",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:star",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Small Observatory"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3601"
+    },
+    {
+      "_id": "PcPinPreset03006",
+      "x": 2300,
+      "y": 898,
+      "iconSize": 40,
+      "text": "Medium Observatory",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:star",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Medium Observatory"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset03006"
+    },
+    {
+      "_id": "PcSizePreset3603",
+      "x": 2452,
+      "y": 898,
+      "iconSize": 64,
+      "text": "Large Observatory",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:star",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Large Observatory"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3603"
+    },
+    {
+      "_id": "PcSizePreset3604",
+      "x": 2604,
+      "y": 898,
+      "iconSize": 96,
+      "text": "Huge Observatory",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:star",
+          "fontIconColor": "#D4AFFC",
+          "hasBackground": true,
+          "presetLabel": "Huge Observatory"
+        },
+        "tagger": {
+          "tags": ["Lore & faith"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset3604"
+    },
+    {
+      "_id": "PcSizePreset4101",
+      "x": 3056,
+      "y": 278,
+      "iconSize": 32,
+      "text": "Small Hospital",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hospital",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Small Hospital"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4101"
+    },
+    {
+      "_id": "PcPinPreset04001",
+      "x": 3208,
+      "y": 278,
+      "iconSize": 40,
+      "text": "Medium Hospital",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hospital",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Medium Hospital"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset04001"
+    },
+    {
+      "_id": "PcSizePreset4103",
+      "x": 3360,
+      "y": 278,
+      "iconSize": 64,
+      "text": "Large Hospital",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hospital",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Large Hospital"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4103"
+    },
+    {
+      "_id": "PcSizePreset4104",
+      "x": 3512,
+      "y": 278,
+      "iconSize": 96,
+      "text": "Huge Hospital",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hospital",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Huge Hospital"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4104"
+    },
+    {
+      "_id": "PcSizePreset4201",
+      "x": 3056,
+      "y": 402,
+      "iconSize": 32,
+      "text": "Small Healer",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:kit-medical",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Small Healer"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4201"
+    },
+    {
+      "_id": "PcPinPreset04002",
+      "x": 3208,
+      "y": 402,
+      "iconSize": 40,
+      "text": "Medium Healer",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:kit-medical",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Medium Healer"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset04002"
+    },
+    {
+      "_id": "PcSizePreset4203",
+      "x": 3360,
+      "y": 402,
+      "iconSize": 64,
+      "text": "Large Healer",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:kit-medical",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Large Healer"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4203"
+    },
+    {
+      "_id": "PcSizePreset4204",
+      "x": 3512,
+      "y": 402,
+      "iconSize": 96,
+      "text": "Huge Healer",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:kit-medical",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Huge Healer"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4204"
+    },
+    {
+      "_id": "PcSizePreset4301",
+      "x": 3056,
+      "y": 526,
+      "iconSize": 32,
+      "text": "Small Apothecary",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:mortar-pestle",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Small Apothecary"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4301"
+    },
+    {
+      "_id": "PcPinPreset04003",
+      "x": 3208,
+      "y": 526,
+      "iconSize": 40,
+      "text": "Medium Apothecary",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:mortar-pestle",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Medium Apothecary"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset04003"
+    },
+    {
+      "_id": "PcSizePreset4303",
+      "x": 3360,
+      "y": 526,
+      "iconSize": 64,
+      "text": "Large Apothecary",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:mortar-pestle",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Large Apothecary"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4303"
+    },
+    {
+      "_id": "PcSizePreset4304",
+      "x": 3512,
+      "y": 526,
+      "iconSize": 96,
+      "text": "Huge Apothecary",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:mortar-pestle",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Huge Apothecary"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4304"
+    },
+    {
+      "_id": "PcSizePreset4401",
+      "x": 3056,
+      "y": 650,
+      "iconSize": 32,
+      "text": "Small Inn",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:bed",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Small Inn"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4401"
+    },
+    {
+      "_id": "PcPinPreset04004",
+      "x": 3208,
+      "y": 650,
+      "iconSize": 40,
+      "text": "Medium Inn",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:bed",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Medium Inn"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset04004"
+    },
+    {
+      "_id": "PcSizePreset4403",
+      "x": 3360,
+      "y": 650,
+      "iconSize": 64,
+      "text": "Large Inn",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:bed",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Large Inn"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4403"
+    },
+    {
+      "_id": "PcSizePreset4404",
+      "x": 3512,
+      "y": 650,
+      "iconSize": 96,
+      "text": "Huge Inn",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:bed",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Huge Inn"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4404"
+    },
+    {
+      "_id": "PcSizePreset4501",
+      "x": 3056,
+      "y": 774,
+      "iconSize": 32,
+      "text": "Small Market",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:store",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Small Market"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4501"
+    },
+    {
+      "_id": "PcPinPreset04005",
+      "x": 3208,
+      "y": 774,
+      "iconSize": 40,
+      "text": "Medium Market",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:store",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Medium Market"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset04005"
+    },
+    {
+      "_id": "PcSizePreset4503",
+      "x": 3360,
+      "y": 774,
+      "iconSize": 64,
+      "text": "Large Market",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:store",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Large Market"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4503"
+    },
+    {
+      "_id": "PcSizePreset4504",
+      "x": 3512,
+      "y": 774,
+      "iconSize": 96,
+      "text": "Huge Market",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:store",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Huge Market"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4504"
+    },
+    {
+      "_id": "PcSizePreset4601",
+      "x": 3056,
+      "y": 898,
+      "iconSize": 32,
+      "text": "Small Blacksmith",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hammer",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Small Blacksmith"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4601"
+    },
+    {
+      "_id": "PcPinPreset04006",
+      "x": 3208,
+      "y": 898,
+      "iconSize": 40,
+      "text": "Medium Blacksmith",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hammer",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Medium Blacksmith"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset04006"
+    },
+    {
+      "_id": "PcSizePreset4603",
+      "x": 3360,
+      "y": 898,
+      "iconSize": 64,
+      "text": "Large Blacksmith",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hammer",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Large Blacksmith"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4603"
+    },
+    {
+      "_id": "PcSizePreset4604",
+      "x": 3512,
+      "y": 898,
+      "iconSize": 96,
+      "text": "Huge Blacksmith",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:hammer",
+          "fontIconColor": "#67DDD4",
+          "hasBackground": true,
+          "presetLabel": "Huge Blacksmith"
+        },
+        "tagger": {
+          "tags": ["Care & trades"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset4604"
+    },
+    {
+      "_id": "PcSizePreset5101",
+      "x": 332,
+      "y": 1248,
+      "iconSize": 32,
+      "text": "Small Forest",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tree",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Small Forest"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5101"
+    },
+    {
+      "_id": "PcPinPreset05001",
+      "x": 484,
+      "y": 1248,
+      "iconSize": 40,
+      "text": "Medium Forest",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tree",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Medium Forest"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset05001"
+    },
+    {
+      "_id": "PcSizePreset5103",
+      "x": 636,
+      "y": 1248,
+      "iconSize": 64,
+      "text": "Large Forest",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tree",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Large Forest"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5103"
+    },
+    {
+      "_id": "PcSizePreset5104",
+      "x": 788,
+      "y": 1248,
+      "iconSize": 96,
+      "text": "Huge Forest",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tree",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Huge Forest"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5104"
+    },
+    {
+      "_id": "PcSizePreset5201",
+      "x": 332,
+      "y": 1372,
+      "iconSize": 32,
+      "text": "Small Grove",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:seedling",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Small Grove"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5201"
+    },
+    {
+      "_id": "PcPinPreset05002",
+      "x": 484,
+      "y": 1372,
+      "iconSize": 40,
+      "text": "Medium Grove",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:seedling",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Medium Grove"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset05002"
+    },
+    {
+      "_id": "PcSizePreset5203",
+      "x": 636,
+      "y": 1372,
+      "iconSize": 64,
+      "text": "Large Grove",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:seedling",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Large Grove"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5203"
+    },
+    {
+      "_id": "PcSizePreset5204",
+      "x": 788,
+      "y": 1372,
+      "iconSize": 96,
+      "text": "Huge Grove",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:seedling",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Huge Grove"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5204"
+    },
+    {
+      "_id": "PcSizePreset5301",
+      "x": 332,
+      "y": 1496,
+      "iconSize": 32,
+      "text": "Small Mountain",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:mountain",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Small Mountain"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5301"
+    },
+    {
+      "_id": "PcPinPreset05003",
+      "x": 484,
+      "y": 1496,
+      "iconSize": 40,
+      "text": "Medium Mountain",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:mountain",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Medium Mountain"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset05003"
+    },
+    {
+      "_id": "PcSizePreset5303",
+      "x": 636,
+      "y": 1496,
+      "iconSize": 64,
+      "text": "Large Mountain",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:mountain",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Large Mountain"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5303"
+    },
+    {
+      "_id": "PcSizePreset5304",
+      "x": 788,
+      "y": 1496,
+      "iconSize": 96,
+      "text": "Huge Mountain",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:mountain",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Huge Mountain"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5304"
+    },
+    {
+      "_id": "PcSizePreset5401",
+      "x": 332,
+      "y": 1620,
+      "iconSize": 32,
+      "text": "Small Waterfall",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:water",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Small Waterfall"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5401"
+    },
+    {
+      "_id": "PcPinPreset05004",
+      "x": 484,
+      "y": 1620,
+      "iconSize": 40,
+      "text": "Medium Waterfall",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:water",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Medium Waterfall"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset05004"
+    },
+    {
+      "_id": "PcSizePreset5403",
+      "x": 636,
+      "y": 1620,
+      "iconSize": 64,
+      "text": "Large Waterfall",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:water",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Large Waterfall"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5403"
+    },
+    {
+      "_id": "PcSizePreset5404",
+      "x": 788,
+      "y": 1620,
+      "iconSize": 96,
+      "text": "Huge Waterfall",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:water",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Huge Waterfall"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5404"
+    },
+    {
+      "_id": "PcSizePreset5501",
+      "x": 332,
+      "y": 1744,
+      "iconSize": 32,
+      "text": "Small Marsh",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:frog",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Small Marsh"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5501"
+    },
+    {
+      "_id": "PcPinPreset05005",
+      "x": 484,
+      "y": 1744,
+      "iconSize": 40,
+      "text": "Medium Marsh",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:frog",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Medium Marsh"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset05005"
+    },
+    {
+      "_id": "PcSizePreset5503",
+      "x": 636,
+      "y": 1744,
+      "iconSize": 64,
+      "text": "Large Marsh",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:frog",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Large Marsh"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5503"
+    },
+    {
+      "_id": "PcSizePreset5504",
+      "x": 788,
+      "y": 1744,
+      "iconSize": 96,
+      "text": "Huge Marsh",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:frog",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Huge Marsh"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5504"
+    },
+    {
+      "_id": "PcSizePreset5601",
+      "x": 332,
+      "y": 1868,
+      "iconSize": 32,
+      "text": "Small Spring",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:droplet",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Small Spring"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5601"
+    },
+    {
+      "_id": "PcPinPreset05006",
+      "x": 484,
+      "y": 1868,
+      "iconSize": 40,
+      "text": "Medium Spring",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:droplet",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Medium Spring"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset05006"
+    },
+    {
+      "_id": "PcSizePreset5603",
+      "x": 636,
+      "y": 1868,
+      "iconSize": 64,
+      "text": "Large Spring",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:droplet",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Large Spring"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5603"
+    },
+    {
+      "_id": "PcSizePreset5604",
+      "x": 788,
+      "y": 1868,
+      "iconSize": 96,
+      "text": "Huge Spring",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:droplet",
+          "fontIconColor": "#A2DB83",
+          "hasBackground": true,
+          "presetLabel": "Huge Spring"
+        },
+        "tagger": {
+          "tags": ["Wilderness"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset5604"
+    },
+    {
+      "_id": "PcSizePreset6101",
+      "x": 1240,
+      "y": 1248,
+      "iconSize": 32,
+      "text": "Small Monster",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:spider",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Small Monster"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6101"
+    },
+    {
+      "_id": "PcPinPreset06001",
+      "x": 1392,
+      "y": 1248,
+      "iconSize": 40,
+      "text": "Medium Monster",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:spider",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Medium Monster"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset06001"
+    },
+    {
+      "_id": "PcSizePreset6103",
+      "x": 1544,
+      "y": 1248,
+      "iconSize": 64,
+      "text": "Large Monster",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:spider",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Large Monster"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6103"
+    },
+    {
+      "_id": "PcSizePreset6104",
+      "x": 1696,
+      "y": 1248,
+      "iconSize": 96,
+      "text": "Huge Monster",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:spider",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Huge Monster"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6104"
+    },
+    {
+      "_id": "PcSizePreset6201",
+      "x": 1240,
+      "y": 1372,
+      "iconSize": 32,
+      "text": "Small Dragon Lair",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:dragon",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Small Dragon Lair"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6201"
+    },
+    {
+      "_id": "PcPinPreset06002",
+      "x": 1392,
+      "y": 1372,
+      "iconSize": 40,
+      "text": "Medium Dragon Lair",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:dragon",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Medium Dragon Lair"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset06002"
+    },
+    {
+      "_id": "PcSizePreset6203",
+      "x": 1544,
+      "y": 1372,
+      "iconSize": 64,
+      "text": "Large Dragon Lair",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:dragon",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Large Dragon Lair"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6203"
+    },
+    {
+      "_id": "PcSizePreset6204",
+      "x": 1696,
+      "y": 1372,
+      "iconSize": 96,
+      "text": "Huge Dragon Lair",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:dragon",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Huge Dragon Lair"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6204"
+    },
+    {
+      "_id": "PcSizePreset6301",
+      "x": 1240,
+      "y": 1496,
+      "iconSize": 32,
+      "text": "Small Beast Den",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:paw",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Small Beast Den"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6301"
+    },
+    {
+      "_id": "PcPinPreset06003",
+      "x": 1392,
+      "y": 1496,
+      "iconSize": 40,
+      "text": "Medium Beast Den",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:paw",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Medium Beast Den"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset06003"
+    },
+    {
+      "_id": "PcSizePreset6303",
+      "x": 1544,
+      "y": 1496,
+      "iconSize": 64,
+      "text": "Large Beast Den",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:paw",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Large Beast Den"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6303"
+    },
+    {
+      "_id": "PcSizePreset6304",
+      "x": 1696,
+      "y": 1496,
+      "iconSize": 96,
+      "text": "Huge Beast Den",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:paw",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Huge Beast Den"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6304"
+    },
+    {
+      "_id": "PcSizePreset6401",
+      "x": 1240,
+      "y": 1620,
+      "iconSize": 32,
+      "text": "Small Bandit Hideout",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:user-secret",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Small Bandit Hideout"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6401"
+    },
+    {
+      "_id": "PcPinPreset06004",
+      "x": 1392,
+      "y": 1620,
+      "iconSize": 40,
+      "text": "Medium Bandit Hideout",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:user-secret",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Medium Bandit Hideout"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset06004"
+    },
+    {
+      "_id": "PcSizePreset6403",
+      "x": 1544,
+      "y": 1620,
+      "iconSize": 64,
+      "text": "Large Bandit Hideout",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:user-secret",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Large Bandit Hideout"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6403"
+    },
+    {
+      "_id": "PcSizePreset6404",
+      "x": 1696,
+      "y": 1620,
+      "iconSize": 96,
+      "text": "Huge Bandit Hideout",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:user-secret",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Huge Bandit Hideout"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6404"
+    },
+    {
+      "_id": "PcSizePreset6501",
+      "x": 1240,
+      "y": 1744,
+      "iconSize": 32,
+      "text": "Small Necropolis",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:skull",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Small Necropolis"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6501"
+    },
+    {
+      "_id": "PcPinPreset06005",
+      "x": 1392,
+      "y": 1744,
+      "iconSize": 40,
+      "text": "Medium Necropolis",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:skull",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Medium Necropolis"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset06005"
+    },
+    {
+      "_id": "PcSizePreset6503",
+      "x": 1544,
+      "y": 1744,
+      "iconSize": 64,
+      "text": "Large Necropolis",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:skull",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Large Necropolis"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6503"
+    },
+    {
+      "_id": "PcSizePreset6504",
+      "x": 1696,
+      "y": 1744,
+      "iconSize": 96,
+      "text": "Huge Necropolis",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:skull",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Huge Necropolis"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6504"
+    },
+    {
+      "_id": "PcSizePreset6601",
+      "x": 1240,
+      "y": 1868,
+      "iconSize": 32,
+      "text": "Small Haunted Ruins",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:ghost",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Small Haunted Ruins"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6601"
+    },
+    {
+      "_id": "PcPinPreset06006",
+      "x": 1392,
+      "y": 1868,
+      "iconSize": 40,
+      "text": "Medium Haunted Ruins",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:ghost",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Medium Haunted Ruins"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset06006"
+    },
+    {
+      "_id": "PcSizePreset6603",
+      "x": 1544,
+      "y": 1868,
+      "iconSize": 64,
+      "text": "Large Haunted Ruins",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:ghost",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Large Haunted Ruins"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6603"
+    },
+    {
+      "_id": "PcSizePreset6604",
+      "x": 1696,
+      "y": 1868,
+      "iconSize": 96,
+      "text": "Huge Haunted Ruins",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:ghost",
+          "fontIconColor": "#FF919A",
+          "hasBackground": true,
+          "presetLabel": "Huge Haunted Ruins"
+        },
+        "tagger": {
+          "tags": ["Lairs & threats"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset6604"
+    },
+    {
+      "_id": "PcSizePreset7101",
+      "x": 2148,
+      "y": 1248,
+      "iconSize": 32,
+      "text": "Small Castle",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:chess-rook",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Small Castle"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7101"
+    },
+    {
+      "_id": "PcPinPreset07001",
+      "x": 2300,
+      "y": 1248,
+      "iconSize": 40,
+      "text": "Medium Castle",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:chess-rook",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Medium Castle"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset07001"
+    },
+    {
+      "_id": "PcSizePreset7103",
+      "x": 2452,
+      "y": 1248,
+      "iconSize": 64,
+      "text": "Large Castle",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:chess-rook",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Large Castle"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7103"
+    },
+    {
+      "_id": "PcSizePreset7104",
+      "x": 2604,
+      "y": 1248,
+      "iconSize": 96,
+      "text": "Huge Castle",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:chess-rook",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Huge Castle"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7104"
+    },
+    {
+      "_id": "PcSizePreset7201",
+      "x": 2148,
+      "y": 1372,
+      "iconSize": 32,
+      "text": "Small Fort",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:shield-halved",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Small Fort"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7201"
+    },
+    {
+      "_id": "PcPinPreset07002",
+      "x": 2300,
+      "y": 1372,
+      "iconSize": 40,
+      "text": "Medium Fort",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:shield-halved",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Medium Fort"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset07002"
+    },
+    {
+      "_id": "PcSizePreset7203",
+      "x": 2452,
+      "y": 1372,
+      "iconSize": 64,
+      "text": "Large Fort",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:shield-halved",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Large Fort"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7203"
+    },
+    {
+      "_id": "PcSizePreset7204",
+      "x": 2604,
+      "y": 1372,
+      "iconSize": 96,
+      "text": "Huge Fort",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:shield-halved",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Huge Fort"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7204"
+    },
+    {
+      "_id": "PcSizePreset7301",
+      "x": 2148,
+      "y": 1496,
+      "iconSize": 32,
+      "text": "Small Watchtower",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tower-observation",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Small Watchtower"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7301"
+    },
+    {
+      "_id": "PcPinPreset07003",
+      "x": 2300,
+      "y": 1496,
+      "iconSize": 40,
+      "text": "Medium Watchtower",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tower-observation",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Medium Watchtower"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset07003"
+    },
+    {
+      "_id": "PcSizePreset7303",
+      "x": 2452,
+      "y": 1496,
+      "iconSize": 64,
+      "text": "Large Watchtower",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tower-observation",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Large Watchtower"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7303"
+    },
+    {
+      "_id": "PcSizePreset7304",
+      "x": 2604,
+      "y": 1496,
+      "iconSize": 96,
+      "text": "Huge Watchtower",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tower-observation",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Huge Watchtower"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7304"
+    },
+    {
+      "_id": "PcSizePreset7401",
+      "x": 2148,
+      "y": 1620,
+      "iconSize": 32,
+      "text": "Small City Gate",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:archway",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Small City Gate"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7401"
+    },
+    {
+      "_id": "PcPinPreset07004",
+      "x": 2300,
+      "y": 1620,
+      "iconSize": 40,
+      "text": "Medium City Gate",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:archway",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Medium City Gate"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset07004"
+    },
+    {
+      "_id": "PcSizePreset7403",
+      "x": 2452,
+      "y": 1620,
+      "iconSize": 64,
+      "text": "Large City Gate",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:archway",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Large City Gate"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7403"
+    },
+    {
+      "_id": "PcSizePreset7404",
+      "x": 2604,
+      "y": 1620,
+      "iconSize": 96,
+      "text": "Huge City Gate",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:archway",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Huge City Gate"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7404"
+    },
+    {
+      "_id": "PcSizePreset7501",
+      "x": 2148,
+      "y": 1744,
+      "iconSize": 32,
+      "text": "Small Barracks",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tent",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Small Barracks"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7501"
+    },
+    {
+      "_id": "PcPinPreset07005",
+      "x": 2300,
+      "y": 1744,
+      "iconSize": 40,
+      "text": "Medium Barracks",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tent",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Medium Barracks"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset07005"
+    },
+    {
+      "_id": "PcSizePreset7503",
+      "x": 2452,
+      "y": 1744,
+      "iconSize": 64,
+      "text": "Large Barracks",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tent",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Large Barracks"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7503"
+    },
+    {
+      "_id": "PcSizePreset7504",
+      "x": 2604,
+      "y": 1744,
+      "iconSize": 96,
+      "text": "Huge Barracks",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:tent",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Huge Barracks"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7504"
+    },
+    {
+      "_id": "PcSizePreset7601",
+      "x": 2148,
+      "y": 1868,
+      "iconSize": 32,
+      "text": "Small Prison",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:lock",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Small Prison"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7601"
+    },
+    {
+      "_id": "PcPinPreset07006",
+      "x": 2300,
+      "y": 1868,
+      "iconSize": 40,
+      "text": "Medium Prison",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:lock",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Medium Prison"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset07006"
+    },
+    {
+      "_id": "PcSizePreset7603",
+      "x": 2452,
+      "y": 1868,
+      "iconSize": 64,
+      "text": "Large Prison",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:lock",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Large Prison"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7603"
+    },
+    {
+      "_id": "PcSizePreset7604",
+      "x": 2604,
+      "y": 1868,
+      "iconSize": 96,
+      "text": "Huge Prison",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:lock",
+          "fontIconColor": "#AABEFF",
+          "hasBackground": true,
+          "presetLabel": "Huge Prison"
+        },
+        "tagger": {
+          "tags": ["Fortifications"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset7604"
+    },
+    {
+      "_id": "PcSizePreset8101",
+      "x": 3056,
+      "y": 1248,
+      "iconSize": 32,
+      "text": "Small Dungeon",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:dungeon",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Small Dungeon"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8101"
+    },
+    {
+      "_id": "PcPinPreset08001",
+      "x": 3208,
+      "y": 1248,
+      "iconSize": 40,
+      "text": "Medium Dungeon",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:dungeon",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Dungeon"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset08001"
+    },
+    {
+      "_id": "PcSizePreset8103",
+      "x": 3360,
+      "y": 1248,
+      "iconSize": 64,
+      "text": "Large Dungeon",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:dungeon",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Large Dungeon"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8103"
+    },
+    {
+      "_id": "PcSizePreset8104",
+      "x": 3512,
+      "y": 1248,
+      "iconSize": 96,
+      "text": "Huge Dungeon",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:dungeon",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Dungeon"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8104"
+    },
+    {
+      "_id": "PcSizePreset8201",
+      "x": 3056,
+      "y": 1372,
+      "iconSize": 32,
+      "text": "Small Cave",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:icicles",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Small Cave"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8201"
+    },
+    {
+      "_id": "PcPinPreset08002",
+      "x": 3208,
+      "y": 1372,
+      "iconSize": 40,
+      "text": "Medium Cave",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:icicles",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Cave"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset08002"
+    },
+    {
+      "_id": "PcSizePreset8203",
+      "x": 3360,
+      "y": 1372,
+      "iconSize": 64,
+      "text": "Large Cave",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:icicles",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Large Cave"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8203"
+    },
+    {
+      "_id": "PcSizePreset8204",
+      "x": 3512,
+      "y": 1372,
+      "iconSize": 96,
+      "text": "Huge Cave",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:icicles",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Cave"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8204"
+    },
+    {
+      "_id": "PcSizePreset8301",
+      "x": 3056,
+      "y": 1496,
+      "iconSize": 32,
+      "text": "Small Treasure",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:gem",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Small Treasure"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8301"
+    },
+    {
+      "_id": "PcPinPreset08003",
+      "x": 3208,
+      "y": 1496,
+      "iconSize": 40,
+      "text": "Medium Treasure",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:gem",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Treasure"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset08003"
+    },
+    {
+      "_id": "PcSizePreset8303",
+      "x": 3360,
+      "y": 1496,
+      "iconSize": 64,
+      "text": "Large Treasure",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:gem",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Large Treasure"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8303"
+    },
+    {
+      "_id": "PcSizePreset8304",
+      "x": 3512,
+      "y": 1496,
+      "iconSize": 96,
+      "text": "Huge Treasure",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:gem",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Treasure"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8304"
+    },
+    {
+      "_id": "PcSizePreset8401",
+      "x": 3056,
+      "y": 1620,
+      "iconSize": 32,
+      "text": "Small Portal",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:door-open",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Small Portal"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8401"
+    },
+    {
+      "_id": "PcPinPreset08004",
+      "x": 3208,
+      "y": 1620,
+      "iconSize": 40,
+      "text": "Medium Portal",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:door-open",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Portal"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset08004"
+    },
+    {
+      "_id": "PcSizePreset8403",
+      "x": 3360,
+      "y": 1620,
+      "iconSize": 64,
+      "text": "Large Portal",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:door-open",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Large Portal"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8403"
+    },
+    {
+      "_id": "PcSizePreset8404",
+      "x": 3512,
+      "y": 1620,
+      "iconSize": 96,
+      "text": "Huge Portal",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:door-open",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Portal"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8404"
+    },
+    {
+      "_id": "PcSizePreset8501",
+      "x": 3056,
+      "y": 1744,
+      "iconSize": 32,
+      "text": "Small Trap",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:triangle-exclamation",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Small Trap"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8501"
+    },
+    {
+      "_id": "PcPinPreset08005",
+      "x": 3208,
+      "y": 1744,
+      "iconSize": 40,
+      "text": "Medium Trap",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:triangle-exclamation",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Trap"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset08005"
+    },
+    {
+      "_id": "PcSizePreset8503",
+      "x": 3360,
+      "y": 1744,
+      "iconSize": 64,
+      "text": "Large Trap",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:triangle-exclamation",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Large Trap"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8503"
+    },
+    {
+      "_id": "PcSizePreset8504",
+      "x": 3512,
+      "y": 1744,
+      "iconSize": 96,
+      "text": "Huge Trap",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:triangle-exclamation",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Trap"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8504"
+    },
+    {
+      "_id": "PcSizePreset8601",
+      "x": 3056,
+      "y": 1868,
+      "iconSize": 32,
+      "text": "Small Campsite",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:campground",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Small Campsite"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8601"
+    },
+    {
+      "_id": "PcPinPreset08006",
+      "x": 3208,
+      "y": 1868,
+      "iconSize": 40,
+      "text": "Medium Campsite",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:campground",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Medium Campsite"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcPinPreset08006"
+    },
+    {
+      "_id": "PcSizePreset8603",
+      "x": 3360,
+      "y": 1868,
+      "iconSize": 64,
+      "text": "Large Campsite",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:campground",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Large Campsite"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8603"
+    },
+    {
+      "_id": "PcSizePreset8604",
+      "x": 3512,
+      "y": 1868,
+      "iconSize": 96,
+      "text": "Huge Campsite",
+      "fontSize": 24,
+      "texture": {
+        "src": "icons/svg/book.svg"
+      },
+      "flags": {
+        "pin-cushion": {
+          "fontIcon": "solid:campground",
+          "fontIconColor": "#FFAF71",
+          "hasBackground": true,
+          "presetLabel": "Huge Campsite"
+        },
+        "tagger": {
+          "tags": ["Exploration"]
+        }
+      },
+      "_key": "!scenes.notes!PcPinAtlasScene1.PcSizePreset8604"
+    }
+  ]
+}

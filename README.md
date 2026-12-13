@@ -18,11 +18,11 @@
 
 ### If you want to buy me a coffee [![alt-text](https://img.shields.io/badge/-Patreon-%23ff424d?style=for-the-badge)](https://www.patreon.com/p4535992)
 
-## Pin Cushion 14.0.0 for Foundry VTT v14
+## Pin Cushion 14.0.1 for Foundry VTT v14
 
-Pin Cushion links map pins to journal entries, pages and headings. Version **14.0.0** adds text-only pins, scene defaults for new pins and labels, and native journal previews. Drag a journal page onto an existing pin to change its destination, or search for a different page from the note sheet.
+Pin Cushion links map pins to journal entries, pages and headings. Version **14.0.1** includes the **Map Pin Presets** compendium with 48 icons in four sizes. Copy a pin to your scene and drop a journal or page onto it to set its destination. Each pin keeps its appearance and category tag.
 
-This version requires Foundry VTT v14 and libWrapper. GM and player workflows were tested on **Foundry 14.371** with Pathfinder 2e 8.7.2 and D&D 5e 6.1.2. See the [14.0.0 release notes](CHANGELOG.md#1400---2026-12-13) for changes to pin visibility, previews and controls.
+On the Map Notes layer, GMs and assistant GMs can use status borders to see where each pin links and who can see it. The interface is also available in Italian. Pin Cushion requires Foundry VTT v14 and libWrapper. [14.0.1 release notes](CHANGELOG.md#1401---2026-12-13)
 
 Macros and other modules can create and edit pins directly in JavaScript, including batches on a scene the GM is not viewing. See the [Pin Cushion API reference](wiki/api/api.md).
 
@@ -68,6 +68,7 @@ GMs and assistant GMs can use Pin Cushion’s GM controls. Actions that create o
 
 - [Create map pins and linked journals with a double-click](wiki/features/pin-creation.md)
 - [Relink an existing pin using journal search or drag and drop](wiki/features/relink-journal-pins.md)
+- [Map Pin Presets compendium with 48 icons in four sizes (192 ready-to-link notes)](wiki/features/map-pin-presets.md)
 - [Default journal permissions and folders](wiki/features/journal-creation-defaults.md)
 - [Custom pin icons, journal images and scene defaults for new pins](wiki/features/custom-pin-icons.md)
 - [Searchable Font Awesome pin icons and colors](wiki/features/font-awesome-icons.md)

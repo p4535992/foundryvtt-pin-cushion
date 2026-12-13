@@ -3,7 +3,7 @@
 The build and release tools are adapted from the JavaScript module template at revision
 `5cc1b0fc366ce60db8706c9202960a9e96a483f4`. See [upstream tracking](upstream.md).
 Networking uses the template's native v14 queries; the UI and note wrappers target v14 APIs.
-The 14.0.0 manifest targets Foundry v14 and records build 14.371 as verified.
+The module manifest targets Foundry v14. The local laboratory uses build 14.371.
 
 ## Setup
 

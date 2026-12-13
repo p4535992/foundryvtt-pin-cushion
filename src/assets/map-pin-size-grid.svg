@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="946" viewBox="0 0 884 946">
+  <title>Map note sizes</title>
+  <desc>Six rows of map pins, from Small to Huge. Medium is Foundry's default note size.</desc>
+  <rect x="1" y="1" width="882" height="944" rx="14" fill="#192D40" stroke="#50687B" stroke-width="2"/>
+  <path d="M12 180h860v124H12z M12 428h860v124H12z M12 676h860v124H12z" fill="#243D52"/>
+  <path d="M12 112h860 M12 180h860 M212 112v812" fill="none" stroke="#526A7D" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <g fill="#F5F7FA" font-weight="bold" font-size="26">
+      <text x="112" y="155">Place</text>
+      <text x="300" y="143">Small</text>
+      <text x="452" y="143">Medium</text>
+      <text x="604" y="143">Large</text>
+      <text x="756" y="143">Huge</text>
+    </g>
+    <g fill="#CBD8E4" font-size="20">
+      <text x="300" y="170">32 px</text>
+      <text x="452" y="170">40 px · default</text>
+      <text x="604" y="170">64 px</text>
+      <text x="756" y="170">96 px</text>
+    </g>
+  </g>
+</svg>

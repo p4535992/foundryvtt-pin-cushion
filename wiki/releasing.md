@@ -9,14 +9,14 @@ Use the Node.js version recorded in .nvmrc and install the locked dependencies w
 Keep src/module.json, package.json, and literal MODULE_VERSION in src/scripts/constants.js synchronized for regular development builds. For a release, choose an explicit unprefixed semantic version in the workflow or CLI; this value need not match the source metadata. Curate the relevant changes from Unreleased into a dated section matching the chosen release version:
 
 ```markdown
-## [14.0.0] - YYYY-MM-DD
+## [14.0.1] - YYYY-MM-DD
 
 ### Added
 
 - Describe a meaningful change included in this release.
 ```
 
-Replace YYYY-MM-DD with the intended release date. Keep the Unreleased heading for future work. The [14.0.0 changelog entry](../CHANGELOG.md#1400---2026-12-13) shows the format used by the release workflow.
+Replace YYYY-MM-DD with the intended release date. Keep the Unreleased heading for future work. See the [14.0.1 changelog entry](../CHANGELOG.md#1401---2026-12-13).
 
 Use only the relevant categories: Added, Changed, Deprecated, Removed, Fixed, and Security. Omit empty categories. Each included category needs an actual list item; TODO, TBD, and empty placeholders are rejected. A prerelease such as 14.0.1-rc.1 needs its own `[14.0.1-rc.1]` entry; it does not borrow the final version's entry. The source identity files keep their own synchronized versions.
 
@@ -24,18 +24,18 @@ Then run:
 
 ```sh
 npm run check
-npm run release:prepare -- --tag 14.0.0 --repository p4535992/foundryvtt-pin-cushion
-npm run verify:package -- --artifacts artifacts --tag 14.0.0 --repository p4535992/foundryvtt-pin-cushion
+npm run release:prepare -- --tag 14.0.1 --repository p4535992/foundryvtt-pin-cushion --artifacts artifacts/14.0.1
+npm run verify:package -- --artifacts artifacts/14.0.1 --tag 14.0.1 --repository p4535992/foundryvtt-pin-cushion
 ```
 
-Choose the intended version after completing its migration and verification. The local release:prepare command requires `--tag`; it never guesses a version from source files. The chosen `14.0.0` tag produces generated `module.json.version` `14.0.0` and a download URL containing the exact tag. A leading `v` is rejected rather than normalized. Manual runs take a `version` input.
+Choose the intended version after completing its migration and verification. The local `release:prepare` command requires an unprefixed `--tag`. The chosen `14.0.1` tag sets `module.json.version` to `14.0.1` and appears in the ZIP download URL. Manual workflow runs take a `version` input.
 
 The release command creates a fresh temporary directory beneath .release-stage/, builds there, and packages that result. It does not package an existing development dist/ directory. If the manifest declares compendiums, it compiles them from packs-src/ into that same isolated output; a declared pack without source data fails the release.
 
-The generated files are:
+The example commands write these files under a versioned directory. The workflow uses the default output directory, `artifacts/`.
 
 ```text
-artifacts/
+artifacts/14.0.1/
   module.json
   module.zip
   install-section.md
@@ -48,12 +48,12 @@ The packaging step preserves the source manifest and stamps the requested versio
 
 ## Manifest URLs
 
-For the example tag 14.0.0:
+The stable tag `14.0.1` uses the following URLs.
 
 | Field or link          | Value                                                                                   |
 | ---------------------- | --------------------------------------------------------------------------------------- |
-| Attached manifest      | https://github.com/p4535992/foundryvtt-pin-cushion/releases/download/14.0.0/module.json |
-| `download`             | https://github.com/p4535992/foundryvtt-pin-cushion/releases/download/14.0.0/module.zip  |
+| Attached manifest      | https://github.com/p4535992/foundryvtt-pin-cushion/releases/download/14.0.1/module.json |
+| `download`             | https://github.com/p4535992/foundryvtt-pin-cushion/releases/download/14.0.1/module.zip  |
 | `manifest` update feed | https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest/download/module.json |
 | Latest stable release  | https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest                      |
 

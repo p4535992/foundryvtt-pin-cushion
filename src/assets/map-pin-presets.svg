@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1512" height="1000" viewBox="0 0 1512 1000">
+  <title>Map Pin Presets</title>
+  <desc>A reference board for the editable map notes in the Pin Cushion compendium scene.</desc>
+  <rect width="1512" height="1000" fill="#142333"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="30" y="55" font-size="36" font-weight="bold" fill="#F6F4ED">Map Pin Presets</text>
+    <text x="1480" y="51" text-anchor="end" font-size="21" fill="#CBD5DF">32 px · Local detail     /     48 px · Standard     /     64 px · Landmark</text>
+    <g id="settlements">
+      <rect x="16" y="88" width="1480" height="108" rx="8" fill="#293F55"/>
+      <rect x="16" y="101" width="6" height="82" rx="3" fill="#FFCF71"/>
+      <text x="38" y="147" font-size="23" font-weight="bold" fill="#FFCF71">Settlements</text>
+      <g text-anchor="middle" fill="#F5F5F0" font-size="21">
+        <text x="314" y="189">Capital</text>
+        <text x="526" y="189">City</text>
+        <text x="738" y="189">Town</text>
+        <text x="950" y="189">Village</text>
+        <text x="1162" y="189">Hamlet</text>
+        <text x="1374" y="189">Outpost</text>
+      </g>
+    </g>
+    <g id="travel-ports">
+      <rect x="16" y="200" width="1480" height="108" rx="8" fill="#23374B"/>
+      <rect x="16" y="213" width="6" height="82" rx="3" fill="#72C9FF"/>
+      <text x="38" y="259" font-size="23" font-weight="bold" fill="#72C9FF">Travel &amp; ports</text>
+      <g text-anchor="middle" fill="#F5F5F0" font-size="21">
+        <text x="314" y="301">Port</text>
+        <text x="526" y="301">Shipyard</text>
+        <text x="738" y="301">Ferry</text>
+        <text x="950" y="301">Bridge</text>
+        <text x="1162" y="301">Mountain pass</text>
+        <text x="1374" y="301">Stables</text>
+      </g>
+    </g>
+    <g id="lore-faith">
+      <rect x="16" y="312" width="1480" height="108" rx="8" fill="#293F55"/>
+      <rect x="16" y="325" width="6" height="82" rx="3" fill="#D4AFFC"/>
+      <text x="38" y="371" font-size="23" font-weight="bold" fill="#D4AFFC">Lore &amp; faith</text>
+      <g text-anchor="middle" fill="#F5F5F0" font-size="21">
+        <text x="314" y="413">Library</text>
+        <text x="526" y="413">Academy</text>
+        <text x="738" y="413">Archive</text>
+        <text x="950" y="413">Temple</text>
+        <text x="1162" y="413">Shrine</text>
+        <text x="1374" y="413">Observatory</text>
+      </g>
+    </g>
+    <g id="care-trades">
+      <rect x="16" y="424" width="1480" height="108" rx="8" fill="#23374B"/>
+      <rect x="16" y="437" width="6" height="82" rx="3" fill="#67DDD4"/>
+      <text x="38" y="483" font-size="23" font-weight="bold" fill="#67DDD4">Care &amp; trades</text>
+      <g text-anchor="middle" fill="#F5F5F0" font-size="21">
+        <text x="314" y="525">Hospital</text>
+        <text x="526" y="525">Healer</text>
+        <text x="738" y="525">Apothecary</text>
+        <text x="950" y="525">Inn</text>
+        <text x="1162" y="525">Market</text>
+        <text x="1374" y="525">Blacksmith</text>
+      </g>
+    </g>
+    <g id="wilderness">
+      <rect x="16" y="536" width="1480" height="108" rx="8" fill="#293F55"/>
+      <rect x="16" y="549" width="6" height="82" rx="3" fill="#A2DB83"/>
+      <text x="38" y="595" font-size="23" font-weight="bold" fill="#A2DB83">Wilderness</text>
+      <g text-anchor="middle" fill="#F5F5F0" font-size="21">
+        <text x="314" y="637">Forest</text>
+        <text x="526" y="637">Grove</text>
+        <text x="738" y="637">Mountain</text>
+        <text x="950" y="637">Waterfall</text>
+        <text x="1162" y="637">Marsh</text>
+        <text x="1374" y="637">Spring</text>
+      </g>
+    </g>
+    <g id="lairs-threats">
+      <rect x="16" y="648" width="1480" height="108" rx="8" fill="#23374B"/>
+      <rect x="16" y="661" width="6" height="82" rx="3" fill="#FF919A"/>
+      <text x="38" y="707" font-size="23" font-weight="bold" fill="#FF919A">Lairs &amp; threats</text>
+      <g text-anchor="middle" fill="#F5F5F0" font-size="21">
+        <text x="314" y="749">Monster</text>
+        <text x="526" y="749">Dragon lair</text>
+        <text x="738" y="749">Beast den</text>
+        <text x="950" y="749">Bandit hideout</text>
+        <text x="1162" y="749">Necropolis</text>
+        <text x="1374" y="749">Haunted ruins</text>
+      </g>
+    </g>
+    <g id="fortifications">
+      <rect x="16" y="760" width="1480" height="108" rx="8" fill="#293F55"/>
+      <rect x="16" y="773" width="6" height="82" rx="3" fill="#AABEFF"/>
+      <text x="38" y="819" font-size="23" font-weight="bold" fill="#AABEFF">Fortifications</text>
+      <g text-anchor="middle" fill="#F5F5F0" font-size="21">
+        <text x="314" y="861">Castle</text>
+        <text x="526" y="861">Fort</text>
+        <text x="738" y="861">Watchtower</text>
+        <text x="950" y="861">City gate</text>
+        <text x="1162" y="861">Barracks</text>
+        <text x="1374" y="861">Prison</text>
+      </g>
+    </g>
+    <g id="exploration">
+      <rect x="16" y="872" width="1480" height="108" rx="8" fill="#23374B"/>
+      <rect x="16" y="885" width="6" height="82" rx="3" fill="#FFAF71"/>
+      <text x="38" y="931" font-size="23" font-weight="bold" fill="#FFAF71">Exploration</text>
+      <g text-anchor="middle" fill="#F5F5F0" font-size="21">
+        <text x="314" y="973">Dungeon</text>
+        <text x="526" y="973">Cave</text>
+        <text x="738" y="973">Treasure</text>
+        <text x="950" y="973">Portal</text>
+        <text x="1162" y="973">Trap</text>
+        <text x="1374" y="973">Campsite</text>
+      </g>
+    </g>
+  </g>
+</svg>

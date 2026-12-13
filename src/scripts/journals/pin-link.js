@@ -7,6 +7,21 @@ import { MODULE_ID } from "../constants.js";
 import { pageOutline } from "./page-preview.js";
 
 /**
+ * Let a named atlas preset inherit its first journal link unless its label was edited.
+ * @param {object} note - The saved note before Foundry applies the update.
+ * @param {object} changes - Pending native NoteDocument changes.
+ */
+export function updatePresetLabel(note, changes) {
+  const preset = note.getFlag(MODULE_ID, "presetLabel");
+  if (!preset) return;
+  const renamed = "text" in changes && changes.text !== preset;
+  const linked = !note.entryId && Boolean(changes.entryId);
+  if (!renamed && !linked) return;
+  if (linked && !renamed && note.text === preset) changes.text = "";
+  foundry.utils.setProperty(changes, `flags.${MODULE_ID}.presetLabel`, new foundry.data.operators.ForcedDeletion());
+}
+
+/**
  * Resolve a world journal link for the current user, using the same rules as dropping it onto a pin.
  * @param {object | null} note - Existing NoteDocument whose old heading and artwork may need clearing.
  * @param {{entryId?:string | null, pageId?:string | null, anchor?:string} | null} link - Selected entry ID, page ID and optional heading slug. Null clears the link.

@@ -19,6 +19,7 @@ import { SceneNavigation } from "./scripts/scene-navigation.js";
 import { JournalTools } from "./scripts/journals/journal-tools.js";
 import { pageOutline } from "./scripts/journals/page-preview.js";
 import { prepareJournalLinkPicker } from "./scripts/journals/link-picker.js";
+import { updatePresetLabel } from "./scripts/journals/pin-link.js";
 import CONSTANTS from "./scripts/constants.js";
 import { retrieveFirstImageFromJournalId } from "./scripts/lib/lib.js";
 import { registerSettings } from "./scripts/settings.js";
@@ -45,6 +46,7 @@ Hooks.once("init", () => {
     SceneNavigation.registerHooks();
     JournalTools.registerHooks();
     Hooks.on("dropCanvasData", PinCushion.relinkDroppedJournal);
+    Hooks.on("preUpdateNote", updatePresetLabel);
     registerHandlebarsHelpers();
     registerSocketHandlers();
     if (!game.modules.get("lib-wrapper")?.active) throw Logger.error("Requires the libWrapper module.");

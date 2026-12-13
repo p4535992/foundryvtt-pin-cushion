@@ -2,7 +2,7 @@
   "id": "pin-cushion",
   "title": "Pin Cushion",
   "description": "Adds additional functionality on Journal Note/Scene Note and Journal directory",
-  "version": "14.0.0",
+  "version": "14.0.1",
   "authors": [
     {
       "name": "p4535992",
@@ -78,7 +78,7 @@
   },
   "url": "https://github.com/p4535992/foundryvtt-pin-cushion",
   "manifest": "https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest/download/module.json",
-  "download": "https://github.com/p4535992/foundryvtt-pin-cushion/releases/download/14.0.0/module.zip",
+  "download": "https://github.com/p4535992/foundryvtt-pin-cushion/releases/download/14.0.1/module.zip",
   "readme": "https://github.com/p4535992/foundryvtt-pin-cushion/blob/main/README.md",
   "changelog": "https://github.com/p4535992/foundryvtt-pin-cushion/releases",
   "bugs": "https://github.com/p4535992/foundryvtt-pin-cushion/issues",
@@ -182,6 +182,17 @@
       }
     ]
   },
-  "packs": [],
+  "packs": [
+    {
+      "name": "map-pin-presets",
+      "label": "Map Pin Presets",
+      "path": "packs/map-pin-presets",
+      "type": "Scene",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
   "packFolders": []
 }
