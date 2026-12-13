@@ -1,9 +1,7 @@
 # Font Awesome pin icons and colors
 
-Open an editable map note and choose **Browse icons**. Search solid icons, regular icons or brands from Foundry's installed fonts. Choose **Foundry note images** in the same picker to search the original image presets. You can also use the note’s custom image field. The symbol color or image tint previews the change on the map. Save the note to apply it.
+1. Open a pin you can edit and click **Browse icons**. Enter a search term such as `bridge` and choose **Solid**, **Regular** or **Brands** to narrow the results.
+2. Select a symbol and choose its color. Check the preview on the map, then save the note. All four [note sheet profiles](note-sheet-profiles.md) include the picker.
+3. To use artwork again, choose **Use note image**. The **Foundry note images** collection in the same picker lets you search Foundry’s image presets. You can also use the note’s custom image field and tint.
 
-Choose **Use note image** to return to the original artwork. A configured player-specific image and a transparent pin take precedence over the symbol. Reveal-state colors still apply.
-
-## TODO
-
-- [ ] Add screenshots illustrating icon selection and the resulting map pin.
+If GM and player see different results, check the [player-only image](player-pin-icons.md) and [reveal-state tints](pin-state-tints.md). A [transparent icon](transparent-pins.md) also takes precedence over the symbol.

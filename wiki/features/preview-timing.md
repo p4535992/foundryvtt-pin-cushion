@@ -1,10 +1,7 @@
 # Preview delay, visibility and dismissal controls
 
-The world sets the default for journal previews. In **Scene Configuration → Pin Cushion → Hover preview**, select **Use world setting**, **Show** or **Hide**. Individual pins can inherit the scene or make an explicit choice. Custom overlays have their own visibility and dismissal controls.
+1. In **Configure Settings → Pin Cushion**, the GM can turn on **Enable Tooltip By Default** for inherited journal previews and set **Preview Delay** in milliseconds. The initial delay is **500 ms**.
+2. For one map, choose **Scene Configuration → Pin Cushion → Hover preview → Journal preview** and select **Use world setting**, **Show** or **Hide**. To override that choice on one pin, use **Journal preview** in its **Full → Hover preview** section.
+3. To change only your waiting time, set **My journal preview delay** in the module settings. Choose **0** to follow the world delay again.
 
-Set **My journal preview delay** for your user, or leave it at zero to use the world delay. Ordinary previews allow 300 milliseconds to move from the pin to the preview and stay open while hovered or focused. Force-removal and follow-mouse previews close when the pointer leaves the pin.
-
-## TODO
-
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.
+After a journal preview opens, you have **300 ms** to move from the pin onto it. It stays open while hovered or focused. Enable force removal on a pin if its preview should close as soon as the pointer leaves. A saved follow-mouse preview also closes immediately. [Custom overlays](rich-overlays.md) use the opening delay but have their own dismissal delay.

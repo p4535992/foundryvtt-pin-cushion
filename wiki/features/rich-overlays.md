@@ -1,10 +1,13 @@
 # Rich text and image overlays
 
-Enable **advanced pin controls** in module settings. In the note’s **Hover preview** section, enable the custom overlay to display rich text and an image. Set its placement, background and dismissal delay on the note.
+## Show custom content on hover
 
-For private GM notes, enable **GM-only overlay** and select a text or image page from a world journal with no player access. Edit the private text or image on that page. Pin Cushion stores its reference on the pin. The saved public overlay is a separate draft and stays on the pin. Players who could see the pin can still see it, with no hover preview. If the private page is removed or shared with a player, Pin Cushion stops displaying the GM overlay until an eligible page is selected.
+1. As GM, enable **Configure Settings → Pin Cushion → Enable advanced pin controls**. In the pin’s **Full → Hover preview** section, select **Use custom rich overlay**.
+2. Enter **Overlay text**, choose an **Overlay image**, or supply both. The image appears below the text. Select the placement, background color and dismissal delay in milliseconds.
+3. Save and hover over the pin. A public overlay is visible to viewers of that pin independently of linked-journal access and the ordinary journal-preview switch. Put player-facing information here.
 
-## TODO
+## Keep the pin public and the overlay private
 
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.
+Select **GM-only overlay**, then choose a text or image page from a world journal with no player access to the journal or page. Keep the private content on that page. Save and compare the two views. The GM sees the private overlay. An eligible player still sees the marker and gets no hover preview.
+
+Pin Cushion stores a reference to the private page. If it is removed or shared with a player, the private overlay stops displaying. Turning off GM-only mode returns to the saved public overlay draft. To hide the entire marker instead, use [GM-only pin visibility](gm-only-pins.md).

@@ -1,8 +1,9 @@
 # Revealed and unrevealed notes
 
-Give notes an explicit revealed or unrevealed state that controls their display to players when the feature is enabled. Revealing a pin does not grant access to its linked journal, and other visibility restrictions still apply.
+Use reveal tracking for a discovery you want to prepare before the session.
 
-## TODO
+1. As GM, turn on **Configure Settings → Pin Cushion → Enable revealed state on scene Notes**.
+2. Open the pin in **Full → Visibility** or **Standard → Visibility and previews**. Turn on **Use Reveal State**, clear **Revealed to Players** and save. The pin is hidden from players.
+3. When the party finds the location, select **Revealed to Players** and save again. Eligible players can see the pin, including a revealed marker with no readable journal link.
 
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.
+Revealing the pin leaves the journal’s ownership in place. GM-only visibility, player filters, vision and distance can still hide it. Clear **Use Reveal State** to return this note to normal visibility. [State colors](pin-state-tints.md)

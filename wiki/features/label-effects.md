@@ -1,10 +1,7 @@
 # Label stroke and shadow effects
 
-Enable **Enable label effects** in the world settings. Under **Scene Configuration → Pin Cushion → Label**, choose the Foundry outline, no outline, or a custom color and width.
+1. As GM, turn on **Configure Settings → Pin Cushion → Enable label effects**. For a common outline on one map, open **Scene Configuration → Pin Cushion → Label → Label outline**. Choose **Foundry default**, **No outline** or **Custom outline**, then save. A custom scene outline has a color and width.
+2. Open one pin in **Full → Label**. Leave **Label outline** on **Use scene setting**, or choose **Custom outline** to set this pin’s stroke color, opacity and width. A width of **0** removes the stroke.
+3. For a shadow, select **Show shadow**. Adjust color and opacity, use distance and angle to position it, and increase blur for a softer edge. Save and check the label over both light and dark map artwork.
 
-In a pin’s **Full → Label** section, **Use scene setting** displays the inherited style. Choose **No outline** to remove the stroke or **Custom outline** to set a color, opacity and width for this pin. A custom width of zero also removes the stroke. The shadow has its own switch and settings.
-
-## TODO
-
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.
+For example, a light name with a thin dark outline can stay legible as a road crosses from woods into snow. These settings also apply to [text-only pins](text-only-pins.md).

@@ -1,9 +1,7 @@
 # Journal thumbnails in compendiums
 
-Open a Journal Entry compendium to see a thumbnail beside each journal title with available artwork. A journal without pack artwork uses the first accessible page with an image, in journal order. PDF pages use a book icon.
+1. As GM, open **Configure Settings → Pin Cushion** and enable **Show journal thumbnails in compendiums** (on by default). Also enable sidebar journal images for the roles that should see them.
+2. Open a **Journal Entry** pack from **Compendium Packs** and scroll through its entries. Pin Cushion shows Foundry’s pack artwork where present. For other visible rows, it looks for the first accessible page with an image source in journal order. A PDF uses a book icon.
+3. Change **Thumbnail Position** to **Left** or **Right** to align the image with the entry title. Turning the compendium option off restores Foundry’s usual pack view.
 
-Under **Configure Settings → Pin Cushion**, **Show journal thumbnails in compendiums** is on by default. Turn it off to restore Foundry’s usual compendium view. The GM and player journal image settings control who sees previews, and **Thumbnail Position** places them on the left or right. Changes apply to open compendiums immediately.
-
-## TODO
-
-- [ ] Add illustrated steps and screenshots.
+The role and position settings are shared with [journal thumbnails in the sidebar](journal-thumbnails.md). The viewer needs access to the pack and its entries.

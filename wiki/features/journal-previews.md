@@ -1,16 +1,13 @@
 # Native journal previews with interactive links and rolls
 
-Hover over a map pin to preview the linked journal content. Move the pointer into the preview to use document links and inline controls. Plain-text snippets, force-removal previews and follow-mouse previews are passive.
+1. As GM, open a linked note in the **Full** profile. Under **Pin Cushion → Hover preview**, choose **Journal preview → Show** and enable **Show Tooltip Description**. For clickable journal content, leave the image, plain-text snippet and force-removal options off.
+2. Point at the pin and wait for the [preview delay](preview-timing.md). Move the pointer directly into the preview, then click a document link or an inline roll. You can scroll long content inside the preview.
+3. Check the same pin with a player who has Observer access to the linked text. Revealed secret blocks appear to readers. Owners of the source page can also see unrevealed blocks. A plain-text snippet keeps the words and removes the clickable controls.
 
-The preview respects journal and page permissions. Revealed secret blocks are visible to readers. GMs and page owners can also see unrevealed blocks.
+For a map-wide default, set **Scene Configuration → Pin Cushion → Hover preview → Journal preview** to **Show** and leave individual pins on **Use scene setting**.
 
 > [!IMPORTANT]
 > **[Monk’s Enhanced Journal](https://github.com/ironmonk108/monks-enhanced-journal) is optional.** With the module active, Pin Cushion can preview descriptions from custom pages such as **Place**, **Person**, **Quest** and **Shop**. The same permission and secret-block rules apply to both HTML previews and plain-text snippets.
 
 > [!IMPORTANT]
 > **Pathfinder Second Edition** supplies the inline rolls, saving throws and area templates in PF2e journals. Move the pointer into an interactive pin preview to use those system controls.
-
-## TODO
-
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.

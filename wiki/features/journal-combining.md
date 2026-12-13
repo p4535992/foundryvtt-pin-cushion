@@ -1,8 +1,7 @@
 # Combine a folder of journals into one journal
 
-Combine the direct journal entries in a folder into a new journal. The originals remain untouched, copied pages retain their effective permissions and source-relative links, and subfolders are not included.
+1. As GM, enable **Configure Settings → Pin Cushion → Enable journal splitting and joining**.
+2. In **Journals**, right-click a world folder containing journals you own and choose **Pin Cushion: Combine folder into journal**. Review the listed entries and page counts. Only journals directly in this folder are included.
+3. Confirm and look for the new journal beside the source folder. It takes the folder’s name. Pages follow the folder’s journal order and each journal’s page order. A single-page source uses its journal name as the copied page title.
 
-## TODO
-
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.
+The original entries and their map pins stay in place. Copied pages retain their effective access, and relative journal links keep pointing to their original targets. To move a pin to the combined journal, [relink it to the copied page](relink-journal-pins.md).

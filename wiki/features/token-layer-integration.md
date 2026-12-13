@@ -1,8 +1,10 @@
 # Using map pins on the Token and Map Notes layers
 
+Use **Tokens** to run the encounter and interact with visible locations. Use **Map Notes** when precise placement matters or a token covers the note.
+
 ## On the Token layer
 
-Choose the **Select** tool. If the pins are hidden, press **Shift + N** or use Foundry’s **Toggle Notes Display** button on the Map Notes toolbar. This changes your own display. Each player’s permissions and visibility rules still apply.
+Choose the **Select** tool. If the pins are hidden, press **Shift + N** or use Foundry’s **Toggle Notes Display** button on the Map Notes toolbar. This changes your own display. Each player’s permissions and visibility rules still apply. [Show or hide map notes](note-display.md)
 
 **Foundry v14** lets you double-left-click a visible pin to open its linked journal entry or page. Players normally need Observer access to read it. Limited access is enough to open a linked image page. [Foundry’s Map Notes guide](https://foundryvtt.com/article/map-notes/)
 
@@ -26,7 +28,3 @@ Switch to **Map Notes** to place new pins or work with existing ones. This layer
 - **Create a pin and a journal together with Pin Cushion.** With **Select Notes** active, double-left-click an empty spot. This requires permission to create both map notes and journal entries. [Pin creation](pin-creation.md)
 - **Edit or move an existing note with Foundry.** With **Select Notes** active, double-right-click the pin to configure it, or drag an unlocked pin to reposition it. Both actions require permission to edit the note.
 - **Use a selected pin with Pin Cushion.** Select one pin and move the pointer over empty canvas. The edit and GM-only shortcuts now act on that selection. On the Token layer, point at the pin when using either shortcut. [Keyboard shortcuts](note-shortcuts.md)
-
-## TODO
-
-- [ ] Add screenshots of the same pin on both layers, including the Token selection tool and Map Notes toolbar.

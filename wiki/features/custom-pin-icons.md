@@ -1,11 +1,14 @@
 # Custom pin icons and journal-image defaults
 
-Choose custom artwork with the note icon picker, set a world default for new pins or use an image from the linked journal. Under **Scene Configuration → Pin Cushion → New pins**, enter a default icon, a size in pixels, or both. Dragging a journal onto the map opens a draft with these values. A customized image or size in the Foundry palette takes priority over the corresponding scene default. You can also change either field in the draft. Editing the scene affects future pins.
+To change one pin, open its sheet and choose **Browse icons → Foundry note images**, or enter the path to your artwork in the custom image field. Save and check the icon on the map. For a symbol you can recolor, use the [Font Awesome picker](font-awesome-icons.md).
+
+## Set defaults for new pins
+
+1. As GM, open **Configure Settings → Pin Cushion**. Set the default image for new notes, or enable the option to use the journal image when one is available.
+2. To give one map a different style, open **Scene Configuration → Pin Cushion → New pins**. Choose **Default icon for new pins**, **Default size for new pins**, or both. The scene size is in pixels and starts at 32.
+3. Drag a journal onto an empty part of the map. Check the icon and size in the draft and save. A customized image or size in Foundry’s note palette takes priority over the corresponding scene default.
+
+These defaults apply at creation. To update a pin already on the map, edit its sheet.
 
 > [!IMPORTANT]
 > **Numbered pins** can come from [Journal Icon Numbers](https://github.com/tcflanag/journal_icon_numbers/releases/tag/v1.10.2) or [Note Licker](https://github.com/MrPrimate/NoteLicker/releases/tag/1.1.0). Choose one automatic numbering module per world so the displayed number matches the saved icon. With Journal Icon Numbers 1.10.2 and ColorSettings 3.0.4 enabled, GMs can edit numbered icons in all four Pin Cushion sheet profiles. [Numbering compatibility and settings](../../README.md#optional-module-integrations-and-compatibility)
-
-## TODO
-
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.

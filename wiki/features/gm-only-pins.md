@@ -1,8 +1,7 @@
 # GM-only pin visibility
 
-Restrict a map pin to GM viewers without changing the permissions of its linked journal. This is useful for private map annotations and encounter references.
+As GM or assistant GM, point at a visible pin you can edit and press **Alt + Shift + G**. The confirmation names the pin. Players lose the whole map marker, including its label and hover preview. Press the shortcut again to restore the usual visibility rules.
 
-## TODO
+You can also open the note, enable **Show only to GM ?** and save. In the **Full** profile this is under **Pin Cushion → Visibility**. In **Standard**, open **Visibility and previews**.
 
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.
+Use this for an encounter marker the party has yet to discover. To leave the marker on the players’ map while keeping its hover content private, use a [GM-only overlay](rich-overlays.md). Journal ownership is managed on the journal itself.

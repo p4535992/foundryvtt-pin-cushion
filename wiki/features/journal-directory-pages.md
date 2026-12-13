@@ -1,8 +1,7 @@
 # Expandable journal pages in the directory
 
-Expand journal entries directly in the directory to browse and open their pages. The list includes pages the current user can access and follows their journal order.
+1. As GM, turn on **Configure Settings → Pin Cushion → Shows Pages in the journal directory**. Open the **Journals** sidebar.
+2. Click the caret marked **Show journal pages** beside an entry to expand its pages in journal order. Each viewer sees the pages available to them. Entries with no visible pages have no caret.
+3. Click a page name to open the journal at that page. Right-click the page name to open its own sheet. Click the caret again to collapse the list.
 
-## TODO
-
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.
+You can drag a page from this list onto empty map space to start a new note, or onto a visible pin you can edit to [replace its journal link](relink-journal-pins.md).

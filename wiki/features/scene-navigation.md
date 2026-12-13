@@ -1,15 +1,10 @@
 # Scene navigation from journal pins
 
-**GMs and assistant GMs** can right-click a visible scene pin to show a route icon beside it. Click the icon to open **Pin Scene Navigation**. Choose a destination to view it yourself, activate it for everyone, preload it, or toggle its entry in scene navigation.
+1. As GM, open an existing pin in the **Full** profile. In **Pin Cushion → Scene navigation → Destination scene**, choose the world scene players should travel to. Save. The pin can keep a different journal for its hover preview.
+2. Right-click the visible pin once. As GM or assistant GM, click the route icon beside the pin to open **Pin Scene Navigation**. Choose **View scene** to travel yourself, **Activate scene for everyone** to bring the party, **Preload** to prepare the destination, or **Toggle in navigation** to change its navigation entry.
+3. As a player with at least **Observer** access to a destination, right-click the visible pin and click **Go to Scene**. This changes only that player’s view. If the button is missing, check both pin visibility and ownership of the destination scene.
 
-**Players** can right-click the pin and click **Go to Scene** to travel individually. The button appears only when the player has at least Observer permission on a destination. Other users stay on their current scene.
-
-On the note sheet, choose a specific destination to keep the current journal for previews. **Find scene linked to this journal** uses the linked journal and page. If the built-in teleporter finds several matching scenes, the player button goes to the first one they can view. Set an explicit destination to choose where that pin leads.
+Choose **Find scene linked to this journal** to resolve the destination from the journal and page again. If the built-in teleporter finds several matching scenes, a player goes to the first one they can view. Set an explicit destination when the route must always lead to one map.
 
 > [!IMPORTANT]
 > **[Beneos Point of Interest Teleporter](https://github.com/BeneosBattlemaps/Beneos-Point-Of-Interest-Teleporter) is optional.** With Beneos 14.4.0+ active, the same Pin Cushion controls use Beneos scene links and actions. Beneos also handles scene drops. With Beneos inactive, the controls use Pin Cushion’s built-in teleporter, which is enabled by default and can be disabled in Pin Cushion’s module settings.
-
-## TODO
-
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.

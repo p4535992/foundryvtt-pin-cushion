@@ -1,8 +1,9 @@
 # Distance-based pin visibility
 
-Limit player visibility of a pin to a maximum distance from one of that player's owned tokens. The limit uses scene units on gridded maps and is ignored on gridless maps.
+To reveal a landmark when a player’s token approaches it, set a range on the note.
 
-## TODO
+1. As GM, turn on **Configure Settings → Pin Cushion → Enable advanced pin controls**.
+2. On a gridded scene, open the pin in the **Full** profile. Under **Pin Cushion → Visibility**, clear **Show only to GM ?** and set **Token distance** in the scene’s distance units. For example, enter **30** on a map measured in feet.
+3. As a player eligible to see the pin, move an owned token within 30 feet and then outside the range. Pin Cushion measures from each owned token’s centre to the pin. Any one token in range qualifies, whether selected or not.
 
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.
+Players with no owned token on the scene fail a positive distance check. Enter **0** for unlimited range. Gridless scenes skip this check. Journal access and the other [player visibility rules](player-visibility.md) still apply.
