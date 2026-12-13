@@ -1,9 +1,21 @@
 # Choose a journal illustration for a pin
 
-In the **Full** note sheet, link a journal page, open **Hover preview**, enable the image preview and select **Choose page illustration**. Pick a thumbnail from the text page or the picture on an image page, confirm the choice, then save the note.
+1. In the **Full** note sheet, link a specific journal page and expand **Pin Cushion → Hover preview**. Show the journal preview, enable the linked-image option and keep **Show Tooltip Description** on.
+2. Click **Choose page illustration**. A text page offers its accessible embedded images. An image page offers its picture. Choose a thumbnail, confirm the gallery selection, then save the note.
+3. Hover over the pin from a viewer’s account. The illustration appears while the viewer has access to its source. Removing the picture or placing it in an unrevealed secret hides it from readers who lack access.
 
-Each viewer sees the chosen image only while they can access it on the linked page. Removing the image or hiding its source also removes it from their preview. Select **Use file or automatic image** to return to the existing image controls.
+Select **Use file or automatic image** to return to the ordinary [image preview](image-previews.md). Relinking to a different page clears a selection that belonged to the old page.
 
-## TODO
+## Demonstrations
 
-- [ ] Add screenshots of the illustration gallery and the saved map preview.
+### GM view
+
+![Select an illustration from the linked page](../images/gm/page-illustrations.gif)
+
+[Download the GM WebM](../videos/gm/page-illustrations.webm)
+
+### Player view
+
+![Open the selected journal illustration](../images/player/page-illustrations.gif)
+
+[Download the Player WebM](../videos/player/page-illustrations.webm)

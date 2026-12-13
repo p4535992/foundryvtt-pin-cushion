@@ -4,7 +4,7 @@
 
 Point at the pin and press **Alt + Shift + N** to open its sheet. Click the journal field to browse the world journal directory. Search by folder, journal or page name, or expand the folders and journals. The picker follows the sidebar’s order, access permissions and journal thumbnail settings.
 
-Select the journal or an individual page, click **Use selection**, then save the note. To remove the link, choose **No linked journal**. Closing the picker cancels its selection. In the **Full** profile, use **Page Section** to choose a heading if journal anchor links are enabled.
+Press **Enter** in the search box to focus the first matching choice, or select the journal or page with the pointer. Click **Use selection** and save the note. To remove the link, choose **No linked journal**. Closing the picker cancels its selection. In the **Full** profile, use **Page Section** to choose a heading if journal anchor links are enabled.
 
 ## Drop a link onto the map
 
@@ -23,6 +23,16 @@ Leave a field empty to follow the linked content as the journal changes. For exa
 
 Journal previews respect each viewer’s access. To let a pin with an existing title or description follow the journal again, clear its custom map label or custom description. Icon, color, size, position, visibility and tags keep their own settings.
 
-## TODO
+## Demonstrations
 
-- [ ] Add screenshots of the filtered directory and a drop onto an existing pin.
+### GM view
+
+![Search for a new journal page and save the link](../images/gm/relink-journal-pins.gif)
+
+[Download the GM WebM](../videos/gm/relink-journal-pins.webm)
+
+### Player view
+
+![Read the newly linked page from the same pin](../images/player/relink-journal-pins.gif)
+
+[Download the Player WebM](../videos/player/relink-journal-pins.webm)

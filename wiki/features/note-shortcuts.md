@@ -10,6 +10,18 @@ Point at a visible pin to target it. On the Map Notes layer, you can also select
 
 Open **Game Settings → Configure Controls → Pin Cushion** to reassign or clear a shortcut. Foundry shows conflicts with other registered bindings in the controls editor. Shortcuts stay inactive while you type in chat or edit a form field.
 
-## TODO
+For example, to prepare a hidden encounter, enable your map note display, point at the encounter pin and press **Alt + Shift + G**. Check the confirmation for the pin’s name. When the party reaches it, point at it as GM and use the same shortcut again. [GM-only pins](gm-only-pins.md)
 
-- [ ] Add screenshots of the controls editor and a pin being edited.
+## Demonstrations
+
+### GM view
+
+![Toggle GM-only visibility and open the editor with shortcuts](../images/gm/note-shortcuts.gif)
+
+[Download the GM WebM](../videos/gm/note-shortcuts.webm)
+
+### Player view
+
+![See the pin disappear and return](../images/player/note-shortcuts.gif)
+
+[Download the Player WebM](../videos/player/note-shortcuts.webm)

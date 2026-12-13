@@ -1,12 +1,23 @@
 # Automatic label alignment and position controls
 
-Labels align automatically to the displayed icon width, including stretched icons. Open **Pin Cushion → Label** in the map note configuration. On the left pad, choose Top, Bottom, Left, Right or Center as a starting position. That button stays highlighted while you use the arrow pad on the right to adjust the label.
+Open the icon pin in the **Full** profile and expand **Pin Cushion → Label**. The label starts at the edge of the displayed icon, including its [width adjustment](pin-icon-proportions.md).
 
-Each click moves the label by 5 scene pixels; hold Shift for a 1-pixel adjustment. Selecting a preset clears previous offsets. The central reset button clears only the offsets and keeps the selected preset. Changes appear in the native note preview and are saved when the note configuration is submitted; closing it discards the draft.
+1. On the left pad, choose **Top**, **Bottom**, **Left**, **Right** or **Center**. The selected starting position stays highlighted.
+2. On the right pad, click an arrow to move the label by **5 scene pixels**. Hold **Shift** while clicking for **1 pixel**. For example, choose **Right** and click the down arrow twice to move the label 10 pixels below its initial alignment.
+3. Check the draft on the canvas and save, or close the sheet to discard the changes.
 
-Existing manual adjustments remain supported. Text-only pins use the same arrow controls and reset, with position presets disabled because their text is centred on the map point.
+The centre button on the arrow pad clears the manual offsets and keeps the selected preset. Choosing a new preset also clears the offsets. Existing saved offsets remain editable. On [text-only pins](text-only-pins.md), the arrows adjust the lettering around the map point and the side presets are disabled.
 
-## TODO
+## Demonstrations
 
-- [ ] Add setup and usage steps.
-- [ ] Add screenshots illustrating the feature.
+### GM view
+
+![Choose a side and adjust the label with the arrows](../images/gm/label-offsets.gif)
+
+[Download the GM WebM](../videos/gm/label-offsets.webm)
+
+### Player view
+
+![See the new alignment beside the bridge](../images/player/label-offsets.gif)
+
+[Download the Player WebM](../videos/player/label-offsets.webm)

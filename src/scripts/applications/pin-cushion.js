@@ -21,6 +21,8 @@ import { setNoteRevealed } from "../socket/handlers.js";
  * @author Evan Clarke (errational#2007)
  */
 export class PinCushion {
+    static #tokenLayerDragSource;
+
     constructor() {
         // Storage for requests sent over a socket, pending GM execution
         this._requests = {};
@@ -463,6 +465,24 @@ export class PinCushion {
         return allowed && (this.layer.active || !PinZoom.dragLocked(this.document.parent));
     }
 
+    static _initializeDragLeft(wrapped, event) {
+        if (!canvas.tokens.active || !this._canDrag(game.user, event)) return wrapped(event);
+        // Foundry selects drag sources synchronously. An inactive Notes layer cannot control the clicked pin.
+        const previous = PinCushion.#tokenLayerDragSource;
+        PinCushion.#tokenLayerDragSource = this;
+        try {
+            return wrapped(event);
+        } finally {
+            PinCushion.#tokenLayerDragSource = previous;
+        }
+    }
+
+    static _dragSelection(wrapped) {
+        const selected = wrapped();
+        const source = PinCushion.#tokenLayerDragSource;
+        return source?.layer === this ? [source] : selected;
+    }
+
     static _onClickRight(wrapped, event, ...args) {
         if (SceneNavigation.open(this, event)) {
             event?.stopPropagation?.();
@@ -821,22 +841,11 @@ export class PinCushion {
      * @returns
      */
     static _canControl(wrapped, ...args) {
-        const result = wrapped(...args);
-        if (canvas.activeLayer instanceof foundry.canvas.layers.TokenLayer) {
-            Logger.info(`Applied can control override`);
-            if (this.isPreview) {
-                return false;
-            }
-            // return this.document.canUserModify(user, "update");
-            const enableDragNoteOnTokenLayerIfGM = game.settings.get(
-                CONSTANTS.MODULE_ID,
-                "enableDragNoteOnTokenLayerIfGM",
-            );
-            if (enableDragNoteOnTokenLayerIfGM && game.user.isGM) {
-                return true;
-            }
-        }
-        return result;
+        const allowed = wrapped(...args);
+        if (!canvas.tokens.active) return allowed;
+        const [user] = args;
+        return this.isInteractable && user.isGM && game.settings.get(CONSTANTS.MODULE_ID, "enableDragNoteOnTokenLayerIfGM")
+            && this.document.canUserModify(user, "update");
     }
 
 }

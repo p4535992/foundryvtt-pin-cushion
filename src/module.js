@@ -64,6 +64,7 @@ Hooks.once("init", () => {
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.NoteConfig.prototype._processFormData", PinCushion._noteConfigGetSubmitData, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.documents.NoteDocument.prototype.label", PinCushion._labelWithNoteGM, "WRAPPER");
     const note = "foundry.canvas.placeables.Note.prototype";
+    libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype.controlled", PinCushion._dragSelection, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, `${note}._onClickRight`, PinCushion._onClickRight, "MIXED");
     for (const [method, handler] of [
         ["bounds", TextPins.bounds],
@@ -76,6 +77,7 @@ Hooks.once("init", () => {
         ["_drawControlIcon", PinCushion._drawControlIcon],
         ["_canControl", PinCushion._canControl],
         ["_canDrag", PinCushion._canDrag],
+        ["_initializeDragLeft", PinCushion._initializeDragLeft],
         ["_canHUD", PinCushion._canHUD],
     ]) libWrapper.register(CONSTANTS.MODULE_ID, `${note}.${method}`, handler, "WRAPPER");
 });
