@@ -28,7 +28,13 @@
 
 ### Changed
 
-- Add inline help throughout the note configuration and place Tagger’s existing tag editor in an optional section of its own.
+- Add inline help throughout the note configuration.
+
+> [!IMPORTANT]
+>
+> - **[Tagger](wiki/features/pin-categories.md) is optional.** When active, its tag editor appears in its own section of the Full note sheet.
+> - **Conflicting modules.** Disable the modules listed in the [manifest conflicts](src/module.json), including their v14 versions. Pin Cushion implements their overlapping features internally.
+> - **Migrating from socketlib.** Pin Cushion v14 uses native queries. The socketlib manifest dependency, ready hook and runtime checks have been removed. For positional calls, use [`api.socket.compat`](wiki/socket-api.md#positional-compatibility).
 
 - Group the note sheet by visibility, icon, label, hover preview and scene navigation. Keep related player rules together and retain draft values when optional controls are hidden.
 
@@ -38,7 +44,6 @@
 - Replace legacy note-form integration with native v14 controls and bind dragged headings to their returned preview document.
 - Rework player defaults, label effects and permission-aware journal content selection within Pin Cushion; retain feature-inspiration credits in the README.
 
-- Keep overlapping feature modules, including their v14 versions, in manifest conflicts. Pin Cushion handles all feature execution internally.
 - Keep the incorporated Module Template notice in THIRD_PARTY_NOTICES.md, included and required in distribution packages. Remove historical adaptation notices for rewritten feature implementations; retain their README credits.
 
 - Use ApplicationV2 preview rendering and reset dialogs, v14 note configuration methods and native canvas icons.
@@ -48,22 +53,26 @@
 - `dev` now builds once; use `hot` for the development proxy and `watch` for continuous builds.
 - Follow template source naming: `lang/`, `scripts/applications/`, lowercase hyphenated filenames, `logger.js`, `handlebars-helpers.js`, `.hbs` templates and `styles/module.scss`.
 - Existing styles are bundled into `styles/module.css`; all six translations and saved module flags are preserved.
-- Remove socketlib completely, including its manifest dependency, ready hook and runtime checks. `api.socket` uses native queries; `api.socket.compat` accepts positional calls.
 - Remote folder/reveal actions now require authenticated GMs and return JSON data. Folder creation uses the requesting GM's name and the v14 `JournalEntry` folder type. Reveal data respects an explicit `false` without writing scene documents.
 - Replace the unused Svelte/React build stack and obsolete lint/release setup. Installation no longer installs Git hooks automatically.
 - Development now requires Foundry v14; verified compatibility is unset until UI/canvas migration and live runtime checks are complete. Development metadata is aligned to 14.0.0; this does not publish or certify a release.
 
 ### Fixed
 
-- Keep long interactive previews clear of their map pin so a double-click can open its journal. On the supported regional map, enabling **Toggle Hex Controls** in the token toolbar lets the GM double-click an empty hex to edit it.
+- Keep long interactive previews clear of their map pin so a double-click can open its journal.
 - Give tokens priority under the pointer on the Token layer when they overlap a journal pin. The exposed part of a pin and pins on the Map Notes layer remain clickable (#122).
 
 - Share the GM's preview text size and maximum width with all players. Scenes and individual pins can override either value (#118).
 - Automatically align note labels to the stretched icon width (#99). Add position presets and four arrow controls with live preview, fine adjustment and reset; preserve legacy offsets without requiring space-count fields.
-- Preserve readable enriched links in native previews and keep saved preview palettes independent of Dorako UI themes (#94).
+- Preserve readable enriched links in native previews (#94).
 - Save note flags through form submission so canceling configuration does not persist edits.
 - Filter journal previews by page permissions and remove unrevealed secret text for players.
 - Restore journal page links, player defaults, label offsets and tint refresh callbacks on v14.
+
+> [!IMPORTANT]
+>
+> - **[Pathfinder Kingmaker](wiki/features/pin-creation.md#regional-maps-with-hex-controls)** provides **Toggle Hex Controls** on its Stolen Lands regional map. Enable it in the token toolbar to edit an empty hex as GM.
+> - **With [PF2e Dorako UI](wiki/features/preview-appearance.md) active**, Pin Cushion keeps the saved preview palette when you change themes (#94).
 
 ### 13.0.0-13.0.1-13.0.2 [BETA]
 

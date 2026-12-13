@@ -73,3 +73,7 @@ No packs are currently declared. Future packs use `packs-src/<name>` and `npm ru
 close the world and preserve live edits before using the explicit `--force` overwrite option.
 
 See [releasing](releasing.md) for manually requested stable/prerelease publication and exact-version changelog requirements.
+
+## Documenting module compatibility
+
+In the README and feature guides, put the module name, activation conditions and all module-specific steps inside one `[!IMPORTANT]` Markdown alert. Describe what Pin Cushion does on its own outside the alert. Use `[!WARNING]` for modules that must be disabled. See the [Kingmaker example](features/pin-creation.md#regional-maps-with-hex-controls).

@@ -6,6 +6,9 @@ Dragging a page named **La Tour de Guet** creates a pin with that name. Dragging
 
 To repair a pin that previously lost its section, open its **Full** note sheet, select the heading in **Page Section** and save. If its saved label already contains the duplicate, clear the custom label to use the page name.
 
+> [!IMPORTANT]
+> **If [Note Licker 1.1.0](https://github.com/MrPrimate/NoteLicker/releases/tag/1.1.0) is active**, turn off **Enable anchor links?** in Note Licker’s settings to use a single heading selector in Pin Cushion’s **Full** profile. Numbered icons and pin previews still work.
+
 ## TODO
 
 - [ ] Add setup and usage steps.

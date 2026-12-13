@@ -1,6 +1,9 @@
 
 # Details about the new features on the fork from p4535992
 
+> [!IMPORTANT]
+> **Historical compatibility.** The module integrations below describe Pin Cushion 1.5–1.7 on Foundry v9. For current setup instructions, see [Optional module integrations and compatibility](../../README.md#optional-module-integrations-and-compatibility).
+
 This table is a summary of the fixes and features that have been added from the latest official release of Death Save 1.5.0 to the 1.7.0 version p4535992 has managed.
 
 The fork was born on the 2021-08-20 from a request made to me by an acquaintance to fix some bugs on version 9, but afterwards the word spread and I started to put new features that were requested of me with consequent new use cases and bug fixes.

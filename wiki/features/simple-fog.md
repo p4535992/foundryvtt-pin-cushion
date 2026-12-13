@@ -1,8 +1,9 @@
 # Hide player pins under Simple Fog
 
-Enable Simple Fog in the world and turn on its fog for the scene. When a pin’s centre is covered on the viewed level, players cannot see its icon, text, label or legend entry, or open its preview from the map. Partially opaque brush strokes also cover a pin. GMs can continue editing covered notes.
-
-Erase the fog completely at the pin’s centre to reveal it to eligible players. Journal permissions, GM-only pins, personal category filters and the other visibility settings still apply. Painting or undoing a stroke updates the map without changing the note or its linked journal.
+> [!IMPORTANT]
+> **This feature requires [Simple Fog](https://github.com/mclemente/simplefog) 1.5.10+ and fog enabled for the scene.** When a brush stroke covers a pin’s centre on the viewed level, Pin Cushion hides its icon, text, label, preview and legend entry from players. Partially opaque strokes count. GMs can still edit the covered note.
+>
+> Erase the fog completely at the pin’s centre to reveal it to eligible players. Journal permissions, GM-only pins, personal category filters and other visibility settings still apply. Painting or undoing a stroke updates the map without changing the note or its linked journal.
 
 ## TODO
 

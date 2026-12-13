@@ -20,7 +20,7 @@
 
 # Maintenance status
 
-The `main` branch targets Foundry v14 and is under development. Networking now uses the template's native Foundry queries, with a positional compatibility wrapper; socketlib is neither required nor optional. `lib-wrapper` remains required for note overrides. The UI uses ApplicationV2 and v14 canvas APIs. Broader world-upgrade and module compatibility checks remain before a release, so the development manifest does not declare a verified Foundry version. Use published releases for existing worlds. Contributions are welcome.
+The `main` branch targets Foundry v14 and is under development. Networking uses native Foundry queries and the template’s positional compatibility wrapper. The UI uses ApplicationV2 and v14 canvas APIs. Broader world-upgrade and module compatibility checks remain before a release, so the development manifest does not declare a verified Foundry version. Use published releases for existing worlds. Contributions are welcome.
 
 See the [native socket API](wiki/socket-api.md) and [development guide](wiki/development.md).
 
@@ -30,24 +30,28 @@ Adds additional functionality around Map Pins
 
 Other open-source projects inspired several Pin Cushion features, now implemented within Pin Cushion. Feature-inspiration credits are listed in [Acknowledgements](#acknowledgements). The adapted Module Template infrastructure retains its license in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). **Please support the original developers.**
 
-Modules listed in `relationships.conflicts` overlap with built-in features. Disable those modules before enabling Pin Cushion.
+> [!WARNING]
+> **Conflicting modules.** Disable the modules listed under `relationships.conflicts` in the [Pin Cushion manifest](src/module.json) before enabling Pin Cushion. Their features overlap with Pin Cushion’s built-in controls.
 
 ## Optional module integrations and compatibility
 
-Enable the modules you want to use in the world's module settings. The numbered-icon modules and Pathfinder Kingmaker were tested on Foundry 14.371 with PF2e 8.7.2 using separate GM and player sessions.
-
-| Module                                                                                                                 | When active                                                                                                                                                                                       | When inactive                                                                                                            |
-| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| [Tagger](https://github.com/fantasycalendar/FoundryVTT-Tagger) 1.6.0+                                                  | Tagger stores note tags. Pin Cushion adds personal category filters to the Map Notes legend.                                                                                                      | Category filters are unavailable.                                                                                        |
-| [Beneos Point of Interest Teleporter](https://github.com/BeneosBattlemaps/Beneos-Point-Of-Interest-Teleporter) 14.4.0+ | Beneos handles scene links, drops and teleporter actions. Pin Cushion shows its own right-click control with scene management for GMs and assistants, or **Go to Scene** for players with access. | The same controls use Pin Cushion’s built-in teleporter, enabled by default in module settings.                          |
-| [Simple Fog](https://github.com/mclemente/simplefog) 1.5.10+                                                           | Fog over a pin's centre hides it from players on the map and in the Map Notes legend. Erasing the fog restores pins the player is allowed to see.                                                 | Foundry and Pin Cushion apply their usual note visibility rules.                                                         |
-| [Journal Icon Numbers v1.10.2](https://github.com/tcflanag/journal_icon_numbers/releases/tag/v1.10.2)                  | With ColorSettings 3.0.4 enabled, GMs can edit numbered icons in all four note sheet profiles. GMs and players see the saved icon and can open Pin Cushion previews.                              | The note keeps its generated SVG as its image while the file remains available.                                          |
-| [Note Licker 1.1.0](https://github.com/MrPrimate/NoteLicker/releases/tag/1.1.0)                                        | GMs and players see numbered pins and can open Pin Cushion previews. The per-pin checkbox to disable numbering is missing in 1.1.0, including on Foundry's native sheet.                          | Foundry uses the saved note image. To keep a generated icon, save its SVG as the note image and keep the file available. |
-| [Pathfinder Kingmaker 2.4.0](https://foundryvtt.com/packages/pf2e-kingmaker)                                           | GMs can turn on **Toggle Hex Controls** in the token toolbar and double-click an empty regional hex to edit it. Turn it off to create a pin on **Map Notes**. Existing pins open their page.      | Pin Cushion uses its usual map note controls.                                                                            |
-
-With Note Licker, turn off **Enable anchor links?** in its module settings to keep a single journal heading selector in Pin Cushion's Full profile. Numbered icons and previews still work.
-
-Use one automatic numbering module per world if you want the map to match the saved icon. With both enabled, a pin labelled `7A. Harbour` and assigned `42B` in Journal Icon Numbers displayed **7A** to both users. The note still had **42B** saved as its image.
+> [!IMPORTANT]
+> **Optional modules.** Enable the modules you want to use in the world’s module settings. The numbered-icon modules and Pathfinder Kingmaker were tested on Foundry 14.371 with PF2e 8.7.2 using separate GM and player sessions.
+>
+> | Module                                                                                                                 | When active                                                                                                                                                                                                     | When inactive                                                                                                            |
+> | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+> | [Tagger](https://github.com/fantasycalendar/FoundryVTT-Tagger) 1.6.0+                                                  | Tagger stores note tags. Pin Cushion adds personal category filters to the Map Notes legend.                                                                                                                    | Category filters are unavailable.                                                                                        |
+> | [Beneos Point of Interest Teleporter](https://github.com/BeneosBattlemaps/Beneos-Point-Of-Interest-Teleporter) 14.4.0+ | Beneos handles scene links, drops and teleporter actions. Pin Cushion shows its own right-click control with scene management for GMs and assistants, or **Go to Scene** for players with access.               | The same controls use Pin Cushion’s built-in teleporter, enabled by default in module settings.                          |
+> | [Simple Fog](https://github.com/mclemente/simplefog) 1.5.10+                                                           | Fog over a pin's centre hides it from players on the map and in the Map Notes legend. Erasing the fog restores pins the player is allowed to see.                                                               | Foundry and Pin Cushion apply their usual note visibility rules.                                                         |
+> | [Journal Icon Numbers v1.10.2](https://github.com/tcflanag/journal_icon_numbers/releases/tag/v1.10.2)                  | With ColorSettings 3.0.4 enabled, GMs can edit numbered icons in all four note sheet profiles. GMs and players see the saved icon and can open Pin Cushion previews.                                            | The note keeps its generated SVG as its image while the file remains available.                                          |
+> | [Note Licker 1.1.0](https://github.com/MrPrimate/NoteLicker/releases/tag/1.1.0)                                        | GMs and players see numbered pins and can open Pin Cushion previews. The per-pin checkbox to disable numbering is missing in 1.1.0, including on Foundry's native sheet.                                        | Foundry uses the saved note image. To keep a generated icon, save its SVG as the note image and keep the file available. |
+> | [Pathfinder Kingmaker 2.4.0](https://foundryvtt.com/packages/pf2e-kingmaker)                                           | On the **Stolen Lands** map, GMs can enable **Toggle Hex Controls** in the token toolbar and double-click an empty hex to edit it. Turn it off to create a pin on **Map Notes**. Existing pins open their page. | Pin Cushion uses its usual map note controls.                                                                            |
+> | [Monk’s Enhanced Journal](https://github.com/ironmonk108/monks-enhanced-journal)                                       | Pin previews can show descriptions from custom journal pages and respect the viewer’s page permissions.                                                                                                         | Standard Foundry journal previews are available.                                                                         |
+> | [PF2e Dorako UI](https://github.com/Dorako/pf2e-dorako-ui)                                                             | The pin’s saved preview palette applies across Dorako UI themes.                                                                                                                                                | The pin uses its saved preview palette.                                                                                  |
+>
+> With Note Licker, turn off **Enable anchor links?** in its module settings to keep a single journal heading selector in Pin Cushion's Full profile. Numbered icons and previews still work.
+>
+> Use one automatic numbering module per world if you want the map to match the saved icon. With both enabled, a pin labelled `7A. Harbour` and assigned `42B` in Journal Icon Numbers displayed **7A** to both users. The note still had **42B** saved as its image.
 
 ## Installation
 
@@ -62,13 +66,14 @@ To install this module manually:
 4.  Click 'Install' and wait for installation to complete
 5.  Don't forget to enable the module in game using the "Manage Module" button
 
+### libWrapper
+
+> [!IMPORTANT]
+> **Required module.** Enable [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) to let Pin Cushion wrap Foundry’s note methods. Networking uses Foundry’s native queries and requires no socketlib installation.
+
 ## Known issue
 
 - This module slows down opening journals a bit (the rendering to understand each other), I guess for all the controls, filters and overrides i do, any help is solved this issue is welcome
-
-### libWrapper
-
-This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) library for wrapping core methods. It is a hard dependency and it is recommended for the best experience and compatibility with other modules.
 
 ## Features
 

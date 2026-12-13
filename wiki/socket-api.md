@@ -1,7 +1,6 @@
 # Native Foundry v14 queries
 
 Pin Cushion imports the native `ModuleSocket` service and `SocketlibProxy` adapter from the module template.
-There is no socketlib package dependency, global, ready hook, recommended module or fallback transport.
 Names follow Foundry's [prefixed query registry](https://foundryvtt.com/api/v14/variables/CONFIG.queries.html),
 and delivery uses [User.query and User.queryMany](https://foundryvtt.com/api/v14/classes/foundry.documents.User.html).
 
@@ -36,10 +35,10 @@ const folderData = await compat.executeAsGM("requestEvent", { action: "createFol
 const noteData = await compat.executeAsGM("setNoteRevealed", { flags: {} }, false);
 ```
 
-Replace an old socketlib instance with `api.socket.compat` when retaining positional calls.
-The adapter preserves positional arguments, sender context, `undefined` results and broadcast behavior;
-it does not install or contact socketlib. Native broadcasts return per-user settled results; compatibility
-broadcasts dispatch without waiting for recipient handlers and report asynchronous failures through the logger.
+> [!IMPORTANT]
+> **Migrating a macro from socketlib.** Replace the old socketlib instance with `api.socket.compat` to keep positional calls. Pin Cushion uses Foundry’s native transport without a socketlib package, global, ready hook or fallback connection.
+
+The adapter preserves positional arguments, sender context and `undefined` results. Native broadcasts return per-user settled results. Compatibility broadcasts dispatch without waiting for recipient handlers and report asynchronous failures through the logger.
 
 The guarded `game.modules.get("pin-cushion").socket` alias exposes the **native** service where Foundry's
 module record allows it without changing serialized metadata. Its positional adapter is `.socket.compat`.

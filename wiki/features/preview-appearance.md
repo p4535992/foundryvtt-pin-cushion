@@ -10,6 +10,9 @@ For example, set the scene width to 400 px and the text size of one pin to 24 px
 
 When upgrading from a version that stored preview sizes in the browser, enter any preferred sizes once per world.
 
+> [!IMPORTANT]
+> **With [PF2e Dorako UI](https://github.com/Dorako/pf2e-dorako-ui) active**, journal previews use the color palette saved on the pin, including when you change the Dorako UI theme.
+
 ## TODO
 
 - [ ] Add setup and usage steps.
