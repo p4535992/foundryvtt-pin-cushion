@@ -2,77 +2,36 @@
 
 ## [Unreleased]
 
-- Scene defaults for journal previews, label outlines and label scaling can be overridden on individual notes. Combine label visibility controls into one menu and manage the drag lock independently of zoom.
-- Set the starting icon and size for new pins per scene, and personalize preview delay and cursor anchoring per user. Foundry now manages the map-note display toggle at startup.
+## [14.0.0] - 2026-12-13
 
 ### Added
 
-- Search the world journal folder tree from a note sheet, or drop a journal, page or heading onto an existing pin to change its link.
-
-- Preview the section linked to a pin, choose a preview illustration from its journal page, and find a journal’s map pins across scenes from the GM’s context menu.
-
-- Show journal thumbnails in compendiums by default, with a world setting to turn them off and shared left/right and GM/player preferences (#103).
-
-- Search Foundry’s bundled Font Awesome icons in the note sheet, choose a glyph color and switch back to the note image.
-
-- Text-only journal pins with clickable labels, quadratic Bézier curvature, adjustable span and rotation, native form previews, and text-shaped interaction areas (#25). Preserve native note elevation/sort priority, journal permissions and label styling without new dependencies.
-
-- Internal scene navigation from journal pins, scene-journal creation and scene-to-pin drag and drop.
-- Optional GM journal tools: preview heading splits into pages or journals, preserve sources by default, save a backup when trimming, and combine a folder while retaining page permissions.
-- Independent rich text/image overlays, per-player pin display, distance limits and bounded label scaling with native v14 controls.
-
-- Reproducible template-based tooling with a committed npm lockfile, build/package checks, isolated release preparation, manual stable/prerelease workflows, and upstream provenance.
-- Local Foundry configuration, explicit linking/launch commands, and local migration notes.
-- Native Foundry v14 query service, the template's positional compatibility wrapper, guarded module aliases and transport tests.
-- Optional per-pin label stroke and shadow effects, implemented internally with More Pin Options credited for feature inspiration. Disabled by default and managed internally.
+- Search the journal folder tree from an existing pin, or drop a journal entry, page or heading onto the pin to change its link. GMs can find a journal's pins across scenes.
+- Create text-only pins with curved or rotated labels and clickable text. Choose from Foundry's bundled Font Awesome icons, tint a glyph, and add an outline or shadow to a label (#25).
+- Choose the level of detail on the note sheet for the world or for one scene. Set scene defaults for new pin icons, sizes, label visibility, scaling and previews, then override them on individual pins.
+- Link a pin to another scene and let players travel there when they have access. Beneos Point of Interest Teleporter handles navigation when enabled. Pin Cushion handles it independently otherwise.
+- Filter map pins by Tagger category and hide pins under Simple Fog when the respective optional modules are active.
+- Configure previews and overlays for individual players or just the GM. Preview a linked journal section, choose an illustration from the page, or use the pin label as the preview title.
+- Show journal thumbnails in compendiums (#103). GMs can also preview a journal split by heading or combine journals in a folder while retaining page permissions.
+- Create and edit pins from JavaScript, including batches on a scene the GM is not viewing. The API guide includes examples for linked journals, scene defaults and native Foundry queries.
 
 ### Changed
 
-- Add inline help throughout the note configuration.
-
-> [!IMPORTANT]
->
-> - **[Tagger](wiki/features/pin-categories.md) is optional.** When active, its tag editor appears in its own section of the Full note sheet.
-> - **Conflicting modules.** Disable the modules listed in the [manifest conflicts](src/module.json), including their v14 versions. Pin Cushion implements their overlapping features internally.
-> - **Migrating from socketlib.** Pin Cushion v14 uses native queries. The socketlib manifest dependency, ready hook and runtime checks have been removed. For positional calls, use [`api.socket.compat`](wiki/api/api.md#positional-compatibility).
-
-- Group the note sheet by visibility, icon, label, hover preview and scene navigation. Keep related player rules together and retain draft values when optional controls are hidden.
-
-- Arrange label presets and adjustment arrows in two adjacent directional pads. Keep the starting position highlighted and show text shaping, label effect and overlay controls when their respective options are active.
-- Remove bundled PowerTip JavaScript, styles and unused PIXI/DOM tooltip code. Native previews retain saved palettes, all twelve placements, smart placement and mouse positioning.
-- Reimplement journal segmentation with a DOM walk, preserve stable link targets during creation, and insert pages using available sort gaps.
-- Replace legacy note-form integration with native v14 controls and bind dragged headings to their returned preview document.
-- Rework player defaults, label effects and permission-aware journal content selection within Pin Cushion; retain feature-inspiration credits in the README.
-
-- Keep the incorporated Module Template notice in THIRD_PARTY_NOTICES.md, included and required in distribution packages. Remove historical adaptation notices for rewritten feature implementations; retain their README credits.
-
-- Use ApplicationV2 preview rendering and reset dialogs, v14 note configuration methods and native canvas icons.
-- Keep research, migration plans and verification notes in ignored `.local/notes/` instead of the published wiki.
-- Rename the default repository branch from `master` to `main` and update project documentation and manifest links.
-
-- `dev` now builds once; use `hot` for the development proxy and `watch` for continuous builds.
-- Follow template source naming: `lang/`, `scripts/applications/`, lowercase hyphenated filenames, `logger.js`, `handlebars-helpers.js`, `.hbs` templates and `styles/module.scss`.
-- Existing styles are bundled into `styles/module.css`; all six translations and saved module flags are preserved.
-- Remote folder/reveal actions now require authenticated GMs and return JSON data. Folder creation uses the requesting GM's name and the v14 `JournalEntry` folder type. Reveal data respects an explicit `false` without writing scene documents.
-- Replace the unused Svelte/React build stack and obsolete lint/release setup. Installation no longer installs Git hooks automatically.
-- Development now requires Foundry v14; verified compatibility is unset until UI/canvas migration and live runtime checks are complete. Development metadata is aligned to 14.0.0; this does not publish or certify a release.
+- Pin Cushion requires Foundry VTT v14 and libWrapper. Native Foundry queries handle networking. Modules that use positional socket calls can use `api.socket.compat`.
+- Journal previews use Foundry's native rendering and retain saved palettes, twelve placement choices and mouse positioning. Users can choose their own hover delay and preview anchor.
+- Note sheets group related controls and provide inline help. Label presets and arrow controls support fine adjustments while preserving existing offsets. Foundry manages each user's map-note visibility at startup.
+- The six bundled translations group settings under `Settings`. The obsolete About template and its labels have been removed.
+- The build uses a locked npm toolchain and produces a versioned manifest and ZIP from an isolated production build.
 
 ### Fixed
 
-- Keep long interactive previews clear of their map pin so a double-click can open its journal.
-- Give tokens priority under the pointer on the Token layer when they overlap a journal pin. The exposed part of a pin and pins on the Map Notes layer remain clickable (#122).
+- Align labels to the visible edges of stretched icons (#99). Apply scene and pin outline overrides, including zero width (#124).
+- Respect page permissions and remove unrevealed secrets from player previews. Use the linked journal title by default and keep enriched links readable with PF2e Dorako UI (#94, #106).
+- Apply the GM's preview size defaults to player clients, including scene and pin overrides (#118). Keep long interactive previews clear of the pin so it still opens on double-click.
+- Give overlapping tokens priority on the Token layer while keeping exposed pins clickable (#122). GMs can drag unlocked pins from that layer and save their new positions.
+- Preserve linked headings, player defaults, label offsets and reveal tints when editing notes. Canceling a note configuration discards draft changes.
 
-- Share the GM's preview text size and maximum width with all players. Scenes and individual pins can override either value (#118).
-- Automatically align note labels to the stretched icon width (#99). Add position presets and four arrow controls with live preview, fine adjustment and reset; preserve legacy offsets without requiring space-count fields.
-- Preserve readable enriched links in native previews (#94).
-- Save note flags through form submission so canceling configuration does not persist edits.
-- Filter journal previews by page permissions and remove unrevealed secret text for players.
-- Restore journal page links, player defaults, label offsets and tint refresh callbacks on v14.
-
-> [!IMPORTANT]
->
-> - **[Pathfinder Kingmaker](wiki/features/pin-creation.md#regional-maps-with-hex-controls)** provides **Toggle Hex Controls** on its Stolen Lands regional map. Enable it in the token toolbar to edit an empty hex as GM.
-> - **With [PF2e Dorako UI](wiki/features/preview-appearance.md) active**, Pin Cushion keeps the saved preview palette when you change themes (#94).
+## Previous versions
 
 ### 13.0.0-13.0.1-13.0.2 [BETA]
 

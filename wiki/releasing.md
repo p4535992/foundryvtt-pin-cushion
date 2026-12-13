@@ -16,7 +16,7 @@ Keep src/module.json, package.json, and literal MODULE_VERSION in src/scripts/co
 - Describe a meaningful change included in this release.
 ```
 
-Replace YYYY-MM-DD with the intended release date. Keep the Unreleased heading for future work. Pin Cushion has no dated v14 release entry yet; the version below is an example, not a compatibility claim. Preparing a version without its own valid, nonempty section fails clearly.
+Replace YYYY-MM-DD with the intended release date. Keep the Unreleased heading for future work. The [14.0.0 changelog entry](../CHANGELOG.md#1400---2026-12-13) shows the format used by the release workflow.
 
 Use only the relevant categories: Added, Changed, Deprecated, Removed, Fixed, and Security. Omit empty categories. Each included category needs an actual list item; TODO, TBD, and empty placeholders are rejected. A prerelease such as 14.0.1-rc.1 needs its own `[14.0.1-rc.1]` entry; it does not borrow the final version's entry. The source identity files keep their own synchronized versions.
 

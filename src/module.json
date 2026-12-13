@@ -68,6 +68,7 @@
   "styles": ["styles/module.css"],
   "compatibility": {
     "minimum": "14",
+    "verified": "14",
     "maximum": "14"
   },
   "url": "https://github.com/p4535992/foundryvtt-pin-cushion",

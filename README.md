@@ -1,4 +1,4 @@
-# Pin Cushion (note on canvas and journal directory enchantment)
+# Pin Cushion
 
 ![GitHub issues](https://img.shields.io/github/issues-raw/p4535992/foundryvtt-pin-cushion?style=for-the-badge)
 
@@ -6,9 +6,9 @@
 
 [![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Fpin-cushion&colorB=006400&style=for-the-badge)](https://forge-vtt.com/bazaar#package=pin-cushion)
 
-![Foundry Development Target](https://img.shields.io/badge/Foundry-development%20target%2014-orange?style=for-the-badge)
+![Foundry VTT compatibility](https://img.shields.io/badge/Foundry%20VTT-14.371-green?style=for-the-badge)
 
-![Latest Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fp4535992%2Ffoundryvtt-pin-cushion%2Fmain%2Fsrc%2Fmodule.json&label=Latest%20Release&prefix=v&query=$.version&colorB=red&style=for-the-badge)
+[![Latest stable release](https://img.shields.io/github/v/release/p4535992/foundryvtt-pin-cushion?label=Latest%20Release&style=for-the-badge)](https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest)
 
 [![Foundry Hub Endorsements](https://img.shields.io/endpoint?logoColor=white&url=https%3A%2F%2Fwww.foundryvtt-hub.com%2Fwp-json%2Fhubapi%2Fv1%2Fpackage%2Fpin-cushion%2Fshield%2Fendorsements&style=for-the-badge)](https://www.foundryvtt-hub.com/package/pin-cushion/)
 
@@ -18,20 +18,13 @@
 
 ### If you want to buy me a coffee [![alt-text](https://img.shields.io/badge/-Patreon-%23ff424d?style=for-the-badge)](https://www.patreon.com/p4535992)
 
-# Maintenance status
+## Pin Cushion 14.0.0 for Foundry VTT v14
 
-The `main` branch targets Foundry v14 and is under development. Networking uses native Foundry queries and the template’s positional compatibility wrapper. The UI uses ApplicationV2 and v14 canvas APIs. Broader world-upgrade and module compatibility checks remain before a release, so the development manifest does not declare a verified Foundry version. Use published releases for existing worlds. Contributions are welcome.
+Pin Cushion links map pins to journal entries, pages and headings. Version **14.0.0** adds text-only pins, scene defaults for new pins and labels, and native journal previews. Drag a journal page onto an existing pin to change its destination, or search for a different page from the note sheet.
 
-Macros and other modules can create and edit pins directly in JavaScript, including batches on a scene the GM is not viewing. See the [Pin Cushion API reference](wiki/api/api.md) and [development guide](wiki/development.md).
+This version requires Foundry VTT v14 and libWrapper. GM and player workflows were tested on **Foundry 14.371** with Pathfinder 2e 8.7.2 and D&D 5e 6.1.2. See the [14.0.0 release notes](CHANGELOG.md#1400---2026-12-13) for changes to pin visibility, previews and controls.
 
-Adds additional functionality around Map Pins
-
-### NOTE
-
-Other open-source projects inspired several Pin Cushion features, now implemented within Pin Cushion. Feature-inspiration credits are listed in [Acknowledgements](#acknowledgements). The adapted Module Template infrastructure retains its license in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). **Please support the original developers.**
-
-> [!WARNING]
-> **Conflicting modules.** Disable the modules listed under `relationships.conflicts` in the [Pin Cushion manifest](src/module.json) before enabling Pin Cushion. Their features overlap with Pin Cushion’s built-in controls.
+Macros and other modules can create and edit pins directly in JavaScript, including batches on a scene the GM is not viewing. See the [Pin Cushion API reference](wiki/api/api.md).
 
 ## Optional module integrations and compatibility
 
@@ -55,16 +48,10 @@ Other open-source projects inspired several Pin Cushion features, now implemente
 
 ## Installation
 
-It's always easiest to install modules from the in game add-on browser.
-
-To install this module manually:
-
-1.  Inside the Foundry "Configuration and Setup" screen, click "Add-on Modules"
-2.  Click "Install Module"
-3.  In the "Manifest URL" field, paste the following url:
-    `https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest/download/module.json`
-4.  Click 'Install' and wait for installation to complete
-5.  Don't forget to enable the module in game using the "Manage Module" button
+1. In Foundry Setup, open **Add-on Modules → Install Module**.
+2. Search for **Pin Cushion**, or paste the [stable manifest URL](https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest/download/module.json) into **Manifest URL**.
+3. Click **Install** and accept the libWrapper dependency if prompted.
+4. Open your world, select **Manage Modules**, enable **Pin Cushion** and **libWrapper**, and save.
 
 ### libWrapper
 
@@ -73,7 +60,7 @@ To install this module manually:
 
 ## Known issue
 
-- This module slows down opening journals a bit (the rendering to understand each other), I guess for all the controls, filters and overrides i do, any help is solved this issue is welcome
+- Journal sheets can take slightly longer to open with Pin Cushion enabled.
 
 ## Features
 
@@ -129,10 +116,9 @@ To install this module manually:
 - [Reset module settings](wiki/features/settings-reset.md)
 - [Macro API and native Foundry communication](wiki/api/api.md)
 
-# Development and v14 preparation
+## Development
 
-The project uses the JavaScript module template's build/release tools and native query service.
-Development requires Foundry v14. The development branch is not a certified release.
+The project uses the JavaScript module template's build and release tools and Foundry v14's native query service.
 See the [development guide](wiki/development.md),
 [release guide](wiki/releasing.md), and [upstream maintenance guide](wiki/upstream.md).
 

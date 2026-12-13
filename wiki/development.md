@@ -3,8 +3,7 @@
 The build and release tools are adapted from the JavaScript module template at revision
 `5cc1b0fc366ce60db8706c9202960a9e96a483f4`. See [upstream tracking](upstream.md).
 Networking uses the template's native v14 queries; the UI and note wrappers target v14 APIs.
-Release verification is still pending;
-the development manifest requires v14 but has no verified version yet.
+The 14.0.0 manifest targets Foundry v14 and records build 14.371 as verified.
 
 ## Setup
 
@@ -33,13 +32,13 @@ Use a disposable world for migration work.
 
 `dev` now builds once; the former development server command is `hot`. Build never links or starts Foundry.
 Run `dev` and `link` before `hot`, then open the Vite URL. CSS updates in place; JavaScript (including `.mjs`),
-translations, templates, manifest and PowerTip changes reload the page to avoid duplicate hook registration.
+translations, templates and manifest changes reload the page to avoid duplicate hook registration.
 `build:watch`, `build:db`, `build:json`, and `prettier-format` remain aliases for watch, pack, unpack, and format.
 
 ## Identity and resources
 
 Keep `src/module.json`, `package.json`, and the literal `MODULE_ID`, `MODULE_TITLE`, `MODULE_VERSION`
-exports in `src/scripts/constants.js` synchronized. Version remains `13.0.2` during preparation.
+exports in `src/scripts/constants.js` synchronized.
 The existing default `CONSTANTS` export and saved flag names remain available to runtime consumers.
 
 All six existing translations now live in `src/lang/`, with their `pin-cushion` translation root and text intact.
@@ -48,7 +47,7 @@ The build also supports legacy `languages/` resources and the template's `__MODU
 Source filenames use lowercase words separated by hyphens; application classes live in `scripts/applications/`.
 `logger.js` and `handlebars-helpers.js` are in `scripts/`, templates use `.hbs`, and the main stylesheet is `styles/module.scss`.
 The original styles are imported in manifest order and bundled as `styles/module.css`.
-The classic PowerTip script stays at `scripts/libs/jquery.powertip.min.js` and remains in `scripts`.
+Journal previews use Foundry's native ApplicationV2 renderer.
 Backups (`*.bak` and `wiki/backup/`) are excluded from the installed distribution.
 
 `rename-module -- --dry-run` previews metadata changes. It is not a complete rebrand of legacy Pin Cushion:
@@ -63,8 +62,7 @@ JavaScript reference from JSDoc. Open `.generated/reference/index.html` to brows
 runtime methods and build tools. Document each parameter with its type, meaning and units
 where applicable. Put optional parameter names in brackets, as in `@param {boolean} [snap] - Snap the position to the scene grid.`
 TypeDoc reads `jsconfig.typedoc.json`. The separate declaration check uses `jsconfig.json`.
-Legacy runtime files are excluded from bulk formatting to keep this integration reviewable;
-vendored PowerTip and archived sources are excluded from linting as well.
+Legacy runtime files are excluded from bulk formatting. Archived sources are excluded from linting.
 Consult the ESLint configuration for explicit legacy diagnostic exceptions until migration is complete.
 
 For JavaScript examples, note fields, native queries and macro compatibility, see the [Pin Cushion API reference](api/api.md).
