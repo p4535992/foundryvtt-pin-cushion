@@ -1,5 +1,18 @@
 {
     "pin-cushion": {
+        "JournalPins": {
+            "Illustration": "Illustration de la page",
+            "ChooseImage": "Choisir une illustration",
+            "ImageHint": "Choisissez une image de la page liée. Chaque personne doit avoir accès à sa source pour la voir.",
+            "DefaultImage": "Utiliser un fichier ou l’image automatique",
+            "NoImages": "La page liée ne contient aucune illustration visible pour vous.",
+            "Section": "Aperçu de la section liée",
+            "SectionHint": "Affiche le titre lié et ses sous-sections. Une description personnalisée est prioritaire.",
+            "Linked": "Afficher les repères liés",
+            "NoPins": "Aucun repère de carte ne renvoie à cette sélection.",
+            "ShowOnMap": "Afficher sur la carte",
+            "MissingPin": "Ce repère n’est plus lié."
+        },
         "Shortcuts": {
             "toggleNotesDisplay": {
                 "Name": "Afficher ou masquer les notes de carte",

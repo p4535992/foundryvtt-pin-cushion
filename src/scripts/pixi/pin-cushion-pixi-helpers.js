@@ -1,6 +1,7 @@
 import CONSTANTS from "../constants.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { retrieveFirstImageFromJournalId, retrieveJournalPreviewPage } from "../lib/lib.js";
+import { pageArtwork, sectionPreview } from "../journals/page-preview.js";
 
 function previewSizeOverride(doc, key) {
     for (const flags of [doc.flags, doc.parent?.flags]) {
@@ -45,7 +46,9 @@ export class PinCushionPixiHelpers {
                 content += image.outerHTML;
             }
         } else if (flags.showImage && canSeeImage) {
-            const image = flags.showImageExplicitSource || retrieveFirstImageFromJournalId(doc.entryId, doc.pageId, false);
+            const image = flags.previewArtwork
+                ? pageArtwork(page).find(choice => choice.key === flags.previewArtwork)?.src
+                : flags.showImageExplicitSource || retrieveFirstImageFromJournalId(doc.entryId, doc.pageId, false);
             if (image) {
                 const element = document.createElement("img");
                 element.src = image;
@@ -53,8 +56,9 @@ export class PinCushionPixiHelpers {
                 content = element.outerHTML;
             }
         } else if (canRead) {
-            const previewPage = flags.tooltipCustomDescription ? null : retrieveJournalPreviewPage(doc.entryId, doc.pageId, false);
-            content = flags.tooltipCustomDescription || previewPage?.text?.content || "";
+            const linkedSection = flags.previewLinkedSection && doc.flags.anchor?.slug;
+            const previewPage = flags.tooltipCustomDescription ? null : linkedSection ? page : retrieveJournalPreviewPage(doc.entryId, doc.pageId, false);
+            content = flags.tooltipCustomDescription || (linkedSection ? sectionPreview(previewPage, linkedSection) : previewPage?.text?.content) || "";
             content = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, {
                 secrets: (previewPage ?? access)?.isOwner ?? game.user.isGM,
                 relativeTo: previewPage ?? page ?? entry,

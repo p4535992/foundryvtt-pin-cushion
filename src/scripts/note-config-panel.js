@@ -1,5 +1,66 @@
 import CONSTANTS from "./constants.js";
 import { AdvancedPins } from "./advanced-pins.js";
+import { pageArtwork } from "./journals/page-preview.js";
+
+function linkedArtworkPage(panel) {
+  const form = panel.closest("form");
+  return game.journal.get(form.elements.entryId.value)?.pages.get(form.elements.pageId.value);
+}
+
+function changeArtworkPage(event) {
+  if (!["pageId", "entryId"].includes(event.target.name)) return;
+  const form = event.currentTarget;
+  queueMicrotask(() => {
+    const field = form.querySelector("[data-page-artwork]");
+    if (!field?.value) return;
+    if (!field.value.startsWith(`${linkedArtworkPage(form)?.uuid}#`)) {
+      field.value = "";
+      refreshArtworkThumbnail(form);
+    }
+  });
+}
+
+export function refreshArtworkThumbnail(panel) {
+  const field = panel.querySelector("[data-page-artwork]");
+  if (!field) return;
+  const thumbnail = panel.querySelector("[data-artwork-thumbnail]");
+  const choice = field.value && pageArtwork(linkedArtworkPage(panel)).find((image) => image.key === field.value);
+  thumbnail.hidden = !choice;
+  if (choice) {
+    thumbnail.src = choice.src;
+    thumbnail.alt = choice.label;
+  } else thumbnail.removeAttribute("src");
+}
+
+export async function choosePageArtwork(panel) {
+  const form = panel.closest("form");
+  const page = linkedArtworkPage(panel);
+  const images = pageArtwork(page);
+  const field = panel.querySelector("[data-page-artwork]");
+  const t = (key) => game.i18n.localize(`pin-cushion.JournalPins.${key}`);
+  const escape = foundry.utils.escapeHTML;
+  const choices = images.map(
+    ({ key, src, label }) => `<label><input type="radio" name="illustration"
+    value="${escape(key)}" ${key === field.value ? "checked" : ""}><img src="${escape(src)}" alt="" loading="lazy"><span>${escape(label)}</span></label>`,
+  );
+  const current = images.some((image) => image.key === field.value);
+  const result = await foundry.applications.api.DialogV2.prompt({
+    window: { title: t("ChooseImage") },
+    rejectClose: false,
+    content: `<div class="pin-cushion-artwork-grid">
+      <label><input type="radio" name="illustration" value="" ${current ? "" : "checked"}><span>${t("DefaultImage")}</span></label>
+      ${choices.join("")}</div>${images.length ? "" : `<p>${t("NoImages")}</p>`}`,
+    ok: { label: game.i18n.localize("Save"), callback: (_event, button) => button.form.elements.illustration.value },
+  });
+  if (typeof result !== "string" || !panel.isConnected || linkedArtworkPage(panel)?.uuid !== page?.uuid) return;
+  if (result) {
+    const file = form.elements.namedItem(`flags.${CONSTANTS.MODULE_ID}.showImageExplicitSource`);
+    file.value = "";
+    file.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  field.value = result;
+  field.dispatchEvent(new Event("change", { bubbles: true }));
+}
 
 const openSections = new WeakMap();
 export const noteProfiles = {
@@ -72,6 +133,7 @@ export function addNoteFieldHint(app, group, control, key) {
 
 /** Connect the module's controls to the native NoteConfig form and its draft. */
 export function prepareNotePanel(app, panel) {
+  panel.closest("form").addEventListener("change", changeArtworkPage);
   const sections = panel.querySelectorAll("details[data-section]");
   const state = openSections.get(app) ?? new Map();
   openSections.set(app, state);

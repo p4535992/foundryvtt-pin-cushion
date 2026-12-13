@@ -1,5 +1,18 @@
 {
     "pin-cushion": {
+        "JournalPins": {
+            "Illustration": "Page illustration",
+            "ChooseImage": "Choose page illustration",
+            "ImageHint": "Choose an image from the linked page. Each viewer needs access to its source.",
+            "DefaultImage": "Use file or automatic image",
+            "NoImages": "The linked page has no illustrations you can view.",
+            "Section": "Preview linked section",
+            "SectionHint": "Show the linked heading and its subsections. A custom description takes priority.",
+            "Linked": "Show linked pins",
+            "NoPins": "No map pins link to this selection.",
+            "ShowOnMap": "Show on map",
+            "MissingPin": "This pin is no longer linked."
+        },
         "Defaults": {
             "Creation": "New pins",
             "Interaction": "Map interaction",

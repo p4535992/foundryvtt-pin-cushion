@@ -265,8 +265,18 @@
                             <file-picker type="image" name="flags.pin-cushion.showImageExplicitSource" value="{{showImageExplicitSource}}" class="icon-path" {{#if noUploadFile}}readonly{{/if}}></file-picker></div>
                         <p class="hint">{{localize "pin-cushion.NoteHelp.showImageExplicitSource"}}</p>
                     </div>
+                    <div class="form-group">
+                        <label>{{localize "pin-cushion.JournalPins.Illustration"}}</label>
+                        <div class="form-fields">
+                            <input type="hidden" name="flags.pin-cushion.previewArtwork" value="{{previewArtwork}}" data-page-artwork>
+                            <img class="pin-cushion-explicit-icon" data-artwork-thumbnail alt="" hidden>
+                            <button type="button" data-choose-artwork><i class="fa-solid fa-images" aria-hidden="true"></i> {{localize "pin-cushion.JournalPins.ChooseImage"}}</button>
+                        </div>
+                        <p class="hint">{{localize "pin-cushion.JournalPins.ImageHint"}}</p>
+                    </div>
                 </div>
                 <div class="pin-cushion-dependent-fields" data-show-when="showImage" data-values="false">
+                    {{> pcNoteToggle key="previewLinkedSection" label="pin-cushion.JournalPins.Section" value=previewLinkedSection hint="pin-cushion.JournalPins.SectionHint"}}
                     <div class="form-group">
                         <label>{{localize "pin-cushion.NoteConfig.Description"}}</label>
                         <div class="form-fields"><textarea name="flags.pin-cushion.tooltipCustomDescription">{{tooltipCustomDescription}}</textarea></div>

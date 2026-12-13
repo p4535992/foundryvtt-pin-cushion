@@ -516,6 +516,20 @@ export class PinCushion {
         return left === right || left.replace(number, "") === right || right.replace(number, "") === left;
     }
 
+    /** A heading drag can bubble to the enclosing page row on a partially rendered sheet. */
+    static _onJournalHeadingDrag(wrapped, event) {
+        const result = wrapped(event);
+        const heading = event.target.closest?.(".toc [data-anchor]");
+        if (!heading || !game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink")) return result;
+        const page = this.document.pages.get(heading.closest("[data-page-id]")?.dataset.pageId);
+        const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+        if (page && data.type === "JournalEntryPage" && data.uuid === page.uuid && !data.anchor?.slug) {
+            data.anchor = { ...data.anchor, slug: heading.dataset.anchor, name: heading.querySelector(".heading-link")?.textContent.trim() };
+            event.dataTransfer.setData("text/plain", JSON.stringify(data));
+        }
+        return result;
+    }
+
     /** Attach a heading to the exact preview returned by core drop handling, never to an unrelated form. */
     static async _onDropData(wrapped, event, data) {
         const note = await wrapped(event, data);
@@ -524,7 +538,7 @@ export class PinCushion {
         const doc = note.document;
         const label = doc.text || doc.page?.name || doc.entry?.name || doc.label;
         const heading = data.anchor.name?.trim().replace(/\s+/gu, " ") || data.anchor.slug;
-        const changes = {"flags.anchor.slug": data.anchor.slug};
+        const changes = {"flags.anchor.slug": data.anchor.slug, [`flags.${CONSTANTS.MODULE_ID}.previewLinkedSection`]: true};
         if (!PinCushion.#sameHeading(label, heading)) changes.text = `${label}: ${heading}`;
         doc.updateSource(changes);
         await note.sheet.render({force: true});
@@ -544,6 +558,10 @@ export class PinCushion {
             foundry.utils.setProperty(data, "flags.anchor.slug", "");
         const flags = data.flags?.[CONSTANTS.MODULE_ID];
         const previous = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
+        const relinked = ("entryId" in data && data.entryId !== this.document.entryId)
+            || ("pageId" in data && data.pageId !== this.document.pageId);
+        if (previous.previewArtwork && relinked && (!flags?.previewArtwork || flags.previewArtwork === previous.previewArtwork))
+            foundry.utils.setProperty(data, `flags.${CONSTANTS.MODULE_ID}.previewArtwork`, "");
         // A legacy hover rule can depend on the scene. Keep that relationship on an unrelated edit.
         if (flags && !previous.labelVisibility && previous.hideLabelOnHover &&
             flags.labelVisibility === AdvancedPins.labelMode(previous, this.document.parent)) delete flags.labelVisibility;

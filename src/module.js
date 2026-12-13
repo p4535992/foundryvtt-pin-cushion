@@ -11,6 +11,7 @@ import { PinZoom } from "./scripts/pin-zoom.js";
 import { SimpleFog } from "./scripts/simple-fog.js";
 import { SceneNavigation } from "./scripts/scene-navigation.js";
 import { JournalTools } from "./scripts/journals/journal-tools.js";
+import { pageOutline } from "./scripts/journals/page-preview.js";
 import CONSTANTS from "./scripts/constants.js";
 import { retrieveFirstImageFromJournalId } from "./scripts/lib/lib.js";
 import { registerSettings } from "./scripts/settings.js";
@@ -22,7 +23,7 @@ import { registerPreviewHooks } from "./scripts/preview-controller.js";
 import { PinCushion } from "./scripts/applications/pin-cushion.js";
 import { getLabelOffsets } from "./scripts/label-offsets.js";
 import { prepareFontIconPicker } from "./scripts/font-icons.js";
-import { addNoteFieldHint, filterNativeNoteFields, noteProfile, placeNativeNoteSections, prepareNotePanel, renderNotePanel } from "./scripts/note-config-panel.js";
+import { addNoteFieldHint, choosePageArtwork, filterNativeNoteFields, noteProfile, placeNativeNoteSections, prepareNotePanel, refreshArtworkThumbnail, renderNotePanel } from "./scripts/note-config-panel.js";
 import Logger from "./scripts/logger.js";
 import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
 Hooks.once("init", () => {
@@ -40,6 +41,7 @@ Hooks.once("init", () => {
     if (!game.modules.get("lib-wrapper")?.active) throw Logger.error("Requires the libWrapper module.");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype._onClickLeft2", PinCushion._onDoubleClick, "OVERRIDE");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype._onDropData", PinCushion._onDropData, "WRAPPER");
+    libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.journal.JournalEntrySheet.prototype._onDragStart", PinCushion._onJournalHeadingDrag, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype.paletteCreateData", function(wrapped) {
         const palette = wrapped();
         const fields = CONFIG.Note.documentClass.schema.fields;
@@ -130,20 +132,10 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         select.name = "flags.anchor.slug";
         const populate = () => {
             const page = game.journal.get(root.querySelector('[name="entryId"]').value)?.pages.get(root.querySelector('[name="pageId"]').value);
-            const content = document.createElement("template");
-            content.innerHTML = page?.text?.content ?? "";
-            if (!page?.isOwner) content.content.querySelectorAll(".secret:not(.revealed)").forEach(secret => secret.remove());
-            // Foundry numbers colliding anchors after including the visible page title in the TOC.
-            const title = page?.title.show ? document.createElement(`h${page.title.level}`) : null;
-            if (title) {
-                title.textContent = page.name;
-                content.content.prepend(title);
-            }
-            const headings = CONFIG.JournalEntryPage.documentClass.buildTOC([...content.content.children]);
             select.replaceChildren(new Option("", ""));
-            for (const [slug, heading] of Object.entries(headings)) {
-                if (heading.element === title) continue;
-                select.add(new Option(heading.text, slug, false, slug === doc.flags.anchor?.slug));
+            for (const heading of pageOutline(page)?.headings ?? []) {
+                if (!page.isOwner && heading.element.closest(".secret:not(.revealed)")) continue;
+                select.add(new Option(heading.text, heading.slug, false, heading.slug === doc.flags.anchor?.slug));
             }
         };
         // Core updates page choices on the same bubbling change; refresh afterwards.
@@ -269,6 +261,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     previousPanel?.remove();
     body.append(panel);
     prepareNotePanel(app, panel);
+    refreshArtworkThumbnail(panel);
     prepareFontIconPicker(panel);
     const anchorSelect = root.querySelector('select[name="textAnchor"]');
     // Keep the native field for submission and preview; the preset buttons are its visible control.
@@ -284,10 +277,25 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         }
         if (["flags.pin-cushion.showImageExplicitSource", "flags.pin-cushion.PlayerIconPath"].includes(field.name)) {
             const image = field.closest(".form-fields")?.querySelector("img");
-            if (image) { image.src = field.value; image.hidden = !field.value; }
-        }
+            if (image) {
+                if (field.value) image.src = field.value;
+                else image.removeAttribute("src");
+                image.hidden = !field.value;
+            }
+            if (field.name === "flags.pin-cushion.showImageExplicitSource") {
+                const selection = panel.querySelector("[data-page-artwork]");
+                if (selection) {
+                    selection.value = "";
+                    refreshArtworkThumbnail(panel);
+                }
+            }
+        } else if (field.matches("[data-page-artwork]")) refreshArtworkThumbnail(panel);
     });
     panel.addEventListener("click", event => {
+        if (event.target.closest("[data-choose-artwork]")) {
+            void choosePageArtwork(panel);
+            return;
+        }
         const positionButton = event.target.closest("[data-label-offset], [data-label-anchor]");
         if (positionButton) {
             const x = panel.querySelector('[name="flags.pin-cushion.labelOffsetX"]');
@@ -357,6 +365,16 @@ Hooks.on("createJournalEntryPage", page => {
 
 Hooks.on("renderJournalEntrySheet", (app, html) => {
     PinCushion._renderJournalThumbnail(app, html);
+    if (!game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink")) return;
+    // A page-only render rebuilds the heading rows after Foundry bound the sidebar's drag handlers.
+    const root = html instanceof HTMLElement ? html : html[0];
+    for (const heading of root.querySelectorAll(".toc [data-page-id][draggable=true] [data-anchor]:not([draggable])")) {
+        const page = heading.closest("[data-page-id]");
+        if (!page.ondragstart) continue;
+        heading.draggable = true;
+        heading.ondragstart = page.ondragstart;
+        heading.ondragend = page.ondragend;
+    }
 });
 
 Hooks.on("renderSettingsConfig", (_app, html) => {

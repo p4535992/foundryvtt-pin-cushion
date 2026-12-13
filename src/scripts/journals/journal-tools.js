@@ -1,5 +1,6 @@
 import CONSTANTS from "../constants.js";
 import { headingLevels, previewTitles, splitHtml } from "./journal-dom.js";
+import { pageOutline } from "./page-preview.js";
 import { DENSITY, planSort, childLevel, absolutize, rewriteLinks, mergeOwnership } from "./journal-data.js";
 
 // Pin Cushion owns document planning, source preservation and permission checks.
@@ -27,6 +28,59 @@ function requireAccess(doc) {
 }
 
 export class JournalTools {
+  static async showLinkedPins(document) {
+    if (!document || !game.user.isGM || document.pack) return;
+    const page = document.documentName === "JournalEntryPage" ? document : null;
+    const journal = page?.parent ?? document;
+    if (game.journal.get(journal.id) !== journal) return;
+    const outlines = new Map();
+    const groups = [];
+    for (const scene of game.scenes.contents.toSorted((a, b) => a.name.localeCompare(b.name))) {
+      const options = [];
+      for (const note of scene.notes) {
+        if (note.entryId !== journal.id || (page && note.pageId !== page.id)) continue;
+        const target = journal.pages.get(note.pageId);
+        const slug = note.flags.anchor?.slug;
+        let heading;
+        if (slug && target) {
+          if (!outlines.has(target.id)) outlines.set(target.id, pageOutline(target)?.headings ?? []);
+          heading = outlines.get(target.id).find((node) => node.slug === slug)?.text;
+        }
+        const label = [...new Set([note.label, target?.name, heading ?? slug].filter(Boolean))].join(" / ");
+        options.push(
+          `<option value="${escape(note.uuid)}">${escape(label || journal.name)} (${note.x}, ${note.y})</option>`,
+        );
+      }
+      if (options.length) groups.push(`<optgroup label="${escape(scene.name)}">${options.join("")}</optgroup>`);
+    }
+    const label = game.i18n.localize("pin-cushion.JournalPins.Linked");
+    if (!groups.length) return ui.notifications.info("pin-cushion.JournalPins.NoPins", { localize: true });
+    const uuid = await foundry.applications.api.DialogV2.prompt({
+      window: { title: `${label} — ${document.name}` },
+      content: `<select class="pin-cushion-linked-pins" name="pin" size="8" aria-label="${escape(label)}">${groups.join("")}</select>`,
+      render: (_event, dialog) => {
+        dialog.element.querySelector("select").selectedIndex = 0;
+      },
+      rejectClose: false,
+      ok: {
+        label: game.i18n.localize("pin-cushion.JournalPins.ShowOnMap"),
+        callback: (_event, button) => button.form.elements.pin.value,
+      },
+    });
+    if (!uuid || !game.user.isGM) return;
+    const note = foundry.utils.fromUuidSync(uuid);
+    if (!note || note.entryId !== journal.id || (page && note.pageId !== page.id))
+      return ui.notifications.warn("pin-cushion.JournalPins.MissingPin", { localize: true });
+    const scene = note.parent;
+    const level = Array.from(note.levels).find((id) => scene.levels.has(id));
+    if (canvas.scene !== scene || (level && !note.levels.has(canvas.level?.id))) await scene.view({ level });
+    if (canvas.scene !== scene || !canvas.ready) return;
+    if (page && journal.sheet.rendered) await journal.sheet.minimize();
+    if (!canvas.notes.active) canvas.notes.activate();
+    // On a freshly drawn scene the PIXI icon can still be waiting for its first position refresh.
+    await canvas.animatePan({ x: note.x, y: note.y, scale: 1.5, duration: 250 });
+  }
+
   static canSplit(page) {
     return (
       enabled() &&
@@ -281,8 +335,16 @@ export class JournalTools {
 
   static registerHooks() {
     Hooks.on("getJournalEntryPageContextOptions", (app, options) => {
-      if (!enabled() || !game.user.isGM) return;
+      if (!game.user.isGM) return;
       const page = (element) => app.document.pages.get(element.closest("[data-page-id]")?.dataset.pageId);
+      if (!app.document.pack)
+        options.push({
+          label: game.i18n.localize("pin-cushion.JournalPins.Linked"),
+          icon: "fa-solid fa-map-location-dot",
+          visible: (element) => !!page(element),
+          onClick: (_event, element) => this.showLinkedPins(page(element)).catch(report),
+        });
+      if (!enabled()) return;
       options.push({
         label: t("Split"),
         icon: "fa-solid fa-scissors",
@@ -291,7 +353,15 @@ export class JournalTools {
       });
     });
     Hooks.on("getJournalEntryContextOptions", (app, options) => {
-      if (!enabled() || !game.user.isGM) return;
+      if (!game.user.isGM) return;
+      if (app.collection === game.journal)
+        options.push({
+          label: game.i18n.localize("pin-cushion.JournalPins.Linked"),
+          icon: "fa-solid fa-map-location-dot",
+          onClick: (_event, element) =>
+            this.showLinkedPins(game.journal.get(element.closest("[data-entry-id]")?.dataset.entryId)).catch(report),
+        });
+      if (!enabled()) return;
       const pages = (element) =>
         app.collection?.get(element.closest("[data-entry-id]")?.dataset.entryId)?.pages.contents ?? [];
       options.push({

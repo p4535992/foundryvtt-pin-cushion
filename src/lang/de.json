@@ -1,5 +1,18 @@
 {
     "pin-cushion": {
+        "JournalPins": {
+            "Illustration": "Seitenillustration",
+            "ChooseImage": "Seitenillustration auswählen",
+            "ImageHint": "Wähle ein Bild der verknüpften Seite. Es ist nur für Personen mit Zugriff auf die Quelle sichtbar.",
+            "DefaultImage": "Datei oder automatisches Bild verwenden",
+            "NoImages": "Diese Seite enthält keine für dich sichtbaren Illustrationen.",
+            "Section": "Verknüpften Abschnitt als Vorschau anzeigen",
+            "SectionHint": "Zeigt die verknüpfte Überschrift und ihre Unterabschnitte. Eine eigene Beschreibung hat Vorrang.",
+            "Linked": "Verknüpfte Pins anzeigen",
+            "NoPins": "Keine Kartenpins sind mit dieser Auswahl verknüpft.",
+            "ShowOnMap": "Auf der Karte anzeigen",
+            "MissingPin": "Dieser Pin ist nicht mehr verknüpft."
+        },
         "Shortcuts": {
             "toggleNotesDisplay": {
                 "Name": "Kartennotizen ein- oder ausblenden",

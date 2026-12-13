@@ -1,0 +1,75 @@
+/** Work on a detached copy so reading a preview never edits the journal. */
+function pageContent(page) {
+  const template = document.createElement("template");
+  template.innerHTML = page.text?.content ?? "";
+  return template.content;
+}
+
+/** Match Foundry's anchor numbering, including an optional page title and repeated headings. */
+export function pageOutline(page) {
+  if (!page?.testUserPermission(game.user, "OBSERVER")) return;
+  const root = pageContent(page);
+  const title = page.title.show ? document.createElement(`h${page.title.level}`) : null;
+  if (title) {
+    title.textContent = page.name;
+    root.prepend(title);
+  }
+  const toc = CONFIG.JournalEntryPage.documentClass.buildTOC([...root.children]);
+  const headings = Object.values(toc)
+    .filter((node) => node.element !== title)
+    .sort((a, b) => a.order - b.order);
+  title?.remove();
+  return { root, headings };
+}
+
+export function sectionPreview(page, slug) {
+  const outline = pageOutline(page);
+  const start = outline?.headings.find((node) => node.slug === slug);
+  if (!start || (!page.isOwner && start.element.closest(".secret:not(.revealed)"))) return "";
+  const end = outline.headings.find((node) => node.order > start.order && node.level <= start.level);
+  const range = document.createRange();
+  // Trim the copy in place to retain enclosing formatting and secret containers.
+  if (end) {
+    range.selectNodeContents(outline.root);
+    range.setStartBefore(end.element);
+    range.deleteContents();
+  }
+  range.selectNodeContents(outline.root);
+  range.setEndBefore(start.element);
+  range.deleteContents();
+  if (!page.isOwner) outline.root.querySelectorAll(".secret:not(.revealed)").forEach((secret) => secret.remove());
+  const output = document.createElement("template");
+  output.content.append(outline.root);
+  return output.innerHTML;
+}
+
+// Keep file paths from private pages off scene notes. The lookup is repeated with the viewer's permissions.
+function artworkKey(page, src) {
+  let hash = 14695981039346656037n;
+  for (let i = 0; i < src.length; i++) hash = BigInt.asUintN(64, (hash ^ BigInt(src.charCodeAt(i))) * 1099511628211n);
+  return `${page.uuid}#${hash.toString(36)}`;
+}
+
+export function pageArtwork(page) {
+  if (!page?.testUserPermission(game.user, page.type === "image" ? "LIMITED" : "OBSERVER")) return [];
+  const images = new Map();
+  const add = (src, label) => {
+    if (!src || images.has(src) || !URL.canParse(src, document.baseURI)) return;
+    if (
+      !["http:", "https:"].includes(new URL(src, document.baseURI).protocol) &&
+      !/^data:image\/(png|jpeg|gif|webp|avif);base64,/i.test(src)
+    )
+      return;
+    const fallback = src.startsWith("data:") ? page.name : src.split("/").pop() || page.name;
+    images.set(src, { key: artworkKey(page, src), src, label: label?.trim() || fallback });
+  };
+  if (page.type === "image") add(page.src, page.name);
+  else if (page.type === "text") {
+    const root = pageContent(page);
+    if (!page.isOwner) root.querySelectorAll(".secret:not(.revealed)").forEach((secret) => secret.remove());
+    for (const image of root.querySelectorAll("img[src]")) {
+      add(image.getAttribute("src"), image.alt || image.closest("figure")?.querySelector("figcaption")?.textContent);
+    }
+  }
+  return [...images.values()];
+}

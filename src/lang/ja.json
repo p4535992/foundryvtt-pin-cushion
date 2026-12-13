@@ -1,5 +1,18 @@
 {
     "pin-cushion": {
+        "JournalPins": {
+            "Illustration": "ページの挿絵",
+            "ChooseImage": "ページの挿絵を選択",
+            "ImageHint": "リンク先のページから画像を選びます。閲覧には元の画像へのアクセス権が必要です。",
+            "DefaultImage": "ファイルまたは自動選択した画像を使用",
+            "NoImages": "リンク先のページに閲覧可能な挿絵がありません。",
+            "Section": "リンク先のセクションをプレビュー",
+            "SectionHint": "リンク先の見出しとその下位セクションを表示します。独自の説明が優先されます。",
+            "Linked": "リンクされたピンを表示",
+            "NoPins": "この項目にリンクされたマップピンはありません。",
+            "ShowOnMap": "マップ上で表示",
+            "MissingPin": "このピンのリンクは解除されています。"
+        },
         "Shortcuts": {
             "toggleNotesDisplay": {
                 "Name": "マップノートの表示を切り替える",

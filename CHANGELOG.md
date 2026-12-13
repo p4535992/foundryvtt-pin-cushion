@@ -7,6 +7,8 @@
 
 ### Added
 
+- Preview the section linked to a pin, choose a preview illustration from its journal page, and find a journal’s map pins across scenes from the GM’s context menu.
+
 - Show journal thumbnails in compendiums by default, with a world setting to turn them off and shared left/right and GM/player preferences (#103).
 
 - Search Foundry’s bundled Font Awesome icons in the note sheet, choose a glyph color and switch back to the note image.

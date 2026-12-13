@@ -2,6 +2,19 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "JournalPins": {
+            "Illustration": "Ilustración de la página",
+            "ChooseImage": "Elegir una ilustración",
+            "ImageHint": "Elige una imagen de la página enlazada. Cada usuario necesita acceso al contenido de origen para verla.",
+            "DefaultImage": "Usar archivo o imagen automática",
+            "NoImages": "La página enlazada no contiene ilustraciones que puedas ver.",
+            "Section": "Vista previa de la sección enlazada",
+            "SectionHint": "Muestra el encabezado enlazado y sus subsecciones. La descripción personalizada tiene prioridad.",
+            "Linked": "Mostrar marcadores enlazados",
+            "NoPins": "Ningún marcador del mapa enlaza con esta selección.",
+            "ShowOnMap": "Mostrar en el mapa",
+            "MissingPin": "Este marcador ya no está enlazado."
+        },
         "Shortcuts": {
             "toggleNotesDisplay": {
                 "Name": "Alternar la visualización de notas",

@@ -1,5 +1,18 @@
 {
     "pin-cushion": {
+        "JournalPins": {
+            "Illustration": "Ilustração da página",
+            "ChooseImage": "Escolher ilustração da página",
+            "ImageHint": "Escolha uma imagem da página vinculada. Cada usuário precisa de acesso à origem para vê-la.",
+            "DefaultImage": "Usar arquivo ou imagem automática",
+            "NoImages": "A página vinculada não contém ilustrações visíveis para você.",
+            "Section": "Prévia da seção vinculada",
+            "SectionHint": "Mostra o título vinculado e suas subseções. Uma descrição personalizada tem prioridade.",
+            "Linked": "Mostrar marcadores vinculados",
+            "NoPins": "Nenhum marcador do mapa está vinculado a esta seleção.",
+            "ShowOnMap": "Mostrar no mapa",
+            "MissingPin": "Este marcador não está mais vinculado."
+        },
         "Shortcuts": {
             "toggleNotesDisplay": {
                 "Name": "Alternar exibição de notas do mapa",
