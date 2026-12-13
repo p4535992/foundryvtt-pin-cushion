@@ -1,3 +1,10 @@
+/**
+ * Manage hover timing, cancellation and visibility for native pin previews.
+ * @module
+ */
+
+/** @import { PinRef } from "./pin-api.js" */
+
 import CONSTANTS from "./constants.js";
 import { AdvancedPins } from "./advanced-pins.js";
 import { SimpleFog } from "./simple-fog.js";
@@ -5,7 +12,11 @@ import { PinCushionHUD } from "./applications/pin-cushion-hud.js";
 import { showsPreview } from "./note-defaults.js";
 import Logger from "./logger.js";
 
-/** Owns delayed previews, including renders which finish after their pin is no longer hovered. */
+/**
+ * Owns delayed previews, including renders which finish after their pin is no longer hovered.
+ * @param {object} state - Shared Pin Cushion state that owns the pending hover timer and current HUD.
+ * @returns Controls to show a permitted preview or dismiss the current HUD.
+ */
 export function registerPreviewHooks(state) {
   let generation = 0;
   let currentNote;
@@ -110,6 +121,11 @@ export function registerPreviewHooks(state) {
   }
   Hooks.on("hoverNote", hover);
   return {
+    /**
+     * Schedule a preview if the saved note is visible on the current map.
+     * @param {PinRef} ref - Saved note UUID, NoteDocument or Note placeable on the viewed scene.
+     * @returns {boolean} Whether a preview was scheduled.
+     */
     show(ref) {
       const doc = typeof ref === "string" ? foundry.utils.fromUuidSync(ref) : (ref?.document ?? ref);
       const note = doc?.object;
@@ -126,6 +142,7 @@ export function registerPreviewHooks(state) {
       hover(note, true);
       return currentNote === note;
     },
+    /** Dismiss the active preview and invalidate pending renders. */
     close,
   };
 }

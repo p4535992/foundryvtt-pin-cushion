@@ -1,3 +1,8 @@
+/**
+ * Register map-note shortcuts and synchronize client display controls.
+ * @module
+ */
+
 import CONSTANTS, { MODULE_ID } from "./constants.js";
 import Logger from "./logger.js";
 import { noteAtScreenPoint } from "./note-hit-area.js";
@@ -5,6 +10,11 @@ import { noteAtScreenPoint } from "./note-hit-area.js";
 const pending = new Set();
 const prefix = MODULE_ID + ".Shortcuts.";
 
+/**
+ * Suppress a repeat keypress while its asynchronous action is still running.
+ * @param {string | object} target - Action or target used to suppress a second shortcut while the first is running.
+ * @param {() => Promise<unknown>} action - Asynchronous shortcut action to run.
+ */
 function runOnce(target, action) {
   if (!pending.has(target)) {
     pending.add(target);
@@ -15,6 +25,11 @@ function runOnce(target, action) {
   return true;
 }
 
+/**
+ * Set Foundry's client note display preference and synchronize the toolbar toggle.
+ * @param {boolean} show - True to display map notes or false to hide the layer on this client.
+ * @returns {Promise<boolean>} Saved display preference for this client.
+ */
 export async function setNotesDisplay(show) {
   if (!globalThis.canvas?.ready) throw new Error("The canvas is not ready.");
   if (typeof show !== "boolean") throw new TypeError("Expected a boolean display preference.");

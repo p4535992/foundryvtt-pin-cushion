@@ -1,7 +1,17 @@
+/**
+ * Plan journal ordering, ownership and UUID rewrites for split and join operations.
+ * @module
+ */
+
 /** Pin Cushion journal ordering and UUID transformations. */
 export const DENSITY = 100000;
 
-/** Insert into available sort gaps; move following pages only when the gap is exhausted. */
+/**
+ * Insert into available sort gaps; move following pages only when the gap is exhausted.
+ * @param {{id:string, sort:number}[]} pages - Existing journal pages in native integer sort order.
+ * @param {string} afterId - ID of the page after which to insert the new pages.
+ * @param {number} count - Number of new page positions to allocate.
+ */
 export function planSort(pages, afterId, count) {
   const ordered = pages.toSorted((a, b) => a.sort - b.sort);
   const index = ordered.findIndex((page) => page.id === afterId);
@@ -22,11 +32,20 @@ export function planSort(pages, afterId, count) {
   return { sorts, updates };
 }
 
+/**
+ * Nest a page title one level deeper within the supported heading range.
+ * @param {number} [level] - Heading level from 1 through 6.
+ * @returns {number} Nested heading level clamped to 1 through 6.
+ */
 export function childLevel(level = 1) {
   return Math.max(1, Math.min(6, Number(level) + 1));
 }
 
-/** Transform both stored @UUID markup and enriched HTML links without changing their labels. */
+/**
+ * Transform both stored @UUID markup and enriched HTML links without changing their labels.
+ * @param {string} text - Text to parse or normalize.
+ * @param {(target:string) => string} transform - Callback mapping each parsed UUID target to its replacement.
+ */
 function mapTargets(text, transform) {
   return String(text ?? "")
     .replace(/@UUID\[([^\]]+)\]/g, (_token, target) => `@UUID[${transform(target)}]`)
@@ -47,6 +66,12 @@ function mapTargets(text, transform) {
     });
 }
 
+/**
+ * Expand relative page UUIDs before moving HTML to another journal.
+ * @param {string} html - Journal page content as HTML.
+ * @param {string} journalUuid - Absolute UUID of the journal that owns the original relative links.
+ * @returns {string} HTML with its relative page references expanded.
+ */
 export function absolutize(html, journalUuid) {
   return mapTargets(html, (target) => {
     if (!target.startsWith(".") || target.startsWith("..")) return target;
@@ -55,6 +80,11 @@ export function absolutize(html, journalUuid) {
   });
 }
 
+/**
+ * Retarget moved heading anchors in journal HTML and count the replacements.
+ * @param {string} html - Journal page content as HTML.
+ * @param {{from:string, fromId:string, here:string, origin:string, moves:Map<string, {journal:string, id:string, uuid:string, slug:string}>}} state - Original page UUID and ID, current and source journal IDs, and new destinations indexed by old heading slug.
+ */
 export function rewriteLinks(html, { from, fromId, here, origin, moves }) {
   let count = 0;
   const rewritten = mapTargets(html, (target) => {
@@ -72,6 +102,10 @@ export function rewriteLinks(html, { from, fromId, here, origin, moves }) {
   return { html: rewritten, count };
 }
 
+/**
+ * Keep the highest explicit ownership level for each user across source documents.
+ * @param {Record<string, number>[]} permissions - Ownership maps from the source journals or pages.
+ */
 export function mergeOwnership(permissions) {
   const users = new Set(permissions.flatMap((permission) => Object.keys(permission ?? {})));
   return Object.fromEntries(

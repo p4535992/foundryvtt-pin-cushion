@@ -1,3 +1,8 @@
+/**
+ * Link notes to destination scenes and coordinate native and Beneos navigation.
+ * @module
+ */
+
 /* global PointOfInterestTeleporter */
 import CONSTANTS from "./constants.js";
 import { SimpleFog } from "./simple-fog.js";
@@ -13,14 +18,20 @@ const pendingChecks = new WeakMap();
 const t = (key) => game.i18n.localize(`pin-cushion.Navigation.${key}`);
 const report = (error) => ui.notifications.error(error.message);
 
+/** Resolve pin destinations and dispatch authorized scene navigation actions. */
 export class SceneNavigation {
   static #control;
   static #dialog;
 
+  /** Whether the Beneos POI provider is active. */
   static get external() {
     return Boolean(game.modules.get("poi-teleport")?.active);
   }
 
+  /**
+   * Resolve scenes associated with the pin's destination, provider link or journal.
+   * @param {object} note - Map Note placeable whose destination is being resolved.
+   */
   static destinations(note) {
     const doc = note.document ?? note;
     const destinationId = doc.getFlag(CONSTANTS.MODULE_ID, "destinationSceneId");
@@ -41,14 +52,26 @@ export class SceneNavigation {
     return byPage?.length ? byPage : matches;
   }
 
+  /**
+   * Check the current user's access to a world scene.
+   * @param {object} scene - Foundry Scene document whose saved Pin Cushion settings apply.
+   */
   static canView(scene) {
     return Boolean(scene && !scene.pack && (game.user.isGM || scene.testUserPermission(game.user, "OBSERVER")));
   }
 
+  /**
+   * Whether the pin has a destination the current user can visit.
+   * @param {object} note - Map Note placeable whose destination is being resolved.
+   */
   static canOpen(note) {
     return this.availableDestinations(note).length > 0;
   }
 
+  /**
+   * Filter the pin's destinations by visibility and scene access.
+   * @param {object} note - Map Note placeable whose destination is being resolved.
+   */
   static availableDestinations(note) {
     if (
       (!this.external && !enabled()) ||
@@ -62,6 +85,11 @@ export class SceneNavigation {
     return this.destinations(note).filter((scene) => this.canView(scene));
   }
 
+  /**
+   * Run a native scene action after checking the user's role and access.
+   * @param {string} sceneId - World scene ID. The viewed scene is used where the argument is optional.
+   * @param {"view" | "activate" | "preload" | "navigation"} action - Navigation operation to dispatch for the chosen destination.
+   */
   static async act(sceneId, action) {
     if (!enabled() && !this.external) throw new Error(t("Unavailable"));
     const scene = game.scenes.get(sceneId);
@@ -74,6 +102,12 @@ export class SceneNavigation {
     throw new Error(t("Unavailable"));
   }
 
+  /**
+   * Execute an allowed action on a destination linked to the pin.
+   * @param {object} note - Map Note placeable whose destination is being resolved.
+   * @param {string} sceneId - World scene ID. The viewed scene is used where the argument is optional.
+   * @param {"view" | "activate" | "preload" | "navigation"} [action] - Navigation operation to dispatch for the chosen destination.
+   */
   static async navigate(note, sceneId, action = "view") {
     if (!["view", "activate", "preload", "navigation"].includes(action)) throw new Error(t("Unavailable"));
     const permitted = () =>
@@ -128,6 +162,10 @@ export class SceneNavigation {
     button.style.top = `${Math.max(rect.top + 4, Math.min(rect.bottom - height - 4, center - height / 2))}px`;
   }
 
+  /**
+   * Show a contextual navigation button for an accessible pin.
+   * @param {object} note - Map Note placeable whose destination is being resolved.
+   */
   static open(note) {
     const scenes = this.availableDestinations(note);
     if (!scenes.length) return false;
@@ -183,6 +221,10 @@ export class SceneNavigation {
     return true;
   }
 
+  /**
+   * @param {object} note - Map Note placeable whose destination is being resolved.
+   * @param {DOMRect} rect - Screen bounds of the button anchoring the navigation dialog.
+   */
   static #openDialog(note, rect) {
     const scenes = this.availableDestinations(note);
     if (!game.user.isGM || !scenes.length) return;
@@ -220,6 +262,10 @@ export class SceneNavigation {
     dialog.render({ force: true });
   }
 
+  /**
+   * Reuse the scene's journal or share an in-flight creation request.
+   * @param {object} scene - Foundry Scene document whose saved Pin Cushion settings apply.
+   */
   static ensureJournal(scene) {
     if ((!enabled() && !this.external) || !game.user.isGM || game.scenes.get(scene?.id) !== scene)
       throw new Error(t("Denied"));
@@ -243,6 +289,10 @@ export class SceneNavigation {
     return pending;
   }
 
+  /**
+   * Obtain or create the scene journal as GM.
+   * @param {string} sceneId - World scene ID. The viewed scene is used where the argument is optional.
+   */
   static async createSceneNotes(sceneId) {
     if ((!enabled() && !this.external) || !game.user.isGM) throw new Error(t("Denied"));
     const scene = game.scenes.get(sceneId);
@@ -250,6 +300,11 @@ export class SceneNavigation {
     return this.ensureJournal(scene);
   }
 
+  /**
+   * Place a navigation pin for the destination scene at the given point.
+   * @param {string} sceneId - World scene ID. The viewed scene is used where the argument is optional.
+   * @param {{x: number, y: number}} point - Position in scene coordinates, measured in pixels.
+   */
   static async addPin(sceneId, point) {
     if ((!enabled() && !this.external) || !game.user.isGM || !canvas.ready) throw new Error(t("Denied"));
     const source = canvas.scene;
@@ -282,7 +337,12 @@ export class SceneNavigation {
     return note;
   }
 
-  /** Bind Beneos actions even when the preview journal differs from the explicit destination. */
+  /**
+   * Bind Beneos actions even when the preview journal differs from the explicit destination.
+   * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+   * @param {object} note - Map Note placeable whose destination is being resolved.
+   * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+   */
   static async checkExternalNote(wrapped, note, ...args) {
     if (!note?.document) return wrapped(note, ...args);
     const request = {};
@@ -305,6 +365,7 @@ export class SceneNavigation {
       new this(note, target);
   }
 
+  /** Install scene directory actions and keep the navigation control positioned on the map. */
   static registerHooks() {
     const close = () => {
       this.#closeControl();

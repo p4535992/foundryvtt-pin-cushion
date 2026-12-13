@@ -1,3 +1,8 @@
+/**
+ * Apply each user's scene-specific Tagger category filter to map notes.
+ * @module
+ */
+
 import CONSTANTS from "./constants.js";
 import Logger from "./logger.js";
 
@@ -5,22 +10,33 @@ import Logger from "./logger.js";
 export class PinCategories {
   static #readingCatalog = false;
 
+  /** Whether active Tagger exposes the tag lookup API. */
   static get available() {
     return Boolean(game.modules.get("tagger")?.active && typeof globalThis.Tagger?.getTags === "function");
   }
 
-  /** null means all tags, [] means none, and the empty string represents untagged pins. */
+  /**
+   * null means all tags, [] means none, and the empty string represents untagged pins.
+   * @param {string} [sceneId] - World scene ID. The viewed scene is used where the argument is optional.
+   */
   static selection(sceneId = canvas.scene?.id) {
     const saved = game.settings.get(CONSTANTS.MODULE_ID, "pinCategoryFilters");
     const selected = saved[`${game.user.id}:${sceneId}`];
     return Array.isArray(selected) ? selected.filter((tag) => typeof tag === "string") : null;
   }
 
+  /**
+   * Read the nonempty category names assigned to a note by Tagger.
+   * @param {object} document - Foundry NoteDocument whose Tagger tags should be read.
+   */
   static tags(document) {
     return globalThis.Tagger.getTags(document).filter((tag) => typeof tag === "string" && tag.length);
   }
 
-  /** This can only restrict visibility; the existing core and module rules still decide access. */
+  /**
+   * This can only restrict visibility; the existing core and module rules still decide access.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static allows(note) {
     if (!this.available || this.#readingCatalog || note.isPreview) return true;
     const selected = this.selection(note.document.parent?.id);
@@ -29,6 +45,11 @@ export class PinCategories {
     return tags.length ? tags.some((tag) => selected.includes(tag)) : selected.includes("");
   }
 
+  /**
+   * Persist this user's category selection for the scene and refresh the map.
+   * @param {string[] | null} selected - Selected Tagger tag names. Null restores all categories.
+   * @param {string} [sceneId] - World scene ID. The viewed scene is used where the argument is optional.
+   */
   static async select(selected, sceneId = canvas.scene?.id) {
     if (!this.available || !sceneId) return;
     const saved = foundry.utils.deepClone(game.settings.get(CONSTANTS.MODULE_ID, "pinCategoryFilters"));
@@ -53,6 +74,7 @@ export class PinCategories {
     return [...tags].sort((a, b) => a.localeCompare(b));
   }
 
+  /** Recompute visibility and release pins hidden by the new selection. */
   static refresh() {
     for (const note of canvas.notes?.placeables ?? []) {
       if (note.controlled && !this.allows(note)) note.release();
@@ -65,6 +87,7 @@ export class PinCategories {
     this.refreshControls();
   }
 
+  /** Update category controls in open note filter windows. */
   static refreshControls() {
     for (const app of foundry.applications.instances.values()) {
       if (app instanceof foundry.applications.sidebar.filters.PlaceableFilter && app.rendered)
@@ -72,7 +95,11 @@ export class PinCategories {
     }
   }
 
-  /** Extend the native v14 filter dialog. The legend keeps its entries available for editing. */
+  /**
+   * Extend the native v14 filter dialog. The legend keeps its entries available for editing.
+   * @param {object} app - Foundry application whose document or rendered interface is being updated.
+   * @param {HTMLElement} root - Root element of the rendered application.
+   */
   static renderControls(app, root) {
     if (app.tab.collectionName !== "notes") return;
     const previous = root.querySelector(".pin-cushion-categories");
@@ -140,6 +167,7 @@ export class PinCategories {
     app.setPosition({ height: "auto" });
   }
 
+  /** Connect the scene's note filters to Foundry and Tagger updates. */
   static registerHooks() {
     game.settings.register(CONSTANTS.MODULE_ID, "pinCategoryFilters", {
       scope: "client",

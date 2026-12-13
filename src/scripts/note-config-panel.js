@@ -1,12 +1,25 @@
+/**
+ * Render the selected configuration profile and bind note appearance controls.
+ * @module
+ */
+
 import CONSTANTS from "./constants.js";
 import { AdvancedPins } from "./advanced-pins.js";
 import { pageArtwork } from "./journals/page-preview.js";
 
+/**
+ * Resolve the world journal page currently selected in the form.
+ * @param {HTMLElement} panel - Rendered Pin Cushion note configuration panel.
+ */
 function linkedArtworkPage(panel) {
   const form = panel.closest("form");
   return game.journal.get(form.elements.entryId.value)?.pages.get(form.elements.pageId.value);
 }
 
+/**
+ * Refresh the artwork choices when the linked journal page changes.
+ * @param {Event} event - Interaction event that triggered the operation.
+ */
 function changeArtworkPage(event) {
   if (!["pageId", "entryId"].includes(event.target.name)) return;
   const form = event.currentTarget;
@@ -20,6 +33,10 @@ function changeArtworkPage(event) {
   });
 }
 
+/**
+ * Update the illustration thumbnail to match the current page and artwork selection.
+ * @param {HTMLElement} panel - Rendered Pin Cushion note configuration panel.
+ */
 export function refreshArtworkThumbnail(panel) {
   const field = panel.querySelector("[data-page-artwork]");
   if (!field) return;
@@ -32,6 +49,10 @@ export function refreshArtworkThumbnail(panel) {
   } else thumbnail.removeAttribute("src");
 }
 
+/**
+ * Offer accessible page illustrations and apply the selected preview image.
+ * @param {HTMLElement} panel - Rendered Pin Cushion note configuration panel.
+ */
 export async function choosePageArtwork(panel) {
   const form = panel.closest("form");
   const page = linkedArtworkPage(panel);
@@ -70,6 +91,10 @@ export const noteProfiles = {
   full: "pin-cushion.NoteProfiles.Full",
 };
 
+/**
+ * Resolve the note sheet profile from scene and world settings.
+ * @param {object} scene - Foundry Scene document whose saved Pin Cushion settings apply.
+ */
 export function noteProfile(scene) {
   const override = scene?.getFlag(CONSTANTS.MODULE_ID, "noteConfigProfile");
   if (Object.hasOwn(noteProfiles, override)) return override;
@@ -77,6 +102,12 @@ export function noteProfile(scene) {
   return Object.hasOwn(noteProfiles, world) ? world : "full";
 }
 
+/**
+ * Render the selected configuration profile and bind controls to the native note form.
+ * @param {string} profile - Effective note sheet profile selected for this scene.
+ * @param {Record<string, unknown>} data - Template context with note values, defaults and permissions.
+ * @returns {Promise<string>} Rendered HTML for the selected note sheet profile.
+ */
 export async function renderNotePanel(profile, data) {
   const base = `modules/${CONSTANTS.MODULE_ID}/templates`;
   const templates = foundry.applications.handlebars;
@@ -87,6 +118,11 @@ export async function renderNotePanel(profile, data) {
   return templates.renderTemplate(`${base}/note-config-${profile}.hbs`, data);
 }
 
+/**
+ * Apply the profile's visibility rules to Foundry's native form controls.
+ * @param {HTMLElement} body - Container holding Foundry's native note configuration fields.
+ * @param {string} profile - Effective note sheet profile selected for this scene.
+ */
 export function filterNativeNoteFields(body, profile) {
   body.closest("form").dataset.pcNoteProfile = profile;
   const hide = (selector, group, hidden) => {
@@ -100,7 +136,12 @@ export function filterNativeNoteFields(body, profile) {
     hide(`[name="${name}"]`, ".form-group", profile === "essentials");
 }
 
-/** Reuse the native widgets so Foundry retains its draft, validation and change listeners. */
+/**
+ * Reuse the native widgets so Foundry retains its draft, validation and change listeners.
+ * @param {HTMLElement} body - Container holding Foundry's native note configuration fields.
+ * @param {HTMLElement} panel - Rendered Pin Cushion note configuration panel.
+ * @param {HTMLElement | null} previous - Previously rendered panel containing any native fieldsets to restore.
+ */
 export function placeNativeNoteSections(body, panel, previous) {
   for (const [section, field] of [
     ["icon", "iconSize"],
@@ -119,7 +160,13 @@ export function placeNativeNoteSections(body, panel, previous) {
   }
 }
 
-/** Add accessible help to a Pin Cushion field inserted into the native part of the sheet. */
+/**
+ * Add accessible help to a Pin Cushion field inserted into the native part of the sheet.
+ * @param {object} app - Foundry application whose document or rendered interface is being updated.
+ * @param {HTMLElement} group - Form group containing the control and label.
+ * @param {HTMLInputElement} control - Native form control to associate with the help text.
+ * @param {string} key - NoteHelp localization key used to describe this control.
+ */
 export function addNoteFieldHint(app, group, control, key) {
   const hint = document.createElement("p");
   hint.className = "hint";
@@ -131,7 +178,11 @@ export function addNoteFieldHint(app, group, control, key) {
   group.append(hint);
 }
 
-/** Connect the module's controls to the native NoteConfig form and its draft. */
+/**
+ * Connect the module's controls to the native NoteConfig form and its draft.
+ * @param {object} app - Foundry application whose document or rendered interface is being updated.
+ * @param {HTMLElement} panel - Rendered Pin Cushion note configuration panel.
+ */
 export function prepareNotePanel(app, panel) {
   panel.closest("form").addEventListener("change", changeArtworkPage);
   const sections = panel.querySelectorAll("details[data-section]");

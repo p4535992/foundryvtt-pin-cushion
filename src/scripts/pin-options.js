@@ -1,3 +1,8 @@
+/**
+ * Map authoring controls to Foundry document fields and validate their values.
+ * @module
+ */
+
 // Public control names and the corresponding native fields or Pin Cushion flags.
 /** @typedef {{type: string, choices?: string[], min?: number, max?: number, integer?: boolean, fields?: Record<string, OptionField>}} OptionField */
 /** @typedef {{key: string, type: OptionField, flag: boolean}} NoteBinding */
@@ -152,13 +157,24 @@ export const sceneOptions = {
   },
 };
 
+/**
+ * Require a plain object before enumerating its own option keys.
+ * @param {unknown} value - Value supplied by the caller.
+ * @param {string} label - Human-readable field name included in validation errors.
+ */
 export function record(value, label) {
   if (!value || ![Object.prototype, null].includes(Object.getPrototypeOf(value)))
     throw new TypeError(`${label} must be a plain object.`);
   return value;
 }
 
-/** Validate a partial patch and emit only the changed paths, including native Foundry deletion keys. */
+/**
+ * Validate a partial patch and emit only the changed paths, including native Foundry deletion keys.
+ * @param {object} input - Partial option values supplied by the caller.
+ * @param {Record<string, OptionField>} fields - Supported field names and their runtime validation descriptors.
+ * @param {string} prefix - Foundry dotted flag path under which changed fields are written.
+ * @param {Set<string> | null} allowed - Editable field names for this caller. Null allows all defined fields.
+ */
 export function optionChanges(input, fields, prefix, allowed) {
   const result = {};
   for (const [key, value] of Object.entries(record(input, "options"))) {

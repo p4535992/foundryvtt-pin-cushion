@@ -1,3 +1,8 @@
+/**
+ * Index Foundry's bundled Font Awesome assets and bind the searchable pin icon picker.
+ * @module
+ */
+
 import CONSTANTS from "./constants.js";
 
 // Only index the Font Awesome sheet shipped by Foundry, including its grouped aliases.
@@ -42,6 +47,7 @@ function getCatalog() {
   return catalog;
 }
 
+/** @param {string} value - Stored icon identifier in family:name form. */
 function findIcon(value) {
   const match = /^(solid|regular|brands):([a-z0-9-]+)$/.exec(value ?? "");
   if (!match) return null;
@@ -50,7 +56,12 @@ function findIcon(value) {
   return entry ? { ...entry, family, className: `fa-${family} fa-${name}` } : null;
 }
 
-/** Search the same installed Font Awesome catalog as the configuration sheet. */
+/**
+ * Search the same installed Font Awesome catalog as the configuration sheet.
+ * @param {string} [query] - Case-insensitive icon name or fragment. An empty query lists the family.
+ * @param {"solid" | "regular" | "brands"} [family] - Installed Font Awesome family to search.
+ * @returns {{name:string, value:string}[]} Matching names and values ready for the icon picker or API.
+ */
 export function searchFontIcons(query = "", family = "solid") {
   if (!["solid", "regular", "brands"].includes(family)) throw new TypeError("Unknown Font Awesome family.");
   const term = query.trim().toLowerCase().replace(/^fa-/, "").replace(/\s+/g, "-");
@@ -59,7 +70,11 @@ export function searchFontIcons(query = "", family = "solid") {
     .map(({ name }) => ({ name, value: `${family}:${name}` }));
 }
 
-/** Initialize the native picker without sending a draft edit to the note sheet. */
+/**
+ * Initialize the native picker without sending a draft edit to the note sheet.
+ * @param {HTMLElement} picker - Native Foundry file picker element to initialize.
+ * @param {string} src - Foundry media URL or file path.
+ */
 export function initializeIconFile(picker, src) {
   if (picker.value === src) return;
   // The v14 file-picker setter dispatches a change. Initializing a field is not an edit to the live preview.
@@ -72,7 +87,10 @@ export function initializeIconFile(picker, src) {
   }
 }
 
-/** Search in the note sheet without submitting search/filter inputs as document fields. */
+/**
+ * Search in the note sheet without submitting search/filter inputs as document fields.
+ * @param {HTMLElement} panel - Rendered Pin Cushion note configuration panel.
+ */
 export function prepareFontIconPicker(panel) {
   const picker = panel.querySelector("[data-font-picker]");
   const form = panel.closest("form");
@@ -232,7 +250,10 @@ export function prepareFontIconPicker(panel) {
 
 const rendered = new WeakMap();
 
-/** Use the installed webfont to draw a white mask. Foundry tints the native map sprite. */
+/**
+ * Use the installed webfont to draw a white mask. Foundry tints the native map sprite.
+ * @param {object} icon - Resolved catalog entry with its Font Awesome family and glyph metadata.
+ */
 async function createGlyphTexture(icon) {
   const probe = document.createElement("i");
   probe.className = icon.className;
@@ -258,7 +279,11 @@ async function createGlyphTexture(icon) {
   return new PIXI.Texture(new PIXI.BaseTexture(surface));
 }
 
-/** A control owns its generated texture; late font loads cannot replace a newer draft. */
+/**
+ * A control owns its generated texture; late font loads cannot replace a newer draft.
+ * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+ * @param {Record<string, unknown>} flags - Saved Pin Cushion flags from the note document.
+ */
 export function refreshFontIcon(note, flags) {
   const control = note.controlIcon;
   const playerImage =

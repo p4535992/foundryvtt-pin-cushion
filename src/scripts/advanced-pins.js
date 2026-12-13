@@ -1,3 +1,8 @@
+/**
+ * Resolve pin audiences, overlays and label scaling on the viewed canvas.
+ * @module
+ */
+
 import CONSTANTS from "./constants.js";
 import { TextPins } from "./text-pins.js";
 import { scaleMode, sceneScale } from "./note-defaults.js";
@@ -6,10 +11,16 @@ import { scaleMode, sceneScale } from "./note-defaults.js";
 export class AdvancedPins {
   static #originalScale = new WeakMap();
 
+  /** Whether advanced visibility and overlays are enabled in this world. */
   static get enabled() {
     return game.settings.get(CONSTANTS.MODULE_ID, "enableAdvancedPins");
   }
 
+  /**
+   * Check the pin's player selection and distance from an owned token.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   * @param {object} [user] - Foundry user whose permissions and owned tokens apply.
+   */
   static allowsUser(note, user = game.user) {
     if (!this.enabled || user.isGM) return true;
     const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
@@ -25,15 +36,28 @@ export class AdvancedPins {
     return true;
   }
 
+  /**
+   * Determine whether the pin defines an explicit player audience.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static grantsVisibility(note) {
     if (!this.enabled) return false;
     return ["selected", "except"].includes(note.document.getFlag(CONSTANTS.MODULE_ID, "visibilityMode"));
   }
 
+  /**
+   * Check the world switch and the pin's overlay flag.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static overlay(note) {
     return this.enabled && Boolean(note.document.getFlag(CONSTANTS.MODULE_ID, "overlayEnabled"));
   }
 
+  /**
+   * Resolve label visibility from pin overrides, older flags and the scene default.
+   * @param {Record<string, unknown>} flags - Saved Pin Cushion flags from the note document.
+   * @param {object} scene - Foundry Scene document whose saved Pin Cushion settings apply.
+   */
   static labelMode(flags, scene) {
     if (flags.labelVisibility) return flags.labelVisibility;
     if (flags.hideLabel) return "never";
@@ -48,6 +72,10 @@ export class AdvancedPins {
     return mode;
   }
 
+  /**
+   * Require a GM and a text or image page inaccessible to every player.
+   * @param {object} page - Foundry JournalEntryPage document supplying the content.
+   */
   static privatePageAvailable(page) {
     if (!game.user.isGM || !["text", "image"].includes(page?.type)) return false;
     const journal = page.parent;
@@ -57,6 +85,10 @@ export class AdvancedPins {
     );
   }
 
+  /**
+   * Resolve the private page UUID and recheck its permissions before display.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static privateOverlayPage(note) {
     if (!game.user.isGM) return null;
     const uuid = note.document.getFlag(CONSTANTS.MODULE_ID, "overlayPage");
@@ -65,6 +97,10 @@ export class AdvancedPins {
     return this.privatePageAvailable(page) ? page : null;
   }
 
+  /**
+   * Rescale the icon and label against canvas zoom and the scene's label bounds.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static applyAppearance(note) {
     const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
     if (note.tooltip) {
@@ -107,6 +143,7 @@ export class AdvancedPins {
     TextPins.applyAppearance(note);
   }
 
+  /** Refresh pin appearance on canvas zoom and visibility when token positions change. */
   static registerHooks() {
     Hooks.on("canvasPan", () => {
       for (const note of canvas.notes?.placeables ?? []) this.applyAppearance(note);

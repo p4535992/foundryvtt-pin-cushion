@@ -1,7 +1,18 @@
+/**
+ * Browse the world journal tree to link an existing map note.
+ * @module
+ */
+
 import { MODULE_ID } from "../constants.js";
 
 const t = (key) => game.i18n.localize(`${MODULE_ID}.LinkPicker.${key}`);
 
+/**
+ * Build visible folder, journal and page rows from a Foundry directory node.
+ * @param {object} node - Folder node from the initialized Foundry journal directory tree.
+ * @param {object | null} entry - World JournalEntry initially selected in the picker.
+ * @param {object | null} page - World JournalEntryPage initially selected, if any.
+ */
 function directoryBranch(node, entry, page) {
   const folders = node.children
     .filter((child) => child.visible)
@@ -29,11 +40,20 @@ function directoryBranch(node, entry, page) {
   return { folders, journals };
 }
 
+/**
+ * Expand or collapse the pages in a journal row.
+ * @param {HTMLButtonElement} button - Toggle belonging to a journal row in the picker.
+ * @param {boolean} expanded - Whether its page rows should be visible.
+ */
 function expandPages(button, expanded) {
   button.setAttribute("aria-expanded", String(expanded));
   button.closest("[data-node]").querySelector(":scope > ul").hidden = !expanded;
 }
 
+/**
+ * Bind the search field to the picker's visible directory tree.
+ * @param {HTMLElement} root - Root element of the rendered application.
+ */
 function prepareSearch(root) {
   const tree = root.querySelector(".pc-journal-tree");
   const search = root.querySelector("input[type=search]");
@@ -84,7 +104,12 @@ function prepareSearch(root) {
   search.focus();
 }
 
-/** Resolve to a selected world document, null for Unlink, or undefined on cancellation. */
+/**
+ * Resolve to a selected world document, null for Unlink, or undefined on cancellation.
+ * @param {object | null} entry - World JournalEntry initially selected in the picker.
+ * @param {object | null} page - World JournalEntryPage initially selected, if any.
+ * @param {Function} addThumbnails - Directory thumbnail renderer called with the application and rendered journal tree.
+ */
 export async function pickJournal(entry, page, addThumbnails) {
   game.journal.initializeTree();
   // DialogV2 accepts a trusted container; the template escapes all document names.
@@ -122,7 +147,11 @@ export async function pickJournal(entry, page, addThumbnails) {
   return pickedPage ?? journal ?? null;
 }
 
-/** Keep Foundry's native form fields and preview lifecycle behind the searchable selector. */
+/**
+ * Keep Foundry's native form fields and preview lifecycle behind the searchable selector.
+ * @param {HTMLFormElement} form - Note configuration form containing the native journal and page fields.
+ * @param {Function} addThumbnails - Directory thumbnail renderer called with the application and rendered journal tree.
+ */
 export function prepareJournalLinkPicker(form, addThumbnails) {
   const entryField = form.elements.entryId;
   const pageField = form.elements.pageId;

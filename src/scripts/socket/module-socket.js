@@ -11,14 +11,14 @@ import { SocketlibProxy } from "./socketlib-proxy.js";
 const MAX_TIMEOUT = 2_147_483_647;
 /**
  * Default to accepting only authenticated GM senders.
- * @param {QueryUser} user
+ * @param {QueryUser} user - Foundry user authenticated as the query sender.
  * @returns {boolean}
  */
 const allowGM = (user) => user.isGM === true;
 
 /**
  * Validate a finite timeout in milliseconds.
- * @param {number} timeout
+ * @param {number} timeout - Maximum time to wait for a query response in milliseconds.
  * @returns {number}
  */
 function validateTimeout(timeout) {
@@ -30,7 +30,7 @@ function validateTimeout(timeout) {
 
 /**
  * Validate an action before using its namespaced query key.
- * @param {string} action
+ * @param {string} action - Registered native action name in the module's namespace.
  * @returns {void}
  */
 function validateAction(action) {
@@ -43,8 +43,8 @@ function validateAction(action) {
 
 /**
  * Reject cycles, class instances and values outside the JSON data model.
- * @param {unknown} value
- * @param {Set<object>} [ancestors]
+ * @param {unknown} value - Value supplied by the caller.
+ * @param {Set<object>} [ancestors] - Objects on the current recursion path used to detect circular payloads.
  * @returns {void}
  */
 function validateJson(value, ancestors = new Set()) {
@@ -65,7 +65,7 @@ function validateJson(value, ancestors = new Set()) {
 
 /**
  * Require a JSON object or array suitable for a native query.
- * @param {unknown} payload
+ * @param {unknown} payload - JSON action data sent through Foundry's native query transport.
  * @returns {void}
  */
 function validatePayload(payload) {
@@ -77,7 +77,7 @@ function validatePayload(payload) {
 
 /**
  * Check that the registry entry still has its original receiver and descriptor.
- * @param {QueryRegistration | undefined} registration
+ * @param {QueryRegistration | undefined} registration - Registration owned by this socket instance.
  * @returns {boolean}
  */
 function ownsQuery(registration) {
@@ -95,9 +95,7 @@ function ownsQuery(registration) {
   );
 }
 
-/**
- * Register and dispatch namespaced actions over Foundry's native user queries.
- */
+/** Register and dispatch namespaced actions over Foundry's native user queries. */
 export class ModuleSocket {
   #moduleId;
   #getGame;
@@ -110,7 +108,7 @@ export class ModuleSocket {
 
   /**
    * Configure the native transport and its default timeout.
-   * @param {SocketEnvironment} [options]
+   * @param {SocketEnvironment} [options] - Optional module namespace, world bindings and default timeout.
    */
   constructor({
     moduleId = MODULE_ID,
@@ -158,9 +156,9 @@ export class ModuleSocket {
 
   /**
    * Install a receiver on this client. Its authorization policy must resolve to true.
-   * @param {string} action
-   * @param {QueryHandler} handler
-   * @param {{authorize?: Authorize}} [options]
+   * @param {string} action - Registered native action name in the module's namespace.
+   * @param {QueryHandler} handler - Registered function invoked for this action.
+   * @param {{authorize?: Authorize}} [options] - Optional authorization predicate evaluated before invoking the handler.
    * @returns {this}
    */
   register(action, handler, { authorize = allowGM } = {}) {
@@ -185,8 +183,8 @@ export class ModuleSocket {
     if (name in registry) throw new Error(`Foundry query is already registered: ${name}`);
     /**
      * Dispatch a native query using the caller supplied by core.
-     * @param {JsonPayload} payload
-     * @param {QueryContext} context
+     * @param {JsonPayload} payload - Action data received from the requesting client.
+     * @param {QueryContext} context - Authenticated sender supplied by Foundry.
      * @returns {Promise<JsonValue>}
      */
     const receiver = (payload, context) => this.#receive(action, payload, context);
@@ -216,8 +214,8 @@ export class ModuleSocket {
 
   /**
    * Determine whether this service still owns the specified handler.
-   * @param {string} action
-   * @param {QueryHandler} handler
+   * @param {string} action - Registered native action name in the module's namespace.
+   * @param {QueryHandler} handler - Registered function invoked for this action.
    * @returns {boolean}
    */
   ownsRegistration(action, handler) {
@@ -227,7 +225,7 @@ export class ModuleSocket {
 
   /**
    * Remove a tracked action, preserving replacements owned by other registrations.
-   * @param {string} action
+   * @param {string} action - Registered native action name in the module's namespace.
    * @returns {boolean}
    */
   unregister(action) {
@@ -253,7 +251,7 @@ export class ModuleSocket {
 
   /**
    * Resolve an action whose registered receiver still belongs to this service.
-   * @param {string} action
+   * @param {string} action - Registered native action name in the module's namespace.
    * @returns {QueryRegistration}
    */
   #registration(action) {
@@ -278,9 +276,9 @@ export class ModuleSocket {
 
   /**
    * Require an existing active user for the specified role in a query.
-   * @param {QueryGame} game
-   * @param {string} id
-   * @param {string} label
+   * @param {QueryGame} game - Current Foundry game and its active user collection.
+   * @param {string} id - World user ID to resolve.
+   * @param {string} label - Recipient description used in the error message.
    * @returns {TransportUser}
    */
   #user(game, id, label) {
@@ -292,9 +290,9 @@ export class ModuleSocket {
 
   /**
    * Authorize the canonical sender, invoke the receiver and validate its result.
-   * @param {string} action
-   * @param {JsonPayload} payload
-   * @param {{user?: QueryUser | string}} [context]
+   * @param {string} action - Registered native action name in the module's namespace.
+   * @param {JsonPayload} payload - JSON action data sent through Foundry's native query transport.
+   * @param {{user?: QueryUser | string}} [context] - Context supplied by Foundry for this invocation.
    * @returns {Promise<JsonValue>}
    */
   async #receive(action, payload, { user: contextUser } = {}) {
@@ -313,9 +311,9 @@ export class ModuleSocket {
 
   /**
    * Validate the action, sender permission, payload and timeout.
-   * @param {string} action
-   * @param {JsonPayload} payload
-   * @param {QueryOptions} options
+   * @param {string} action - Registered native action name in the module's namespace.
+   * @param {JsonPayload} payload - JSON action data sent through Foundry's native query transport.
+   * @param {QueryOptions} options - Optional query timeout in milliseconds.
    * @returns {PreparedQuery}
    */
   #prepare(action, payload, options) {
@@ -335,9 +333,9 @@ export class ModuleSocket {
 
   /**
    * Send one query to an active user.
-   * @param {PreparedQuery} request
-   * @param {string} userId
-   * @param {JsonPayload} payload
+   * @param {PreparedQuery} request - Prepared native query with its name, world and timeout.
+   * @param {string} userId - World ID of the intended user.
+   * @param {JsonPayload} payload - JSON action data sent through Foundry's native query transport.
    * @returns {Promise<JsonValue>}
    */
   #query(request, userId, payload) {
@@ -350,10 +348,10 @@ export class ModuleSocket {
   /**
    * Query a specified active user with the caller's authority.
    * @template {string} A
-   * @param {A} action
-   * @param {string} userId
-   * @param {JsonPayload} [payload]
-   * @param {QueryOptions} [options]
+   * @param {A} action - Registered native action name in the module's namespace.
+   * @param {string} userId - World ID of the intended user.
+   * @param {JsonPayload} [payload] - JSON action data sent through Foundry's native query transport.
+   * @param {QueryOptions} [options] - Optional query timeout in milliseconds.
    * @returns {Promise<QueryResult<A>>}
    */
   async executeAsUser(action, userId, payload = {}, options = {}) {
@@ -363,9 +361,9 @@ export class ModuleSocket {
   /**
    * Send one query to the active primary GM.
    * @template {string} A
-   * @param {A} action
-   * @param {JsonPayload} [payload]
-   * @param {QueryOptions} [options]
+   * @param {A} action - Registered native action name in the module's namespace.
+   * @param {JsonPayload} [payload] - JSON action data sent through Foundry's native query transport.
+   * @param {QueryOptions} [options] - Optional query timeout in milliseconds.
    * @returns {Promise<QueryResult<A>>}
    */
   async executeAsGM(action, payload = {}, options = {}) {
@@ -377,9 +375,9 @@ export class ModuleSocket {
 
   /**
    * Query deduplicated recipients and keep their individual outcomes.
-   * @param {PreparedQuery} request
-   * @param {Iterable<string>} userIds
-   * @param {JsonPayload} payload
+   * @param {PreparedQuery} request - Prepared native query with its name, world and timeout.
+   * @param {Iterable<string>} userIds - World IDs of the intended recipients.
+   * @param {JsonPayload} payload - JSON action data sent through Foundry's native query transport.
    * @returns {Promise<UserResults<JsonValue>>}
    */
   #queryMany(request, userIds, payload) {
@@ -396,10 +394,10 @@ export class ModuleSocket {
   /**
    * Query the specified active users and retain results by user.
    * @template {string} A
-   * @param {A} action
-   * @param {Iterable<string>} userIds
-   * @param {JsonPayload} [payload]
-   * @param {QueryOptions} [options]
+   * @param {A} action - Registered native action name in the module's namespace.
+   * @param {Iterable<string>} userIds - World IDs of the intended recipients.
+   * @param {JsonPayload} [payload] - JSON action data sent through Foundry's native query transport.
+   * @param {QueryOptions} [options] - Optional query timeout in milliseconds.
    * @returns {Promise<UserResults<QueryResult<A>>>}
    */
   async executeForUsers(action, userIds, payload = {}, options = {}) {
@@ -409,9 +407,9 @@ export class ModuleSocket {
   /**
    * Query the selected audience of active users and retain results by user.
    * @template {string} A
-   * @param {A} action
-   * @param {JsonPayload} [payload]
-   * @param {QueryOptions} [options]
+   * @param {A} action - Registered native action name in the module's namespace.
+   * @param {JsonPayload} [payload] - JSON action data sent through Foundry's native query transport.
+   * @param {QueryOptions} [options] - Optional query timeout in milliseconds.
    * @returns {Promise<UserResults<QueryResult<A>>>}
    */
   async executeForEveryone(action, payload = {}, options = {}) {
@@ -423,9 +421,9 @@ export class ModuleSocket {
   /**
    * Query the selected audience of active users and retain results by user.
    * @template {string} A
-   * @param {A} action
-   * @param {JsonPayload} [payload]
-   * @param {QueryOptions} [options]
+   * @param {A} action - Registered native action name in the module's namespace.
+   * @param {JsonPayload} [payload] - JSON action data sent through Foundry's native query transport.
+   * @param {QueryOptions} [options] - Optional query timeout in milliseconds.
    * @returns {Promise<UserResults<QueryResult<A>>>}
    */
   async executeForOthers(action, payload = {}, options = {}) {

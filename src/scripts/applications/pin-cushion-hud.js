@@ -1,8 +1,14 @@
+/**
+ * Render and position interactive journal previews using Foundry ApplicationV2.
+ * @module
+ */
+
 import CONSTANTS from "../constants.js";
 import { TextPins } from "../text-pins.js";
 import { PinZoom } from "../pin-zoom.js";
 import { PinCushionPixiHelpers } from "../pixi/pin-cushion-pixi-helpers.js";
 
+/** Foundry application that anchors a journal preview or overlay to a map pin. */
 export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "pin-cushion-hud",
@@ -16,18 +22,31 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     preview: { template: `modules/${CONSTANTS.MODULE_ID}/templates/hud-content.hbs` },
   };
 
+  /**
+   * @param {object} note - Map Note placeable that anchors this HUD.
+   * @param {object} [options] - Foundry ApplicationV2 options for this lifecycle call.
+   */
   constructor(note, options = {}) {
     super(options);
     this.object = note;
     this.pointer = { ...canvas.mousePosition };
   }
 
+  /**
+   * Read the hovered pin's accessible content for the HUD template.
+   * @param {object} options - Foundry ApplicationV2 options for this lifecycle call.
+   */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     this.data = await PinCushionPixiHelpers._manageContentHtmlFromNote(this.object);
     return { ...context, ...this.data };
   }
 
+  /**
+   * Apply preview styling and bind pointer interactions to the rendered HUD.
+   * @param {object} context - HUD render context containing the prepared journal preview.
+   * @param {object} options - Foundry ApplicationV2 options for this lifecycle call.
+   */
   _onRender(context, options) {
     super._onRender(context, options);
     // Let enriched links reach Foundry's and the system's existing delegated listeners.
@@ -64,6 +83,10 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     }, { signal });
   }
 
+  /**
+   * Place the HUD relative to the pin or pointer using its rendered bounds.
+   * @param {object} [position] - Requested application bounds before the pin or pointer placement is applied.
+   */
   setPosition(position = {}) {
     if (!this.element) return this.position;
     if (!this.object || !canvas.ready) return super.setPosition(position);
@@ -125,6 +148,10 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     return super.setPosition({ top: useAbove ? clickY - 12 - Math.min(available, panel.height) : clickY + 12 });
   }
 
+  /**
+   * Release HUD listeners and timers when Foundry closes the application.
+   * @param {object} options - Foundry ApplicationV2 options for this lifecycle call.
+   */
   _onClose(options) {
     this._listeners?.abort();
     if (this._panHook !== undefined) Hooks.off("canvasPan", this._panHook);

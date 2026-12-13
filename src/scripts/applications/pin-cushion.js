@@ -1,3 +1,10 @@
+/**
+ * Adapt map note interaction, rendering and document forms to Pin Cushion preferences.
+ * @module
+ */
+
+/** @import { JournalCreation, JournalDocument } from "../pin-api.js" */
+
 import API from "../api.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { SceneNavigation } from "../scene-navigation.js";
@@ -23,6 +30,7 @@ import { journalLinkChanges } from "../journals/pin-link.js";
 export class PinCushion {
     static #tokenLayerDragSource;
 
+    /** Initialize state used by the pin creation and preview workflows. */
     constructor() {
         // Storage for requests sent over a socket, pending GM execution
         this._requests = {};
@@ -30,6 +38,7 @@ export class PinCushion {
 
     /* -------------------------------- Constants ------------------------------- */
 
+    /** Build the creation dialog fields from the caller's journal defaults. */
     static get DIALOG() {
         const defaultPermission = game.settings.get(CONSTANTS.MODULE_ID, "defaultJournalPermission");
         // none, perUser, specificFolder
@@ -104,25 +113,30 @@ export class PinCushion {
         };
     }
 
+    /** Foundry layer name used to identify map note interactions. */
     static get NOTESLAYER() {
         return "NotesLayer";
     }
 
+    /** Default font size in pixels for legacy callers. */
     static get FONT_SIZE() {
         return 16;
     }
 
+    /**
+     * Reapply icon and label scale to the notes on the current canvas.
+     * @param {object} canvas - Active Foundry Canvas whose rendered notes need resizing.
+     */
     static autoScaleNotes(canvas) {
         for (const note of canvas.notes?.placeables ?? []) AdvancedPins.applyAppearance(note);
     }
 
     /**
-     * Render a file-picker button linked to an <input> field
-     * @param {object} options              Helper options
-     * @param {string} [options.type]       The type of FilePicker instance to display
-     * @param {string} [options.target]     The field name in the target data
-     * @param {string} [options.customClass] The field name in the custom class
-     * @return {Handlebars.SafeString|string}
+     * Render a browse button for the named field when the current user can browse files.
+     * @param {string} type - Foundry FilePicker type, such as image.
+     * @param {string} target - Name of the form field that receives the selected path.
+     * @param {string} [customClass] - CSS class and button name used by the file picker.
+     * @returns {object | string} Handlebars SafeString containing the button, or an empty string when browsing is unavailable.
      */
     static filePicker(type, target, customClass = "file-picker") {
         // const type = options.hash['type'];
@@ -145,9 +159,9 @@ export class PinCushion {
     /* --------------------------------- Methods -------------------------------- */
 
     /**
-     * Creates and renders a dialog for name entry
-     * @param {*} data
-     * break callbacks out into separate methods
+     * Open the journal creation dialog at the original map gesture.
+     * @param {{clientX: number, clientY: number}} data - Pointer position in client pixels, converted to scene coordinates when placing the pin.
+     * @returns {object} The rendered Foundry dialog.
      */
     _createDialog(data) {
         return new foundry.applications.api.DialogV2({
@@ -161,6 +175,11 @@ export class PinCushion {
         }).render({ force: true });
     }
 
+    /**
+     * Read the creation dialog, create its journal and place the linked note at the clicked position.
+     * @param {object} html - Rendered Foundry form or its jQuery wrapper.
+     * @param {{clientX: number, clientY: number}} eventData - Client coordinates of the original map gesture.
+     */
     async createNoteFromCanvas(html, eventData) {
         const input = html.find("input[name='name']");
 
@@ -191,6 +210,11 @@ export class PinCushion {
         await canvas.activeLayer._onDropData(eventData, entryData);
     }
 
+    /**
+     * Create a world journal with the selected folder and default ownership.
+     * @param {JournalCreation} options - Name, ownership, folder and optional initial pages for the journal.
+     * @returns {Promise<JournalDocument | undefined>} Created world journal, if creation completes.
+     */
     static createJournal({name, permission = game.settings.get(CONSTANTS.MODULE_ID, "defaultJournalPermission"),
         folder = game.settings.get(CONSTANTS.MODULE_ID, "defaultJournalFolder"), pages, renderSheet}) {
         if (!game.user.can("JOURNAL_CREATE")) throw new Error("Journal creation is not permitted.");
@@ -210,7 +234,7 @@ export class PinCushion {
     /**
      * Gets the JournalEntry Folder ID to be used for JournalEntry creations, if any.
      *
-     * @static
+     *
      * @param {string} name - The player name to check folders against, defaults to current user's name
      * @param {string} setting - The module setting set for journal default
      * @param {string} folderName - The explicit name of the folder
@@ -240,9 +264,9 @@ export class PinCushion {
     /**
      * Checks for missing Journal Entry folders and creates them
      *
-     * @static
+     *
      * @private
-     * @returns {void}
+     * @returns {Promise<void>} Resolves after any missing personal journal folders have been created.
      */
     static async _createFolders() {
         if (!game.user.isGM) return;
@@ -259,6 +283,13 @@ export class PinCushion {
         if (confirmed) await foundry.documents.Folder.createDocuments(missingFolders);
     }
 
+    /**
+     * Move the native image value into the Pin Cushion picker before hiding the stock selector.
+     * @param {object} _app - Foundry application supplied by the render hook.
+     * @param {object} html - Rendered Foundry form or its jQuery wrapper.
+     * @param {object} _context - Render context supplied by Foundry.
+     * @param {string | undefined} explicitImageValue - Saved custom image path to initialize in the pin icon picker.
+     */
     static _replaceIconSelector(_app, html, _context, explicitImageValue) {
         const root = html instanceof HTMLElement ? html : html[0];
         const custom = root.querySelector('[name="icon.custom"]');
@@ -296,6 +327,12 @@ export class PinCushion {
         update();
     }
 
+    /**
+     * Replace the single-line label field and populate the GM-specific note text.
+     * @param {object} app - Foundry application whose document or rendered interface is being updated.
+     * @param {object} html - Rendered Foundry form or its jQuery wrapper.
+     * @param {object} noteData - Foundry note sheet context containing the draft source and flags.
+     */
     static _addNoteGM(app, html, noteData) {
         const root = html instanceof HTMLElement ? html : html[0];
         const input = root.querySelector("input[name='text']");
@@ -321,13 +358,22 @@ export class PinCushion {
         textarea.closest(".form-group").before(group);
     }
 
-    /** Use the saved GM label only for a GM; always preserve the core label for other users. */
+    /**
+     * Use the saved GM label only for a GM; always preserve the core label for other users.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     */
     static _labelWithNoteGM(wrapped, ...args) {
         const label = wrapped(...args);
         if (!game.user.isGM || !game.settings.get(CONSTANTS.MODULE_ID, "noteGM")) return label;
         return this.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_GM_TEXT) || label;
     }
 
+    /**
+     * Position the label and refresh text-only geometry after Foundry draws the tooltip.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     */
     static _addDrawTooltip2(wrapped, ...args) {
         const result = wrapped(...args);
         if (!this.tooltip) return result;
@@ -337,6 +383,12 @@ export class PinCushion {
         return result;
     }
 
+    /**
+     * Combine native visibility with fog, zoom, categories, audience and reveal state.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     * @returns {boolean} Whether the pin is visible to the current user.
+     */
     static _isVisible(wrapped, ...args) {
         const visible = wrapped(...args);
         if (!SimpleFog.allows(this.document) || !PinZoom.allows(this) || !PinCategories.allows(this)) return false;
@@ -356,7 +408,11 @@ export class PinCushion {
         });
     }
 
-    /** Translate Pin Cushion's saved effect parameters into a fresh native PIXI style. */
+    /**
+     * Translate Pin Cushion's saved effect parameters into a fresh native PIXI style.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     */
     static _getTextStyle(wrapped, ...args) {
         const base = wrapped(...args);
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
@@ -395,12 +451,22 @@ export class PinCushion {
         return style;
     }
 
+    /**
+     * Request a redraw after a note flag changes.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     */
     static _noteUpdate(wrapped, ...args) {
         const result = wrapped(...args);
         if (args[0]?.flags) this.renderFlags.set({redraw: true});
         return result;
     }
 
+    /**
+     * Apply label visibility and pin appearance after Foundry processes render flags.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     */
     static _applyRenderFlags(wrapped, ...args) {
         const result = wrapped(...args);
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
@@ -434,6 +500,11 @@ export class PinCushion {
         return result;
     }
 
+    /**
+     * Position the label against the scaled icon edge and apply the saved pixel offsets.
+     * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+     * @param {Record<string, unknown>} flags - Saved Pin Cushion flags from the note document.
+     */
     static positionLabel(note, flags) {
         const {x, y} = getLabelOffsets(flags);
         const anchor = CONST.TEXT_ANCHOR_POINTS;
@@ -447,11 +518,22 @@ export class PinCushion {
         );
     }
 
+    /**
+     * Apply the scene's off-layer drag lock to Foundry's drag permission.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     * @returns {boolean} Whether the gesture is permitted by Foundry and the scene drag lock.
+     */
     static _canDrag(wrapped, ...args) {
         const allowed = wrapped(...args);
         return allowed && (this.layer.active || !PinZoom.dragLocked(this.document.parent));
     }
 
+    /**
+     * Remember the GM's clicked pin while Foundry determines the Token layer drag selection.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {object} event - Foundry pointer or drag event delivered to the wrapped handler.
+     */
     static _initializeDragLeft(wrapped, event) {
         if (!canvas.tokens.active || !this._canDrag(game.user, event)) return wrapped(event);
         // Foundry selects drag sources synchronously. An inactive Notes layer cannot control the clicked pin.
@@ -464,12 +546,22 @@ export class PinCushion {
         }
     }
 
+    /**
+     * Supply the off-layer note as the drag source during native drag initialization.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     */
     static _dragSelection(wrapped) {
         const selected = wrapped();
         const source = PinCushion.#tokenLayerDragSource;
         return source?.layer === this ? [source] : selected;
     }
 
+    /**
+     * Open the pin's navigation control or forward the right-click to Foundry.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {object} event - Foundry pointer or drag event delivered to the wrapped handler.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     */
     static _onClickRight(wrapped, event, ...args) {
         if (SceneNavigation.open(this, event)) {
             event?.stopPropagation?.();
@@ -478,11 +570,21 @@ export class PinCushion {
         return wrapped(event, ...args);
     }
 
+    /**
+     * Allow a navigation control on an interactable pin with an accessible destination.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     * @returns {boolean} Whether Foundry or Pin Cushion can show a HUD.
+     */
     static _canHUD(wrapped, ...args) {
         const allowed = wrapped(...args);
         return allowed || (this.isInteractable && SceneNavigation.canOpen(this));
     }
 
+    /**
+     * Start pin creation on empty map space when the active layer and permissions allow it.
+     * @param {object} event - Foundry pointer or drag event delivered to the wrapped handler.
+     */
     static _onDoubleClick(event) {
         if (canvas.activeLayer._hover) {
             return;
@@ -515,7 +617,11 @@ export class PinCushion {
         API.pinCushion._createDialog(data);
     }
 
-    /** Compare TOC captions without mistaking two differently numbered sections for the same one. */
+    /**
+     * Compare TOC captions without mistaking two differently numbered sections for the same one.
+     * @param {string} label - Current note label.
+     * @param {string} heading - Journal heading text to compare with the current pin label.
+     */
     static #sameHeading(label, heading) {
         const normalize = value => value.trim().replace(/\s+/gu, " ").normalize("NFC").toLowerCase();
         const left = normalize(label);
@@ -524,7 +630,11 @@ export class PinCushion {
         return left === right || left.replace(number, "") === right || right.replace(number, "") === left;
     }
 
-    /** A heading drag can bubble to the enclosing page row on a partially rendered sheet. */
+    /**
+     * A heading drag can bubble to the enclosing page row on a partially rendered sheet.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {object} event - Foundry pointer or drag event delivered to the wrapped handler.
+     */
     static _onJournalHeadingDrag(wrapped, event) {
         const result = wrapped(event);
         const heading = event.target.closest?.(".toc [data-anchor]");
@@ -538,7 +648,12 @@ export class PinCushion {
         return result;
     }
 
-    /** Attach a heading to the exact preview returned by core drop handling, never to an unrelated form. */
+    /**
+     * Attach a heading to the exact preview returned by core drop handling, never to an unrelated form.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {object} event - Foundry pointer or drag event delivered to the wrapped handler.
+     * @param {object} data - Foundry journal drag payload, including any page heading anchor.
+     */
     static async _onDropData(wrapped, event, data) {
         const note = await wrapped(event, data);
         if (!game.settings.get(CONSTANTS.MODULE_ID, "enableJournalAnchorLink")
@@ -553,7 +668,11 @@ export class PinCushion {
         return note;
     }
 
-    /** Consume a world journal drop only when the pointer hits an existing, visible map note. */
+    /**
+     * Consume a world journal drop only when the pointer hits an existing, visible map note.
+     * @param {object} board - Foundry Canvas receiving the dropped document.
+     * @param {{type:string, uuid:string, x:number, y:number}} data - Journal drag payload and map drop coordinates.
+     */
     static relinkDroppedJournal(board, data) {
         if (!board.ready || !["JournalEntry", "JournalEntryPage"].includes(data.type)
             || typeof data.uuid !== "string" || !data.uuid.startsWith("JournalEntry.") || !board.notes.objects?.worldVisible) return;
@@ -581,11 +700,21 @@ export class PinCushion {
         return false;
     }
 
+    /**
+     * Apply the player's defaults to the native note sheet context.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     */
     static async _noteConfigGetData(wrapped, ...args) {
         const context = await wrapped(...args);
         return PinCushion.pinPlayerDefaultsGetData.call(this, context);
     }
 
+    /**
+     * Normalize the form's image, journal link and player label before saving.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     */
     static _noteConfigGetSubmitData(wrapped, ...args) {
         const data = wrapped(...args);
         const flags = data.flags?.[CONSTANTS.MODULE_ID];
@@ -610,6 +739,10 @@ export class PinCushion {
         return PinCushion.pinPlayerDefaultsGetSubmitData(data, this.document);
     }
 
+    /**
+     * Populate the player's draft and restore the editable portion of a saved label.
+     * @param {object} noteData - Foundry note sheet context containing the draft source and flags.
+     */
     static pinPlayerDefaultsGetData(noteData) {
         if (!game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsEnabled") || game.user.isGM) return noteData;
         const original = this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PLAYER_PIN_DEFAULTS_ORIGINAL_TEXT);
@@ -630,6 +763,11 @@ export class PinCushion {
         return noteData;
     }
 
+    /**
+     * Persist the player's label and optional character-name suffix separately.
+     * @param {object} data - Foundry form data or drop payload for the note operation.
+     * @param {object} document - Existing NoteDocument, when updating an already saved pin.
+     */
     static pinPlayerDefaultsGetSubmitData(data, document) {
         if (!game.settings.get(CONSTANTS.MODULE_ID, "playerPinDefaultsEnabled") || game.user.isGM) return data;
         const field = name => `flags.${CONSTANTS.MODULE_ID}.${name}`;
@@ -647,6 +785,10 @@ export class PinCushion {
         return data;
     }
 
+    /**
+     * Assemble creation defaults from the world settings and current user's character.
+     * @returns {object} Native note and icon defaults for this player.
+     */
     static _getPinDefaults() {
         const setting = suffix => game.settings.get(CONSTANTS.MODULE_ID, `playerPinDefaults${suffix}`);
         const fields = {global: "Global", iconSize: "ImageSize", textAnchor: "AnchorPoint", fontSize: "FontSize"};
@@ -660,8 +802,9 @@ export class PinCushion {
     }
 
     /**
-     * Handles draw control icon
-     * @param {*} event
+     * Prepare the native control icon for token hit testing and transparent pins.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
      */
     static _drawControlIcon(wrapped, ...args) {
         const icon = wrapped(...args);
@@ -670,6 +813,11 @@ export class PinCushion {
         return icon;
     }
 
+    /**
+     * Apply the player-facing icon while preparing the local note document.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     */
     static _onPrepareNoteData(wrapped, ...args) {
         const result = wrapped(...args);
         if (game.user && !game.user.isGM && game.settings.get(CONSTANTS.MODULE_ID, "playerIconAutoOverride")
@@ -680,17 +828,30 @@ export class PinCushion {
         return result;
     }
 
+    /**
+     * Refresh thumbnails when the journal directory renders.
+     * @param {object} _app - Foundry application supplied by the render hook.
+     * @param {HTMLElement | object} _html - Rendered journal directory, optionally wrapped in jQuery.
+     */
     static _renderJournalThumbnail(_app, _html) {
         ui.journal.render({force: true});
     }
 
     static #thumbnailObservers = new WeakMap();
 
+    /**
+     * Disconnect the thumbnail observer for a closing compendium.
+     * @param {object} app - Foundry application whose document or rendered interface is being updated.
+     */
     static _stopCompendiumThumbnails(app) {
         PinCushion.#thumbnailObservers.get(app)?.disconnect();
         PinCushion.#thumbnailObservers.delete(app);
     }
 
+    /**
+     * Refresh thumbnails in rendered journal compendiums.
+     * @param {Iterable<object>} [packs] - Compendium collections whose open journal directories may need refreshing.
+     */
     static _refreshCompendiumThumbnails(packs = game.packs) {
         for (const pack of packs ?? []) {
             if (pack.documentName !== "JournalEntry") continue;
@@ -700,6 +861,11 @@ export class PinCushion {
         }
     }
 
+    /**
+     * Populate directory rows with readable journal artwork as entries become available.
+     * @param {object} app - Foundry application whose document or rendered interface is being updated.
+     * @param {object} html - Rendered Foundry form or its jQuery wrapper.
+     */
     static _addJournalThumbnail(app, html) {
         const root = html instanceof HTMLElement ? html : html[0];
         const pack = app.collection instanceof foundry.documents.collections.CompendiumCollection ? app.collection : null;
@@ -756,14 +922,21 @@ export class PinCushion {
         }
     }
 
+    /** Refresh the journal directory when a displayed page is removed. */
     static _deleteJournalDirectoryPagesEntry() {
         if (game.settings.get(CONSTANTS.MODULE_ID, "enableJournalDirectoryPages")) ui.journal.render({force: true});
     }
 
+    /** Refresh the journal directory when a page is added. */
     static _createJournalDirectoryPagesEntry() {
         PinCushion._deleteJournalDirectoryPagesEntry();
     }
 
+    /**
+     * Insert accessible pages into expanded journal rows and wire their interactions.
+     * @param {object} app - Foundry application whose document or rendered interface is being updated.
+     * @param {object} html - Rendered Foundry form or its jQuery wrapper.
+     */
     static _addJournalDirectoryPages(app, html) {
         const root = html instanceof HTMLElement ? html : html[0];
         root.querySelectorAll(".pin-cushion-pages, .pin-cushion-pages-toggle").forEach(element => element.remove());
@@ -810,16 +983,20 @@ export class PinCushion {
         }
     }
 
+    /**
+     * Apply the reveal flags to note data before persistence.
+     * @param {Record<string, unknown>} notedata - Mutable note source whose reveal flags will be updated.
+     * @param {boolean} visible - Desired reveal state. When omitted the existing reveal flag applies.
+     */
     static setNoteRevealed(notedata, visible) {
         return setNoteRevealed(notedata, visible);
     }
 
     /**
-     * Note.prototype._onClickLeft and Note.prototype._onClickRight seem to work only on the NoteLayer
-     * @href https://github.com/foundryvtt/foundryvtt/issues/8770
-     * @param {*} wrapped
-     * @param  {...any} args
-     * @returns
+     * Check whether this note can be controlled on the active canvas layer.
+     * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+     * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+     * @returns {boolean} Whether the caller may control this note.
      */
     static _canControl(wrapped, ...args) {
         const allowed = wrapped(...args);

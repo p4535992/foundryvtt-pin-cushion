@@ -1,3 +1,8 @@
+/**
+ * Manage scene-level zoom, icon scaling, drag locks and note settings.
+ * @module
+ */
+
 import CONSTANTS from "./constants.js";
 import { noteProfiles } from "./note-config-panel.js";
 import { sceneOutline, sceneScale } from "./note-defaults.js";
@@ -11,16 +16,29 @@ const defaultCeiling = (scene) =>
     Math.round(100 * positive(scene === canvas.scene ? canvas.dimensions?.scale?.max : CONFIG.Canvas.maxZoom, 3)) / 100,
   );
 
+/** Scene settings for zoom-dependent icon scale, note visibility and drag locks. */
 export class PinZoom {
+  /**
+   * Read the scene's saved zoom options.
+   * @param {object} scene - Foundry Scene document whose saved Pin Cushion settings apply.
+   */
   static settings(scene) {
     return scene?.flags?.[CONSTANTS.MODULE_ID]?.pinZoom ?? {};
   }
 
+  /**
+   * Resolve the scene drag lock, including the legacy zoom lock flag.
+   * @param {object} scene - Foundry Scene document whose saved Pin Cushion settings apply.
+   */
   static dragLocked(scene) {
     const zoom = this.settings(scene);
     return scene?.getFlag(CONSTANTS.MODULE_ID, "lockPinDrag") ?? Boolean(zoom.enable && zoom.pinLocker);
   }
 
+  /**
+   * Calculate the icon scale at the current canvas zoom.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static iconScale(note) {
     const config = this.settings(note.document.parent);
     if (!config.enable) return 1;
@@ -34,6 +52,10 @@ export class PinZoom {
     return (from + (to - from) * progress) / zoom;
   }
 
+  /**
+   * Check zoom visibility bounds outside the active Map Notes layer.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static allows(note) {
     if (note.isPreview || note.layer.active || !this.settings(note.document.parent).enable) return true;
     const flags = note.document.flags[CONSTANTS.MODULE_ID];
@@ -42,11 +64,16 @@ export class PinZoom {
     return canvas.stage.scale.x >= min && canvas.stage.scale.x <= Math.max(min, max);
   }
 
+  /**
+   * Return the scene's configured multiplier for the navigation HUD.
+   * @param {object} scene - Foundry Scene document whose saved Pin Cushion settings apply.
+   */
   static hudScale(scene) {
     const config = this.settings(scene);
     return config.enable ? positive(config.hudScale, 1) : 1;
   }
 
+  /** @param {object} hud - Beneos navigation HUD whose CSS scale should follow the scene. */
   static #scaleBeneosHud(hud) {
     if (!hud?.rendered || !hud.object) return;
     const config = this.settings(hud.object.document.parent);
@@ -54,6 +81,11 @@ export class PinZoom {
     else hud.element.style.removeProperty("scale");
   }
 
+  /**
+   * Populate the Pin Cushion scene tab and initialize its editable defaults.
+   * @param {object} app - Foundry application whose document or rendered interface is being updated.
+   * @param {HTMLElement} root - Root element of the rendered application.
+   */
   static renderSceneConfig(app, root) {
     const profile = root.querySelector('[name="flags.pin-cushion.noteConfigProfile"]');
     if (profile?.options.length === 1) {
@@ -105,6 +137,10 @@ export class PinZoom {
     refresh();
   }
 
+  /**
+   * @param {object} app - Foundry application whose document or rendered interface is being updated.
+   * @param {HTMLElement} root - Root element of the rendered application.
+   */
   static #sceneDefaults(app, root) {
     const id = CONSTANTS.MODULE_ID;
     const scene = app.document;
@@ -180,6 +216,7 @@ export class PinZoom {
     }
   }
 
+  /** Install the scene configuration tab and update the canvas when its settings change. */
   static registerHooks() {
     const sheet = foundry.applications.sheets.SceneConfig;
     const id = CONSTANTS.MODULE_ID;

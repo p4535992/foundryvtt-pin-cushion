@@ -1,7 +1,17 @@
+/**
+ * Translate a world journal, page or heading selection into a note update.
+ * @module
+ */
+
 import { MODULE_ID } from "../constants.js";
 import { pageOutline } from "./page-preview.js";
 
-/** Resolve a world journal link for the current user, using the same rules as dropping it onto a pin. */
+/**
+ * Resolve a world journal link for the current user, using the same rules as dropping it onto a pin.
+ * @param {object | null} note - Existing NoteDocument whose old heading and artwork may need clearing.
+ * @param {{entryId?:string | null, pageId?:string | null, anchor?:string} | null} link - Selected entry ID, page ID and optional heading slug. Null clears the link.
+ * @returns {object} Validated native note changes and the resolved heading when present.
+ */
 export function journalLinkChanges(note, link) {
   const { entryId = null, pageId = null, anchor = "" } = link ?? {};
   const entry = entryId && game.journal.get(entryId);

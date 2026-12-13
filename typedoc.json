@@ -1,18 +1,10 @@
 {
-  "entryPoints": [
-    "src/scripts/constants.js",
-    "src/scripts/socket",
-    "src/scripts/module-registry.js",
-    "src/scripts/types.js",
-    "build",
-    "vite.config.js",
-    "eslint.config.js"
-  ],
+  "entryPoints": ["src", "build", "vite.config.js", "eslint.config.js"],
   "entryPointStrategy": "expand",
-  "tsconfig": "jsconfig.json",
+  "tsconfig": "jsconfig.typedoc.json",
   "out": ".generated/reference",
-  "name": "Pin Cushion tooling and native socket reference",
-  "readme": "wiki/development.md",
+  "name": "Pin Cushion developer reference",
+  "readme": "wiki/api/api.md",
   "githubPages": false,
   "treatWarningsAsErrors": true,
   "disableSources": true,

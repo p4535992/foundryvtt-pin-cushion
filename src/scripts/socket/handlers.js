@@ -8,8 +8,8 @@ import { moduleSocket } from "./module-socket.js";
 
 /**
  * Create or find the requesting GM's root journal folder.
- * @param {{action: string}} message
- * @param {import("../types.js").QueryUser} [user]
+ * @param {{action: string}} message - GM request object with action set to createFolder.
+ * @param {import("../types.js").QueryUser} [user] - Foundry user whose permissions and owned tokens apply.
  * @returns {Promise<object>} The local Folder document; query handlers serialize it.
  */
 export async function requestEvent(message, user = globalThis.game?.user) {
@@ -29,8 +29,8 @@ export async function requestEvent(message, user = globalThis.game?.user) {
 
 /**
  * Set reveal flags on note data without writing a scene document.
- * @param {Record<string, import("../types.js").JsonValue>} notedata
- * @param {boolean} [visible]
+ * @param {Record<string, import("../types.js").JsonValue>} notedata - Mutable note source data whose reveal flags will be updated.
+ * @param {boolean} [visible] - Requested reveal state. Omit to use the existing flag.
  * @returns {Record<string, import("../types.js").JsonValue>}
  */
 export function setNoteRevealed(notedata, visible) {
@@ -50,7 +50,7 @@ export function setNoteRevealed(notedata, visible) {
 /**
  * Register native actions and the corresponding positional compatibility calls.
  * Both transports authorize authenticated GMs; no player workflow currently uses these actions.
- * @param {import("./module-socket.js").ModuleSocket} [socket]
+ * @param {import("./module-socket.js").ModuleSocket} [socket] - Pin Cushion native query service supplied during setup.
  * @returns {void}
  */
 export function registerSocketHandlers(socket = moduleSocket) {

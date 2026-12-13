@@ -1,3 +1,9 @@
+/**
+ * Register the string and collection helpers used by legacy Handlebars templates.
+ * @module
+ */
+
+/** Register equality, ordering, logical, lowercase and logging helpers with Handlebars. */
 export function registerHandlebarsHelpers() {
     Handlebars.registerHelper({
         eq: (v1, v2) => v1 === v2,

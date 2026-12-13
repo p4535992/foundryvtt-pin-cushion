@@ -9,14 +9,14 @@ import Logger from "../logger.js";
 
 /**
  * Permit only a GM caller by default.
- * @param {QueryUser} user
+ * @param {QueryUser} user - Foundry user whose permissions and owned tokens apply.
  * @returns {boolean}
  */
 const allowGM = (user) => user.isGM === true;
 /**
  * Report an asynchronous compatibility broadcast failure.
- * @param {unknown} error
- * @param {BroadcastContext} context
+ * @param {unknown} error - Error or diagnostic message to report.
+ * @param {BroadcastContext} context - Method, action and optional recipient ID for the failed broadcast.
  * @returns {void}
  */
 const reportBroadcastError = (error, context) =>
@@ -24,7 +24,7 @@ const reportBroadcastError = (error, context) =>
 
 /**
  * Require a nonempty compatibility action name.
- * @param {string} name
+ * @param {string} name - Name registered for this action.
  * @returns {void}
  */
 function validateName(name) {
@@ -33,7 +33,7 @@ function validateName(name) {
 
 /**
  * Encode the compatibility name as a native action key.
- * @param {string} name
+ * @param {string} name - Name registered for this action.
  * @returns {string}
  */
 function nativeAction(name) {
@@ -44,8 +44,8 @@ function nativeAction(name) {
 
 /**
  * Extract a validated argument or result array from an envelope.
- * @param {JsonPayload} envelope
- * @param {string} key
+ * @param {JsonPayload} envelope - Transport object wrapping positional arguments or the result.
+ * @param {string} key - Name of the field or setting being read.
  * @returns {JsonValue[]}
  */
 function readEnvelope(envelope, key) {
@@ -64,7 +64,7 @@ function readEnvelope(envelope, key) {
 
 /**
  * Unwrap a compatibility result, preserving undefined.
- * @param {JsonPayload} envelope
+ * @param {JsonPayload} envelope - Transport object wrapping positional arguments or the result.
  * @returns {JsonValue | undefined}
  */
 function readResult(envelope) {
@@ -73,9 +73,7 @@ function readResult(envelope) {
   return result[0];
 }
 
-/**
- * Expose positional socket methods over the native Foundry transport.
- */
+/** Expose positional socket methods over the native Foundry transport. */
 export class SocketlibProxy {
   #socket;
   #getGame;
@@ -84,8 +82,8 @@ export class SocketlibProxy {
 
   /**
    * Bind the adapter to its transport and broadcast failure reporter.
-   * @param {import("./module-socket.js").ModuleSocket} socket
-   * @param {{getGame?: () => QueryGame, onError?: (error: unknown, context: BroadcastContext) => unknown}} [options]
+   * @param {import("./module-socket.js").ModuleSocket} socket - Pin Cushion native query service supplied during setup.
+   * @param {{getGame?: () => QueryGame, onError?: (error: unknown, context: BroadcastContext) => unknown}} [options] - Compatibility adapter options, including the authorization or dispatch callbacks.
    */
   constructor(socket, { getGame = () => globalThis.game, onError = reportBroadcastError } = {}) {
     for (const method of [
@@ -126,9 +124,9 @@ export class SocketlibProxy {
 
   /**
    * Register a positional handler and its caller policy on this client.
-   * @param {string} name
-   * @param {CompatHandler} handler
-   * @param {{authorize?: (user: QueryUser, ...args: JsonValue[]) => boolean | Promise<boolean>}} [options]
+   * @param {string} name - Name registered for this action.
+   * @param {CompatHandler} handler - Registered compatibility action name or function.
+   * @param {{authorize?: (user: QueryUser, ...args: JsonValue[]) => boolean | Promise<boolean>}} [options] - Compatibility adapter options, including the authorization or dispatch callbacks.
    * @returns {void}
    */
   register(name, handler, { authorize = allowGM } = {}) {
@@ -149,8 +147,8 @@ export class SocketlibProxy {
     const action = nativeAction(name);
     /**
      * Invoke a positional handler with a frozen sender context.
-     * @param {JsonPayload} payload
-     * @param {QueryContext} context
+     * @param {JsonPayload} payload - Envelope containing the handler's positional arguments.
+     * @param {QueryContext} context - Authenticated sender supplied by Foundry.
      * @returns {Promise<{result: JsonValue[]}>}
      */
     const receiver = async (payload, { user }) => {
@@ -162,8 +160,8 @@ export class SocketlibProxy {
     this.#socket.register(action, receiver, {
       /**
        * Check the receiver's policy against unpacked positional arguments.
-       * @param {QueryUser} user
-       * @param {JsonPayload} payload
+       * @param {QueryUser} user - Authenticated user requesting the action.
+       * @param {JsonPayload} payload - Envelope unpacked before checking the action's authorization rule.
        * @returns {boolean | Promise<boolean>}
        */
       authorize: (user, payload) => authorize(user, ...readEnvelope(payload, "args")),
@@ -173,7 +171,7 @@ export class SocketlibProxy {
 
   /**
    * Remove one handler still owned by this adapter.
-   * @param {string} name
+   * @param {string} name - Name registered for this action.
    * @returns {boolean}
    */
   unregister(name) {
@@ -196,7 +194,7 @@ export class SocketlibProxy {
 
   /**
    * Find the local registration by its name or original handler reference.
-   * @param {string | CompatHandler} handler
+   * @param {string | CompatHandler} handler - Registered compatibility action name or function.
    * @returns {CompatRegistration}
    */
   #registration(handler) {
@@ -228,8 +226,8 @@ export class SocketlibProxy {
 
   /**
    * Await one positional result from a GM, using self when called by a GM.
-   * @param {string | CompatHandler} handler
-   * @param {JsonValue[]} args
+   * @param {string | CompatHandler} handler - Registered compatibility action name or function.
+   * @param {JsonValue[]} args - Positional arguments serialized into the native query payload.
    * @returns {Promise<JsonValue | undefined>}
    */
   async executeAsGM(handler, ...args) {
@@ -243,9 +241,9 @@ export class SocketlibProxy {
 
   /**
    * Await a positional result from an active user.
-   * @param {string | CompatHandler} handler
-   * @param {string} userId
-   * @param {JsonValue[]} args
+   * @param {string | CompatHandler} handler - Registered compatibility action name or function.
+   * @param {string} userId - World ID of the intended user.
+   * @param {JsonValue[]} args - Positional arguments serialized into the native query payload.
    * @returns {Promise<JsonValue | undefined>}
    */
   async executeAsUser(handler, userId, ...args) {
@@ -255,8 +253,8 @@ export class SocketlibProxy {
 
   /**
    * Forward a detached broadcast error to the configured reporter.
-   * @param {unknown} error
-   * @param {BroadcastContext} context
+   * @param {unknown} error - Error or diagnostic message to report.
+   * @param {BroadcastContext} context - Method, action and optional recipient ID for the failed broadcast.
    * @returns {void}
    */
   #report(error, context) {
@@ -274,9 +272,9 @@ export class SocketlibProxy {
 
   /**
    * Start a broadcast and observe per-user rejection without delaying the caller.
-   * @param {string} method
-   * @param {CompatRegistration} registration
-   * @param {() => Promise<UserResults<JsonValue>>} dispatch
+   * @param {string} method - Compatibility method that initiated the broadcast.
+   * @param {CompatRegistration} registration - Registration owned by this socket instance.
+   * @param {() => Promise<UserResults<JsonValue>>} dispatch - Callback that sends the query to its selected recipients.
    * @returns {void}
    */
   #broadcast(method, registration, dispatch) {
@@ -300,8 +298,8 @@ export class SocketlibProxy {
 
   /**
    * Dispatch to all active GMs. Completion does not await recipient handlers.
-   * @param {string | CompatHandler} handler
-   * @param {JsonValue[]} args
+   * @param {string | CompatHandler} handler - Registered compatibility action name or function.
+   * @param {JsonValue[]} args - Positional arguments serialized into the native query payload.
    * @returns {Promise<void>}
    */
   async executeForAllGMs(handler, ...args) {
@@ -315,8 +313,8 @@ export class SocketlibProxy {
 
   /**
    * Dispatch to active GMs other than the caller.
-   * @param {string | CompatHandler} handler
-   * @param {JsonValue[]} args
+   * @param {string | CompatHandler} handler - Registered compatibility action name or function.
+   * @param {JsonValue[]} args - Positional arguments serialized into the native query payload.
    * @returns {Promise<void>}
    */
   async executeForOtherGMs(handler, ...args) {
@@ -330,8 +328,8 @@ export class SocketlibProxy {
 
   /**
    * Dispatch to all active world users.
-   * @param {string | CompatHandler} handler
-   * @param {JsonValue[]} args
+   * @param {string | CompatHandler} handler - Registered compatibility action name or function.
+   * @param {JsonValue[]} args - Positional arguments serialized into the native query payload.
    * @returns {Promise<void>}
    */
   async executeForEveryone(handler, ...args) {
@@ -343,8 +341,8 @@ export class SocketlibProxy {
 
   /**
    * Dispatch to all other active users.
-   * @param {string | CompatHandler} handler
-   * @param {JsonValue[]} args
+   * @param {string | CompatHandler} handler - Registered compatibility action name or function.
+   * @param {JsonValue[]} args - Positional arguments serialized into the native query payload.
    * @returns {Promise<void>}
    */
   async executeForOthers(handler, ...args) {
@@ -356,9 +354,9 @@ export class SocketlibProxy {
 
   /**
    * Dispatch to the active users selected by ID.
-   * @param {string | CompatHandler} handler
-   * @param {string[]} userIds
-   * @param {JsonValue[]} args
+   * @param {string | CompatHandler} handler - Registered compatibility action name or function.
+   * @param {string[]} userIds - World IDs of the intended recipients.
+   * @param {JsonValue[]} args - Positional arguments serialized into the native query payload.
    * @returns {Promise<void>}
    */
   async executeForUsers(handler, userIds, ...args) {

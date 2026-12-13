@@ -1,3 +1,8 @@
+/**
+ * Define module identity, bundled resources and persistent flag keys.
+ * @module
+ */
+
 /** Module identity shared by runtime, build and release checks. */
 export const MODULE_ID = "pin-cushion";
 /** Display name of the module. */

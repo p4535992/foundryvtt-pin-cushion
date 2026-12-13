@@ -1,3 +1,10 @@
+/**
+ * Find journal pins and manage GM workflows for splitting pages and joining folders.
+ * @module
+ */
+
+/** @import { JournalPage, SplitOptions } from "../pin-api.js" */
+
 import CONSTANTS from "../constants.js";
 import { headingLevels, previewTitles, splitHtml } from "./journal-dom.js";
 import { pageOutline } from "./page-preview.js";
@@ -14,7 +21,10 @@ const buildTOC = (elements) => CONFIG.JournalEntryPage.documentClass.buildTOC(el
 const busy = new Set();
 const report = (error) => ui.notifications.error(error.message);
 
-/** Freeze inherited permissions before copying a page into a different journal. */
+/**
+ * Freeze inherited permissions before copying a page into a different journal.
+ * @param {object} page - Foundry JournalEntryPage document supplying the content.
+ */
 function ownershipFor(page) {
   const inherit = CONST.DOCUMENT_OWNERSHIP_LEVELS.INHERIT;
   const source = page.toObject().ownership;
@@ -23,11 +33,17 @@ function ownershipFor(page) {
   return { default: defaultLevel, ...Object.fromEntries(game.users.map((user) => [user.id, page.getUserLevel(user)])) };
 }
 
+/** @param {object} doc - Journal or page whose GM ownership and world membership must be checked. */
 function requireAccess(doc) {
   if (!enabled() || !game.user.isGM || doc?.pack || !doc?.isOwner) throw new Error(t("Denied"));
 }
 
+/** GM operations for finding linked pins, splitting journal pages and joining a folder. */
 export class JournalTools {
+  /**
+   * Find saved notes across world scenes linked to the requested journal or page.
+   * @param {object} document - World JournalEntry or JournalEntryPage whose linked notes should be located.
+   */
   static findLinkedPins(document) {
     const page = document?.documentName === "JournalEntryPage" ? document : null;
     const journal = page?.parent ?? document;
@@ -39,6 +55,10 @@ export class JournalTools {
       );
   }
 
+  /**
+   * Let the GM choose a linked pin from a list grouped by scene.
+   * @param {object} document - World JournalEntry or JournalEntryPage whose linked notes should be located.
+   */
   static async showLinkedPins(document) {
     if (!document || !game.user.isGM || document.pack) return;
     const page = document.documentName === "JournalEntryPage" ? document : null;
@@ -86,6 +106,10 @@ export class JournalTools {
     return this.showOnMap(note);
   }
 
+  /**
+   * View the note's scene and level, activate Map Notes and pan to the pin.
+   * @param {object} note - Saved Foundry NoteDocument identifying the scene and position to show.
+   */
   static async showOnMap(note) {
     const scene = note?.parent;
     if (!game.user.isGM || !scene || game.scenes.get(scene.id)?.notes.get(note.id) !== note)
@@ -98,6 +122,10 @@ export class JournalTools {
     await canvas.animatePan({ x: note.x, y: note.y, scale: 1.5, duration: 250 });
   }
 
+  /**
+   * Check GM access and whether a world HTML page has eligible headings.
+   * @param {object} page - Foundry JournalEntryPage document supplying the content.
+   */
   static canSplit(page) {
     return (
       enabled() &&
@@ -110,6 +138,12 @@ export class JournalTools {
     );
   }
 
+  /**
+   * Create one page per section, optionally in separate journals, and update links after a successful split.
+   * @param {JournalPage} page - Foundry JournalEntryPage document supplying the content.
+   * @param {SplitOptions} [options] - Heading level, target, nesting, trimming and optional source snapshot.
+   * @returns {Promise<JournalPage[]>} The created journal pages, in section order.
+   */
   static async split(page, { level, target = "pages", nest = true, trim = false, expectedContent } = {}) {
     requireAccess(page?.parent);
     if (
@@ -202,6 +236,11 @@ export class JournalTools {
     }
   }
 
+  /**
+   * Map original section anchors to the pages created by a split.
+   * @param {object[]} sections - Ordered split sections with their original and replacement heading slugs.
+   * @param {object[]} made - Created journal pages in matching section order.
+   */
   static linkMoves(sections, made) {
     const moves = new Map();
     sections.forEach((section, i) => {
@@ -211,6 +250,11 @@ export class JournalTools {
     return moves;
   }
 
+  /**
+   * Retarget world journal links and scene notes that refer to moved headings.
+   * @param {object} page - Foundry JournalEntryPage document supplying the content.
+   * @param {Map<string, object>} moves - New page and heading targets indexed by the original slug.
+   */
   static async fixLinks(page, moves) {
     requireAccess(page.parent);
     for (const journal of game.journal) {
@@ -233,12 +277,20 @@ export class JournalTools {
     }
   }
 
+  /**
+   * Return the folder's journals in directory order.
+   * @param {object} folder - Foundry Folder containing the source journal entries.
+   */
   static folderJournals(folder) {
     return [...folder.contents].sort((a, b) =>
       folder.sorting === "a" ? a.name.localeCompare(b.name) : a.sort - b.sort,
     );
   }
 
+  /**
+   * Copy the folder's journals into a combined journal, preserving source documents.
+   * @param {object} folder - Foundry Folder containing the source journal entries.
+   */
   static async join(folder) {
     requireAccess(folder);
     if (folder.type !== "JournalEntry") throw new Error(t("Denied"));
@@ -282,6 +334,11 @@ export class JournalTools {
     }
   }
 
+  /**
+   * Preview heading boundaries and confirm how to split the selected page.
+   * @param {object} page - Foundry JournalEntryPage document supplying the content.
+   * @param {object[]} [pages] - Candidate journal pages offered in the split dialog.
+   */
   static async openSplit(page, pages = [page]) {
     pages = pages.filter((candidate) => this.canSplit(candidate));
     if (!pages.length) throw new Error(t("NoHeadings"));
@@ -334,6 +391,10 @@ export class JournalTools {
     if (result) return this.split(previewPage, { ...result, expectedContent: previewContent });
   }
 
+  /**
+   * Preview the journals in a folder before creating the combined journal.
+   * @param {object} folder - Foundry Folder containing the source journal entries.
+   */
   static async openJoin(folder) {
     requireAccess(folder);
     const journals = this.folderJournals(folder);
@@ -350,6 +411,7 @@ export class JournalTools {
     return this.join(folder);
   }
 
+  /** Add split, join and linked-pin actions to the journal interface. */
   static registerHooks() {
     Hooks.on("getJournalEntryPageContextOptions", (app, options) => {
       if (!game.user.isGM) return;

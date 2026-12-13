@@ -1,3 +1,8 @@
+/**
+ * Apply the Simple Fog scene mask to player note visibility.
+ * @module
+ */
+
 import CONSTANTS from "./constants.js";
 
 /** Read the Simple Fog 1.5.10 mask on the player's client, in scene coordinates. */
@@ -7,6 +12,10 @@ export class SimpleFog {
   static #samples;
   static #frame;
 
+  /**
+   * Sample the Simple Fog mask at the note's position to decide player visibility.
+   * @param {object} doc - Foundry NoteDocument whose position is sampled against the current scene mask.
+   */
   static allows(doc) {
     if (!this.#active || game.user.isGM || doc.parent !== canvas.scene || !doc.parent?.flags.simplefog?.visible)
       return true;
@@ -56,6 +65,7 @@ export class SimpleFog {
     });
   }
 
+  /** Track fog updates and invalidate cached visibility samples on player clients. */
   static registerHooks() {
     Hooks.once("setup", () => {
       if (!game.modules.get("simplefog")?.active || game.user.isGM) return;

@@ -1,11 +1,24 @@
-/** Work on a detached copy so reading a preview never edits the journal. */
+/**
+ * Read journal sections and illustrations for permission-aware pin previews.
+ * @module
+ */
+
+/** @import { JournalPage } from "../pin-api.js" */
+
+/**
+ * Work on a detached copy so reading a preview never edits the journal.
+ * @param {object} page - Foundry JournalEntryPage document supplying the content.
+ */
 function pageContent(page) {
   const template = document.createElement("template");
   template.innerHTML = page.text?.content ?? "";
   return template.content;
 }
 
-/** Match Foundry's anchor numbering, including an optional page title and repeated headings. */
+/**
+ * Match Foundry's anchor numbering, including an optional page title and repeated headings.
+ * @param {object} page - Foundry JournalEntryPage document supplying the content.
+ */
 export function pageOutline(page) {
   if (!page?.testUserPermission(game.user, "OBSERVER")) return;
   const root = pageContent(page);
@@ -22,6 +35,12 @@ export function pageOutline(page) {
   return { root, headings };
 }
 
+/**
+ * Extract preview HTML for the selected heading within a readable page.
+ * @param {object} page - Foundry JournalEntryPage document supplying the content.
+ * @param {string} slug - Foundry heading slug, including any disambiguating suffix.
+ * @returns {string} Section HTML or an empty string when the target is missing or inaccessible.
+ */
 export function sectionPreview(page, slug) {
   const outline = pageOutline(page);
   const start = outline?.headings.find((node) => node.slug === slug);
@@ -44,12 +63,22 @@ export function sectionPreview(page, slug) {
 }
 
 // Keep file paths from private pages off scene notes. The lookup is repeated with the viewer's permissions.
+/**
+ * Generate a stable illustration key from its page and media source.
+ * @param {object} page - Foundry JournalEntryPage document supplying the content.
+ * @param {string} src - Foundry media URL or file path.
+ */
 function artworkKey(page, src) {
   let hash = 14695981039346656037n;
   for (let i = 0; i < src.length; i++) hash = BigInt.asUintN(64, (hash ^ BigInt(src.charCodeAt(i))) * 1099511628211n);
   return `${page.uuid}#${hash.toString(36)}`;
 }
 
+/**
+ * List accessible images with stable keys for selecting preview artwork.
+ * @param {JournalPage} page - Foundry JournalEntryPage document supplying the content.
+ * @returns {{key: string, src: string, label: string}[]} Accessible illustrations in display order, with stable keys for note configuration.
+ */
 export function pageArtwork(page) {
   if (!page?.testUserPermission(game.user, page.type === "image" ? "LIMITED" : "OBSERVER")) return [];
   const images = new Map();

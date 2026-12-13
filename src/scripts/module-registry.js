@@ -19,7 +19,7 @@ function getModule() {
 
 /**
  * Expose the API on the installed module record.
- * @param {object} api
+ * @param {object} api - Public API object installed on the registered Foundry module.
  * @returns {ModuleRecord}
  */
 export function registerModuleApi(api) {
@@ -30,7 +30,7 @@ export function registerModuleApi(api) {
 
 /**
  * Expose the runtime socket while preserving the serialized boolean flag. Return the restoration callback.
- * @param {typeof import("./socket/module-socket.js").moduleSocket} socket
+ * @param {typeof import("./socket/module-socket.js").moduleSocket} socket - Pin Cushion native query service supplied during setup.
  * @returns {() => void}
  */
 export function registerModuleSocket(socket) {

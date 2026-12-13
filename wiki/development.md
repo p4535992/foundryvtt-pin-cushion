@@ -58,8 +58,11 @@ Changing the id requires migrating those references and saved world data separat
 ## Checks and boundaries
 
 The imported build and release tests use isolated fixtures and simulated publication responses;
-they do not publish or validate Pin Cushion gameplay. The strict declaration and TypeDoc scope is
-the tooling, identity constants and native socket declarations. The full legacy runtime API remains migration work.
+they do not publish or validate Pin Cushion gameplay. Run `npm run docs` to build the
+JavaScript reference from JSDoc. Open `.generated/reference/index.html` to browse the API,
+runtime methods and build tools. Document each parameter with its type, meaning and units
+where applicable. Put optional parameter names in brackets, as in `@param {boolean} [snap] - Snap the position to the scene grid.`
+TypeDoc reads `jsconfig.typedoc.json`. The separate declaration check uses `jsconfig.json`.
 Legacy runtime files are excluded from bulk formatting to keep this integration reviewable;
 vendored PowerTip and archived sources are excluded from linting as well.
 Consult the ESLint configuration for explicit legacy diagnostic exceptions until migration is complete.

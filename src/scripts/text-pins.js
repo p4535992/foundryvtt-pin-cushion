@@ -1,3 +1,8 @@
+/**
+ * Render straight and curved text labels as interactive map notes.
+ * @module
+ */
+
 import CONSTANTS from "./constants.js";
 import { getLabelOffsets } from "./label-offsets.js";
 import { prioritizeTokenAtPoint } from "./note-hit-area.js";
@@ -6,6 +11,10 @@ import { prioritizeTokenAtPoint } from "./note-hit-area.js";
 export class TextPins {
   static #labels = new WeakMap();
 
+  /**
+   * Whether the note uses text-only rendering in this world.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static enabled(note) {
     return (
       game.settings.get(CONSTANTS.MODULE_ID, "enableTextPins") &&
@@ -13,7 +22,11 @@ export class TextPins {
     );
   }
 
-  /** Sample a quadratic curve at equal distances so the label stretches evenly along it. */
+  /**
+   * Sample a quadratic curve at equal distances so the label stretches evenly along it.
+   * @param {number} width - Horizontal label span in canvas pixels.
+   * @param {number} bend - Vertical displacement of the curved label in pixels.
+   */
   static curve(width, bend) {
     const samples = [];
     let length = 0;
@@ -34,6 +47,10 @@ export class TextPins {
     });
   }
 
+  /**
+   * Rebuild the text mesh and hit area after the label or pin changes.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static refresh(note) {
     const previous = this.#labels.get(note);
     if (previous && !previous.mesh.destroyed) {
@@ -103,7 +120,10 @@ export class TextPins {
     this.applyAppearance(note);
   }
 
-  /** Synchronize zoom and interaction feedback without regenerating the label texture. */
+  /**
+   * Synchronize zoom and interaction feedback without regenerating the label texture.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static applyAppearance(note) {
     const state = this.#labels.get(note);
     if (!state || state.mesh.destroyed) return;
@@ -121,7 +141,10 @@ export class TextPins {
     note._updateQuadtree();
   }
 
-  /** Bounds in note coordinates, including rotation, offsets and bounded zoom scaling. */
+  /**
+   * Bounds in note coordinates, including rotation, offsets and bounded zoom scaling.
+   * @param {object} mesh - Rendered PIXI text mesh in local pin coordinates.
+   */
   static #localBounds(mesh) {
     mesh.transform.updateLocalTransform();
     const vertices = mesh.geometry.getBuffer("aVertexPosition").data;
@@ -139,7 +162,11 @@ export class TextPins {
     return new PIXI.Rectangle(left, top, right - left, bottom - top);
   }
 
-  /** Preserve core bounds for ordinary icons; selection and the quadtree follow text-only notes. */
+  /**
+   * Preserve core bounds for ordinary icons; selection and the quadtree follow text-only notes.
+   * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+   * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+   */
   static bounds(wrapped, ...args) {
     const bounds = wrapped(...args);
     const state = TextPins.#labels.get(this);
@@ -162,13 +189,20 @@ export class TextPins {
     return result;
   }
 
-  /** Enlarged selection bounds must not move the pin's distance, navigation or copy/paste origin. */
+  /**
+   * Enlarged selection bounds must not move the pin's distance, navigation or copy/paste origin.
+   * @param {Function} wrapped - Original Foundry implementation bound to this wrapper's receiver.
+   * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
+   */
   static center(wrapped, ...args) {
     const center = wrapped(...args);
     return TextPins.#labels.has(this) ? new PIXI.Point(this.document.x, this.document.y) : center;
   }
 
-  /** Native preview placement follows the visible text instead of the hidden icon. */
+  /**
+   * Native preview placement follows the visible text instead of the hidden icon.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   */
   static display(note) {
     const mesh = this.#labels.get(note)?.mesh;
     return mesh && !mesh.destroyed ? mesh : note.controlIcon;

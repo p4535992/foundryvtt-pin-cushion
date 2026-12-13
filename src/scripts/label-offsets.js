@@ -1,7 +1,12 @@
 /**
+ * Interpret current and legacy label offsets in canvas pixels.
+ * @module
+ */
+
+/**
  * Read pixel offsets, retaining the displacement of legacy space-count flags.
  * Explicit zero offsets restore automatic positioning without rewriting old notes.
- * @param {Record<string, unknown>} [flags]
+ * @param {Record<string, unknown>} [flags] - Saved Pin Cushion flags from the note document.
  * @returns {{x: number, y: number}}
  */
 export function getLabelOffsets(flags = {}) {

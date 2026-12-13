@@ -1,3 +1,8 @@
+/**
+ * Initialize Pin Cushion and connect its lifecycle, note sheets and canvas events to Foundry.
+ * @module
+ */
+
 import "./styles/module.scss";
 /* ------------------------------------ */
 /* Other Hooks							*/
@@ -354,6 +359,7 @@ Hooks.on("renderCompendium", (app, html) => {
 Hooks.on("closeCompendium", app => PinCushion._stopCompendiumThumbnails(app));
 
 // An embedded page can change without Foundry rendering the parent pack window.
+/** @param {object} page - Foundry JournalEntryPage document supplying the content. */
 function refreshPageThumbnails(page) {
     const pack = page.parent?.compendium;
     if (pack) PinCushion._refreshCompendiumThumbnails([pack]);

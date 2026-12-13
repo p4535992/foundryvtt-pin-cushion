@@ -1,7 +1,13 @@
+/**
+ * Register and reset the module's world and client settings.
+ * @module
+ */
+
 import { PinCushion } from "./applications/pin-cushion.js";
 import CONSTANTS from "./constants.js";
 import { noteProfiles } from "./note-config-panel.js";
 
+/** Register world and client preferences and the reset menu with Foundry. */
 export const registerSettings = function () {
     game.settings.register(CONSTANTS.MODULE_ID, "noteConfigProfile", {
         name: "pin-cushion.NoteProfiles.Title", hint: "pin-cushion.NoteProfiles.WorldHint",
@@ -468,6 +474,7 @@ export const registerSettings = function () {
         default: false,
     });
 };
+/** Reset Pin Cushion world settings to their registered defaults. */
 export async function resetWorldSettings() {
     if (!game.user.isGM) throw new Error("Resetting Pin Cushion world settings requires a GM.");
     const settings = game.settings.storage.get("world").filter(setting =>
@@ -477,6 +484,7 @@ export async function resetWorldSettings() {
 }
 
 class ResetSettingsDialog extends foundry.applications.api.DialogV2 {
+    /** @param {object} [options] - Options passed through to Foundry for this operation. */
     constructor(options = {}) {
         super({
             ...options,

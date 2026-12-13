@@ -1,8 +1,18 @@
+/**
+ * Prepare preview render data from a note and its accessible journal content.
+ * @module
+ */
+
 import CONSTANTS from "../constants.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { retrieveFirstImageFromJournalId, retrieveJournalPreviewPage } from "../lib/lib.js";
 import { pageArtwork, sectionPreview } from "../journals/page-preview.js";
 
+/**
+ * Read a note or scene override for a preview dimension.
+ * @param {object} doc - Foundry document being inspected.
+ * @param {string} key - Name of the field or setting being read.
+ */
 function previewSizeOverride(doc, key) {
     for (const flags of [doc.flags, doc.parent?.flags]) {
         const pixels = Number(flags?.[CONSTANTS.MODULE_ID]?.[key]);
@@ -10,7 +20,12 @@ function previewSizeOverride(doc, key) {
     }
 }
 
+/** Prepare accessible journal content and styles for the map preview HUD. */
 export class PinCushionPixiHelpers {
+    /**
+     * Resolve the pin's preview title, readable content, artwork and presentation settings.
+     * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+     */
     static async _manageContentHtmlFromNote(note) {
         const doc = note.document;
         const flags = doc.flags[CONSTANTS.MODULE_ID] ?? {};

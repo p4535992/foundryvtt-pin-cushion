@@ -1,11 +1,23 @@
-/** Resolve the frontmost interactive pin using PIXI's actual icon or text hit shape. */
+/**
+ * Resolve canvas hit targets for overlapping notes, labels and tokens.
+ * @module
+ */
+
+/**
+ * Resolve the frontmost interactive pin using PIXI's actual icon or text hit shape.
+ * @param {number} x - Horizontal coordinate in viewport pixels.
+ * @param {number} y - Vertical coordinate in viewport pixels.
+ */
 export function noteAtScreenPoint(x, y) {
   let hit = canvas.app.renderer.events.rootBoundary.hitTest(x, y);
   while (hit && !(hit instanceof foundry.canvas.placeables.Note)) hit = hit.parent;
   return hit;
 }
 
-/** Let Foundry handle the token gesture when this part of a pin covers a token. */
+/**
+ * Let Foundry handle the token gesture when this part of a pin covers a token.
+ * @param {object} control - Interactive PIXI pin display object with a local hitArea.
+ */
 export function prioritizeTokenAtPoint(control) {
   const area = control.hitArea;
   const contains = area.contains.bind(area);
