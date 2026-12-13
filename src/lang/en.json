@@ -1,5 +1,19 @@
 {
     "pin-cushion": {
+        "PinStatus": {
+            "Title": "Pin status legend",
+            "Link": "Journal link",
+            "all": "All players",
+            "limited": "Limited",
+            "none": "Hidden",
+            "unlinked": "Unlinked",
+            "journal": "Journal",
+            "page": "Page",
+            "heading": "Heading",
+            "Hint": "A solid line means all players are eligible. A double line means access or token range is restricted. Dashes mean the pin is hidden from every player. Fog, vision and personal filters still apply.",
+            "Hide": "Hide my borders",
+            "Show": "Show my borders"
+        },
         "LinkPicker": {
             "Browse": "Choose a journal or page",
             "Search": "Search folders, journals and pages",
@@ -236,6 +250,10 @@
             "TextOnlyHint": "Text-only pins stay centred on their map position. Use the arrows to adjust by 5 pixels, or hold Shift for 1 pixel. The button between the arrows restores the original position."
         },
         "Settings": {
+            "enablePinStatusBorders": {
+                "Name": "Show pin status borders",
+                "Hint": "Show link and visibility borders and their legend on Map Notes for GMs and assistant GMs. Each GM can hide their own borders."
+            },
             "showJournalPreview": {
                 "Name": "Show Journal Preview",
                 "Hint": "Shows a Journal preview when hovering over a map pin"

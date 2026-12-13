@@ -1,5 +1,19 @@
 {
     "pin-cushion": {
+        "PinStatus": {
+            "Title": "Légende des repères",
+            "Link": "Lien du journal",
+            "all": "Tous",
+            "limited": "Restreint",
+            "none": "Masqué",
+            "unlinked": "Sans lien",
+            "journal": "Journal",
+            "page": "Page",
+            "heading": "Titre de section",
+            "Hint": "Trait continu pour tous, double trait pour une sélection de joueurs ou une limite de distance, tirets si le repère est masqué pour tous. Le brouillard, la vision et les filtres personnels s’appliquent toujours.",
+            "Hide": "Masquer mes bordures",
+            "Show": "Afficher mes bordures"
+        },
         "LinkPicker": {
             "Browse": "Choisir un journal ou une page",
             "Search": "Rechercher des dossiers, journaux et pages",
@@ -192,6 +206,10 @@
             "TextOnlyHint": "Les repères textuels restent centrés sur leur position sur la carte. Les flèches déplacent de 5 pixels, ou de 1 pixel avec Maj. Le bouton entre les flèches rétablit la position d’origine."
         },
         "Settings": {
+            "enablePinStatusBorders": {
+                "Name": "Afficher les bordures d’état des repères",
+                "Hint": "Affiche sur le calque des notes les bordures de lien et de visibilité ainsi que leur légende pour les MJ et leurs assistants. Chacun peut masquer ses propres bordures."
+            },
             "showJournalPreview": {
                 "Name": "Afficher l'aperçu du journal",
                 "Hint": "Affiche d'un aperçu du journal lors du survol d'une épingle"

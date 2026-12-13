@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Added an Italian translation for Pin Cushion’s interface.
+- GMs and assistant GMs see high-contrast borders around pins on the Map Notes layer. Color identifies the saved journal link. Solid, double and dashed outlines distinguish all players, limited access and hidden pins. The world setting **Show pin status borders** is on by default. Each GM can also hide their own borders from the toolbar legend.
+
 ## [14.0.0] - 2026-12-13
 
 ### Added

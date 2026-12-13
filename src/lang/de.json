@@ -1,5 +1,19 @@
 {
     "pin-cushion": {
+        "PinStatus": {
+            "Title": "Legende zum Pin-Status",
+            "Link": "Journalverknüpfung",
+            "all": "Alle Spieler",
+            "limited": "Eingeschränkt",
+            "none": "Verborgen",
+            "unlinked": "Ohne Verknüpfung",
+            "journal": "Journal",
+            "page": "Seite",
+            "heading": "Überschrift",
+            "Hint": "Durchgezogen für alle Spieler, doppelt für eingeschränkten Zugriff oder eine Token-Reichweite, gestrichelt für keinen Spieler. Nebel, Sicht und persönliche Filter gelten weiterhin.",
+            "Hide": "Meine Rahmen ausblenden",
+            "Show": "Meine Rahmen einblenden"
+        },
         "LinkPicker": {
             "Browse": "Journal oder Seite auswählen",
             "Search": "Ordner, Journale und Seiten durchsuchen",
@@ -193,6 +207,10 @@
         },
         "ShowImage": "Zeige in der Vorschau Text anstatt eines verknüpften Bildes?",
         "Settings": {
+            "enablePinStatusBorders": {
+                "Name": "Statusrahmen für Kartenmarkierungen anzeigen",
+                "Hint": "Zeigt Spielleitern und ihren Assistenten auf der Kartenebene für Notizen Rahmen für Verknüpfungen und Sichtbarkeit sowie die Legende an. Jeder kann seine eigenen Rahmen ausblenden."
+            },
             "enableBackgroundlessPins": {
                 "Hint": "Ist diese Einstellung aktiviert, erscheint ein Optionsfeld in den Einstellungen der Notizbuchverknüpfung mit dem Namen \"Mit Hintergrund?\", um den Hintergrund einer Verknüpfung ein- oder auszuschalten. WARNUNG: Wenn Du diese Einstellung deaktivierst, setzen sich die Hintergründe all Deiner Notizbuch Einträge zurück, die Merker bleiben jedoch weiterhin erhalten. Dies ermöglicht, eine erneute Aktivierung der Funktion, ohne dass Einträge erneut mit der Option ausgestattet werden müssen.",
                 "Name": "Nutze hintergrundlose Verknüpfungen"

@@ -17,6 +17,25 @@ export class AdvancedPins {
   }
 
   /**
+   * Whether this pin explicitly includes or excludes individual players.
+   * @param {object} flags - Pin Cushion flags saved on the note.
+   */
+  static hasPlayerSelection(flags) {
+    return ["selected", "except"].includes(flags.visibilityMode);
+  }
+
+  /**
+   * Test the saved player list independently of the current client's token positions.
+   * @param {object} flags - Pin Cushion flags saved on the note.
+   * @param {string} userId - Player whose eligibility is being checked.
+   */
+  static includesPlayer(flags, userId) {
+    const listed = Array.isArray(flags.visibleUsers) && flags.visibleUsers.includes(userId);
+    if (flags.visibilityMode === "selected") return listed;
+    return flags.visibilityMode !== "except" || !listed;
+  }
+
+  /**
    * Check the pin's player selection and distance from an owned token.
    * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
    * @param {object} [user] - Foundry user whose permissions and owned tokens apply.
@@ -24,9 +43,7 @@ export class AdvancedPins {
   static allowsUser(note, user = game.user) {
     if (!this.enabled || user.isGM) return true;
     const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
-    const selected = Array.isArray(flags.visibleUsers) && flags.visibleUsers.includes(user.id);
-    if (flags.visibilityMode === "selected" && !selected) return false;
-    if (flags.visibilityMode === "except" && selected) return false;
+    if (!this.includesPlayer(flags, user.id)) return false;
     const distance = Number(flags.visibleDistance);
     if (distance > 0 && canvas.scene.grid.type !== CONST.GRID_TYPES.GRIDLESS) {
       return canvas.tokens.ownedTokens.some(
@@ -42,7 +59,7 @@ export class AdvancedPins {
    */
   static grantsVisibility(note) {
     if (!this.enabled) return false;
-    return ["selected", "except"].includes(note.document.getFlag(CONSTANTS.MODULE_ID, "visibilityMode"));
+    return this.hasPlayerSelection(note.document.flags[CONSTANTS.MODULE_ID] ?? {});
   }
 
   /**

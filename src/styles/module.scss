@@ -249,3 +249,18 @@ select.pin-cushion-linked-pins {
     .pc-page-disclosure { flex: none; width: 1.5rem; height: 1.5rem; }
     .pc-page-disclosure[aria-expanded="true"] i { transform: rotate(90deg); }
 }
+
+.pin-cushion-status-legend {
+    th, td { padding: .36rem; text-align: center; }
+    th:first-child { text-align: start; }
+    td span {
+        display: block;
+        margin: auto;
+        width: 2.8rem;
+        height: 1.65rem;
+        border: 4px solid;
+        filter: drop-shadow(1px 1px 0 #141820) drop-shadow(-1px -1px 0 #141820);
+        &.double { border: 7px double; }
+        &.dashed { border-style: dashed; }
+    }
+}

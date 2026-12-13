@@ -64,6 +64,8 @@ Macros and other modules can create and edit pins directly in JavaScript, includ
 
 ## Features
 
+GMs and assistant GMs can use Pin Cushion’s GM controls. Actions that create or change Foundry documents, browse files or edit world settings follow the permissions assigned in the world.
+
 - [Create map pins and linked journals with a double-click](wiki/features/pin-creation.md)
 - [Relink an existing pin using journal search or drag and drop](wiki/features/relink-journal-pins.md)
 - [Default journal permissions and folders](wiki/features/journal-creation-defaults.md)
@@ -98,6 +100,7 @@ Macros and other modules can create and edit pins directly in JavaScript, includ
 - [Using map pins on the Token and Map Notes layers](wiki/features/token-layer-integration.md)
 - [Keyboard shortcuts for map notes](wiki/features/note-shortcuts.md)
 - [GM-only pin visibility](wiki/features/gm-only-pins.md)
+- [Map Notes status borders and legend for GMs and assistants](wiki/features/pin-status-borders.md)
 - [Hide player pins under Simple Fog](wiki/features/simple-fog.md)
 - [Per-player pin visibility](wiki/features/player-visibility.md)
 - [Distance-based pin visibility](wiki/features/distance-visibility.md)

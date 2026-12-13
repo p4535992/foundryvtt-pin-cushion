@@ -2,6 +2,20 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "PinStatus": {
+            "Title": "Leyenda de los marcadores",
+            "Link": "Enlace al diario",
+            "all": "Todos",
+            "limited": "Restringido",
+            "none": "Oculto",
+            "unlinked": "Sin enlace",
+            "journal": "Diario",
+            "page": "Página",
+            "heading": "Encabezado",
+            "Hint": "Borde continuo para todos, doble para una selección de jugadores o un límite de distancia y discontinuo si está oculto para todos. La niebla, la visión y los filtros personales siguen aplicándose.",
+            "Hide": "Ocultar mis bordes",
+            "Show": "Mostrar mis bordes"
+        },
         "LinkPicker": {
             "Browse": "Elegir un diario o una página",
             "Search": "Buscar carpetas, diarios y páginas",
@@ -194,6 +208,10 @@
             "TextOnlyHint": "Los marcadores de texto quedan centrados en su posición del mapa. Las flechas ajustan 5 píxeles, o 1 píxel manteniendo Mayús. El botón entre las flechas restaura la posición original."
         },
         "Settings": {
+            "enablePinStatusBorders": {
+                "Name": "Mostrar bordes de estado de los marcadores",
+                "Hint": "Muestra al DJ y a sus asistentes los bordes de enlace y visibilidad y su leyenda en Notas del mapa. Cada DJ puede ocultar sus propios bordes."
+            },
             "allowPlayerNotes": {
                 "Name": "Permitir notas del jugador",
                 "Hint": "Permite que los jugadores creen chinchetas en el mapa"

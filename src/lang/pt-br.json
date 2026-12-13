@@ -1,5 +1,19 @@
 {
     "pin-cushion": {
+        "PinStatus": {
+            "Title": "Legenda dos marcadores",
+            "Link": "Vínculo com diário",
+            "all": "Todos",
+            "limited": "Restrito",
+            "none": "Oculto",
+            "unlinked": "Sem vínculo",
+            "journal": "Diário",
+            "page": "Página",
+            "heading": "Seção",
+            "Hint": "Borda contínua para todos, dupla para uma seleção de jogadores ou um limite de distância, tracejada quando o marcador fica oculto para todos. A névoa, a visão e os filtros pessoais continuam valendo.",
+            "Hide": "Ocultar minhas bordas",
+            "Show": "Mostrar minhas bordas"
+        },
         "LinkPicker": {
             "Browse": "Escolher um diário ou uma página",
             "Search": "Pesquisar pastas, diários e páginas",
@@ -192,6 +206,10 @@
             "TextOnlyHint": "Marcadores de texto ficam centralizados na sua posição no mapa. As setas ajustam 5 pixels, ou 1 pixel com Shift. O botão entre as setas restaura a posição original."
         },
         "Settings": {
+            "enablePinStatusBorders": {
+                "Name": "Mostrar bordas de estado dos marcadores",
+                "Hint": "Mostra aos mestres e assistentes, nas Notas do Mapa, as bordas que indicam o vínculo e a visibilidade dos marcadores, além da legenda. Cada mestre pode ocultar suas próprias bordas."
+            },
             "showJournalPreview": {
                 "Name": "Exibir Prévia do Diárioo",
                 "Hint": "Exibe uma prévia do Diário quando sobrepõe um marcador no mapa."

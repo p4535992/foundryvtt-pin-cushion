@@ -1,0 +1,21 @@
+<table class="pin-cushion-status-legend">
+    <thead>
+        <tr>
+            <th scope="col">{{localize "pin-cushion.PinStatus.Link"}}</th>
+            <th scope="col">{{localize "pin-cushion.PinStatus.all"}}</th>
+            <th scope="col">{{localize "pin-cushion.PinStatus.limited"}}</th>
+            <th scope="col">{{localize "pin-cushion.PinStatus.none"}}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each rows}}
+        <tr>
+            <th scope="row">{{localize label}}</th>
+            {{#each samples}}
+            <td><span class="{{style}}" style="border-color: {{color}}"></span></td>
+            {{/each}}
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<p>{{localize "pin-cushion.PinStatus.Hint"}}</p>

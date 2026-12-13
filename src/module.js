@@ -13,6 +13,7 @@ import { TextPins } from "./scripts/text-pins.js";
 import { PinCategories } from "./scripts/pin-categories.js";
 import { notePreviewMode, scenePreview, outlineMode, sceneOutline, scaleMode, sceneScale, shadowEnabled, sceneCreationDefaults } from "./scripts/note-defaults.js";
 import { PinZoom } from "./scripts/pin-zoom.js";
+import { PinStatus } from "./scripts/pin-status.js";
 import { SimpleFog } from "./scripts/simple-fog.js";
 import { SceneNavigation } from "./scripts/scene-navigation.js";
 import { JournalTools } from "./scripts/journals/journal-tools.js";
@@ -38,6 +39,7 @@ Hooks.once("init", () => {
     registerNoteKeybindings();
     PinCategories.registerHooks();
     PinZoom.registerHooks();
+    PinStatus.registerHooks();
     SimpleFog.registerHooks();
     AdvancedPins.registerHooks();
     SceneNavigation.registerHooks();

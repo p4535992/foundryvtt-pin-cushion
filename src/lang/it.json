@@ -1,0 +1,642 @@
+{
+    "pin-cushion": {
+        "PinStatus": {
+            "Title": "Legenda dei pin",
+            "Link": "Collegamento al diario",
+            "all": "Tutti i giocatori",
+            "limited": "Accesso limitato",
+            "none": "Nascosto",
+            "unlinked": "Senza collegamento",
+            "journal": "Diario",
+            "page": "Pagina",
+            "heading": "Sezione",
+            "Hint": "Un bordo continuo indica che tutti i giocatori possono vedere il pin. Un bordo doppio indica che l’accesso è limitato ad alcuni giocatori o dipende dalla distanza di un token. Un bordo tratteggiato indica che il pin è nascosto a tutti i giocatori. Si applicano anche la nebbia, la visuale e i filtri personali.",
+            "Hide": "Nascondi i miei bordi",
+            "Show": "Mostra i miei bordi"
+        },
+        "LinkPicker": {
+            "Browse": "Scegli un diario o una pagina",
+            "Search": "Cerca tra cartelle, diari e pagine",
+            "Unlinked": "Nessun diario collegato",
+            "Choose": "Usa la selezione",
+            "NoResults": "Nessun diario o pagina corrisponde alla ricerca.",
+            "Unavailable": "Non hai i permessi per usare questo collegamento o modificare il pin di destinazione.",
+            "Linked": "Pin collegato a {target}."
+        },
+        "JournalPins": {
+            "Illustration": "Illustrazione della pagina",
+            "ChooseImage": "Scegli un’illustrazione della pagina",
+            "ImageHint": "Scegli un’immagine dalla pagina collegata. Per vederla, ogni utente deve avere accesso alla fonte.",
+            "DefaultImage": "Usa un file o scegli automaticamente l’immagine",
+            "NoImages": "La pagina collegata non contiene illustrazioni che puoi vedere.",
+            "Section": "Anteprima della sezione collegata",
+            "SectionHint": "Mostra la sezione collegata e le sue sottosezioni. Se hai inserito una descrizione personalizzata, questa ha la precedenza.",
+            "Linked": "Mostra i pin collegati",
+            "NoPins": "Nessun pin sulla mappa è collegato alla selezione.",
+            "ShowOnMap": "Mostra sulla mappa",
+            "MissingPin": "Il pin non è più collegato."
+        },
+        "Defaults": {
+            "Creation": "Nuovi pin",
+            "Interaction": "Interazione con la mappa",
+            "Inherited": "Usa l’impostazione della scena ({value})",
+            "WorldValue": "Usa l’impostazione del mondo ({value})",
+            "inherit": "Usa l’impostazione del mondo",
+            "world": "Usa l’impostazione del mondo",
+            "native": "Predefinito di Foundry",
+            "none": "Nessun contorno",
+            "custom": "Contorno personalizzato",
+            "bounded": "Limita le dimensioni sullo schermo",
+            "autoScale": "Ridimensionamento automatico",
+            "show": "Mostra",
+            "hide": "Nascondi",
+            "hover": "Al passaggio del puntatore",
+            "always": "Sempre",
+            "away": "Tranne al passaggio del puntatore",
+            "never": "Mai",
+            "previewMode": "Anteprima del diario",
+            "previewModeHint": "Scegli se mostrare l’anteprima del diario collegato al passaggio del puntatore. I riquadri personalizzati hanno controlli dedicati.",
+            "outlineMode": "Contorno del testo",
+            "outlineModeHint": "Scegli il contorno del testo dell’etichetta. Puoi cambiare lo stile della scena per ogni singolo pin.",
+            "labelStrokeColor": "Colore del contorno",
+            "labelStrokeColorHint": "Colore del contorno delle lettere sui pin che ereditano questo stile.",
+            "labelStrokeThickness": "Spessore del contorno",
+            "labelStrokeThicknessHint": "Spessore in pixel. Imposta zero per rimuovere il contorno.",
+            "labelVisibility": "Visibilità dell’etichetta",
+            "labelVisibilityHint": "Scegli quando mostrare l’etichetta dell’icona. Nei pin di solo testo, il testo stesso funge da pin.",
+            "labelScaleMode": "Ridimensionamento dell’etichetta",
+            "labelScaleModeHint": "Usa il ridimensionamento ereditato o imposta limiti in pixel per mantenere il testo leggibile ai vari livelli di zoom.",
+            "labelMinSize": "Dimensione minima dell’etichetta",
+            "labelMinSizeHint": "Dimensione minima in pixel sullo schermo quando riduci lo zoom.",
+            "labelMaxSize": "Dimensione massima dell’etichetta",
+            "labelMaxSizeHint": "Dimensione massima in pixel sullo schermo quando aumenti lo zoom.",
+            "lockPinDrag": "Blocca il trascinamento fuori dal livello Note della mappa",
+            "lockPinDragHint": "Mantieni fermi i pin mentre usi altri livelli. Per spostare un pin sbloccato, passa a Note della mappa.",
+            "newPinIcon": "Icona predefinita per i nuovi pin",
+            "newPinIconHint": "Immagine da usare quando crei un pin senza scegliere un’icona. Lascia vuoto per usare l’icona abituale.",
+            "newPinSize": "Dimensione predefinita per i nuovi pin",
+            "newPinSizeHint": "Dimensione iniziale dell’icona in pixel (almeno 32). Lascia vuoto per usare la dimensione abituale.",
+            "PersonalDelay": "Ritardo delle mie anteprime del diario",
+            "PersonalDelayHint": "Tempo in millisecondi prima che l’anteprima si apra per te. Imposta zero per usare il ritardo del mondo.",
+            "PersonalAnchor": "Posizione delle mie anteprime del diario",
+            "PersonalAnchorHint": "Scegli se posizionare le normali anteprime del diario rispetto al puntatore o al pin sulla mappa.",
+            "Mouse": "Puntatore del mouse",
+            "Pin": "Pin sulla mappa"
+        },
+        "Shortcuts": {
+            "toggleNotesDisplay": {
+                "Name": "Mostra o nascondi le note della mappa",
+                "Hint": "Mostra o nascondi le note sulla tua mappa senza cambiare livello."
+            },
+            "toggleGMOnly": {
+                "Name": "Attiva o disattiva la visibilità riservata al GM",
+                "Hint": "Riserva al GM il pin sotto il puntatore o l’unico pin selezionato. Usa di nuovo il comando per rimuovere la restrizione."
+            },
+            "editNote": {
+                "Name": "Modifica pin",
+                "Hint": "Apri la scheda di configurazione del pin sotto il puntatore o dell’unico pin selezionato."
+            },
+            "GMOnlyEnabled": "{name} è ora visibile solo al GM.",
+            "GMOnlyDisabled": "La restrizione «solo GM» è stata rimossa da {name}."
+        },
+        "NoteProfiles": {
+            "Title": "Livello di dettaglio della scheda nota",
+            "WorldHint": "Scegli i controlli predefiniti per modificare le note della mappa. Riapri la nota per vedere la nuova disposizione. Le impostazioni salvate restano valide.",
+            "SceneHint": "Scegli una disposizione diversa per le schede nota di questa scena. Dopo il salvataggio, riapri la nota.",
+            "Inherit": "Usa l’impostazione del mondo",
+            "Essentials": "Essenziale — nome, icona e colore",
+            "Appearance": "Aspetto — include dimensioni e stile dell’etichetta",
+            "Standard": "Standard — include visibilità e anteprime",
+            "Full": "Completo — tutti i controlli",
+            "Sharing": "Visibilità e anteprime",
+            "Images": "Immagini delle note di Foundry"
+        },
+        "ScenePins": {
+            "Always": "Mostra sempre le etichette dei pin",
+            "AlwaysHint": "Mostra le etichette anche quando il puntatore è altrove, per i pin che ereditano questa impostazione dalla scena.",
+            "LabelMode": "Visibilità dell’etichetta",
+            "LabelHint": "Scegli quando mostrare l’etichetta di questo pin. Le etichette nascoste restano nascoste.",
+            "inherit": "Usa l’impostazione della scena",
+            "hover": "Al passaggio del puntatore",
+            "always": "Sempre visibile",
+            "GMOnly": "Riquadro riservato al GM",
+            "GMHint": "Il pin resta visibile ai giocatori che hanno accesso. Solo i GM vedono il riquadro al passaggio del puntatore.",
+            "PrivatePage": "Pagina privata del diario",
+            "ChoosePage": "Scegli una pagina privata",
+            "PageHint": "Scegli una pagina di tipo testo o immagine da un diario a cui i giocatori non hanno accesso. Modifica in quel diario i contenuti riservati al GM."
+        },
+        "PreviewSize": {
+            "Font": "Dimensione del testo dell’anteprima (px)",
+            "Width": "Larghezza massima dell’anteprima (px)",
+            "WorldDefault": "Valore predefinito del mondo",
+            "SceneDefault": "Valore predefinito della scena",
+            "SceneFontHint": "Imposta la dimensione del testo delle anteprime al passaggio del puntatore in questa scena. Lascia vuoto per usare l’impostazione del mondo.",
+            "SceneWidthHint": "Limita la larghezza delle anteprime in questa scena. Lascia vuoto per usare la larghezza del mondo prevista per le anteprime del diario o per i riquadri personalizzati.",
+            "NoteFontHint": "Imposta la dimensione del testo dell’anteprima per questo pin. Lascia vuoto per usare il valore della scena.",
+            "NoteWidthHint": "Limita la larghezza dell’anteprima per questo pin. Lascia vuoto per usare il valore della scena."
+        },
+        "PinZoom": {
+            "Title": "Zoom dei pin sulla mappa",
+            "enable": "Usa lo zoom dei pin della scena",
+            "enableHint": "Mantieni leggibili i pin quando cambia lo zoom della mappa. Queste impostazioni si applicano alla scena corrente.",
+            "minScale": "Scala minima dell’icona",
+            "minScaleHint": "Dimensione sullo schermo al limite inferiore di zoom. Usa 1 per la dimensione originale dell’icona.",
+            "maxScale": "Scala massima dell’icona",
+            "maxScaleHint": "Dimensione sullo schermo al limite superiore di zoom. Imposta entrambe le scale a 1 per mantenere la dimensione costante.",
+            "zoomFloor": "Limite inferiore di zoom",
+            "zoomFloorHint": "Sotto questo livello di zoom, l’icona mantiene la dimensione minima sullo schermo.",
+            "zoomCeil": "Limite superiore di zoom",
+            "zoomCeilHint": "Sopra questo livello di zoom, l’icona mantiene la dimensione massima sullo schermo.",
+            "pinLocker": "Blocca il trascinamento sugli altri livelli",
+            "pinLockerHint": "Consenti di spostare i pin solo quando è attivo il livello Note della mappa.",
+            "hudScale": "Scala dei controlli del pin",
+            "hudScaleHint": "Dimensione sullo schermo delle anteprime del diario e del controllo di navigazione tra scene. Usa 1 per la dimensione normale.",
+            "minZoomLevel": "Nascondi sotto questo zoom",
+            "minZoomLevelHint": "Fuori dal livello Note della mappa, nascondi il pin quando lo zoom scende sotto questa soglia. Usa 0 per non impostare un limite inferiore.",
+            "maxZoomLevel": "Nascondi sopra questo zoom",
+            "maxZoomLevelHint": "Fuori dal livello Note della mappa, nascondi il pin quando lo zoom supera questa soglia. Usa 0 per non impostare un limite superiore.",
+            "RangeError": "Il limite superiore deve essere maggiore o uguale a quello inferiore."
+        },
+        "CompendiumThumbnails": {
+            "Name": "Mostra le miniature dei diari nei compendi",
+            "Hint": "Mostra un’anteprima accanto alle voci dei compendi di diari. Si applicano la posizione delle miniature e la visibilità configurata per GM e giocatori."
+        },
+        "FontIcon": {
+            "Title": "Icona del pin",
+            "Choose": "Sfoglia le icone",
+            "UseImage": "Usa l’immagine della nota",
+            "Hint": "Scegli un simbolo Font Awesome o un’immagine delle note di Foundry.",
+            "Search": "Cerca icone per nome",
+            "Style": "Raccolta di icone",
+            "Solid": "Piene",
+            "Regular": "Regolari",
+            "Brands": "Marchi",
+            "Count": "{shown} icone su {total}",
+            "Empty": "Nessuna icona trovata.",
+            "More": "Mostra altre icone",
+            "Color": "Colore del simbolo",
+            "ColorHint": "Scegli il colore del simbolo. Se attivi, i colori dello stato di rivelazione hanno la precedenza."
+        },
+        "NoteHelp": {
+            "showOnlyToGM": "Solo i GM possono vedere questo pin sulla mappa.",
+            "usePinIsRevealed": "Usa lo stato di rivelazione della nota per stabilire quando i giocatori possono vedere il pin.",
+            "pinIsRevealed": "Rivela il pin ai giocatori che hanno accesso. Deseleziona la casella per nasconderlo ai giocatori.",
+            "visibleUsers": "Scegli i giocatori da includere o escludere in base alla modalità di visualizzazione selezionata.",
+            "ratio": "Usa 1 per mantenere l’icona quadrata. Valori più alti la rendono più larga.",
+            "hasBackground": "Disegna uno sfondo dietro l’icona del pin.",
+            "pinIsTransparent": "Usa una texture trasparente per l’icona del pin.",
+            "hideBorder": "Rimuovi il bordo attorno all’icona.",
+            "hideIconForPlayers": "Nascondi l’icona ai giocatori. I GM la vedono attenuata per poterla modificare.",
+            "PlayerIconPath": "Scegli l’immagine che i giocatori vedono per questa nota.",
+            "textWidth": "Estendi il testo fino a questa larghezza in pixel della scena. Usa 0 per mantenere la larghezza naturale.",
+            "textRotation": "Imposta in gradi la rotazione del testo attorno al punto della nota sulla mappa.",
+            "hideLabel": "Nascondi il testo accanto all’icona, anche al passaggio del puntatore.",
+            "textAlwaysVisible": "Mantieni visibile l’etichetta quando il puntatore si allontana dal pin.",
+            "hideLabelOnHover": "Nascondi temporaneamente l’etichetta mentre il puntatore si trova sul pin.",
+            "labelScaleEnabled": "Mantieni l’etichetta entro i limiti indicati in pixel sullo schermo al variare dello zoom della mappa.",
+            "labelMinSize": "Imposta la dimensione minima in pixel sullo schermo quando riduci lo zoom.",
+            "labelMaxSize": "Imposta la dimensione massima in pixel sullo schermo quando aumenti lo zoom.",
+            "labelEffectsEnabled": "Personalizza il contorno e l’ombra del testo per questa nota.",
+            "labelStrokeColor": "Scegli il colore del contorno di ogni lettera.",
+            "labelStrokeAlpha": "Con 0 il contorno è invisibile, con 1 è completamente opaco.",
+            "labelStrokeThickness": "Aumenta lo spessore del contorno o imposta 0 per rimuoverlo.",
+            "labelShadowEnabled": "Disegna un’ombra dietro il testo dell’etichetta.",
+            "labelShadowColor": "Scegli il colore dell’ombra del testo.",
+            "labelShadowAlpha": "Con 0 l’ombra è invisibile, con 1 è completamente opaca.",
+            "labelShadowDistance": "Aumenta la distanza tra l’ombra e le lettere.",
+            "labelShadowBlur": "Usa un valore più alto per ammorbidire i bordi dell’ombra.",
+            "labelShadowAngle": "Scegli la direzione dell’ombra in gradi.",
+            "overlayEnabled": "Mostra contenuti personalizzati quando il puntatore passa sul pin, anche se l’anteprima del diario è disattivata.",
+            "overlayImage": "Aggiungi questa immagine sotto il testo del riquadro.",
+            "overlayPosition": "Scegli su quale lato del pin mostrare il riquadro.",
+            "overlayBackground": "Imposta il colore di sfondo del riquadro.",
+            "overlayHideDelay": "Tempo in millisecondi prima che il riquadro si chiuda dopo che il puntatore si è allontanato.",
+            "doNotShowJournalPreview": "Disattiva l’anteprima del diario collegato al passaggio del puntatore sulla nota.",
+            "showImage": "Usa un’immagine come contenuto dell’anteprima del diario.",
+            "showImageExplicitSource": "Scegli un’immagine per l’anteprima o lascia il campo vuoto per usare quella del diario collegato.",
+            "tooltipCustomDescription": "Inserisci il testo da mostrare nell’anteprima al posto del contenuto della pagina collegata.",
+            "previewAsTextSnippet": "Mostra un estratto in testo semplice fino al limite di lunghezza impostato per il mondo.",
+            "tooltipPlacement": "Scegli dove aprire inizialmente l’anteprima del diario rispetto al pin.",
+            "tooltipSmartPlacement": "Prova un altro lato quando l’anteprima uscirebbe dallo schermo.",
+            "tooltipShowTitle": "Mostra un titolo sopra il contenuto dell’anteprima.",
+            "tooltipPreferNoteLabel": "Usa l’etichetta del pin come titolo dell’anteprima. I GM vedono l’etichetta a loro riservata.",
+            "tooltipShowDescription": "Mostra il contenuto dell’anteprima sotto il titolo.",
+            "tooltipColor": "Scegli i colori da usare per questa anteprima.",
+            "tooltipForceRemove": "Chiudi l’anteprima appena il puntatore lascia il pin. I collegamenti al suo interno non saranno cliccabili.",
+            "tags": "Premi Invio per aggiungere un tag. Salva la nota per usare i tag come categorie nel filtro della legenda delle note.",
+            "gmLabel": "Imposta l’etichetta che i GM vedono al posto di quella normale.",
+            "pageSection": "Apri la pagina collegata del diario in corrispondenza di questa intestazione."
+        },
+        "NoteConfig": {
+            "PreferNoteLabel": "Usa l’etichetta del pin come titolo",
+            "Visibility": "Visibilità",
+            "Icon": "Icona",
+            "Label": "Etichetta",
+            "Preview": "Anteprima al passaggio del puntatore",
+            "Navigation": "Navigazione tra scene",
+            "PlayerIcon": "Percorso dell’icona per i giocatori",
+            "Description": "Testo personalizzato dell’anteprima"
+        },
+        "LabelPosition": {
+            "Title": "Posizione dell’etichetta",
+            "Presets": "Posizione iniziale",
+            "Adjust": "Regolazione fine",
+            "Up": "Sposta l’etichetta in alto",
+            "Down": "Sposta l’etichetta in basso",
+            "Left": "Sposta l’etichetta a sinistra",
+            "Right": "Sposta l’etichetta a destra",
+            "Reset": "Azzera gli spostamenti e ripristina l’allineamento automatico",
+            "Hint": "Scegli una posizione iniziale per allineare automaticamente l’etichetta e azzerare gli spostamenti. Usa le frecce per spostarla di 5 pixel, oppure tieni premuto Maiusc per spostarla di 1 pixel. Il pulsante tra le frecce azzera gli spostamenti mantenendo la posizione scelta.",
+            "TextOnlyHint": "I pin di solo testo sono centrati sul loro punto sulla mappa. Usa le frecce per spostare il testo di 5 pixel, oppure tieni premuto Maiusc per spostarlo di 1 pixel. Il pulsante tra le frecce ripristina la posizione originale."
+        },
+        "Settings": {
+            "enablePinStatusBorders": {
+                "Name": "Mostra i bordi di stato dei pin",
+                "Hint": "Mostra ai GM e agli assistenti GM, sul livello Note della mappa, i bordi che indicano collegamento e visibilità dei pin e la relativa legenda. Ogni GM può nascondere i bordi nella propria vista."
+            },
+            "showJournalPreview": {
+                "Name": "Mostra l’anteprima del diario",
+                "Hint": "Mostra l’anteprima del diario quando il puntatore passa su un pin della mappa."
+            },
+            "previewType": {
+                "Name": "Tipo di anteprima del diario",
+                "Hint": "Scegli se mostrare il contenuto HTML o un estratto di testo."
+            },
+            "previewMaxLength": {
+                "Name": "Lunghezza massima dell’anteprima",
+                "Hint": "**Solo per le anteprime di testo.** Numero massimo di caratteri da mostrare nell’anteprima."
+            },
+            "previewDelay": {
+                "Name": "Ritardo dell’anteprima",
+                "Hint": "Tempo di attesa in millisecondi prima di mostrare l’anteprima."
+            },
+            "defaultJournalPermission": {
+                "Name": "Permesso predefinito delle voci di diario",
+                "Hint": "Permesso da assegnare alle nuove voci di diario.",
+                "Choices": {
+                    "NONE": "NESSUNO",
+                    "LIMITED": "LIMITATO",
+                    "OBSERVER": "OSSERVATORE",
+                    "OWNER": "PROPRIETARIO",
+                    "INHERIT": "EREDITA"
+                }
+            },
+            "defaultJournalFolder": {
+                "Name": "Cartella predefinita delle voci di diario",
+                "Hint": "Cartella in cui creare le voci di diario quando aggiungi pin alla mappa con un doppio clic."
+            },
+            "defaultNoteImageOnCreate": {
+                "Name": "Immagine predefinita per le nuove note",
+                "Hint": "Imposta il percorso dell’immagine da usare come icona predefinita quando crei una nota sulla mappa."
+            },
+            "enableBackgroundlessPins": {
+                "Name": "Consenti pin senza sfondo",
+                "Hint": "Aggiunge la casella «Mostra sfondo» alla scheda della nota. Se disattivi l’opzione, tutte le note mostrano lo sfondo standard. La scelta salvata per ogni nota torna in vigore se riattivi l’opzione. Ricarica la pagina per applicare la modifica."
+            },
+            "showJournalImageByDefault": {
+                "Name": "Usa l’immagine del diario come icona predefinita della nota",
+                "Hint": "Se al diario è associata un’immagine, Pin Cushion la propone come prima scelta."
+            },
+            "playerIconAutoOverride": {
+                "Name": "Attiva per impostazione predefinita le icone riservate ai giocatori",
+                "Hint": "Per le nuove note viene attivata automaticamente l’icona alternativa per i giocatori."
+            },
+            "playerIconPathDefault": {
+                "Name": "Icona predefinita delle note per i giocatori",
+                "Hint": "Icona alternativa predefinita mostrata solo ai giocatori."
+            },
+            "noteGM": {
+                "Name": "Etichetta del GM",
+                "Hint": "Consente di mostrare ai GM un testo diverso da quello visibile ai giocatori. L’etichetta del GM può contenere informazioni segrete, mentre i giocatori vedono il testo pubblico della nota."
+            },
+            "revealedNotes": {
+                "Name": "Attiva lo stato di rivelazione delle note della scena",
+                "Hint": "Usa lo stato di rivelazione per stabilire se i giocatori possono vedere la nota. Normalmente Foundry determina la visibilità delle note collegate in base all’accesso al documento."
+            },
+            "revealedNotesTintColor": {
+                "Name": "Colora le icone in base allo stato delle note (richiede lo stato di rivelazione)",
+                "Hint": "Colora l’icona della nota in base all’accessibilità del documento collegato. Se la nota non ha un documento collegato, usa il colore previsto per i collegamenti inaccessibili."
+            },
+            "revealedNotesTintColorLink": {
+                "Name": "Tinta dei collegamenti accessibili (richiede lo stato di rivelazione)",
+                "Hint": "Per i giocatori, colore RGB delle note con un collegamento accessibile. Lascia vuoto per mantenere la tinta attuale. Per i GM, questa è la tinta iniziale dell’icona durante l’importazione."
+            },
+            "revealedNotesTintColorNotLink": {
+                "Name": "Tinta dei collegamenti inaccessibili (richiede lo stato di rivelazione)",
+                "Hint": "Per i giocatori, colore RGB delle note senza un collegamento accessibile. Lascia vuoto per mantenere la tinta attuale. Per i GM, questa è la tinta iniziale dell’icona durante l’importazione."
+            },
+            "revealedNotesTintColorRevealed": {
+                "Name": "Tinta delle note rivelate (richiede lo stato di rivelazione)",
+                "Hint": "Per i GM, colore RGB delle note rivelate ai giocatori. Lascia vuoto per mantenere la tinta attuale. Durante l’importazione viene usato come tinta iniziale dell’icona."
+            },
+            "revealedNotesTintColorNotRevealed": {
+                "Name": "Tinta delle note non rivelate (richiede lo stato di rivelazione)",
+                "Hint": "Per i GM, colore RGB delle note ancora nascoste ai giocatori. Lascia vuoto per mantenere la tinta attuale."
+            },
+            "specificFolder": {
+                "Name": "Scegli una cartella specifica",
+                "Hint": "Usata quando «Cartella predefinita delle voci di diario» è impostata su «Cartella specifica»."
+            },
+            "enableJournalThumbnailForGMs": {
+                "Name": "Mostra ai GM le miniature dei diari nella barra laterale",
+                "Hint": "Aggiungi una miniatura accanto al titolo di ogni diario nella barra laterale dei GM."
+            },
+            "enableJournalThumbnailForPlayers": {
+                "Name": "Mostra ai giocatori le miniature dei diari nella barra laterale",
+                "Hint": "Aggiungi una miniatura accanto al titolo dei diari visibili ai giocatori nella barra laterale."
+            },
+            "journalThumbnailPosition": {
+                "Name": "Posizione delle miniature nella barra laterale",
+                "Hint": "Se le miniature sono attive per i GM o per i giocatori, scegli se mostrarle a sinistra o a destra del titolo del diario."
+            },
+            "fontSize": {
+                "Name": "Dimensione del testo personalizzata",
+                "Hint": "Imposta la dimensione di base del testo nell’anteprima del diario, ad esempio 1.5rem."
+            },
+            "maxWidth": {
+                "Name": "Larghezza massima",
+                "Hint": "Larghezza massima dell’anteprima prima che il testo vada a capo."
+            },
+            "tooltipUseMousePositionForCoordinates": {
+                "Name": "Ancora le anteprime del diario al puntatore",
+                "Hint": "Per impostazione predefinita le anteprime dei diari si aprono accanto al puntatore. Ogni utente può scegliere un altro punto di ancoraggio."
+            },
+            "enableTooltipByDefault": {
+                "Name": "Attiva le anteprime per impostazione predefinita",
+                "Hint": "Mostra le anteprime dei diari nelle scene e nei pin che ereditano l’impostazione del mondo."
+            },
+            "reset": {
+                "Name": "Ripristina le impostazioni predefinite",
+                "Label": "Ripristina le impostazioni predefinite",
+                "Hint": "Ripristina i valori predefiniti delle impostazioni del modulo per il sistema di gioco attivo."
+            },
+            "debug": {
+                "Name": "Attiva il debug",
+                "Label": "Scrivi i messaggi di debug nella console",
+                "Hint": "Mostra i messaggi diagnostici di Pin Cushion nella console del browser."
+            },
+            "dialogs": {
+                "resetSettings": {
+                    "Title": "Ripristina le impostazioni del modulo",
+                    "Content": "Vuoi ripristinare le impostazioni del modulo ai valori predefiniti del sistema corrente? <strong>L’operazione è irreversibile.</strong>",
+                    "Confirm": "Ripristina le impostazioni del modulo",
+                    "Cancel": "Annulla"
+                }
+            },
+            "oneClickNoteCreation": {
+                "Name": "Crea note con un clic",
+                "Hint": "Da Foundry v10 questa funzione è integrata. Un clic sinistro sul livello Note della mappa crea una nota anche senza collegarla a un diario. Ricarica la mappa per applicare la modifica."
+            },
+            "enableJournalAnchorLink": {
+                "Name": "Consenti collegamenti alle sezioni del diario",
+                "Hint": "Scegli un’intestazione della pagina per aprire il diario in quella sezione dal pin sulla mappa."
+            },
+            "enableAutoScaleNamePlatesNote": {
+                "Name": "Ridimensiona automaticamente le etichette delle note",
+                "Hint": "Adatta automaticamente le dimensioni delle etichette delle note allo zoom della mappa."
+            },
+            "enableDragNoteOnTokenLayerIfGM": {
+                "Name": "Consenti ai GM di trascinare le note sul livello Token",
+                "Hint": "I GM possono spostare le note mentre è attivo il livello Token."
+            },
+            "enableJournalDirectoryPages": {
+                "Name": "Mostra le pagine nell’elenco dei diari",
+                "Hint": "Consente di espandere un diario nella barra laterale per vederne le pagine."
+            },
+            "playerPinDefaults": {
+                "enable": {
+                    "Name": "Usa valori predefiniti per i pin dei giocatori",
+                    "Hint": "Applica le impostazioni dei pin dei giocatori alle nuove note che creano."
+                },
+                "global": {
+                    "Name": "Pin dei giocatori — visibilità globale",
+                    "Hint": "Attiva automaticamente la visibilità globale per le nuove note create dai giocatori."
+                },
+                "pinImage": {
+                    "Name": "Pin dei giocatori — immagine predefinita",
+                    "Hint": "Percorso dell’immagine da usare come icona predefinita per i pin creati dai giocatori."
+                },
+                "playerColorImage": {
+                    "Name": "Pin dei giocatori — usa il colore del giocatore per l’icona",
+                    "Hint": "Applica il colore del giocatore all’immagine predefinita. L’opzione non cambia la tinta dell’immagine del token."
+                },
+                "playerToken": {
+                    "Name": "Pin dei giocatori — usa l’immagine del token",
+                    "Hint": "Usa come icona predefinita l’immagine del token del giocatore."
+                },
+                "imageSize": {
+                    "Name": "Pin dei giocatori — dimensione dell’immagine",
+                    "Hint": "Valore predefinito: 100."
+                },
+                "fontSize": {
+                    "Name": "Pin dei giocatori — dimensione del carattere",
+                    "Hint": "Valore predefinito: 32."
+                },
+                "anchorPoint": {
+                    "Name": "Pin dei giocatori — posizione del testo",
+                    "Hint": "Scegli il punto di ancoraggio dell’etichetta rispetto al pin."
+                },
+                "addPlayerName": {
+                    "Name": "Pin dei giocatori — aggiungi il nome all’etichetta",
+                    "Hint": "Mostra l’etichetta del pin sulla prima riga e il nome del personaggio sulla seconda. Se non è assegnato un personaggio, usa il nome del giocatore."
+                },
+                "playerColorText": {
+                    "Name": "Pin dei giocatori — usa il colore del giocatore per il testo",
+                    "Hint": "Applica il colore del giocatore al testo dell’etichetta."
+                }
+            }
+        },
+        "Tooltip.Placement.title": "Posizione dell’anteprima",
+        "Tooltip.Placement.choices.north-west-alt": "Nord-ovest (alternativa)",
+        "Tooltip.Placement.choices.north-west": "Nord-ovest",
+        "Tooltip.Placement.choices.north": "Nord",
+        "Tooltip.Placement.choices.north-east": "Nord-est",
+        "Tooltip.Placement.choices.north-east-alt": "Nord-est (alternativa)",
+        "Tooltip.Placement.choices.west": "Ovest",
+        "Tooltip.Placement.choices.east": "Est",
+        "Tooltip.Placement.choices.south-west-alt": "Sud-ovest (alternativa)",
+        "Tooltip.Placement.choices.south-west": "Sud-ovest",
+        "Tooltip.Placement.choices.south": "Sud",
+        "Tooltip.Placement.choices.south-east": "Sud-est",
+        "Tooltip.Placement.choices.south-east-alt": "Sud-est (alternativa)",
+        "Tooltip.Color.title": "Colore dell’anteprima",
+        "Tooltip.Color.choices.default": "Predefinito",
+        "Tooltip.Color.choices.blue": "Blu",
+        "Tooltip.Color.choices.dark": "Scuro",
+        "Tooltip.Color.choices.green": "Verde",
+        "Tooltip.Color.choices.light": "Chiaro",
+        "Tooltip.Color.choices.orange": "Arancione",
+        "Tooltip.Color.choices.purple": "Viola",
+        "Tooltip.Color.choices.red": "Rosso",
+        "Tooltip.Color.choices.yellow": "Giallo",
+        "Tooltip.ForceRemove.title": "Chiudi l’anteprima quando il puntatore lascia il pin. Disattiva l’opzione per poter interagire con l’anteprima.",
+        "Tooltip.SmartPlacement.title": "Adatta automaticamente la posizione dell’anteprima allo spazio disponibile",
+        "Tooltip.FollowMouse.title": "Fai seguire il puntatore all’anteprima",
+        "Name": "Nome",
+        "None": "Nessuno",
+        "PerUser": "Utente",
+        "PerSpecificFolder": "Cartella specifica",
+        "Folder": "Cartella delle voci di diario",
+        "ExistingFolders": "Cartelle esistenti",
+        "DefaultPermission": "Permesso predefinito per tutti i giocatori",
+        "CreateMissingFoldersT": "Crea le cartelle mancanti",
+        "CreateMissingFoldersC": "<b>Vuoi creare una cartella dei diari per ogni giocatore?</b><br>Le nuove voci di ciascun giocatore verranno create nella sua cartella.",
+        "UsePlayerIcon": "Usa un’icona riservata ai giocatori",
+        "PlayerIconHint": "Attiva questa opzione per scegliere un’icona diversa da mostrare ai giocatori.",
+        "PlayerIconPath": "Percorso dell’icona per i giocatori.<br>Per questa nota ha la precedenza su «Icona predefinita delle note per i giocatori».",
+        "AllowPlayerNotes": "Per creare pin sulla mappa, i giocatori devono anche avere il permesso «{permission}» di Foundry.",
+        "MissingPinName": "Inserisci un nome per il pin sulla mappa.",
+        "HasBackground": "Mostra sfondo",
+        "HasBackgroundRatio": "Rapporto tra larghezza e dimensione dell’icona",
+        "TextAlwaysVisible": "Mostra sempre il testo",
+        "ShowImage": "Mostra l’immagine collegata nell’anteprima al posto del testo",
+        "ShowImageExplicitSource": "Scegli un’immagine per l’anteprima al posto di quella collegata",
+        "RevealedToPlayer": "Rivelato ai giocatori",
+        "UseRevealState": "Usa lo stato di rivelazione",
+        "HideLabel": "Nascondi etichetta",
+        "DoNotShowJournalPreview": "Nascondi l’anteprima del diario",
+        "PreviewAsTextSnippet": "Mostra l’anteprima come estratto di testo",
+        "GMLabel": "Etichetta del GM",
+        "PlayerLabel": "Etichetta dei giocatori",
+        "PinIsTransparent": "Rendi trasparente il pin",
+        "ShowOnlyToGM": "Mostra solo al GM",
+        "WarningBackgroundlessPins": "L’impostazione «Consenti pin senza sfondo» è disattivata.",
+        "WarningPlayerIconAutoOverride": "L’impostazione «Attiva per impostazione predefinita le icone riservate ai giocatori» è disattivata.",
+        "WarningRevealedNotes": "L’impostazione «Attiva lo stato di rivelazione delle note della scena» è disattivata.",
+        "InfoRevealedNotes": "L’impostazione «Attiva lo stato di rivelazione delle note della scena» è attiva. Controlla queste impostazioni del modulo:<br/><ul><li>Colora le icone in base allo stato delle note</li><li>Tinta dei collegamenti accessibili</li><li>Tinta dei collegamenti inaccessibili</li><li>Tinta delle note rivelate</li><li>Tinta delle note non rivelate</li></ul>",
+        "SubtitlePlayerIconAutoOverride": "Icona alternativa per i giocatori",
+        "SubtitleRevealedNotes": "Stato di rivelazione delle note della scena",
+        "SubtitleTooltip": "Anteprima al passaggio del puntatore",
+        "SubtitleGeneral": "Generale",
+        "PageSection": "Sezione della pagina",
+        "JournalPages": "Mostra le pagine del diario",
+        "TooltipCustomDescription": "Descrizione personalizzata dell’anteprima. Questo testo viene mostrato solo se alla nota non è collegato un diario.",
+        "TooltipShowDescription": "Mostra la descrizione nell’anteprima",
+        "TooltipShowTitle": "Mostra il titolo nell’anteprima",
+        "UIWarningLackOfFlags": "La nota non contiene ancora le impostazioni di Pin Cushion. Modificala per visualizzarne correttamente i controlli.",
+        "LabelEffects": {
+            "SettingName": "Attiva gli effetti delle etichette",
+            "SettingHint": "Aggiunge i controlli di Pin Cushion per il contorno e l’ombra del testo.",
+            "Title": "Effetti dell’etichetta",
+            "Enabled": "Personalizza questa etichetta",
+            "StrokeColor": "Colore del contorno",
+            "StrokeAlpha": "Opacità del contorno",
+            "StrokeThickness": "Spessore del contorno",
+            "ShadowEnabled": "Mostra ombra",
+            "ShadowColor": "Colore dell’ombra",
+            "ShadowAlpha": "Opacità dell’ombra",
+            "ShadowDistance": "Distanza dell’ombra",
+            "ShadowBlur": "Sfocatura dell’ombra",
+            "ShadowAngle": "Angolo dell’ombra (gradi)"
+        },
+        "Categories": {
+            "Title": "Pin Cushion — categorie di Tagger",
+            "Hint": "Mostra i pin con almeno uno dei tag selezionati. I tag distinguono maiuscole e minuscole. La scelta è personale e vale per questa scena. Modifica i tag in Tagger. Restano validi i permessi e gli altri filtri della mappa.",
+            "All": "Mostra tutte le categorie",
+            "None": "Nascondi tutte le categorie",
+            "Untagged": "Pin senza tag"
+        },
+        "Features": {
+            "enableTextPins": {
+                "Name": "Attiva i pin di solo testo",
+                "Hint": "Consente ai GM di sostituire l’icona del pin con un’etichetta cliccabile, anche lungo una curva. Puoi regolare larghezza, curvatura e rotazione per ogni nota."
+            },
+            "enableSceneNavigation": {
+                "Name": "Attiva la navigazione tra scene dai pin",
+                "Hint": "Usa il teletrasporto di Pin Cushion quando Beneos Point of Interest Teleporter è inattivo. I GM possono trascinare le scene sulla mappa. Con un clic destro sul pin collegato, i GM accedono ai controlli della scena e i giocatori al pulsante per raggiungerla."
+            },
+            "enableJournalTools": {
+                "Name": "Attiva la divisione e l’unione dei diari",
+                "Hint": "Dal menu contestuale dei diari, i GM possono dividere un testo per intestazioni o riunire i diari di una cartella. Per impostazione predefinita le pagine originali vengono conservate."
+            },
+            "enableAdvancedPins": {
+                "Name": "Attiva i controlli avanzati dei pin",
+                "Hint": "Consente al GM di configurare per ciascun pin la visibilità per giocatore, i limiti delle dimensioni delle etichette e i riquadri con testo formattato e immagini."
+            }
+        },
+        "Navigation": {
+            "Go": "Vai alla scena",
+            "Title": "Navigazione tra scene dal pin",
+            "Destination": "Scena di destinazione",
+            "FromJournal": "Trova la scena collegata a questo diario",
+            "Hint": "Fai clic destro sul pin per accedere ai controlli di navigazione. Ai giocatori serve il permesso Osservatore sulla scena di destinazione.",
+            "view": "Visualizza la scena",
+            "activate": "Attiva la scena per tutti",
+            "navigation": "Mostra o nascondi nella barra di navigazione",
+            "CreateNotes": "Pin Cushion — crea il diario della scena",
+            "AddPin": "Pin Cushion — aggiungi un pin alla scena corrente",
+            "Denied": "Non hai i permessi per eseguire questa azione sulla scena.",
+            "Unavailable": "La navigazione tra scene è disattivata o la destinazione non è disponibile.",
+            "InvalidDestination": "Scegli una scena del mondo diversa da quella corrente e un punto all’interno della mappa attuale."
+        },
+        "JournalTools": {
+            "Title": "Pin Cushion — dividi il diario",
+            "Page": "Pagina di origine",
+            "Level": "Livello delle intestazioni",
+            "Target": "Crea",
+            "Pages": "Pagine in questo diario",
+            "Entries": "Diari in una nuova cartella",
+            "Nest": "Inserisci le nuove pagine come sottopagine della pagina di origine",
+            "Trim": "Mantieni solo l’introduzione nella pagina di origine e salva una copia di sicurezza",
+            "KeepHint": "Lascia la casella vuota per conservare la pagina di origine completa. Se scegli di mantenere solo l’introduzione, viene salvata una copia integrale e i collegamenti UUID alle intestazioni nei diari del mondo vengono reindirizzati alle nuove pagine.",
+            "Preview": "Pagine da creare",
+            "Split": "Pin Cushion — dividi per intestazioni",
+            "Join": "Pin Cushion — riunisci la cartella in un diario",
+            "JoinHint": "Crea un diario a partire da quelli elencati, conservando gli originali e i permessi di ogni pagina. Sono inclusi solo i diari direttamente contenuti nella cartella.",
+            "Denied": "Solo i GM possono usare questi strumenti sui documenti del mondo di cui sono proprietari. Gli strumenti devono essere attivi.",
+            "Changed": "Il contenuto di origine è cambiato dopo l’anteprima. Riapri l’anteprima prima di continuare.",
+            "Busy": "È già in corso un’altra operazione su questo diario.",
+            "NoHeadings": "Scegli una pagina di testo HTML con intestazioni del livello selezionato.",
+            "Incomplete": "Non è stato possibile creare tutti i documenti. L’originale è stato conservato. Controlla i nuovi documenti prima di riprovare.",
+            "Backup": "copia prima della divisione",
+            "Done": "Sezioni di diario create: {count}."
+        },
+        "TextPins": {
+            "Title": "Pin di solo testo",
+            "Enabled": "Mostra l’etichetta al posto dell’icona",
+            "Hint": "L’etichetta resta visibile e cliccabile. Fai doppio clic per aprire il diario collegato con i normali permessi di accesso. Si applicano carattere, colore, contorno e ombra. Il testo è centrato sulla nota. In questa modalità le opzioni di ancoraggio e occultamento dell’etichetta vengono ignorate.",
+            "Width": "Larghezza del testo (pixel della scena, 0 per la larghezza naturale)",
+            "Bend": "Profondità della curva (pixel della scena)",
+            "CurveHint": "Con 0 il testo segue una linea retta. I valori positivi lo curvano verso il basso, quelli negativi verso l’alto. Il centro della curva resta sul punto della nota. La larghezza distribuisce il testo lungo la curva. Le modifiche sono visibili sulla mappa prima del salvataggio.",
+            "Rotation": "Rotazione del testo (gradi)",
+            "PriorityHint": "A parità di elevazione, il pin con l’ordine di sovrapposizione più alto viene disegnato sopra gli altri e riceve per primo i clic nelle aree sovrapposte. Vale sia per i pin di solo testo sia per le icone. Usa valori diversi per fissare la priorità."
+        },
+        "Advanced": {
+            "Title": "Visualizzazione avanzata del pin",
+            "VisibilityTitle": "Visibilità per i giocatori",
+            "Visibility": {
+                "all": "Visibilità normale",
+                "selected": "Solo i giocatori selezionati",
+                "except": "Escludi i giocatori selezionati"
+            },
+            "VisibilityHint": "Le regole per i giocatori selezionati possono rendere visibile anche un pin senza collegamento. Continuano ad applicarsi la restrizione al GM, lo stato di rivelazione, la distanza e i filtri di visuale. I permessi del diario si gestiscono separatamente.",
+            "Users": "Giocatori selezionati",
+            "Distance": "Distanza dal token",
+            "DistanceHint": "Distanza massima da un token di proprietà del giocatore, nelle unità della scena. Usa 0 per una distanza illimitata. Si applica alle scene con griglia.",
+            "LabelScale": "Limita la dimensione dell’etichetta al variare dello zoom",
+            "LabelMin": "Dimensione minima dell’etichetta (pixel sullo schermo)",
+            "LabelMax": "Dimensione massima dell’etichetta (pixel sullo schermo)",
+            "HideLabel": "Nascondi l’etichetta al passaggio del puntatore",
+            "HideBorder": "Nascondi il bordo dell’icona",
+            "HideIcon": "Nascondi l’icona ai giocatori (attenuata per i GM)",
+            "OverlayEnabled": "Usa un riquadro personalizzato con testo formattato e immagini",
+            "OverlayText": "Testo del riquadro",
+            "OverlayImage": "Immagine del riquadro",
+            "OverlayHint": "Chi vede il pin può visualizzare questi contenuti personalizzati indipendentemente dai permessi sul diario collegato. Le sezioni segrete non rivelate restano nascoste ai giocatori.",
+            "OverlayPosition": "Posizione del riquadro",
+            "Position": {
+                "n": "Sopra",
+                "s": "Sotto",
+                "e": "A destra",
+                "w": "A sinistra",
+                "ne": "In alto a destra",
+                "nw": "In alto a sinistra",
+                "se": "In basso a destra",
+                "sw": "In basso a sinistra"
+            },
+            "OverlayBackground": "Sfondo del riquadro",
+            "OverlayHideDelay": "Ritardo di chiusura del riquadro (millisecondi)",
+            "OverlayMaxWidth": "Larghezza massima del riquadro personalizzato (pixel)"
+        }
+    }
+}

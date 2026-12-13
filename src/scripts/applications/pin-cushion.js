@@ -7,6 +7,7 @@
 
 import API from "../api.js";
 import { AdvancedPins } from "../advanced-pins.js";
+import { PinStatus } from "../pin-status.js";
 import { SceneNavigation } from "../scene-navigation.js";
 import { PinZoom } from "../pin-zoom.js";
 import { outlineMode, sceneOutline, shadowEnabled } from "../note-defaults.js";
@@ -497,6 +498,7 @@ export class PinCushion {
             }
         }
         AdvancedPins.applyAppearance(this);
+        PinStatus.refresh(this);
         return result;
     }
 
