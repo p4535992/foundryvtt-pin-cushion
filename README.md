@@ -22,7 +22,7 @@
 
 Pin Cushion links map pins to journal entries, pages and headings. Version **14.0.1** includes the **Map Pin Presets** compendium with 48 icons in four sizes. Copy a pin to your scene and drop a journal or page onto it to set its destination. Each pin keeps its appearance and category tag.
 
-On the Map Notes layer, GMs and assistant GMs can use status borders to see where each pin links and who can see it. The interface is also available in Italian. Pin Cushion requires Foundry VTT v14 and libWrapper. [14.0.1 release notes](CHANGELOG.md#1401---2026-12-13)
+On the Map Notes layer, GMs and assistant GMs can use status borders to see where each pin links and who can see it. The interface is also available in Italian. Pin Cushion requires Foundry VTT v14 and libWrapper.
 
 Macros and other modules can create and edit pins directly in JavaScript, including batches on a scene the GM is not viewing. See the [Pin Cushion API reference](wiki/api/api.md).
 
@@ -119,31 +119,6 @@ GMs and assistant GMs can use Pin Cushion’s GM controls. Actions that create o
 - [Combine a folder of journals into one journal](wiki/features/journal-combining.md)
 - [Reset module settings](wiki/features/settings-reset.md)
 - [Macro API and native Foundry communication](wiki/api/api.md)
-
-## Development
-
-The project uses the JavaScript module template's build and release tools and Foundry v14's native query service.
-See the [development guide](wiki/development.md),
-[release guide](wiki/releasing.md), and [upstream maintenance guide](wiki/upstream.md).
-
-Use Node.js 24 and the committed lockfile:
-
-```sh
-npm ci
-npm run dev
-npm run check
-```
-
-`dev` creates one development build. Use `watch` for rebuilds or `hot` for the Vite development proxy.
-Configure local Foundry paths in ignored `foundryconfig.json` using the example, then run `npm run link`
-explicitly. `npm run build` produces `dist/pin-cushion/` without linking or launching Foundry.
-
-The manual **Create Release** workflow validates an exact version from a dated changelog entry and prepares
-`module.json` and `module.zip` in isolated staging. The ZIP contains the `pin-cushion/` directory.
-Stable releases follow the latest stable manifest; prereleases remain pinned to their own version.
-Local `release:prepare` does not publish. See the release guide before selecting a version.
-
-## [Changelog](./CHANGELOG.md)
 
 ## Issues
 

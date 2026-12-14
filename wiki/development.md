@@ -73,8 +73,14 @@ and preserve `packs/` during normal rebuilds. Release staging is independent of 
 No packs are currently declared. Future packs use `packs-src/<name>` and `npm run pack` / `unpack`;
 close the world and preserve live edits before using the explicit `--force` overwrite option.
 
-See [releasing](releasing.md) for manually requested stable/prerelease publication and exact-version changelog requirements.
+## Release packaging
+
+The manual **Create Release** workflow validates an exact version against a dated changelog entry and prepares `module.json` and `module.zip` in isolated staging. The ZIP contains the `pin-cushion/` directory. Stable releases follow the latest stable manifest. Prereleases remain pinned to their own version. Local `release:prepare` only prepares files. See the [release guide](releasing.md) for publication steps.
 
 ## Documenting module compatibility
 
 In the README and feature guides, put the module name, activation conditions and all module-specific steps inside one `[!IMPORTANT]` Markdown alert. Describe what Pin Cushion does on its own outside the alert. Use `[!WARNING]` for modules that must be disabled. See the [Kingmaker example](features/pin-creation.md#regional-maps-with-hex-controls).
+
+## README guidelines
+
+Write the [README](../README.md) for GMs and players. Keep installation, configuration, examples, compatibility, support and credits there. When updating the project or importing template changes, keep the source layout, internal implementation, build commands, checks and release instructions in this guide. Record release history in [CHANGELOG.md](../CHANGELOG.md).
