@@ -93,10 +93,6 @@
       "gitBlobSha": "e63dbec1d126e88a99bb5d7c5dc426e6093ab75d"
     },
     {
-      "path": "build/rename.js",
-      "gitBlobSha": "797c79a9b6e0cd2af21e830b40e2925df5723c24"
-    },
-    {
       "path": "build/types.js",
       "gitBlobSha": "0daa3400d2bf9ab87177e797eac0e73ff7a6d33e"
     },

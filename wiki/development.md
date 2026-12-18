@@ -43,15 +43,14 @@ The existing default `CONSTANTS` export and saved flag names remain available to
 
 All six existing translations now live in `src/lang/`, with their `pin-cushion` translation root and text intact.
 The Brazilian Portuguese filename is `pt-br.json`; its manifest locale remains `pt-BR`.
-The build also supports legacy `languages/` resources and the template's `__MODULE_ID__` root.
+The build also supports legacy `languages/` resources and preserves translation credits alongside the `pin-cushion` root.
 Source filenames use lowercase words separated by hyphens; application classes live in `scripts/applications/`.
 `logger.js` and `handlebars-helpers.js` are in `scripts/`, templates use `.hbs`, and the main stylesheet is `styles/module.scss`.
 The original styles are imported in manifest order and bundled as `styles/module.css`.
 Journal previews use Foundry's native ApplicationV2 renderer.
 Backups (`*.bak` and `wiki/backup/`) are excluded from the installed distribution.
 
-`rename-module -- --dry-run` previews metadata changes. It is not a complete rebrand of legacy Pin Cushion:
-runtime translation strings, CSS selectors, flags and templates still contain established names.
+Runtime translation strings, CSS selectors, flags and templates use established names.
 Changing the id requires migrating those references and saved world data separately.
 
 ## Checks and boundaries
