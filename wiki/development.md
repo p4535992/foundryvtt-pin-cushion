@@ -7,8 +7,7 @@ The module manifest targets Foundry v14. The local laboratory uses build 14.371.
 
 ## Setup
 
-Use Node.js 24 (24.14.1 or later) and the committed npm lockfile. The template recommends
-24.22.3 or later for launching Foundry 14.371. Run `npm ci` to install the pinned development tools.
+Use Node.js from `.nvmrc` and the npm version in the `packageManager` field of `package.json`. Run `npm ci` to install the pinned development tools.
 Installation does not configure Git hooks. Formatting can be run with `npm run format` or `npm run format:staged`.
 
 Create an ignored `foundryconfig.json` using `foundryconfig.example.json` as a reference.

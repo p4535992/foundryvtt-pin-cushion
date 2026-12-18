@@ -59,7 +59,7 @@
   "engines": {
     "node": ">=24.14.1 <25"
   },
-  "packageManager": "npm@11.9.0",
+  "packageManager": "npm@11.21.3",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/p4535992/foundryvtt-pin-cushion.git"
