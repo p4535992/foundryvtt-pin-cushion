@@ -11,6 +11,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { PROJECT_ROOT, getModuleDirectory, isMain, readManifest, reportError } from "./config.js";
 import { parseLanguageSource, validateProjectIdentity } from "./identity.js";
+import { EXCLUDED_DIRECTORIES } from "./verify-package.js";
 import { cleanModuleDirectory, prepareModuleDirectory } from "./clean.js";
 
 /** Asset directories synchronized alongside the runtime bundle. */
@@ -59,7 +60,7 @@ async function copyTree(source, destination, readBytes) {
   if (destinationStat?.isFile()) await fs.rm(destination);
   await fs.mkdir(destination, { recursive: true });
   const names = (await fs.readdir(source)).filter(
-    (name) => !name.startsWith(".") && !name.endsWith(".bak") && name !== "backup",
+    (name) => !name.startsWith(".") && !EXCLUDED_DIRECTORIES.has(name) && !name.endsWith(".bak") && name !== "backup",
   );
   const wanted = new Set(names);
   for (const existing of await fs.readdir(destination)) {
@@ -216,9 +217,6 @@ export function createResourcesPlugin({
     },
     async writeBundle() {
       await syncStaticResources({ sourceRoot, targetRoot, expectedId: id });
-      for (const name of ["README.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "wiki"]) {
-        await copyTree(path.join(projectRoot, name), path.join(targetRoot, name));
-      }
       const lock = path.join(targetRoot, `${id}.lock`);
       if (mode === "production") await fs.rm(lock, { force: true });
       else await fs.writeFile(lock, "");
