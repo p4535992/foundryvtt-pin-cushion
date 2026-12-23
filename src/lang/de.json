@@ -1,5 +1,28 @@
 {
     "pin-cushion": {
+        "IconStyle": {
+            "native": "Foundry-Standard",
+            "none": "Ausgeblendet",
+            "custom": "Benutzerdefiniert",
+            "frameMode": "Symbolrahmen",
+            "frameModeHint": "Hervorhebungen und Statusrahmen für die Spielleitung bleiben sichtbar.",
+            "frameColor": "Rahmenfarbe",
+            "frameColorHint": "Farbe des Rahmens um das Symbol.",
+            "frameWidth": "Rahmenbreite (px)",
+            "frameWidthHint": "Wähle eine Breite von 1 bis 10 Pixeln.",
+            "frameOpacity": "Deckkraft des Rahmens (%)",
+            "frameOpacityHint": "0 ist transparent, 100 ist undurchsichtig.",
+            "backgroundMode": "Symbolhintergrund",
+            "backgroundModeHint": "Wähle den Hintergrund unabhängig vom Rahmen.",
+            "backgroundColor": "Hintergrundfarbe",
+            "backgroundColorHint": "Füllfarbe hinter dem Symbol.",
+            "backgroundOpacity": "Deckkraft des Hintergrunds (%)",
+            "backgroundOpacityHint": "0 ist transparent, 100 ist undurchsichtig."
+        },
+        "Defaults": {
+            "Inherited": "Szeneneinstellung ({value})",
+            "WorldValue": "Welteinstellung ({value})"
+        },
         "PinStatus": {
             "Title": "Legende zum Pin-Status",
             "Link": "Journalverknüpfung",
@@ -132,7 +155,7 @@
             "ratio": "Bei 1 bleibt das Symbol quadratisch. Größere Werte strecken es horizontal.",
             "hasBackground": "Zeigt eine Fläche hinter dem Symbol an.",
             "pinIsTransparent": "Verwendet eine transparente Textur für das Symbol.",
-            "hideBorder": "Blendet den Rahmen um das Symbol aus.",
+            "hideBorder": "Blendet den schwarzen Rahmen aus. Beim Auswählen oder Zeigen mit der Maus bleibt die Hervorhebung sichtbar.",
             "hideIconForPlayers": "Spieler sehen kein Symbol. Die Spielleitung sieht es abgeschwächt zur Bearbeitung.",
             "PlayerIconPath": "Wählt das Bild, das Spieler für diese Notiz sehen.",
             "textWidth": "Streckt den Text auf diese Breite in Szenenpixeln. 0 nutzt die natürliche Breite.",
@@ -175,6 +198,7 @@
             "pageSection": "Öffnet die verknüpfte Journalseite an dieser Überschrift."
         },
         "Advanced": {
+            "HideBorder": "Symbolrahmen ausblenden",
             "Visibility": {
                 "all": "Normale Sichtbarkeit",
                 "selected": "Nur ausgewählte Spieler",

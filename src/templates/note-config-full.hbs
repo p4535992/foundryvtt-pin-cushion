@@ -57,12 +57,9 @@
             <div class="form-fields">{{numberInput ratio name="flags.pin-cushion.ratio" min=1 max=10 step=0.1}}</div>
             <p class="hint">{{localize "pin-cushion.NoteHelp.ratio"}}</p>
         </div>
-        {{#if enableBackgroundlessPins}}
-            {{> pcNoteToggle key="hasBackground" label="pin-cushion.HasBackground" value=hasBackground hint="pin-cushion.NoteHelp.hasBackground"}}
-        {{/if}}
+        <div data-pc-icon-style></div>
         {{> pcNoteToggle key="pinIsTransparent" label="pin-cushion.PinIsTransparent" value=pinIsTransparent hint="pin-cushion.NoteHelp.pinIsTransparent"}}
         {{#if enableAdvancedPins}}
-            {{> pcNoteToggle key="hideBorder" label="pin-cushion.Advanced.HideBorder" value=hideBorder hint="pin-cushion.NoteHelp.hideBorder"}}
             {{> pcNoteToggle key="hideIconForPlayers" label="pin-cushion.Advanced.HideIcon" value=hideIconForPlayers hint="pin-cushion.NoteHelp.hideIconForPlayers"}}
         {{/if}}
         {{#if enablePlayerIcon}}

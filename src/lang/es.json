@@ -2,6 +2,29 @@
     "I18N.LANGUAGE": "Español",
     "I18N.MAINTAINERS": "@Viriato139ac#0342",
     "pin-cushion": {
+        "IconStyle": {
+            "native": "Predeterminado de Foundry",
+            "none": "Oculto",
+            "custom": "Personalizado",
+            "frameMode": "Marco del marcador",
+            "frameModeHint": "El resaltado y los bordes de estado del DJ siguen visibles.",
+            "frameColor": "Color del marco",
+            "frameColorHint": "Color del contorno del icono.",
+            "frameWidth": "Grosor del marco (px)",
+            "frameWidthHint": "Elige un grosor de 1 a 10 píxeles.",
+            "frameOpacity": "Opacidad del marco (%)",
+            "frameOpacityHint": "0 es transparente y 100 es opaco.",
+            "backgroundMode": "Fondo del marcador",
+            "backgroundModeHint": "Elige el fondo independientemente del marco.",
+            "backgroundColor": "Color del fondo",
+            "backgroundColorHint": "Color de relleno detrás del icono.",
+            "backgroundOpacity": "Opacidad del fondo (%)",
+            "backgroundOpacityHint": "0 es transparente y 100 es opaco."
+        },
+        "Defaults": {
+            "Inherited": "Usar ajuste de la escena ({value})",
+            "WorldValue": "Usar ajuste del mundo ({value})"
+        },
         "PinStatus": {
             "Title": "Leyenda de los marcadores",
             "Link": "Enlace al diario",
@@ -134,7 +157,7 @@
             "ratio": "1 mantiene el icono cuadrado. Los valores mayores lo ensanchan.",
             "hasBackground": "Muestra un fondo detrás del icono.",
             "pinIsTransparent": "Usa una textura transparente para el icono.",
-            "hideBorder": "Quita el borde que rodea el icono.",
+            "hideBorder": "Oculta el marco negro del marcador. Se sigue resaltando al pasar el cursor o seleccionarlo.",
             "hideIconForPlayers": "Oculta el icono a los jugadores. El DJ lo ve atenuado para editarlo.",
             "PlayerIconPath": "Elige la imagen que verán los jugadores para esta nota.",
             "textWidth": "Estira el texto hasta este ancho en píxeles de escena. Usa 0 para el ancho natural.",
@@ -177,6 +200,7 @@
             "pageSection": "Abre la página vinculada por este encabezado."
         },
         "Advanced": {
+            "HideBorder": "Ocultar el borde del icono",
             "Visibility": {
                 "all": "Visibilidad normal",
                 "selected": "Solo los seleccionados",

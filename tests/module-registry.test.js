@@ -6,15 +6,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readdirSync, readFileSync } from "node:fs";
-import { noteGroups, optionChanges, playerOptions } from "../src/scripts/pin-options.js";
+import { iconStyleFields, noteGroups, optionChanges, playerOptions, sceneOptions } from "../src/scripts/pin-options.js";
 import { MODULE_ID } from "../src/scripts/constants.js";
 import { registerModuleApi, registerModuleSocket } from "../src/scripts/module-registry.js";
 
 test("the public pin specification covers every note sheet control", () => {
   const templates = new URL("../src/templates/", import.meta.url);
   const keys = new Set(["gmNote", "tooltipPlacement", "tooltipColor"]); // Controls built in the render hook.
+  // The new selectors replace these checkboxes, but existing macros still use the boolean flags.
+  keys.add("hideBorder");
+  keys.add("hasBackground");
   for (const file of readdirSync(templates).filter((name) => /^note-.*\.hbs$/.test(name))) {
     const form = readFileSync(new URL(file, templates), "utf8");
+    if (form.includes("data-pc-icon-style")) for (const key of Object.keys(iconStyleFields)) keys.add(key);
     for (const match of form.matchAll(/(?:flags\.pin-cushion\.|pcNoteToggle key=")(\w+)/g)) keys.add(match[1]);
   }
   const bindings = Object.values(noteGroups)
@@ -22,6 +26,36 @@ test("the public pin specification covers every note sheet control", () => {
     .filter((field) => field.flag);
   assert.deepEqual(bindings.map((field) => field.key).sort(), [...keys].sort());
   assert.deepEqual([...playerOptions].sort(), ["fontIcon", "fontIconColor", "labelVisibility"]);
+});
+
+test("scene and pin styles accept the same modes, colors and bounds", () => {
+  const icon = Object.fromEntries(Object.entries(noteGroups.icon).map(([name, field]) => [name, field.type]));
+  assert.equal(noteGroups.icon.background.key, "hasBackground");
+  assert.equal(noteGroups.icon.hideBorder.key, "hideBorder");
+  for (const fields of [icon, sceneOptions]) {
+    const style = {
+      frameMode: "custom",
+      frameColor: "#77244c",
+      frameWidth: 10,
+      frameOpacity: 0,
+      backgroundMode: "inherit",
+      backgroundColor: "#18484d",
+      backgroundOpacity: 100,
+    };
+    const patch = optionChanges(style, fields, "style");
+    for (const [key, value] of Object.entries(style)) assert.equal(patch["style." + key], value);
+    for (const invalid of [
+      { frameWidth: 0 },
+      { frameWidth: 11 },
+      { frameWidth: 1.5 },
+      { frameOpacity: -1 },
+      { backgroundOpacity: 101 },
+      { frameMode: "invalid" },
+      { backgroundColor: "#12" },
+    ]) {
+      assert.throws(() => optionChanges(invalid, fields, "style"), TypeError);
+    }
+  }
 });
 
 test("option patches accept explicit false and zero and reject invalid fields before persistence", () => {

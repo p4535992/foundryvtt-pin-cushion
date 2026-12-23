@@ -1,5 +1,28 @@
 {
     "pin-cushion": {
+        "IconStyle": {
+            "native": "Padrão do Foundry",
+            "none": "Oculto",
+            "custom": "Personalizado",
+            "frameMode": "Moldura do marcador",
+            "frameModeHint": "O destaque e as bordas de estado do mestre continuam visíveis.",
+            "frameColor": "Cor da moldura",
+            "frameColorHint": "Cor do contorno do ícone.",
+            "frameWidth": "Espessura da moldura (px)",
+            "frameWidthHint": "Escolha uma espessura de 1 a 10 pixels.",
+            "frameOpacity": "Opacidade da moldura (%)",
+            "frameOpacityHint": "0 é transparente e 100 é opaco.",
+            "backgroundMode": "Fundo do marcador",
+            "backgroundModeHint": "Escolha o fundo independentemente da moldura.",
+            "backgroundColor": "Cor do fundo",
+            "backgroundColorHint": "Cor de preenchimento atrás do ícone.",
+            "backgroundOpacity": "Opacidade do fundo (%)",
+            "backgroundOpacityHint": "0 é transparente e 100 é opaco."
+        },
+        "Defaults": {
+            "Inherited": "Usar ajuste da cena ({value})",
+            "WorldValue": "Usar ajuste do mundo ({value})"
+        },
         "PinStatus": {
             "Title": "Legenda dos marcadores",
             "Link": "Vínculo com diário",
@@ -132,7 +155,7 @@
             "ratio": "1 mantém o ícone quadrado. Valores maiores aumentam sua largura.",
             "hasBackground": "Exibe um fundo atrás do ícone.",
             "pinIsTransparent": "Usa uma textura transparente no ícone.",
-            "hideBorder": "Oculta a borda ao redor do ícone.",
+            "hideBorder": "Oculta a moldura preta deste marcador. O destaque ao passar o mouse ou selecionar continua visível.",
             "hideIconForPlayers": "Oculta o ícone para jogadores. O mestre o vê esmaecido para edição.",
             "PlayerIconPath": "Escolha a imagem desta nota que os jogadores verão.",
             "textWidth": "Estica o texto até esta largura em pixels da cena. Use 0 para a largura natural.",
@@ -175,6 +198,7 @@
             "pageSection": "Abre a página vinculada nesta seção."
         },
         "Advanced": {
+            "HideBorder": "Ocultar borda do ícone",
             "Visibility": {
                 "all": "Visibilidade normal",
                 "selected": "Somente selecionados",

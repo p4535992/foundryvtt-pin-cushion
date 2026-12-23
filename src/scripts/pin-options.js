@@ -18,6 +18,20 @@ const scale = choice("world", "native", "bounded");
 const labelSize = number(4, 256, true);
 const pixels = number(1, undefined, true);
 
+/**
+ * Shared validation for the icon styles on notes and scenes.
+ * @type {Record<string, OptionField>}
+ */
+export const iconStyleFields = {
+  frameMode: choice("inherit", "native", "none", "custom"),
+  frameColor: color,
+  frameWidth: number(1, 10, true),
+  frameOpacity: number(0, 100, true),
+  backgroundMode: choice("inherit", "native", "none", "custom"),
+  backgroundColor: color,
+  backgroundOpacity: number(0, 100, true),
+};
+
 const flag = (key, type) => ({ key, type, flag: true });
 const native = (key, type) => ({ key, type, flag: false });
 
@@ -34,6 +48,7 @@ export const noteGroups = {
     background: flag("hasBackground", bool),
     transparent: flag("pinIsTransparent", bool),
     hideBorder: flag("hideBorder", bool),
+    ...Object.fromEntries(Object.entries(iconStyleFields).map(([key, type]) => [key, flag(key, type)])),
     hideForPlayers: flag("hideIconForPlayers", bool),
     usePlayerImage: flag("PlayerIconState", bool),
     playerImage: flag("PlayerIconPath", string),
@@ -130,6 +145,7 @@ export const pinOptions = Object.fromEntries(
 export const playerOptions = new Set(["fontIcon", "fontIconColor", "labelVisibility"]);
 /** @type {Record<string, OptionField>} */
 export const sceneOptions = {
+  ...iconStyleFields,
   noteConfigProfile: choice("inherit", "essentials", "appearance", "standard", "full"),
   newPinIcon: string,
   newPinSize: number(32, undefined, true),

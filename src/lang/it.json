@@ -1,5 +1,24 @@
 {
     "pin-cushion": {
+        "IconStyle": {
+            "native": "Predefinito di Foundry",
+            "none": "Nascosto",
+            "custom": "Personalizzato",
+            "frameMode": "Cornice del pin",
+            "frameModeHint": "Scegli il bordo attorno all’icona. Restano visibili le evidenziazioni di Foundry e i bordi di stato del GM.",
+            "frameColor": "Colore della cornice",
+            "frameColorHint": "Colore del bordo attorno all’icona.",
+            "frameWidth": "Spessore della cornice (px)",
+            "frameWidthHint": "Scegli uno spessore da 1 a 10 pixel.",
+            "frameOpacity": "Opacità della cornice (%)",
+            "frameOpacityHint": "Usa 0 per una cornice trasparente e 100 per una opaca.",
+            "backgroundMode": "Sfondo del pin",
+            "backgroundModeHint": "Scegli lo sfondo dietro l’icona indipendentemente dalla cornice.",
+            "backgroundColor": "Colore dello sfondo",
+            "backgroundColorHint": "Colore del riquadro dietro l’icona.",
+            "backgroundOpacity": "Opacità dello sfondo (%)",
+            "backgroundOpacityHint": "Usa 0 per uno sfondo trasparente e 100 per uno opaco."
+        },
         "PinStatus": {
             "Title": "Legenda dei pin",
             "Link": "Collegamento al diario",
@@ -185,7 +204,7 @@
             "ratio": "Usa 1 per mantenere l’icona quadrata. Valori più alti la rendono più larga.",
             "hasBackground": "Disegna uno sfondo dietro l’icona del pin.",
             "pinIsTransparent": "Usa una texture trasparente per l’icona del pin.",
-            "hideBorder": "Rimuovi il bordo attorno all’icona.",
+            "hideBorder": "Nasconde la cornice nera di questo pin. Il pin resta evidenziato quando lo selezioni o ci passi sopra con il puntatore.",
             "hideIconForPlayers": "Nascondi l’icona ai giocatori. I GM la vedono attenuata per poterla modificare.",
             "PlayerIconPath": "Scegli l’immagine che i giocatori vedono per questa nota.",
             "textWidth": "Estendi il testo fino a questa larghezza in pixel della scena. Usa 0 per mantenere la larghezza naturale.",

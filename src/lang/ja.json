@@ -1,5 +1,28 @@
 {
     "pin-cushion": {
+        "IconStyle": {
+            "native": "Foundryの既定値",
+            "none": "非表示",
+            "custom": "カスタム",
+            "frameMode": "ピンの枠",
+            "frameModeHint": "強調表示とGM用の状態を示す枠線は残ります。",
+            "frameColor": "枠の色",
+            "frameColorHint": "アイコンを囲む線の色です。",
+            "frameWidth": "枠の太さ（px）",
+            "frameWidthHint": "1～10ピクセルで指定します。",
+            "frameOpacity": "枠の不透明度（%）",
+            "frameOpacityHint": "0で透明、100で不透明になります。",
+            "backgroundMode": "ピンの背景",
+            "backgroundModeHint": "枠とは別に背景を選びます。",
+            "backgroundColor": "背景色",
+            "backgroundColorHint": "アイコンの背後を塗りつぶす色です。",
+            "backgroundOpacity": "背景の不透明度（%）",
+            "backgroundOpacityHint": "0で透明、100で不透明になります。"
+        },
+        "Defaults": {
+            "Inherited": "シーンの設定を使用（{value}）",
+            "WorldValue": "ワールドの設定を使用（{value}）"
+        },
         "PinStatus": {
             "Title": "ピンの状態の凡例",
             "Link": "日誌リンク",
@@ -132,7 +155,7 @@
             "ratio": "1で正方形になります。値を上げると横に伸びます。",
             "hasBackground": "ピンのアイコンの背後に背景を表示します。",
             "pinIsTransparent": "ピンのアイコンに透明なテクスチャを使います。",
-            "hideBorder": "アイコンの外枠を隠します。",
+            "hideBorder": "このピンの黒い枠を隠します。マウスを重ねたときや選択時の強調表示は残ります。",
             "hideIconForPlayers": "プレイヤーにはアイコンを隠し、GMには編集用に薄く表示します。",
             "PlayerIconPath": "このノートでプレイヤーに表示する画像を選びます。",
             "textWidth": "シーン上のピクセル数で文字列の幅を指定します。0で本来の幅になります。",
@@ -175,6 +198,7 @@
             "pageSection": "リンク先のジャーナルページをこの見出しから開きます。"
         },
         "Advanced": {
+            "HideBorder": "アイコンの枠を非表示にする",
             "Visibility": {
                 "all": "通常の表示",
                 "selected": "選択したプレイヤーのみ",

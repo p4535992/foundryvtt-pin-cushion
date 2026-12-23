@@ -5,6 +5,7 @@
 
 import CONSTANTS from "./constants.js";
 import { noteProfiles } from "./note-config-panel.js";
+import { renderIconStyle } from "./icon-style.js";
 import { sceneOutline, sceneScale } from "./note-defaults.js";
 
 const t = (key) => game.i18n.localize(`pin-cushion.PinZoom.${key}`);
@@ -145,6 +146,7 @@ export class PinZoom {
     const id = CONSTANTS.MODULE_ID;
     const scene = app.document;
     const flags = scene.flags[id] ?? {};
+    renderIconStyle(app, root, flags);
     const F = foundry.data.fields;
     const tr = (key) => game.i18n.localize(`pin-cushion.Defaults.${key}`);
     const add = (section, key, field, value) => {

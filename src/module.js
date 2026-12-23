@@ -9,6 +9,7 @@ import "./styles/module.scss";
 /* ------------------------------------ */
 import API from "./scripts/api.js";
 import { AdvancedPins } from "./scripts/advanced-pins.js";
+import { renderIconStyle } from "./scripts/icon-style.js";
 import { TextPins } from "./scripts/text-pins.js";
 import { PinCategories } from "./scripts/pin-categories.js";
 import { notePreviewMode, scenePreview, outlineMode, sceneOutline, scaleMode, sceneScale, shadowEnabled, sceneCreationDefaults } from "./scripts/note-defaults.js";
@@ -200,7 +201,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
         playerIconPath: flags.PlayerIconPath ?? settings("playerIconPathDefault"),
         yesUploadFile: game.user.can("FILES_BROWSE"), noUploadFile: !game.user.can("FILES_BROWSE"),
         enablePlayerIcon: settings("playerIconAutoOverride"), enableNoteTintColorLink: settings("revealedNotes"),
-        enableBackgroundlessPins: settings("enableBackgroundlessPins"), enableNoteGM: settings("noteGM"),
+        enableNoteGM: settings("noteGM"),
         enableAdvancedPins: settings("enableAdvancedPins"), enableSceneNavigation: settings("enableSceneNavigation") || (game.user.isGM && SceneNavigation.external),
         enableLabelEffects: settings("enableLabelEffects"),
         enableTextPins: settings("enableTextPins"),
@@ -251,6 +252,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     const panel = document.createElement("fieldset");
     panel.className = "pin-cushion-options";
     panel.innerHTML = content;
+    renderIconStyle(app, panel, flags);
     const previousPanel = body.querySelector(".pin-cushion-options");
     placeNativeNoteSections(body, panel, previousPanel);
     const tagSection = panel.querySelector('[data-section="tagger"]');

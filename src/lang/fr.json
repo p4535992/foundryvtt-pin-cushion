@@ -1,5 +1,28 @@
 {
     "pin-cushion": {
+        "IconStyle": {
+            "native": "Par défaut de Foundry",
+            "none": "Masqué",
+            "custom": "Personnalisé",
+            "frameMode": "Cadre du repère",
+            "frameModeHint": "Les surbrillances et les bordures d’état du MJ restent visibles.",
+            "frameColor": "Couleur du cadre",
+            "frameColorHint": "Couleur du trait autour de l’icône.",
+            "frameWidth": "Épaisseur du cadre (px)",
+            "frameWidthHint": "Choisissez une épaisseur de 1 à 10 pixels.",
+            "frameOpacity": "Opacité du cadre (%)",
+            "frameOpacityHint": "0 pour transparent, 100 pour opaque.",
+            "backgroundMode": "Fond du repère",
+            "backgroundModeHint": "Choisissez le fond indépendamment du cadre.",
+            "backgroundColor": "Couleur de fond",
+            "backgroundColorHint": "Couleur de remplissage derrière l’icône.",
+            "backgroundOpacity": "Opacité du fond (%)",
+            "backgroundOpacityHint": "0 pour transparent, 100 pour opaque."
+        },
+        "Defaults": {
+            "Inherited": "Réglage de la scène ({value})",
+            "WorldValue": "Réglage du monde ({value})"
+        },
         "PinStatus": {
             "Title": "Légende des repères",
             "Link": "Lien du journal",
@@ -132,7 +155,7 @@
             "ratio": "À 1, l’icône reste carrée. Une valeur supérieure l’étire en largeur.",
             "hasBackground": "Affiche un fond derrière l’icône.",
             "pinIsTransparent": "Applique une texture transparente à l’icône.",
-            "hideBorder": "Masque le contour de l’icône.",
+            "hideBorder": "Masque le cadre noir du repère. Le survol et la sélection restent visibles.",
             "hideIconForPlayers": "Masque l’icône aux joueurs. Les MJ la voient en transparence pour la modifier.",
             "PlayerIconPath": "Choisissez l’image de cette note visible par les joueurs.",
             "textWidth": "Étire le texte sur cette largeur en pixels de scène. Utilisez 0 pour sa largeur naturelle.",
@@ -175,6 +198,7 @@
             "pageSection": "Ouvre la page du journal à ce titre."
         },
         "Advanced": {
+            "HideBorder": "Masquer le contour de l’icône",
             "Visibility": {
                 "all": "Visibilité normale",
                 "selected": "Joueurs sélectionnés",

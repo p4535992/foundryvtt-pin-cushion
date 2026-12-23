@@ -487,8 +487,6 @@ export class PinCushion {
                 if (this.tooltip) PinCushion.positionLabel(this, flags);
                 this._updateQuadtree();
             }
-            const backgroundless = game.settings.get(CONSTANTS.MODULE_ID, "enableBackgroundlessPins") && !flags.hasBackground;
-            if (backgroundless) this.controlIcon.bg.alpha = 0;
             if (game.settings.get(CONSTANTS.MODULE_ID, "revealedNotes") && flags.usePinIsRevealed) {
                 const key = game.user.isGM
                     ? (flags.pinIsRevealed ? "revealedNotesTintColorRevealed" : "revealedNotesTintColorNotRevealed")

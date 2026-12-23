@@ -6,6 +6,7 @@
 import { PinCushion } from "./applications/pin-cushion.js";
 import CONSTANTS from "./constants.js";
 import { noteProfiles } from "./note-config-panel.js";
+import { registerIconStyle } from "./icon-style.js";
 
 /** Register world and client preferences and the reset menu with Foundry. */
 export const registerSettings = function () {
@@ -122,14 +123,7 @@ export const registerSettings = function () {
         config: true,
     });
 
-    game.settings.register(CONSTANTS.MODULE_ID, "enableBackgroundlessPins", {
-        name: `pin-cushion.Settings.enableBackgroundlessPins.Name`,
-        hint: `pin-cushion.Settings.enableBackgroundlessPins.Hint`,
-        scope: "world",
-        type: Boolean,
-        default: true,
-        config: true,
-    });
+    registerIconStyle();
 
     game.settings.register(CONSTANTS.MODULE_ID, "showJournalImageByDefault", {
         name: `pin-cushion.Settings.showJournalImageByDefault.Name`,

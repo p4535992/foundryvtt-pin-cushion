@@ -1,13 +1,24 @@
-# Hide pin borders and player icons
+# Pin frames, backgrounds and player icons
 
-As GM, turn on **Enable advanced pin controls** in **Configure Settings → Pin Cushion**. Open the pin in the **Full** profile and expand **Pin Cushion → Icon**.
+Foundry v14 draws a black frame around map icons, even when the image has transparent edges. To remove it, open **Configure Settings → Pin Cushion** as GM and set **Pin frame** to **Hidden**. To place the artwork directly on the map, also set **Pin background** to **Hidden**.
 
-| Desired appearance                                 | Setting                                                                                                                        |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Keep the symbol and remove its outline             | Turn on **Hide icon border**. To remove the backing as well, clear **Show Background ?** when backgroundless pins are enabled. |
-| Show a label on the map with no symbol for players | Turn on **Hide icon for players (faded for GMs)** and set the pin’s **Label visibility** to **Always**.                        |
+## Choose where the style applies
 
-Save and compare the GM and player views. Hiding the icon affects the artwork. Eligible players can still see the label or use the pin. To hide the entire note, use [GM-only pin visibility](gm-only-pins.md).
+1. **World** — Configure Settings → Pin Cushion. A new world starts with the native frame and a hidden background.
+2. **Scene** — Configure Scene → Pin Cushion → Icon. Choose **Use world setting** to keep following the world default.
+3. **Pin** — Edit the note and expand **Pin Cushion → Icon** in the Appearance, Standard or Full profile. Choose **Use scene setting** to follow the scene again.
+
+Each layer has its own **Foundry default**, **Hidden** and **Custom** choices. A pin can inherit its frame and use its own background. A custom frame has a color, width (1–10 pixels) and opacity (0–100%). A custom background has a color and opacity. Saving applies the result to everyone viewing the scene.
+
+For example, hide frames in the world, choose a gold frame on a dark dungeon scene and give one quest marker a blue background. Changing the scene frame also updates that marker.
+
+Existing pins with **Hide icon border** enabled keep their hidden frame. Pins with **Show Background ?** enabled keep the native background. Unchecked legacy boxes follow the inherited settings. A new mode takes precedence over a legacy checkbox.
+
+The colored highlights for hovering and selection still work. GMs can control [Map Notes status borders](pin-status-borders.md) separately.
+
+## Hide the icon for players
+
+Turn on **Enable advanced pin controls** in **Configure Settings → Pin Cushion**. In the **Full** sheet under **Pin Cushion → Icon**, select **Hide icon for players (faded for GMs)**. Set **Label visibility** to **Always** to keep the label on the map. Eligible players can still use the pin. To hide the entire note, use [GM-only pin visibility](gm-only-pins.md).
 
 ## Demonstrations
 

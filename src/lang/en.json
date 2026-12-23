@@ -1,5 +1,24 @@
 {
     "pin-cushion": {
+        "IconStyle": {
+            "native": "Foundry default",
+            "none": "Hidden",
+            "custom": "Custom",
+            "frameMode": "Pin frame",
+            "frameModeHint": "Choose the frame around the icon. Hover, selection and GM status borders stay visible.",
+            "frameColor": "Frame color",
+            "frameColorHint": "Color of the frame around the icon.",
+            "frameWidth": "Frame width (px)",
+            "frameWidthHint": "Choose a width from 1 to 10 pixels.",
+            "frameOpacity": "Frame opacity (%)",
+            "frameOpacityHint": "Use 0 for transparent and 100 for opaque.",
+            "backgroundMode": "Pin background",
+            "backgroundModeHint": "Choose the fill behind the icon independently of its frame.",
+            "backgroundColor": "Background color",
+            "backgroundColorHint": "Fill color behind the icon.",
+            "backgroundOpacity": "Background opacity (%)",
+            "backgroundOpacityHint": "Use 0 for transparent and 100 for opaque."
+        },
         "PinStatus": {
             "Title": "Pin status legend",
             "Link": "Journal link",
@@ -185,7 +204,7 @@
             "ratio": "1 keeps the icon square. Higher values stretch it horizontally.",
             "hasBackground": "Draw a background behind the pin icon.",
             "pinIsTransparent": "Use a transparent texture for the pin icon.",
-            "hideBorder": "Remove the outline around the icon.",
+            "hideBorder": "Hide the black frame on this pin. Hover and selection highlights stay visible.",
             "hideIconForPlayers": "Players see no icon. GMs see a faded icon for editing.",
             "PlayerIconPath": "Choose the image players see for this note.",
             "textWidth": "Stretch the text across this many scene pixels. Use 0 for its natural width.",

@@ -211,7 +211,17 @@ function noteChanges(input, note) {
   if (opts.fontIcon && !/^(?:solid|regular|brands):[a-z0-9-]+$/.test(opts.fontIcon))
     throw new TypeError("Use a Font Awesome value returned by icons.search().");
   const old = note?.flags[MODULE_ID] ?? {};
+  // An older macro can still edit a pin after its sheet has saved the new mode.
+  for (const [key, alias] of [
+    ["frameMode", "hideBorder"],
+    ["backgroundMode", "hasBackground"],
+  ]) {
+    if (alias in opts && !(key in opts) && key in old)
+      data[`${prefix}.${key}`] = new foundry.data.operators.ForcedDeletion();
+  }
   const legacy = {
+    frameMode: ["hideBorder"],
+    backgroundMode: ["hasBackground"],
     previewMode: ["doNotShowJournalPreview"],
     outlineMode: ["labelEffectsEnabled"],
     labelScaleMode: ["labelScaleEnabled"],
@@ -651,9 +661,16 @@ export const scenes = {
  * @property {string | null} [font] - Font Awesome family and icon name, such as solid:anchor.
  * @property {string | null} [color] - Six-digit hex glyph color.
  * @property {number | null} [ratio] - 1 keeps the icon square. Higher values stretch it horizontally.
- * @property {boolean | null} [background] - Draw a background behind the pin icon.
+ * @property {boolean | null} [background] - Legacy switch for the native icon background.
+ * @property {"inherit" | "native" | "none" | "custom" | null} [backgroundMode] - Choose the pin backing independently of its frame.
+ * @property {string | null} [backgroundColor] - Six-digit hex fill color.
+ * @property {number | null} [backgroundOpacity] - Background opacity in percent (0 to 100).
  * @property {boolean | null} [transparent] - Use a transparent texture for the pin icon.
- * @property {boolean | null} [hideBorder] - Remove the outline around the icon.
+ * @property {boolean | null} [hideBorder] - Legacy switch for hiding the idle frame.
+ * @property {"inherit" | "native" | "none" | "custom" | null} [frameMode] - Choose the frame around the icon.
+ * @property {string | null} [frameColor] - Six-digit hex frame color.
+ * @property {number | null} [frameWidth] - Frame width in pixels (1 to 10).
+ * @property {number | null} [frameOpacity] - Frame opacity in percent (0 to 100).
  * @property {boolean | null} [hideForPlayers] - Players see no icon. GMs see a faded icon for editing.
  * @property {boolean | null} [usePlayerImage] - Use the player-specific icon on player clients.
  * @property {string | null} [playerImage] - Choose the image players see for this note.
@@ -805,6 +822,13 @@ export const scenes = {
 /**
  * Scene-level defaults. Omit a property to preserve it or pass null to clear its override.
  * @typedef {object} SceneDefaults
+ * @property {"inherit" | "native" | "none" | "custom" | null} [frameMode] - Frame for pins inheriting the scene style.
+ * @property {string | null} [frameColor] - Six-digit hex frame color.
+ * @property {number | null} [frameWidth] - Frame width in pixels (1 to 10).
+ * @property {number | null} [frameOpacity] - Frame opacity in percent (0 to 100).
+ * @property {"inherit" | "native" | "none" | "custom" | null} [backgroundMode] - Background for pins inheriting the scene style.
+ * @property {string | null} [backgroundColor] - Six-digit hex fill color.
+ * @property {number | null} [backgroundOpacity] - Background opacity in percent (0 to 100).
  * @property {"inherit" | "essentials" | "appearance" | "standard" | "full" | null} [noteConfigProfile] - Configuration sheet profile used in this scene.
  * @property {string | null} [newPinIcon] - Default image path for new notes.
  * @property {number | null} [newPinSize] - Default icon size in pixels.

@@ -1,9 +1,75 @@
 /** Verify the link and audience combinations shown in the GM's pin legend. */
 import assert from "node:assert/strict";
 import test from "node:test";
+import { AdvancedPins } from "../src/scripts/advanced-pins.js";
+import { iconStyle } from "../src/scripts/icon-style.js";
 import { pinAudience, pinLinkKind, PinStatus } from "../src/scripts/pin-status.js";
 
 const players = [{ id: "p1" }, { id: "p2" }];
+
+test("black frames toggle independently of advanced controls and preserve native highlights", (t) => {
+  const settings = { enableAdvancedPins: false, frameMode: "native", backgroundMode: "none" };
+  const previous = globalThis.game;
+  globalThis.game = { settings: { get: (_id, key) => settings[key] } };
+  t.after(() => {
+    if (previous === undefined) delete globalThis.game;
+    else globalThis.game = previous;
+  });
+  const flags = {};
+  const border = { tint: 0, renderable: true };
+  const bg = { tint: 0, alpha: 0.4 };
+  const note = { document: document(flags), controlIcon: { border, bg } };
+  const scene = {};
+  note.document.parent.flags = { "pin-cushion": scene };
+  const visible = () => {
+    AdvancedPins.applyAppearance(note);
+    return border.renderable;
+  };
+  assert.equal(visible(), true);
+  assert.equal(bg.alpha, 0);
+  scene.frameMode = "none";
+  scene.backgroundMode = "custom";
+  scene.backgroundColor = "#1a2277";
+  scene.backgroundOpacity = 72;
+  assert.equal(visible(), false);
+  assert.deepEqual(bg, { tint: 0x1a2277, alpha: 0.72 });
+  border.tint = 0xffaa00;
+  assert.equal(visible(), true);
+  border.tint = 0;
+  assert.equal(visible(), false);
+  flags.frameMode = "native";
+  flags.hasBackground = true;
+  assert.equal(visible(), true);
+  assert.deepEqual(bg, { tint: 0, alpha: 0.4 });
+  delete flags.frameMode;
+  delete scene.frameMode;
+  flags.hideBorder = true;
+  assert.equal(visible(), false);
+  flags.hideBorder = false;
+  assert.equal(visible(), true);
+
+  // A border hidden by another module must stay hidden.
+  border.renderable = false;
+  scene.frameMode = "none";
+  assert.equal(visible(), false);
+  scene.frameMode = "inherit";
+  assert.equal(visible(), false);
+
+  Object.assign(scene, { frameMode: "custom", frameWidth: 6, frameColor: "#112233", frameOpacity: 50 });
+  Object.assign(flags, { frameMode: "inherit", hideBorder: true, frameWidth: 10, backgroundMode: "none" });
+  const inherited = iconStyle(note.document.parent, flags);
+  assert.equal(inherited.frameMode, "custom");
+  assert.equal(inherited.frameColor, "#112233");
+  assert.equal(inherited.frameWidth, 6);
+  assert.equal(inherited.frameOpacity, 50);
+  assert.equal(inherited.backgroundMode, "none");
+  Object.assign(flags, { frameMode: "custom", frameOpacity: 0, backgroundMode: "inherit" });
+  const custom = iconStyle(note.document.parent, flags);
+  assert.equal(custom.frameOpacity, 0);
+  assert.equal(custom.frameWidth, 10);
+  assert.equal(custom.backgroundColor, "#1a2277");
+  assert.equal(custom.backgroundOpacity, 72);
+});
 
 test("the GM overlay draws an opaque outlined stroke without changing the icon", (t) => {
   const strokes = [];

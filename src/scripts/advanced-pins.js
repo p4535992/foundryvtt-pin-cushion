@@ -6,10 +6,14 @@
 import CONSTANTS from "./constants.js";
 import { TextPins } from "./text-pins.js";
 import { scaleMode, sceneScale } from "./note-defaults.js";
+import { iconStyle } from "./icon-style.js";
 
 /** Independent implementation of per-user pin display and bounded label scaling. */
 export class AdvancedPins {
   static #originalScale = new WeakMap();
+  static #hiddenBorders = new WeakSet();
+  static #backgrounds = new WeakMap();
+  static #frames = new WeakMap();
 
   /** Whether advanced visibility and overlays are enabled in this world. */
   static get enabled() {
@@ -115,10 +119,65 @@ export class AdvancedPins {
   }
 
   /**
-   * Rescale the icon and label against canvas zoom and the scene's label bounds.
-   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   * Keep the native border for interaction feedback. Custom strokes follow the icon's transform.
+   * @param {object} control - Native Foundry control icon.
+   * @param {object} style - Resolved background and frame.
+   * @param {boolean} hidden - Whether the player-facing artwork is suppressed.
    */
-  static applyAppearance(note) {
+  static #styleIcon(control, style, hidden) {
+    const { bg, border } = control;
+    const original = this.#backgrounds.get(bg);
+    if (style.backgroundMode === "native" && !hidden) {
+      if (original) {
+        Object.assign(bg, original);
+        this.#backgrounds.delete(bg);
+      }
+    } else {
+      if (!original) this.#backgrounds.set(bg, { alpha: bg.alpha, tint: bg.tint });
+      bg.alpha = hidden || style.backgroundMode === "none" ? 0 : style.backgroundOpacity / 100;
+      if (style.backgroundMode === "custom") bg.tint = Number.parseInt(style.backgroundColor.slice(1), 16);
+    }
+
+    // Foundry v14 uses black at rest and colors the same border on hover, selection and preview.
+    const replace = style.frameMode !== "native" && border.tint === 0x000000;
+    if (replace) {
+      if (border.renderable) this.#hiddenBorders.add(border);
+      border.renderable = false;
+    } else if (this.#hiddenBorders.delete(border)) border.renderable = true;
+
+    let frame = this.#frames.get(control);
+    if (!replace || hidden || style.frameMode !== "custom" || !this.#hiddenBorders.has(border)) {
+      if (frame) frame.graphic.visible = false;
+      return;
+    }
+    if (!frame) {
+      const graphic = control.addChildAt(new PIXI.Graphics(), control.getChildIndex(border));
+      graphic.name = "pin-cushion-frame";
+      graphic.eventMode = "none";
+      frame = { graphic };
+      this.#frames.set(control, frame);
+    }
+    const { graphic } = frame;
+    graphic.visible = border.visible;
+    graphic.alpha = style.frameOpacity / 100;
+    graphic.tint = Number.parseInt(style.frameColor.slice(1), 16);
+    const size = control.size;
+    if (frame.size !== size || frame.width !== style.frameWidth) {
+      graphic.clear().lineStyle({ width: style.frameWidth, color: 0xffffff, alignment: 0.5 });
+      // Leave room inside the curve so thick translucent strokes do not overlap at the corners.
+      const radius = Math.max(5 * canvas.dimensions.uiScale, style.frameWidth / 2 + 2);
+      graphic.drawRoundedRect(0, 0, size, size, radius);
+      frame.size = size;
+      frame.width = style.frameWidth;
+    }
+  }
+
+  /**
+   * Apply the icon style and rescale the label against the scene's zoom bounds.
+   * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   * @param {boolean} [zoomOnly] - Skip the icon style when only the viewport changed.
+   */
+  static applyAppearance(note, zoomOnly = false) {
     const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
     if (note.tooltip) {
       const scene = note.document.parent;
@@ -149,11 +208,11 @@ export class AdvancedPins {
         this.#originalScale.delete(note.tooltip);
       }
     }
-    if (this.enabled && note.controlIcon) {
-      if (flags.hideBorder) note.controlIcon.border.alpha = 0;
-      if (flags.hideIconForPlayers) {
+    if (!zoomOnly && note.controlIcon) {
+      const hidden = this.enabled && flags.hideIconForPlayers;
+      this.#styleIcon(note.controlIcon, iconStyle(note.document.parent, flags), hidden);
+      if (hidden) {
         note.controlIcon.icon.alpha = game.user.isGM ? 0.4 : 0;
-        note.controlIcon.bg.alpha = 0;
         note.controlIcon.border.alpha = 0;
       }
     }
@@ -163,7 +222,7 @@ export class AdvancedPins {
   /** Refresh pin appearance on canvas zoom and visibility when token positions change. */
   static registerHooks() {
     Hooks.on("canvasPan", () => {
-      for (const note of canvas.notes?.placeables ?? []) this.applyAppearance(note);
+      for (const note of canvas.notes?.placeables ?? []) this.applyAppearance(note, true);
     });
     const refresh = () => {
       if (!this.enabled) return;

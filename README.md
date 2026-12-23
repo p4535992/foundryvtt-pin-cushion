@@ -77,7 +77,7 @@ GMs and assistant GMs can use Pin Cushion’s GM controls. Actions that create o
 - [Transparent pin icons](wiki/features/transparent-pins.md)
 - [Adjustable pin icon proportions](wiki/features/pin-icon-proportions.md)
 - [Per-scene pin scaling, zoom visibility and drag locking](wiki/features/pin-zoom.md)
-- [Hide pin borders and player icons](wiki/features/pin-icon-visibility.md)
+- [Customize pin frames and backgrounds by world, scene or pin](wiki/features/pin-icon-visibility.md)
 - [Scene-wide label visibility and per-pin overrides](wiki/features/label-visibility.md)
 - [Horizontal and vertical label offsets](wiki/features/label-offsets.md)
 - [Automatic and bounded label scaling](wiki/features/label-scaling.md)

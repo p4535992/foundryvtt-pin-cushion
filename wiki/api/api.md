@@ -95,21 +95,40 @@ A pin argument accepts a saved NoteDocument, a map Note placeable or a world not
 
 The top-level properties are `x` and `y` (required integers on creation), `elevation`, `levels` (scene level IDs), `sort`, `locked`, `link`, `tags` and the groups below. Colors use six-digit CSS hex strings. `label.anchor` accepts `top`, `bottom`, `left`, `right` or `center`. Omitted offsets keep the automatic placement.
 
-| Group        | Properties                                                                                                                                                                                                          |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `icon`       | `image`, `tint`, `size`, `font`, `color`, `ratio`, `background`, `transparent`, `hideBorder`, `hideForPlayers`, `usePlayerImage`, `playerImage`                                                                     |
-| `label`      | `text`, `font`, `size`, `color`, `anchor`, `gmText`, `textOnly`, `width`, `bend`, `rotation`, `offsetX`, `offsetY`, `visibility`, `scale`, `minSize`, `maxSize`                                                     |
-| `outline`    | `mode`, `color`, `opacity`, `width`                                                                                                                                                                                 |
-| `shadow`     | `enabled`, `color`, `opacity`, `distance`, `blur`, `angle`                                                                                                                                                          |
-| `visibility` | `global`, `gmOnly`, `useReveal`, `revealed`, `mode`, `users`, `distance`, `minZoom`, `maxZoom`                                                                                                                      |
-| `preview`    | `mode`, `showImage`, `image`, `artwork`, `linkedSection`, `description`, `textSnippet`, `placement`, `smartPlacement`, `fontSize`, `maxWidth`, `showTitle`, `preferLabel`, `showDescription`, `theme`, `forceClose` |
-| `overlay`    | `enabled`, `gmOnly`, `page`, `html`, `image`, `position`, `background`, `hideDelay`                                                                                                                                 |
-| `navigation` | `destination`                                                                                                                                                                                                       |
+| Group        | Properties                                                                                                                                                                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `icon`       | `image`, `tint`, `size`, `font`, `color`, `ratio`, `frameMode`, `frameColor`, `frameWidth`, `frameOpacity`, `backgroundMode`, `backgroundColor`, `backgroundOpacity`, `background`, `transparent`, `hideBorder`, `hideForPlayers`, `usePlayerImage`, `playerImage` |
+| `label`      | `text`, `font`, `size`, `color`, `anchor`, `gmText`, `textOnly`, `width`, `bend`, `rotation`, `offsetX`, `offsetY`, `visibility`, `scale`, `minSize`, `maxSize`                                                                                                    |
+| `outline`    | `mode`, `color`, `opacity`, `width`                                                                                                                                                                                                                                |
+| `shadow`     | `enabled`, `color`, `opacity`, `distance`, `blur`, `angle`                                                                                                                                                                                                         |
+| `visibility` | `global`, `gmOnly`, `useReveal`, `revealed`, `mode`, `users`, `distance`, `minZoom`, `maxZoom`                                                                                                                                                                     |
+| `preview`    | `mode`, `showImage`, `image`, `artwork`, `linkedSection`, `description`, `textSnippet`, `placement`, `smartPlacement`, `fontSize`, `maxWidth`, `showTitle`, `preferLabel`, `showDescription`, `theme`, `forceClose`                                                |
+| `overlay`    | `enabled`, `gmOnly`, `page`, `html`, `image`, `position`, `background`, `hideDelay`                                                                                                                                                                                |
+| `navigation` | `destination`                                                                                                                                                                                                                                                      |
 
 - **Icons.** Use `icon.image` for a Foundry image path or `icon.font` for a value such as `"solid:anchor"`. `api.icons.search("anchor", "solid")` returns the names and values offered by the installed picker. Its families are `solid`, `regular` and `brands`. Set `icon.font: null` in an update to return to the image. `icon.tint` colors the image and `icon.color` colors the glyph.
 - **Headings and illustrations.** `api.journals.headings(page)` returns accessible `{slug, text, level}` records. Pass `link: {target: page, heading: slug}` when heading links are enabled. `api.journals.artwork(page)` returns accessible `{key, src, label}` records. Pass a key as `preview.artwork` or use `preview.image` for an explicit image.
 - **Visibility and overlays.** `visibility.mode` accepts `all`, `selected` or `except`. `visibility.users` contains player user IDs. To display a pin with private GM content, use `overlay: {enabled: true, gmOnly: true, page: privatePage}`. Supply a private world text or image page with no player access to the page or its journal. Public overlay HTML and images belong in `overlay.html` and `overlay.image`.
 - **Scaling and navigation.** `label.scale: "bounded"` uses `label.minSize` and `label.maxSize`. `outline.mode: "custom"` enables the configured stroke. `navigation.destination` accepts a destination Scene document, ID or UUID. `notes.destinations(pin)` lists accessible destinations on the map. `notes.navigate(pin, sceneId, action?)` runs `view`, or as GM `activate`, `preload` or `navigation` (toggle in the navigation bar).
+
+### Icon frames and backgrounds
+
+The same seven style fields work in world settings, scene defaults and the note’s `icon` group. Each mode accepts `native`, `none` or `custom`. On scenes and pins, `inherit` follows the parent. Colors are hex strings. Frame width is an integer from 1 to 10 pixels. Both opacities use whole percentages from 0 to 100. The older `hideBorder` and `background` switches still work when the corresponding mode is absent.
+
+Existing worlds keep their saved background preference. In macros that change the world setting through `api.settings.set`, replace `enableBackgroundlessPins` with `backgroundMode`. Use `"none"` for the old `true` value and `"native"` for `false`.
+
+```js
+await api.settings.set("frameMode", "none");
+await api.scenes.setDefaults(scene, {
+    frameMode: "custom",
+    frameColor: "#ffb839",
+    frameWidth: 4,
+    frameOpacity: 90,
+});
+await api.notes.update(pin, {
+    icon: { frameMode: "inherit", backgroundMode: "custom", backgroundColor: "#24344d", backgroundOpacity: 80 },
+});
+```
 
 ## Scene defaults, journals and operator actions
 
