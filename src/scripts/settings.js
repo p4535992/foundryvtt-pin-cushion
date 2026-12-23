@@ -6,6 +6,9 @@
 import { PinCushion } from "./applications/pin-cushion.js";
 import CONSTANTS from "./constants.js";
 import { noteProfiles } from "./note-config-panel.js";
+import { registerPresets } from "./scene-presets.js";
+import { registerAppearance } from "./style-controls.js";
+import { refreshAppearance,refreshPlayerIcon } from "./appearance.js";
 import { registerIconStyle } from "./icon-style.js";
 
 /** Register world and client preferences and the reset menu with Foundry. */
@@ -22,6 +25,7 @@ export const registerSettings = function () {
         });
     }
     game.settings.register(CONSTANTS.MODULE_ID, "overlayMaxWidth", {
+        onChange: refreshAppearance,
         name: "pin-cushion.Advanced.OverlayMaxWidth", scope: "world", config: true, type: Number,
         default: 400, range: { min: 150, max: 1200, step: 10 },
     });
@@ -46,6 +50,7 @@ export const registerSettings = function () {
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "previewMaxLength", {
+        onChange: refreshAppearance,
         name: `pin-cushion.Settings.previewMaxLength.Name`,
         hint: `pin-cushion.Settings.previewMaxLength.Hint`,
         scope: "world",
@@ -124,6 +129,8 @@ export const registerSettings = function () {
     });
 
     registerIconStyle();
+    registerAppearance();
+    registerPresets();
 
     game.settings.register(CONSTANTS.MODULE_ID, "showJournalImageByDefault", {
         name: `pin-cushion.Settings.showJournalImageByDefault.Name`,
@@ -163,6 +170,7 @@ export const registerSettings = function () {
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "playerIconAutoOverride", {
+        onChange: refreshPlayerIcon,
         name: `pin-cushion.Settings.playerIconAutoOverride.Name`,
         hint: `pin-cushion.Settings.playerIconAutoOverride.Hint`,
         scope: "world",
@@ -172,6 +180,7 @@ export const registerSettings = function () {
     });
 
     game.settings.register(CONSTANTS.MODULE_ID, "playerIconPathDefault", {
+        onChange: refreshPlayerIcon,
         name: `pin-cushion.Settings.playerIconPathDefault.Name`,
         hint: `pin-cushion.Settings.playerIconPathDefault.Hint`,
         scope: "world",

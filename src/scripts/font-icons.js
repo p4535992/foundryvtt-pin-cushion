@@ -3,6 +3,7 @@
  * @module
  */
 
+import { playerIcon as playerIconPath, pinStyle } from "./appearance.js";
 import CONSTANTS from "./constants.js";
 
 // Only index the Font Awesome sheet shipped by Foundry, including its grouped aliases.
@@ -286,11 +287,7 @@ async function createGlyphTexture(icon) {
  */
 export function refreshFontIcon(note, flags) {
   const control = note.controlIcon;
-  const playerImage =
-    !game.user.isGM &&
-    flags.PlayerIconState &&
-    flags.PlayerIconPath &&
-    game.settings.get(CONSTANTS.MODULE_ID, "playerIconAutoOverride");
+  const playerImage = playerIconPath(note.document);
   const value = !flags.pinIsTransparent && !playerImage && flags.fontIcon;
   let state = rendered.get(control);
   if (!value && !state) return;
@@ -321,8 +318,8 @@ export function refreshFontIcon(note, flags) {
         .catch((error) => console.warn("Pin Cushion | Could not render Font Awesome icon", value, error));
     }
   }
-  if (state.texture)
-    control.icon.tint = /^#[a-f\d]{6}$/i.test(flags.fontIconColor)
-      ? Number.parseInt(flags.fontIconColor.slice(1), 16)
-      : 0xffffff;
+  if (state.texture) {
+    const color = flags.fontIconColor || pinStyle(note.document, "iconTint");
+    control.icon.tint = /^#[a-f\d]{6}$/i.test(color) ? Number.parseInt(color.slice(1), 16) : 0xffffff;
+  }
 }

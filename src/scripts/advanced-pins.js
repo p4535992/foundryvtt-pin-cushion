@@ -3,6 +3,7 @@
  * @module
  */
 
+import { pinStyle, sceneStyle } from "./appearance.js";
 import CONSTANTS from "./constants.js";
 import { TextPins } from "./text-pins.js";
 import { scaleMode, sceneScale } from "./note-defaults.js";
@@ -48,7 +49,7 @@ export class AdvancedPins {
     if (!this.enabled || user.isGM) return true;
     const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
     if (!this.includesPlayer(flags, user.id)) return false;
-    const distance = Number(flags.visibleDistance);
+    const distance = Number(pinStyle(note.document, "visibleDistance"));
     if (distance > 0 && canvas.scene.grid.type !== CONST.GRID_TYPES.GRIDLESS) {
       return canvas.tokens.ownedTokens.some(
         (token) => canvas.grid.measurePath([token.center, note.center]).distance <= distance,
@@ -86,7 +87,7 @@ export class AdvancedPins {
       flags.labelMode ??
       (typeof flags.textAlwaysVisible === "boolean" ? (flags.textAlwaysVisible ? "always" : "hover") : "inherit");
     if (this.enabled && flags.hideLabelOnHover) {
-      return mode === "always" || (mode === "inherit" && scene?.getFlag(CONSTANTS.MODULE_ID, "labelsAlwaysVisible"))
+      return mode === "always" || (mode === "inherit" && sceneStyle(scene, "labelVisibility") === "always")
         ? "away"
         : "never";
     }
@@ -187,7 +188,7 @@ export class AdvancedPins {
       const zoom = canvas.stage.scale.x;
       let scale;
       if (mode === "bounded") {
-        const base = note.document.fontSize || 32;
+        const base = note.tooltip.style?.fontSize || note.document.fontSize || 32;
         const min = Math.max(
           4,
           Math.min(256, Number(override === "bounded" ? flags.labelMinSize : defaults.min) || 12),

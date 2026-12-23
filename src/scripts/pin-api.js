@@ -5,6 +5,7 @@
 
 /** @import { OptionField } from "./pin-options.js" */
 
+import { nativeStyle, nativeOverride, initialStyle } from "./appearance.js";
 import { MODULE_ID } from "./constants.js";
 import { PinCushion } from "./applications/pin-cushion.js";
 import { AdvancedPins } from "./advanced-pins.js";
@@ -146,7 +147,11 @@ function unpack(spec) {
         else if (key === "overlayPage" && value?.documentName === "JournalEntryPage") values.options[key] = value.uuid;
         else values.options[key] = value;
       } else {
-        if (value === null && key !== "texture.tint") throw new TypeError(`Invalid value for ${group}.${name}.`);
+        if (value === null) {
+          if (!Object.values(nativeStyle).includes(key)) throw new TypeError(`Invalid value for ${group}.${name}.`);
+          foundry.utils.setProperty(values, key, null);
+          continue;
+        }
         optionChanges({ [name]: value }, { [name]: type }, group);
         foundry.utils.setProperty(
           values,
@@ -202,6 +207,17 @@ function noteChanges(input, note) {
   }
   if (Object.hasOwn(spec, "link")) {
     Object.assign(data, journalLinkChanges(note, spec.link).changes);
+  }
+  for (const [key, path] of Object.entries(nativeStyle)) {
+    const value = foundry.utils.getProperty(spec, path);
+    if (value === undefined) continue;
+    if (value === null)
+      foundry.utils.setProperty(
+        data,
+        path,
+        key === "labelAnchor" ? CONST.TEXT_ANCHOR_POINTS.BOTTOM : initialStyle[key],
+      );
+    data[prefix + ".nativeOverrides." + key] = value !== null;
   }
   const opts = spec.options;
   Object.assign(data, optionChanges(opts, pinOptions, prefix, game.user.isGM ? null : playerOptions));
@@ -317,7 +333,7 @@ function createData(sceneRef, spec) {
 function readOptions(flags, schema, permitted) {
   const result = {};
   for (const key of Object.keys(schema)) {
-    if (Object.hasOwn(flags, key) && (!permitted || permitted.has(key)))
+    if (Object.hasOwn(flags, key) && flags[key] != null && (!permitted || permitted.has(key)))
       result[key] = schema[key].fields
         ? readOptions(flags[key] ?? {}, schema[key].fields)
         : foundry.utils.deepClone(flags[key]);
@@ -405,6 +421,10 @@ export const notes = {
       options.labelVisibility = AdvancedPins.labelMode(flags, note.parent);
     const data = Object.fromEntries(native.map((key) => [key, source[key]]));
     data.texture = { src: flags.cushionIcon || source.texture.src, tint: source.texture.tint };
+    // Omit inherited native values so a copied note follows the destination scene.
+    for (const [key, path] of Object.entries(nativeStyle)) {
+      if (!nativeOverride(note, key)) foundry.utils.setProperty(data, path, undefined);
+    }
     if (
       typeof flags.playerPinDefaultsOriginalText === "string" &&
       source.text === [flags.playerPinDefaultsOriginalText, flags.playerPinDefaultsCharacterName].join("\n")
@@ -565,6 +585,16 @@ export const scenes = {
         merged(current, options, "labelMaxSize", 48),
         "label size",
       );
+    if ("labelsAlwaysVisible" in options && !("labelVisibility" in options) && "labelVisibility" in current)
+      changes[prefix + ".labelVisibility"] = new foundry.data.operators.ForcedDeletion();
+    if ("labelVisibility" in options && !("labelsAlwaysVisible" in options) && current.labelsAlwaysVisible)
+      changes[prefix + ".labelsAlwaysVisible"] = new foundry.data.operators.ForcedDeletion();
+    if ("minZoomLevel" in options || "maxZoomLevel" in options)
+      validateRange(
+        merged(current, options, "minZoomLevel", 0),
+        merged(current, options, "maxZoomLevel", 0) || undefined,
+        "zoom",
+      );
     if (options.pinZoom) {
       const zoom = (key) => merged(current.pinZoom ?? {}, options.pinZoom, key, undefined);
       validateRange(zoom("minScale") ?? 1, zoom("maxScale") ?? 1, "pin scale");
@@ -680,10 +710,10 @@ export const scenes = {
  * Label content, anchor and offset in canvas pixels.
  * @typedef {object} PinLabel
  * @property {string} [text] - Text displayed next to the pin.
- * @property {string} [font] - Name of the Foundry font family.
- * @property {number} [size] - Base label font size in pixels.
- * @property {string} [color] - Six-digit hex text color.
- * @property {"top" | "bottom" | "left" | "right" | "center"} [anchor] - Starting position for automatic label layout.
+ * @property {string | null} [font] - Name of the Foundry font family.
+ * @property {number | null} [size] - Base label font size in pixels.
+ * @property {string | null} [color] - Six-digit hex text color.
+ * @property {"top" | "bottom" | "left" | "right" | "center" | null} [anchor] - Starting position for automatic label layout.
  * @property {string | null} [gmText] - Alternative label visible to the GM.
  * @property {boolean | null} [textOnly] - Render the label as the pin's hit target.
  * @property {number | null} [width] - Stretch the text across this many scene pixels. Use 0 for its natural width.
@@ -741,6 +771,7 @@ export const scenes = {
  * @property {boolean | null} [linkedSection] - Limit the preview to the linked heading.
  * @property {string | null} [description] - Custom preview text that replaces the linked page's content.
  * @property {boolean | null} [textSnippet] - Show a plain-text excerpt up to the world's preview length limit.
+ * @property {number | null} [maxLength] - Text snippet character limit.
  * @property {"nw-alt" | "nw" | "n" | "ne" | "ne-alt" | "w" | "e" | "sw-alt" | "sw" | "s" | "se" | "se-alt" | null} [placement] - Choose where the journal preview first appears relative to the pin.
  * @property {boolean | null} [smartPlacement] - Try another side when the preview would extend beyond the screen.
  * @property {number | null} [fontSize] - Preview text size in pixels.
@@ -763,6 +794,7 @@ export const scenes = {
  * @property {"n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw" | null} [position] - Choose the preferred side of the pin for the overlay.
  * @property {string | null} [background] - Set the background color behind the overlay content.
  * @property {number | null} [hideDelay] - Time in milliseconds before the overlay closes after the pointer leaves.
+ * @property {number | null} [maxWidth] - Maximum overlay width in pixels.
  */
 
 /**
@@ -822,6 +854,34 @@ export const scenes = {
 /**
  * Scene-level defaults. Omit a property to preserve it or pass null to clear its override.
  * @typedef {object} SceneDefaults
+ * @property {string | null} [iconTint] - Icon tint.
+ * @property {string | null} [labelFont] - Installed font family.
+ * @property {string | null} [labelColor] - Six-digit text color.
+ * @property {number | null} [labelFontSize] - Text size, 8 to 128 pixels.
+ * @property {string | null} [labelAnchor] - Text anchor.
+ * @property {string | null} [labelVisibility] - Hover, always, away or never.
+ * @property {number | null} [labelStrokeAlpha] - Stroke opacity, 0 to 1.
+ * @property {boolean | null} [labelShadowEnabled] - Enable a drop shadow.
+ * @property {string | null} [labelShadowColor] - Shadow color.
+ * @property {number | null} [labelShadowAlpha] - Shadow opacity.
+ * @property {number | null} [labelShadowDistance] - Shadow distance.
+ * @property {number | null} [labelShadowBlur] - Shadow blur.
+ * @property {number | null} [labelShadowAngle] - Shadow direction in degrees.
+ * @property {string | null} [tooltipColor] - Preview theme.
+ * @property {string | null} [tooltipPlacement] - Preview location.
+ * @property {boolean | null} [tooltipSmartPlacement] - Automatically adjust placement.
+ * @property {boolean | null} [tooltipShowTitle] - Show preview title.
+ * @property {boolean | null} [tooltipShowDescription] - Show preview description.
+ * @property {number | null} [previewMaxLength] - Text snippet character limit.
+ * @property {number | null} [overlayMaxWidth] - Overlay width in pixels.
+ * @property {string | null} [overlayPosition] - Overlay anchor.
+ * @property {string | null} [overlayBackground] - Overlay color.
+ * @property {number | null} [overlayHideDelay] - Dismissal delay in milliseconds.
+ * @property {number | null} [visibleDistance] - Maximum distance in scene units.
+ * @property {number | null} [minZoomLevel] - Minimum zoom.
+ * @property {number | null} [maxZoomLevel] - Maximum zoom, zero for no limit.
+ * @property {boolean | null} [PlayerIconState] - Use a different player-facing icon.
+ * @property {string | null} [PlayerIconPath] - Local image path.
  * @property {"inherit" | "native" | "none" | "custom" | null} [frameMode] - Frame for pins inheriting the scene style.
  * @property {string | null} [frameColor] - Six-digit hex frame color.
  * @property {number | null} [frameWidth] - Frame width in pixels (1 to 10).

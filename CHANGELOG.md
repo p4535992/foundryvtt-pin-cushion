@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inherit icon tint, label styling, hover previews, overlay appearance and visibility limits from the world or scene. Save local scene presets and share visual styles between Foundry servers with a validated JSON file. [Guide and example presets](wiki/features/scene-presets.md)
+
 - GMs can hide or customize Foundry v14’s black pin frames and shaded backgrounds independently. Choose world defaults, override them per scene or pin, and adjust colors, opacity and frame width. Existing visibility choices, hover highlights, selection and GM status borders are preserved. [#126](https://github.com/p4535992/foundryvtt-pin-cushion/issues/126)
 
 ## [14.0.2] - 2026-12-19

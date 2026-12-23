@@ -3,6 +3,7 @@
  * @module
  */
 
+import { pinStyle } from "./appearance.js";
 import CONSTANTS from "./constants.js";
 import { AdvancedPins } from "./advanced-pins.js";
 
@@ -47,7 +48,8 @@ export function pinAudience(doc, players, advanced, reveals) {
     return target?.testUserPermission(user, "LIMITED") ?? (doc._source.author === null || doc.author?.isGM === false);
   });
   if (!eligible.length) return "none";
-  const range = advanced && Number(flags.visibleDistance) > 0 && doc.parent.grid.type !== CONST.GRID_TYPES.GRIDLESS;
+  const range =
+    advanced && Number(pinStyle(doc, "visibleDistance")) > 0 && doc.parent.grid.type !== CONST.GRID_TYPES.GRIDLESS;
   return range || eligible.length < players.length ? "limited" : "all";
 }
 

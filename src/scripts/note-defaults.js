@@ -3,6 +3,7 @@
  * @module
  */
 
+import { sceneStyle } from "./appearance.js";
 import CONSTANTS from "./constants.js";
 
 const id = CONSTANTS.MODULE_ID;
@@ -59,11 +60,11 @@ export function shadowEnabled(flags) {
  * @param {object} scene - Foundry Scene document whose saved Pin Cushion settings apply.
  */
 export function sceneOutline(scene) {
-  const flags = scene?.flags?.[id] ?? {};
   return {
-    mode: flags.outlineMode ?? "native",
-    color: flags.labelStrokeColor ?? "#000000",
-    width: flags.labelStrokeThickness ?? 4,
+    mode: sceneStyle(scene, "outlineMode"),
+    color: sceneStyle(scene, "labelStrokeColor"),
+    width: sceneStyle(scene, "labelStrokeThickness"),
+    alpha: sceneStyle(scene, "labelStrokeAlpha"),
   };
 }
 

@@ -9,6 +9,8 @@ import "./styles/module.scss";
 /* ------------------------------------ */
 import API from "./scripts/api.js";
 import { AdvancedPins } from "./scripts/advanced-pins.js";
+import { sceneStyle } from "./scripts/appearance.js";
+import { bindPinAppearance, normalizeStyleForm } from "./scripts/style-controls.js";
 import { renderIconStyle } from "./scripts/icon-style.js";
 import { TextPins } from "./scripts/text-pins.js";
 import { PinCategories } from "./scripts/pin-categories.js";
@@ -73,6 +75,11 @@ Hooks.once("init", () => {
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.NoteConfig.prototype._prepareContext", PinCushion._noteConfigGetData, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.NoteConfig.prototype._processFormData", PinCushion._noteConfigGetSubmitData, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.documents.NoteDocument.prototype.label", PinCushion._labelWithNoteGM, "WRAPPER");
+    libWrapper.register(CONSTANTS.MODULE_ID, "foundry.applications.sheets.SceneConfig.prototype._processFormData", function(wrapped, ...args) {
+        const data = wrapped(...args);
+        normalizeStyleForm(this, data);
+        return data;
+    }, "WRAPPER");
     const note = "foundry.canvas.placeables.Note.prototype";
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype.controlled", PinCushion._dragSelection, "WRAPPER");
     libWrapper.register(CONSTANTS.MODULE_ID, `${note}._onClickRight`, PinCushion._onClickRight, "MIXED");
@@ -239,7 +246,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     const scale = sceneScale(doc.parent);
     data.scenePreview = scenePreview(doc.parent);
     data.previewModes = {inherit: inherited(t(data.scenePreview ? "show" : "hide")), ...options(["show", "hide"])};
-    const sceneLabel = doc.parent?.getFlag(CONSTANTS.MODULE_ID, "labelsAlwaysVisible") ? "always" : "hover";
+    const sceneLabel = sceneStyle(doc.parent, "labelVisibility");
     data.labelModes = {inherit: inherited(t(sceneLabel)), ...options(["hover", "always", "away", "never"])};
     data.outlineModes = {inherit: inherited(outline.mode === "custom" ? `${outline.color} · ${outline.width} px` : t(outline.mode)), ...options(["native", "none", "custom"])};
     const worldScale = t(settings("enableAutoScaleNamePlatesNote") ? "autoScale" : "native");
@@ -276,6 +283,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     }
     previousPanel?.remove();
     body.append(panel);
+    bindPinAppearance(app, panel, flags);
     prepareNotePanel(app, panel);
     refreshArtworkThumbnail(panel);
     prepareFontIconPicker(panel);

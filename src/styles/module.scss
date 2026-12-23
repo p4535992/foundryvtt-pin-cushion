@@ -49,6 +49,38 @@
 .pin-cushion-pages-toggle { flex: 0 0 24px; width: 24px; }
 .scene-config .sheet-tabs [data-tab="pin-cushion"] span { white-space: nowrap; }
 .application .form-group.pin-cushion-style-inactive { display: none; }
+.application {
+  .pc-style-section {
+    margin-block: 0.4rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border-light-2, #8886);
+    border-radius: 4px;
+    > summary { cursor: pointer; font-weight: bold; }
+    &[open] > summary { margin-bottom: 0.6rem; }
+    .form-group { margin-block: 0.4rem; }
+  }
+  .pc-presets select { width: 100%; }
+  .pc-preset-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.3rem;
+  }
+  button.pc-style-link {
+    flex: 0 0 1.65rem;
+    width: 1.65rem;
+    padding: 0;
+    &[aria-pressed="true"] { color: var(--color-text-secondary); }
+    &[aria-pressed="false"] { color: var(--color-warm-2); }
+  }
+  .pc-preset-review dl {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 0.4rem;
+    max-height: 45vh;
+    overflow: auto;
+    dd { margin: 0; padding-inline-start: 0.3rem; overflow-wrap: anywhere; }
+  }
+}
 .pin-cushion-zoom .form-group[hidden],
 [data-pc-defaults] .form-group[hidden] { display: none; }
 #pin-cushion-navigation-control {

@@ -5,6 +5,8 @@
 
 /** @import { JournalCreation, JournalDocument } from "../pin-api.js" */
 
+import { pinStyle, sceneStyle, playerIcon } from "../appearance.js";
+import { normalizeStyleForm } from "../style-controls.js";
 import API from "../api.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { PinStatus } from "../pin-status.js";
@@ -417,11 +419,19 @@ export class PinCushion {
     static _getTextStyle(wrapped, ...args) {
         const base = wrapped(...args);
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
+        const doc = this.document;
+        const side = pinStyle(doc, "labelAnchor");
+        base.align = side === "left" ? "right" : side === "right" ? "left" : "center";
+        base.fontFamily = pinStyle(doc, "labelFont") || CONFIG.defaultFontFamily;
+        base.fontSize = pinStyle(doc, "labelFontSize");
+        const fill = foundry.utils.Color.from(pinStyle(doc, "labelColor"));
+        base.fill = fill;
+        base.stroke = fill.hsv[2] > 0.6 ? 0x000000 : 0xffffff;
         if (!game.settings.get(CONSTANTS.MODULE_ID, "enableLabelEffects")) return base;
         const choice = outlineMode(flags);
         const scene = sceneOutline(this.document.parent);
         const mode = choice === "inherit" ? scene.mode : choice;
-        const shadow = shadowEnabled(flags);
+        const shadow = flags.labelShadowEnabled == null ? pinStyle(doc, "labelShadowEnabled") : shadowEnabled(flags);
         if (mode === "native" && !shadow) return base;
         const values = {};
         for (const [key, fallback, maximum] of [
@@ -429,18 +439,20 @@ export class PinCushion {
             ["ShadowAlpha", 0.8, 1], ["ShadowDistance", 4, 64],
             ["ShadowBlur", 2, 32], ["ShadowAngle", 45, 360],
         ]) {
-            const raw = flags[`label${key}`];
+            const raw = pinStyle(doc, `label${key}`);
             values[key] = raw !== "" && raw != null && Number.isFinite(Number(raw))
                 ? Math.max(0, Math.min(maximum, Number(raw))) : fallback;
         }
         const colors = ["Stroke", "Shadow"].map(effect => {
-            const value = flags[`label${effect}Color`];
+            const value = pinStyle(doc, `label${effect}Color`);
             return /^#[0-9a-f]{6}$/i.test(value ?? "") ? value : "#000000";
         });
         const style = base.clone ? base.clone() : new PIXI.TextStyle(base);
         if (mode === "none") style.strokeThickness = 0;
         if (mode === "custom") {
-            style.stroke = choice === "inherit" ? scene.color : `${colors[0]}${Math.round(values.StrokeAlpha * 255).toString(16).padStart(2, "0")}`;
+            const alpha = choice === "inherit" ? scene.alpha : values.StrokeAlpha;
+            const color = choice === "inherit" ? scene.color : colors[0];
+            style.stroke = alpha === 1 ? color : color + Math.round(alpha * 255).toString(16).padStart(2, "0");
             style.strokeThickness = choice === "inherit" ? scene.width : values.StrokeThickness;
         }
         Object.assign(style, {
@@ -472,12 +484,14 @@ export class PinCushion {
         const result = wrapped(...args);
         const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
         if (this.tooltip) {
-            const mode = AdvancedPins.labelMode(flags, this.document.parent);
+            const selected = AdvancedPins.labelMode(flags, this.document.parent);
+            const mode = selected === "inherit" ? sceneStyle(this.document.parent, "labelVisibility") : selected;
             if (mode === "never") this.tooltip.visible = false;
             else if (mode === "away") this.tooltip.visible = !this.hover;
-            else if (mode === "always" || (mode === "inherit" && this.document.parent?.getFlag(CONSTANTS.MODULE_ID, "labelsAlwaysVisible"))) this.tooltip.visible = true;
+            else if (mode === "always") this.tooltip.visible = true;
         }
         if (this.controlIcon) {
+            this.controlIcon.icon.tint = foundry.utils.Color.from(pinStyle(this.document, "iconTint"));
             refreshFontIcon(this, flags);
             const ratio = Number(flags.ratio);
             const zoom = TextPins.enabled(this) ? 1 : PinZoom.iconScale(this);
@@ -508,7 +522,11 @@ export class PinCushion {
     static positionLabel(note, flags) {
         const {x, y} = getLabelOffsets(flags);
         const anchor = CONST.TEXT_ANCHOR_POINTS;
-        const side = note.document.textAnchor;
+        const side = anchor[pinStyle(note.document, "labelAnchor").toUpperCase()];
+        note.tooltip.anchor.set(
+            side === anchor.LEFT ? 1 : side === anchor.RIGHT ? 0 : 0.5,
+            side === anchor.TOP ? 1 : side === anchor.BOTTOM ? 0 : 0.5,
+        );
         const radius = note.document.iconSize / 2;
         const width = radius * note.controlIcon.scale.x + 12;
         const height = radius * note.controlIcon.scale.y + 12;
@@ -719,6 +737,7 @@ export class PinCushion {
         const data = wrapped(...args);
         const flags = data.flags?.[CONSTANTS.MODULE_ID];
         const previous = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
+        normalizeStyleForm(this, data);
         const relinked = ("entryId" in data && data.entryId !== this.document.entryId)
             || ("pageId" in data && data.pageId !== this.document.pageId);
         if (relinked && this.document.flags.anchor?.slug && !this.form.elements.namedItem("flags.anchor.slug"))
@@ -820,11 +839,8 @@ export class PinCushion {
      */
     static _onPrepareNoteData(wrapped, ...args) {
         const result = wrapped(...args);
-        if (game.user && !game.user.isGM && game.settings.get(CONSTANTS.MODULE_ID, "playerIconAutoOverride")
-            && this.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PLAYER_ICON_STATE)) {
-            const path = this.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PLAYER_ICON_PATH);
-            if (path) this.texture.src = stripQueryStringAndHashFromPath(path);
-        }
+        const path = game.user && playerIcon(this);
+        if (path) this.texture.src = stripQueryStringAndHashFromPath(path);
         return result;
     }
 

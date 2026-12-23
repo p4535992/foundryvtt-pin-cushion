@@ -3,6 +3,7 @@
  * @module
  */
 
+import { pinStyle } from "../appearance.js";
 import CONSTANTS from "../constants.js";
 import { AdvancedPins } from "../advanced-pins.js";
 import { retrieveFirstImageFromJournalId, retrieveJournalPreviewPage } from "../lib/lib.js";
@@ -82,13 +83,14 @@ export class PinCushionPixiHelpers {
                 const element = document.createElement("div");
                 element.innerHTML = content;
                 const plain = element.textContent;
-                const limit = game.settings.get(CONSTANTS.MODULE_ID, "previewMaxLength");
+                const limit = pinStyle(doc, "previewMaxLength");
                 element.textContent = plain.length > limit ? `${plain.slice(0, limit)} ...` : plain;
                 content = element.innerHTML;
             }
         }
-        const showTitle = flags.tooltipShowTitle ?? true;
-        const showDescription = flags.tooltipShowDescription ?? true;
+        const showTitle = pinStyle(doc, "tooltipShowTitle");
+        const showDescription = pinStyle(doc, "tooltipShowDescription");
+        const background = overlay && pinStyle(doc, "overlayBackground");
         const anchor = game.settings.get(CONSTANTS.MODULE_ID, "personalPreviewAnchor");
         const heading = document.createElement("h3");
         heading.textContent = title;
@@ -102,17 +104,18 @@ export class PinCushionPixiHelpers {
             showDescription,
             overlay,
             interactive: !flags.tooltipForceRemove && !followMouse,
-            placement: (overlay ? flags.overlayPosition : flags.tooltipPlacement) || "se",
-            theme: flags.tooltipColor || "default",
-            smartPlacement: overlay || Boolean(flags.tooltipSmartPlacement),
+            placement: pinStyle(doc, overlay ? "overlayPosition" : "tooltipPlacement") || "se",
+            theme: pinStyle(doc, "tooltipColor") || "default",
+            smartPlacement: overlay || pinStyle(doc, "tooltipSmartPlacement"),
             followMouse,
             useMouse: !overlay && (anchor === "mouse" || (anchor === "inherit" && game.settings.get(CONSTANTS.MODULE_ID, "tooltipUseMousePositionForCoordinates"))),
-            background: overlay && /^#[0-9a-f]{6}$/i.test(flags.overlayBackground ?? "") ? flags.overlayBackground : null,
+            background: /^#[0-9a-f]{6}$/i.test(background) ? background : null,
             fontSize: previewSizeOverride(doc, "previewFontSize")
                 ?? (game.settings.get(CONSTANTS.MODULE_ID, "fontSize") || (canvas.grid?.size ?? 100) / 5),
-            maxWidth: previewSizeOverride(doc, "previewMaxWidth") ?? (overlay
-                ? Math.max(150, Math.min(1200, Number(game.settings.get(CONSTANTS.MODULE_ID, "overlayMaxWidth")) || 400))
-                : game.settings.get(CONSTANTS.MODULE_ID, "maxWidth") || 400),
+            maxWidth: overlay && (flags.overlayMaxWidth != null || doc.parent?.flags?.[CONSTANTS.MODULE_ID]?.overlayMaxWidth != null)
+                ? pinStyle(doc, "overlayMaxWidth")
+                : previewSizeOverride(doc, "previewMaxWidth") ?? (overlay
+                    ? pinStyle(doc, "overlayMaxWidth") : game.settings.get(CONSTANTS.MODULE_ID, "maxWidth") || 400),
         };
     }
 }

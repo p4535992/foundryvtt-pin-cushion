@@ -102,8 +102,8 @@ The top-level properties are `x` and `y` (required integers on creation), `eleva
 | `outline`    | `mode`, `color`, `opacity`, `width`                                                                                                                                                                                                                                |
 | `shadow`     | `enabled`, `color`, `opacity`, `distance`, `blur`, `angle`                                                                                                                                                                                                         |
 | `visibility` | `global`, `gmOnly`, `useReveal`, `revealed`, `mode`, `users`, `distance`, `minZoom`, `maxZoom`                                                                                                                                                                     |
-| `preview`    | `mode`, `showImage`, `image`, `artwork`, `linkedSection`, `description`, `textSnippet`, `placement`, `smartPlacement`, `fontSize`, `maxWidth`, `showTitle`, `preferLabel`, `showDescription`, `theme`, `forceClose`                                                |
-| `overlay`    | `enabled`, `gmOnly`, `page`, `html`, `image`, `position`, `background`, `hideDelay`                                                                                                                                                                                |
+| `preview`    | `mode`, `showImage`, `image`, `artwork`, `linkedSection`, `description`, `textSnippet`, `maxLength`, `placement`, `smartPlacement`, `fontSize`, `maxWidth`, `showTitle`, `preferLabel`, `showDescription`, `theme`, `forceClose`                                   |
+| `overlay`    | `enabled`, `gmOnly`, `page`, `html`, `image`, `position`, `background`, `maxWidth`, `hideDelay`                                                                                                                                                                    |
 | `navigation` | `destination`                                                                                                                                                                                                                                                      |
 
 - **Icons.** Use `icon.image` for a Foundry image path or `icon.font` for a value such as `"solid:anchor"`. `api.icons.search("anchor", "solid")` returns the names and values offered by the installed picker. Its families are `solid`, `regular` and `brands`. Set `icon.font: null` in an update to return to the image. `icon.tint` colors the image and `icon.color` colors the glyph.
@@ -131,6 +131,19 @@ await api.notes.update(pin, {
 ```
 
 ## Scene defaults, journals and operator actions
+
+The [scene style guide](../features/scene-presets.md) covers the world library and portable JSON files. Use `scenes.fields()` to discover all editable defaults. A scene value of `null` removes the override. For native pin styles, `icon.tint`, `label.font`, `label.size`, `label.color` and `label.anchor` also accept `null` to resume inheritance. The pin export omits inherited native style fields so a copy follows its destination.
+
+```js
+await api.scenes.setDefaults(scene, {
+    iconTint: "#fff8d5",
+    labelFontSize: 28,
+    labelVisibility: "always",
+    tooltipColor: "dark",
+    overlayMaxWidth: 400,
+});
+await api.notes.update(pin, { label: { color: null }, preview: { maxLength: 200 } });
+```
 
 ```js
 await api.scenes.setDefaults(scene, {

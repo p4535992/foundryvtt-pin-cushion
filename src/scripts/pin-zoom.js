@@ -3,10 +3,13 @@
  * @module
  */
 
+import { renderSceneAppearance } from "./style-controls.js";
+import { renderPresets } from "./scene-presets.js";
+import { pinStyle, refreshPlayerIcon } from "./appearance.js";
 import CONSTANTS from "./constants.js";
 import { noteProfiles } from "./note-config-panel.js";
 import { renderIconStyle } from "./icon-style.js";
-import { sceneOutline, sceneScale } from "./note-defaults.js";
+import { sceneScale } from "./note-defaults.js";
 
 const t = (key) => game.i18n.localize(`pin-cushion.PinZoom.${key}`);
 const positive = (value, fallback) => (Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : fallback);
@@ -59,9 +62,8 @@ export class PinZoom {
    */
   static allows(note) {
     if (note.isPreview || note.layer.active || !this.settings(note.document.parent).enable) return true;
-    const flags = note.document.flags[CONSTANTS.MODULE_ID];
-    const min = positive(flags?.minZoomLevel, 0);
-    const max = positive(flags?.maxZoomLevel, Infinity);
+    const min = positive(pinStyle(note.document, "minZoomLevel"), 0);
+    const max = positive(pinStyle(note.document, "maxZoomLevel"), Infinity);
     return canvas.stage.scale.x >= min && canvas.stage.scale.x <= Math.max(min, max);
   }
 
@@ -120,6 +122,7 @@ export class PinZoom {
         },
       );
       fields[key] = row.querySelector("input");
+      fields[key].dataset.pcZoomDefault = String(fallback);
       group.append(row);
     }
     const refresh = () => {
@@ -136,6 +139,7 @@ export class PinZoom {
     };
     group.addEventListener("input", refresh);
     refresh();
+    renderPresets(app, root.querySelector(".pc-scene-tab"));
   }
 
   /**
@@ -147,6 +151,7 @@ export class PinZoom {
     const scene = app.document;
     const flags = scene.flags[id] ?? {};
     renderIconStyle(app, root, flags);
+    renderSceneAppearance(app, root.querySelector(".pc-scene-tab"), flags);
     const F = foundry.data.fields;
     const tr = (key) => game.i18n.localize(`pin-cushion.Defaults.${key}`);
     const add = (section, key, field, value) => {
@@ -187,15 +192,8 @@ export class PinZoom {
     add("creation", "newPinIcon", new F.FilePathField({ categories: ["IMAGE"] }), flags.newPinIcon ?? "");
     add("creation", "newPinSize", number(32, undefined), flags.newPinSize ?? null);
     add("interaction", "lockPinDrag", new F.BooleanField(), this.dragLocked(scene));
-    if (game.settings.get(id, "enableLabelEffects")) {
-      const outline = sceneOutline(scene);
-      const mode = select("label", "outlineMode", ["native", "none", "custom"], outline.mode);
-      reveal(mode, "custom", [
-        add("label", "labelStrokeColor", new F.ColorField(), outline.color),
-        add("label", "labelStrokeThickness", number(0, 32), outline.width),
-      ]);
-    }
-    if (game.settings.get(id, "enableAdvancedPins")) {
+
+    {
       const scale = sceneScale(scene);
       const mode = select(
         "label",
@@ -242,14 +240,13 @@ export class PinZoom {
     Hooks.on("updateScene", (scene, changes) => {
       if (scene !== canvas.scene || !changes.flags) return;
       refresh();
-      const defaults = changes.flags[id] ?? {};
+      const patch = changes.flags[id] ?? {};
       if (
-        ["outlineMode", "labelStrokeColor", "labelStrokeThickness"].some(
-          (k) => k in defaults || `-=${k}` in defaults,
-        ) ||
-        `-=${id}` in changes.flags
+        "-=" + id in changes.flags ||
+        ["PlayerIconState", "PlayerIconPath"].some((key) => key in patch || "-=" + key in patch)
       )
-        canvas.notes?.setAllRenderFlags({ refreshTooltip: true });
+        refreshPlayerIcon();
+      else if (changes.flags[id]) canvas.notes?.setAllRenderFlags({ refreshTooltip: true });
     });
     Hooks.on("renderPoiTpHUD", (hud) => this.#scaleBeneosHud(hud));
   }

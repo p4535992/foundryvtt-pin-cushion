@@ -8,6 +8,8 @@ import test from "node:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { iconStyleFields, noteGroups, optionChanges, playerOptions, sceneOptions } from "../src/scripts/pin-options.js";
 import { MODULE_ID } from "../src/scripts/constants.js";
+import { pinStyle, refreshAppearance } from "../src/scripts/appearance.js";
+import { portablePreset, validatePreset } from "../src/scripts/scene-presets.js";
 import { registerModuleApi, registerModuleSocket } from "../src/scripts/module-registry.js";
 
 test("the public pin specification covers every note sheet control", () => {
@@ -56,6 +58,65 @@ test("scene and pin styles accept the same modes, colors and bounds", () => {
       assert.throws(() => optionChanges(invalid, fields, "style"), TypeError);
     }
   }
+});
+
+test("local inheritance is live and a portable preset contains visual values only", (t) => {
+  const previous = globalThis.game;
+  const defaults = { labelColor: "#223344", labelFontSize: 24, tooltipShowTitle: true, frameMode: "native" };
+  globalThis.game = { settings: { get: (_id, key) => defaults[key] } };
+  t.after(() => {
+    if (previous === undefined) delete globalThis.game;
+    else globalThis.game = previous;
+    refreshAppearance();
+  });
+  const local = {
+    labelFontSize: 40,
+    tooltipShowTitle: false,
+    overlayHideDelay: 0,
+    newPinIcon: "worlds/private/marker.webp",
+    PlayerIconPath: "worlds/private/secret.webp",
+    PlayerIconState: true,
+    visibleDistance: 25,
+    lockPinDrag: true,
+    minZoomLevel: 0.3,
+    pinZoom: { enable: true },
+  };
+  const flags = {};
+  const doc = {
+    fontSize: 32,
+    textColor: "#ffffff",
+    flags: { [MODULE_ID]: flags },
+    parent: { flags: { [MODULE_ID]: local } },
+  };
+  assert.equal(pinStyle(doc, "labelFontSize"), 40);
+  flags.nativeOverrides = { labelFontSize: true };
+  assert.equal(pinStyle(doc, "labelFontSize"), 32);
+  const file = portablePreset(local, 100);
+  const style = validatePreset(JSON.parse(JSON.stringify(file)));
+  assert.equal(style.labelFontSize, 40);
+  assert.equal(style.tooltipShowTitle, false);
+  assert.equal(style.overlayHideDelay, 0);
+  assert.equal(style.labelColor, "#223344");
+  defaults.labelColor = "#33aaff";
+  refreshAppearance();
+  assert.equal(pinStyle(doc, "labelColor"), "#33aaff");
+  assert.equal(file.style.labelColor, "#223344");
+  for (const key of [
+    "newPinIcon",
+    "PlayerIconPath",
+    "PlayerIconState",
+    "visibleDistance",
+    "lockPinDrag",
+    "minZoomLevel",
+    "pinZoom",
+  ]) {
+    assert.equal(Object.hasOwn(style, key), false);
+    assert.throws(() => validatePreset({ ...file, style: { ...style, [key]: local[key] } }));
+  }
+  assert.throws(() => validatePreset({ ...file, version: 2 }));
+  assert.throws(() => validatePreset({ ...file, style: { ...style, labelFontSize: 300 } }));
+  assert.throws(() => validatePreset({ ...file, style: { ...style, labelFont: "worlds/secret" } }));
+  assert.throws(() => validatePreset({ ...file, style: { ...style, frameOpacity: null } }));
 });
 
 test("option patches accept explicit false and zero and reject invalid fields before persistence", () => {

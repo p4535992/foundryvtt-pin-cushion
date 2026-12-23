@@ -104,6 +104,7 @@ export const noteGroups = {
     linkedSection: flag("previewLinkedSection", bool),
     description: flag("tooltipCustomDescription", string),
     textSnippet: flag("previewAsTextSnippet", bool),
+    maxLength: flag("previewMaxLength", number(0, 100000, true)),
     placement: flag(
       "tooltipPlacement",
       choice("nw-alt", "nw", "n", "ne", "ne-alt", "w", "e", "sw-alt", "sw", "s", "se", "se-alt"),
@@ -126,6 +127,7 @@ export const noteGroups = {
     position: flag("overlayPosition", choice("n", "s", "e", "w", "ne", "nw", "se", "sw")),
     background: flag("overlayBackground", color),
     hideDelay: flag("overlayHideDelay", number(0, 5000)),
+    maxWidth: flag("overlayMaxWidth", number(150, 1200, true)),
   },
   navigation: {
     destination: flag("destinationSceneId", string),
@@ -141,11 +143,51 @@ export const pinOptions = Object.fromEntries(
   ),
 );
 
+/** @type {Record<string, OptionField>} */
+export const appearanceFields = {
+  iconTint: color,
+  labelFont: string,
+  labelColor: color,
+  labelFontSize: noteGroups.label.size.type,
+  labelAnchor: noteGroups.label.anchor.type,
+  labelVisibility: pinOptions.labelVisibility,
+  labelStrokeThickness: number(0, 32, true),
+  outlineMode: choice("inherit", ...outline.choices),
+  ...Object.fromEntries(
+    [
+      "labelStrokeColor",
+      "labelStrokeAlpha",
+      "labelShadowEnabled",
+      "labelShadowColor",
+      "labelShadowAlpha",
+      "labelShadowDistance",
+      "labelShadowBlur",
+      "labelShadowAngle",
+      "tooltipPlacement",
+      "tooltipSmartPlacement",
+      "tooltipColor",
+      "tooltipShowTitle",
+      "tooltipShowDescription",
+      "previewMaxLength",
+      "overlayPosition",
+      "overlayBackground",
+      "overlayHideDelay",
+      "overlayMaxWidth",
+      "visibleDistance",
+      "minZoomLevel",
+      "maxZoomLevel",
+      "PlayerIconState",
+      "PlayerIconPath",
+    ].map((key) => [key, pinOptions[key]]),
+  ),
+};
+
 // These are the module-specific controls available on an editable player's sheet.
 export const playerOptions = new Set(["fontIcon", "fontIconColor", "labelVisibility"]);
 /** @type {Record<string, OptionField>} */
 export const sceneOptions = {
   ...iconStyleFields,
+  ...appearanceFields,
   noteConfigProfile: choice("inherit", "essentials", "appearance", "standard", "full"),
   newPinIcon: string,
   newPinSize: number(32, undefined, true),
@@ -154,9 +196,6 @@ export const sceneOptions = {
   previewMode: preview,
   previewFontSize: pixels,
   previewMaxWidth: pixels,
-  outlineMode: outline,
-  labelStrokeColor: color,
-  labelStrokeThickness: number(0, 32, true),
   labelScaleMode: scale,
   labelMinSize: labelSize,
   labelMaxSize: labelSize,

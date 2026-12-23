@@ -1,43 +1,84 @@
-<section class="tab scrollable {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
-    <div class="form-group">
-        <label for="{{rootId}}-note-profile">{{localize "pin-cushion.NoteProfiles.Title"}}</label>
-        <div class="form-fields">
-            <select id="{{rootId}}-note-profile" name="flags.pin-cushion.noteConfigProfile" aria-describedby="{{rootId}}-note-profile-hint">
-                <option value="inherit">{{localize "pin-cushion.NoteProfiles.Inherit"}}</option>
-            </select>
+<section class="tab scrollable pc-scene-tab {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+    <fieldset class="pc-presets">
+        <legend>{{localize "pin-cushion.Styles.presets"}}</legend>
+        <select data-pc-library aria-label="{{localize "pin-cushion.Styles.presets"}}"></select>
+        <div class="pc-preset-actions">
+            <button type="button" data-pc-preset="save"><i class="fa-solid fa-floppy-disk"></i>{{localize "pin-cushion.Styles.save"}}</button>
+            <button type="button" data-pc-preset="apply"><i class="fa-solid fa-check"></i>{{localize "pin-cushion.Styles.apply"}}</button>
+            <button type="button" data-pc-preset="export"><i class="fa-solid fa-download"></i>{{localize "pin-cushion.Styles.export"}}</button>
+            <button type="button" data-pc-preset="import"><i class="fa-solid fa-upload"></i>{{localize "pin-cushion.Styles.import"}}</button>
+            <button type="button" data-pc-preset="delete"><i class="fa-solid fa-trash"></i>{{localize "pin-cushion.Styles.delete"}}</button>
+            <button type="button" data-pc-preset="resetScene"><i class="fa-solid fa-rotate-left"></i>{{localize "pin-cushion.Styles.resetScene"}}</button>
         </div>
-        <p id="{{rootId}}-note-profile-hint" class="hint">{{localize "pin-cushion.NoteProfiles.SceneHint"}}</p>
-    </div>
-    <fieldset data-pc-defaults="icon">
-        <legend>{{localize "pin-cushion.NoteConfig.Icon"}}</legend>
-        <div data-pc-icon-style></div>
+        <p class="hint">{{localize "pin-cushion.Styles.hint"}}</p>
+        <p class="hint" role="status" data-pc-feedback></p>
     </fieldset>
-    <fieldset data-pc-defaults="label">
-        <legend>{{localize "pin-cushion.NoteConfig.Label"}}</legend>
-        <div class="form-group">
-            <label for="{{rootId}}-pin-labels">{{localize "pin-cushion.ScenePins.Always"}}</label>
-            <div class="form-fields">
-                <input id="{{rootId}}-pin-labels" type="checkbox" name="flags.pin-cushion.labelsAlwaysVisible" {{checked source.flags.pin-cushion.labelsAlwaysVisible}} aria-describedby="{{rootId}}-pin-labels-hint">
+    <details class="pc-style-section" open>
+        <summary>{{localize "pin-cushion.Styles.general"}}</summary>
+        <div data-pc-defaults="general">
+            <div class="form-group">
+                <label for="{{rootId}}-note-profile">{{localize "pin-cushion.NoteProfiles.Title"}}</label>
+                <div class="form-fields">
+                    <select id="{{rootId}}-note-profile" name="flags.pin-cushion.noteConfigProfile" aria-describedby="{{rootId}}-note-profile-hint">
+                        <option value="inherit">{{localize "pin-cushion.NoteProfiles.Inherit"}}</option>
+                    </select>
+                </div>
+                <p id="{{rootId}}-note-profile-hint" class="hint">{{localize "pin-cushion.NoteProfiles.SceneHint"}}</p>
             </div>
-            <p class="hint" id="{{rootId}}-pin-labels-hint">{{localize "pin-cushion.ScenePins.AlwaysHint"}}</p>
+            <div data-pc-defaults="creation"></div>
+            <div data-pc-defaults="interaction"></div>
         </div>
-    </fieldset>
-    <fieldset data-pc-defaults="preview">
-        <legend>{{localize "pin-cushion.NoteConfig.Preview"}}</legend>
-        <div class="form-group">
-            <label for="{{rootId}}-preview-font">{{localize "pin-cushion.PreviewSize.Font"}}</label>
-            <div class="form-fields"><input id="{{rootId}}-preview-font" type="number" min="1" step="1" name="flags.pin-cushion.previewFontSize" value="{{source.flags.pin-cushion.previewFontSize}}" placeholder="{{localize "pin-cushion.PreviewSize.WorldDefault"}}" aria-describedby="{{rootId}}-preview-font-hint"></div>
-            <p class="hint" id="{{rootId}}-preview-font-hint">{{localize "pin-cushion.PreviewSize.SceneFontHint"}}</p>
+    </details>
+    <details class="pc-style-section" open>
+        <summary>{{localize "pin-cushion.Styles.icon"}}</summary>
+        <div data-pc-defaults="icon">
+            <div data-pc-icon-style></div>
         </div>
-        <div class="form-group">
-            <label for="{{rootId}}-preview-width">{{localize "pin-cushion.PreviewSize.Width"}}</label>
-            <div class="form-fields"><input id="{{rootId}}-preview-width" type="number" min="1" step="1" name="flags.pin-cushion.previewMaxWidth" value="{{source.flags.pin-cushion.previewMaxWidth}}" placeholder="{{localize "pin-cushion.PreviewSize.WorldDefault"}}" aria-describedby="{{rootId}}-preview-width-hint"></div>
-            <p class="hint" id="{{rootId}}-preview-width-hint">{{localize "pin-cushion.PreviewSize.SceneWidthHint"}}</p>
+    </details>
+    <details class="pc-style-section" open>
+        <summary>{{localize "pin-cushion.Styles.label"}}</summary>
+        <div data-pc-defaults="label">
+            <div class="form-group">
+                <label for="{{rootId}}-pin-labels">{{localize "pin-cushion.ScenePins.Always"}}</label>
+                <div class="form-fields">
+                    <input id="{{rootId}}-pin-labels" type="checkbox" name="flags.pin-cushion.labelsAlwaysVisible" {{checked source.flags.pin-cushion.labelsAlwaysVisible}} aria-describedby="{{rootId}}-pin-labels-hint">
+                </div>
+                <p class="hint" id="{{rootId}}-pin-labels-hint">{{localize "pin-cushion.ScenePins.AlwaysHint"}}</p>
+            </div>
         </div>
-    </fieldset>
-    <fieldset data-pc-defaults="creation"><legend>{{localize "pin-cushion.Defaults.Creation"}}</legend></fieldset>
-    <fieldset data-pc-defaults="interaction"><legend>{{localize "pin-cushion.Defaults.Interaction"}}</legend></fieldset>
-    <fieldset class="pin-cushion-zoom">
-        <legend>{{localize "pin-cushion.PinZoom.Title"}}</legend>
-    </fieldset>
+    </details>
+    <details class="pc-style-section" open>
+        <summary>{{localize "pin-cushion.Styles.effects"}}</summary>
+        <div data-pc-defaults="effects">
+            <p class="hint">{{localize "pin-cushion.Styles.effectsHint"}}</p>
+        </div>
+    </details>
+    <details class="pc-style-section" open>
+        <summary>{{localize "pin-cushion.Styles.preview"}}</summary>
+        <div data-pc-defaults="preview">
+            <div class="form-group">
+                <label for="{{rootId}}-preview-font">{{localize "pin-cushion.PreviewSize.Font"}}</label>
+                <div class="form-fields"><input id="{{rootId}}-preview-font" type="number" min="1" step="1" name="flags.pin-cushion.previewFontSize" value="{{source.flags.pin-cushion.previewFontSize}}" placeholder="{{localize "pin-cushion.PreviewSize.WorldDefault"}}" aria-describedby="{{rootId}}-preview-font-hint"></div>
+                <p class="hint" id="{{rootId}}-preview-font-hint">{{localize "pin-cushion.PreviewSize.SceneFontHint"}}</p>
+            </div>
+            <div class="form-group">
+                <label for="{{rootId}}-preview-width">{{localize "pin-cushion.PreviewSize.Width"}}</label>
+                <div class="form-fields"><input id="{{rootId}}-preview-width" type="number" min="1" step="1" name="flags.pin-cushion.previewMaxWidth" value="{{source.flags.pin-cushion.previewMaxWidth}}" placeholder="{{localize "pin-cushion.PreviewSize.WorldDefault"}}" aria-describedby="{{rootId}}-preview-width-hint"></div>
+                <p class="hint" id="{{rootId}}-preview-width-hint">{{localize "pin-cushion.PreviewSize.SceneWidthHint"}}</p>
+            </div>
+        </div>
+    </details>
+    <details class="pc-style-section" open>
+        <summary>{{localize "pin-cushion.Styles.visibility"}}</summary>
+        <div data-pc-defaults="visibility">
+            <div class="pin-cushion-zoom"></div>
+            <p class="hint">{{localize "pin-cushion.Styles.rangeHint"}}</p>
+        </div>
+    </details>
+    <details class="pc-style-section" open>
+        <summary>{{localize "pin-cushion.Styles.overlay"}}</summary>
+        <div data-pc-defaults="overlay">
+            <p class="hint">{{localize "pin-cushion.Styles.overlayHint"}}</p>
+        </div>
+    </details>
 </section>

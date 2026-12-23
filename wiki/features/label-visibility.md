@@ -1,6 +1,6 @@
 # Always-visible labels and label hiding
 
-To label an entire map, open **Scene Configuration → Pin Cushion → Label**, enable **Always show pin labels** and save. Pins set to **Use scene setting** pick up the change. With the scene option off, inherited labels appear on hover.
+Open **Configure Settings → Pin Cushion → Label appearance** for the world default. To change one map, choose **Configure Scene → Pin Cushion → Label appearance → Label visibility**. The **Always show pin labels** checkbox is a shortcut for switching between **Always** and **On hover**. Use the chain button to [follow the world setting](scene-presets.md).
 
 For a single location, open the note’s **Label** section in the **Appearance**, **Standard** or **Full** profile. Set **Label visibility** and save.
 

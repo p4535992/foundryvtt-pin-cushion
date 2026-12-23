@@ -5,6 +5,7 @@
 
 /** @import { PinRef } from "./pin-api.js" */
 
+import { pinStyle } from "./appearance.js";
 import CONSTANTS from "./constants.js";
 import { AdvancedPins } from "./advanced-pins.js";
 import { SimpleFog } from "./simple-fog.js";
@@ -43,7 +44,7 @@ export function registerPreviewHooks(state) {
     if (hud.element?.matches(":hover") || hud.element?.contains(document.activeElement)) return;
     // Give the pointer time to cross the gap between a pin and its ordinary journal preview.
     const delay = AdvancedPins.overlay(note)
-      ? Math.max(0, Math.min(5000, Number(note.document.getFlag(CONSTANTS.MODULE_ID, "overlayHideDelay") ?? 300)))
+      ? Math.max(0, Math.min(5000, Number(pinStyle(note.document, "overlayHideDelay"))))
       : 300;
     hideTimer = setTimeout(close, delay);
   };
