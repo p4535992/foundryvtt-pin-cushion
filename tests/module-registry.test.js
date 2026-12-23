@@ -10,6 +10,8 @@ import { iconStyleFields, noteGroups, optionChanges, playerOptions, sceneOptions
 import { MODULE_ID } from "../src/scripts/constants.js";
 import { pinStyle, refreshAppearance } from "../src/scripts/appearance.js";
 import { portablePreset, validatePreset } from "../src/scripts/scene-presets.js";
+import { captureContent, reviewContent } from "../src/scripts/pin-content.js";
+import { exportPinPreset, pinStylePatch, readPinPreset } from "../src/scripts/pin-presets.js";
 import { registerModuleApi, registerModuleSocket } from "../src/scripts/module-registry.js";
 
 test("the public pin specification covers every note sheet control", () => {
@@ -60,7 +62,7 @@ test("scene and pin styles accept the same modes, colors and bounds", () => {
   }
 });
 
-test("local inheritance is live and a portable preset contains visual values only", (t) => {
+test("v2 styles resolve inherited values and transfer relative icons and distance and zoom limits", (t) => {
   const previous = globalThis.game;
   const defaults = { labelColor: "#223344", labelFontSize: 24, tooltipShowTitle: true, frameMode: "native" };
   globalThis.game = { settings: { get: (_id, key) => defaults[key] } };
@@ -79,7 +81,7 @@ test("local inheritance is live and a portable preset contains visual values onl
     visibleDistance: 25,
     lockPinDrag: true,
     minZoomLevel: 0.3,
-    pinZoom: { enable: true },
+    pinZoom: { enable: true, minScale: 0.75, maxScale: 1.2, zoomFloor: 0.3, zoomCeil: 3, hudScale: 0.8 },
   };
   const flags = {};
   const doc = {
@@ -101,22 +103,289 @@ test("local inheritance is live and a portable preset contains visual values onl
   refreshAppearance();
   assert.equal(pinStyle(doc, "labelColor"), "#33aaff");
   assert.equal(file.style.labelColor, "#223344");
-  for (const key of [
-    "newPinIcon",
-    "PlayerIconPath",
-    "PlayerIconState",
-    "visibleDistance",
-    "lockPinDrag",
-    "minZoomLevel",
-    "pinZoom",
-  ]) {
+  const pin = { style: { image: local.newPinIcon, iconSize: 74, ratio: 1.2, textBend: 0, textOnly: false } };
+  const exported = exportPinPreset(pin, doc.parent);
+  assert.equal(exported.style.labelColor, "#33aaff");
+  assert.equal(exported.style.labelFontSize, 40);
+  assert.equal(exported.style.iconSize, 74);
+  assert.equal(exported.style.textBend, 0);
+  assert.equal(exported.style.textOnly, false);
+  assert.equal(exported.style.tooltipShowTitle, false);
+  assert.equal(exported.version, 2);
+  assert.equal(exported.style.image, local.newPinIcon);
+  assert.equal(exported.style.PlayerIconPath, local.PlayerIconPath);
+  assert.equal(exported.style.PlayerIconState, true);
+  assert.equal(exported.style.visibleDistance, 25);
+  assert.equal(exported.style.minZoomLevel, 0.3);
+  assert.equal(exported.style.maxZoomLevel, 0);
+  assert.equal("pinZoom" in exported.style, false);
+  assert.equal(pin.style.image, local.newPinIcon);
+  assert.equal(Object.hasOwn(pin.style, "labelColor"), false);
+  const imported = readPinPreset(JSON.parse(JSON.stringify(exported)));
+  assert.deepEqual(exportPinPreset(imported, {}), exported);
+  assert.equal(file.version, 2);
+  for (const key of ["newPinIcon", "PlayerIconPath", "PlayerIconState", "visibleDistance", "minZoomLevel", "pinZoom"])
+    assert.deepEqual(style[key], local[key]);
+  const adapted = readPinPreset(file);
+  assert.equal(adapted.style.image, local.newPinIcon);
+  assert.equal("pinZoom" in adapted.style, false);
+  assert.deepEqual(file.style.pinZoom, local.pinZoom);
+  const cleared = exportPinPreset(
+    { style: { visibleDistance: 0, minZoomLevel: 0, PlayerIconState: false } },
+    doc.parent,
+  );
+  assert.equal(cleared.style.visibleDistance, 0);
+  assert.equal(cleared.style.minZoomLevel, 0);
+  assert.equal(cleared.style.PlayerIconState, false);
+  for (const key of ["visibleUsers", "ownership", "newPinSize", "lockPinDrag", "noteConfigProfile", "entryId"]) {
     assert.equal(Object.hasOwn(style, key), false);
-    assert.throws(() => validatePreset({ ...file, style: { ...style, [key]: local[key] } }));
+    assert.throws(() => validatePreset({ ...file, style: { ...style, [key]: true } }));
   }
-  assert.throws(() => validatePreset({ ...file, version: 2 }));
+  assert.throws(() => validatePreset({ ...file, version: 1 }));
+  assert.throws(() => validatePreset({ ...file, version: 3 }));
   assert.throws(() => validatePreset({ ...file, style: { ...style, labelFontSize: 300 } }));
   assert.throws(() => validatePreset({ ...file, style: { ...style, labelFont: "worlds/secret" } }));
   assert.throws(() => validatePreset({ ...file, style: { ...style, frameOpacity: null } }));
+});
+
+test("pin import accepts scene styles and rejects nonvisual or malformed data", () => {
+  const file = JSON.parse(readFileSync(new URL("../wiki/presets/city.json", import.meta.url), "utf8"));
+  assert.deepEqual(readPinPreset(file), { portable: true, style: file.style });
+  const pin = { ...file, format: "pin-cushion.pin-style", style: { ...file.style, fontIcon: "solid:castle" } };
+  assert.equal(readPinPreset(pin).style.fontIcon, "solid:castle");
+  assert.throws(() => readPinPreset({ ...pin, version: 3 }));
+  assert.throws(() => readPinPreset({ ...pin, name: "Library name" }));
+  assert.throws(() => readPinPreset({ ...pin, style: { iconSize: 64 } }));
+  for (const [key, value] of Object.entries({
+    image: "worlds/private/marker.webp",
+    overlayHtml: "<p>text</p>",
+    visibleUsers: ["user"],
+    entryId: "journal",
+    gmNote: "private",
+    text: "pin",
+    labelFontSize: 2000,
+    frameMode: "inherit",
+    iconSize: -1,
+    textOnly: null,
+    fontIcon: "solid:<script>",
+  })) {
+    assert.throws(() => readPinPreset({ ...pin, style: { ...pin.style, [key]: value } }), undefined, key);
+  }
+});
+
+test("v2 imports check image paths and zoom ranges before saving", () => {
+  const file = JSON.parse(readFileSync(new URL("../wiki/presets/city.json", import.meta.url), "utf8"));
+  const scene = (options) => validatePreset({ ...file, version: 2, style: { ...file.style, ...options } });
+  const pin = (options) =>
+    readPinPreset({ format: "pin-cushion.pin-style", version: 2, style: { ...file.style, ...options } });
+  for (const path of [
+    "https://example.org/a.png",
+    "//example.org/a.png",
+    "../a.png",
+    "%2e%2e/a.png",
+    "a.png?token=key",
+    "a.html",
+    "file:///a.svg",
+  ]) {
+    assert.throws(() => scene({ newPinIcon: path }));
+    assert.throws(() => pin({ image: path }));
+    assert.throws(() => pin({ PlayerIconState: true, PlayerIconPath: path }));
+  }
+  assert.equal(pin({ image: "icons/my%20town.svg" }).style.image, "icons/my%20town.svg");
+  assert.throws(() => pin({ minZoomLevel: 2, maxZoomLevel: 1 }));
+  assert.throws(() => pin({ visibleDistance: -1 }));
+  assert.throws(() => scene({ pinZoom: { minScale: 2, maxScale: 1 } }));
+  assert.throws(() => scene({ pinZoom: { zoomFloor: 4, zoomCeil: 2 } }));
+  assert.throws(() => scene({ pinZoom: { pinLocker: true } }));
+  assert.throws(() => scene({ pinZoom: { enable: null } }));
+  assert.throws(() => pin({ PlayerIconState: true }));
+});
+
+test("version 3 stores public content separately and batch edits only use style", () => {
+  const { style } = JSON.parse(readFileSync(new URL("../wiki/presets/city.json", import.meta.url), "utf8"));
+  const content = {
+    text: "Gate",
+    entryId: "journal",
+    pageId: "tower",
+    anchor: "west",
+    destinationSceneId: "city",
+    tooltipCustomDescription: "Inside the gate",
+    overlayHtml: "<p><strong>Open</strong></p>",
+    overlayImage: "icons/svg/door-open.svg",
+    overlayEnabled: true,
+    previewLinkedSection: true,
+  };
+  const entry = { portable: true, style, content };
+  const file = exportPinPreset(entry);
+  assert.equal(file.version, 3);
+  assert.deepEqual(readPinPreset(JSON.parse(JSON.stringify(file))), entry);
+  assert.equal(exportPinPreset({ portable: true, style }).version, 2);
+  assert.throws(() => readPinPreset({ ...file, version: 2 }));
+  assert.throws(() => readPinPreset({ ...file, style: { ...style, text: "wrong group" } }));
+  const groups = new Set(Object.keys(noteGroups));
+  assert.deepEqual(pinStylePatch(entry, groups), pinStylePatch({ portable: true, style }, groups));
+  for (const bad of [
+    null,
+    {},
+    [],
+    { pageId: "missing" },
+    { anchor: "missing" },
+    { entryId: 0 },
+    { text: null },
+    { entryId: "journal", pageId: "page", previewArtwork: "JournalEntry.other.JournalEntryPage.page#abc" },
+    { destinationSceneId: "wrong.id" },
+    { overlayGMOnly: false },
+    { gmNote: "secret" },
+    { overlayPage: "private" },
+    { visibleUsers: ["player"] },
+    { ownership: {} },
+    { overlayImage: "../private.png" },
+    { showImageExplicitSource: "https://example.org/a.png" },
+    { overlayHtml: '<section class="secret">secret</section>' },
+    { tooltipCustomDescription: '<img src="local.png">' },
+    { overlayHtml: "@UUID[User.private]" },
+    { tooltipCustomDescription: "@Macro[test]" },
+    { text: "<strong>unsafe</strong>" },
+    { overlayEnabled: "true" },
+    { previewLinkedSection: true },
+    { tooltipCustomDescription: "x".repeat(24577) },
+  ])
+    assert.throws(() => readPinPreset({ ...file, content: bad }));
+});
+
+test("capture reads draft links and public fields without GM-only data or fallback titles", () => {
+  const inputs = new Map([
+    ["text", { value: "" }],
+    ["flags.anchor.slug", { value: "new-heading" }],
+    ["flags.pin-cushion.overlayGMOnly", { type: "checkbox", checked: true }],
+    ["flags.pin-cushion.tooltipCustomDescription", { value: "Public draft", dataset: {} }],
+  ]);
+  const form = {
+    elements: { entryId: { value: "book" }, pageId: { value: "page" }, namedItem: (key) => inputs.get(key) },
+    querySelector: (selector) => inputs.get(selector.split('"')[1]),
+  };
+  const note = { text: "Title", entryId: "book", pageId: "page", flags: { anchor: { slug: "old" } } };
+  const flags = {
+    overlayEnabled: true,
+    overlayHtml: "secret",
+    overlayPage: "hidden",
+    gmNote: "GM",
+    visibleUsers: ["a"],
+    tooltipCustomDescription: "old",
+  };
+  assert.deepEqual(captureContent(form, note, flags), {
+    entryId: "book",
+    pageId: "page",
+    anchor: "new-heading",
+    previewLinkedSection: false,
+    tooltipCustomDescription: "Public draft",
+    showImage: false,
+  });
+});
+
+test("review skips missing document groups and checks the original preset again after restoration", async (t) => {
+  const previous = { game: globalThis.game, foundry: globalThis.foundry };
+  t.after(() => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete globalThis[key];
+      else globalThis[key] = value;
+    }
+  });
+  const journal = new Map(),
+    scenes = new Map();
+  globalThis.game = {
+    journal,
+    scenes,
+    user: { isGM: true },
+    i18n: { localize: (key) => key },
+    settings: { get: () => false },
+  };
+  globalThis.foundry = { utils: { fromUuid: async (path) => (path === "Scene.city" ? scenes.get("city") : null) } };
+  const content = Object.freeze({
+    text: "Gate",
+    entryId: "book",
+    pageId: "page",
+    destinationSceneId: "city",
+    tooltipCustomDescription: "See @UUID[Scene.city]",
+    showImage: false,
+    overlayEnabled: true,
+    overlayHtml: "<p>Guard</p>",
+  });
+  const initial = await reviewContent(content, true);
+  assert.deepEqual(initial.values, { text: "Gate" });
+  assert.deepEqual(initial.missing, ["JournalEntry.book.JournalEntryPage.page", "Scene.city"]);
+  assert.equal(initial.protectedOverlay, true);
+  const pages = new Map();
+  journal.set("book", { name: "Gate book", visible: true, pages });
+  scenes.set("city", { name: "City", visible: true });
+  pages.set("page", { name: "Tower", visible: false });
+  assert.equal((await reviewContent(content)).values.entryId, undefined);
+  pages.get("page").visible = true;
+  const resolved = await reviewContent(content);
+  assert.deepEqual(resolved.missing, []);
+  assert.deepEqual(resolved.values, content);
+  const heading = await reviewContent({ ...content, anchor: "unavailable" });
+  assert.equal(heading.values.entryId, undefined);
+  assert.deepEqual(heading.missing, ["JournalEntry.book.JournalEntryPage.page#unavailable"]);
+  assert.deepEqual((await reviewContent(content, false, true)).values, {});
+});
+
+test("the Note Palette maps only the selected preset groups to the pin API", () => {
+  const entry = {
+    portable: true,
+    style: {
+      iconSize: 85,
+      frameMode: "none",
+      iconTint: "#99aa77",
+      labelFont: "Arial",
+      labelOffsetX: 9,
+      labelShadowEnabled: false,
+      labelStrokeThickness: 0,
+      tooltipShowDescription: false,
+      overlayHideDelay: 0,
+      image: "icons/svg/book.svg",
+      PlayerIconPath: "icons/svg/eye.svg",
+      PlayerIconState: true,
+      visibleDistance: 0,
+      minZoomLevel: 0.1,
+      maxZoomLevel: 0,
+    },
+  };
+  assert.deepEqual(pinStylePatch(entry, new Set(["icon", "label", "effects", "preview"])), {
+    icon: { size: 85, frameMode: "none", tint: "#99aa77" },
+    label: { font: "Arial", offsetX: 9 },
+    shadow: { enabled: false },
+    outline: { width: 0 },
+    preview: { showDescription: false },
+    overlay: { hideDelay: 0 },
+  });
+  assert.deepEqual(pinStylePatch(entry, new Set(["artwork", "visibility"])), {
+    icon: { image: entry.style.image, usePlayerImage: true, playerImage: entry.style.PlayerIconPath },
+    visibility: { distance: 0, minZoom: 0.1, maxZoom: 0 },
+  });
+  assert.deepEqual(pinStylePatch(entry, new Set(["artwork", "label"]), ["image", "PlayerIconPath", "labelFont"]), {
+    label: { offsetX: 9 },
+  });
+  assert.deepEqual(pinStylePatch(entry, new Set()), {});
+  assert.throws(() => pinStylePatch({ style: { gmNote: "secret" } }, new Set(["label"])));
+  assert.throws(() => pinStylePatch({ style: { showOnlyToGM: true } }, new Set(["visibility"])));
+});
+
+test("palette reset and local presets restore inheritance without clearing pin content", () => {
+  const reset = pinStylePatch(null, new Set(["label", "icon", "artwork", "visibility"]));
+  assert.equal(reset.label.font, null);
+  assert.equal(reset.label.color, null);
+  assert.equal(reset.icon.frameMode, null);
+  assert.equal(reset.icon.playerImage, null);
+  assert.deepEqual(reset.visibility, { distance: null, minZoom: null, maxZoom: null });
+  for (const key of ["image", "size", "font", "ratio"]) assert.equal(Object.hasOwn(reset.icon, key), false);
+  for (const key of ["text", "gmText", "offsetX", "textOnly"]) assert.equal(Object.hasOwn(reset.label, key), false);
+  const local = pinStylePatch({ portable: false, style: { labelFontSize: 42 } }, new Set(["label", "visibility"]));
+  assert.equal(local.label.size, 42);
+  assert.equal(local.label.color, null);
+  assert.equal(Object.hasOwn(local, "visibility"), false);
+  const old = JSON.parse(readFileSync(new URL("../wiki/presets/city.json", import.meta.url), "utf8"));
+  assert.deepEqual(pinStylePatch(readPinPreset(old), new Set(["visibility", "artwork"])), {});
 });
 
 test("option patches accept explicit false and zero and reject invalid fields before persistence", () => {

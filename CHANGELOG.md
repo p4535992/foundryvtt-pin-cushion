@@ -4,9 +4,21 @@
 
 ### Added
 
+- [Pin presets](wiki/features/pin-presets.md#include-public-content-and-links) can include public note content and document links. Review unavailable references on import and apply. Missing links leave the corresponding destination fields unchanged.
+
+- GMs can apply a preset, paste a style or restore scene inheritance for selected map notes from the Foundry v14 palette. Choose which settings to include and confirm the note count. [Bulk styles](wiki/features/pin-presets.md#style-several-notes-at-once)
+
+- Pin and scene preset exports now include relative icon paths, alternative player icons, distance and zoom limits. If an image is unavailable, the import preview lists the missing paths and the destination keeps its icons. Version 1 files still work.
+
+- GMs can copy and paste styles between notes, save named pin presets and import or export JSON from the **Appearance**, **Standard** and **Full** sheets. [Pin presets](wiki/features/pin-presets.md)
+
 - Inherit icon tint, label styling, hover previews, overlay appearance and visibility limits from the world or scene. Save local scene presets and share visual styles between Foundry servers with a validated JSON file. [Guide and example presets](wiki/features/scene-presets.md)
 
 - GMs can hide or customize Foundry v14’s black pin frames and shaded backgrounds independently. Choose world defaults, override them per scene or pin, and adjust colors, opacity and frame width. Existing visibility choices, hover highlights, selection and GM status borders are preserved. [#126](https://github.com/p4535992/foundryvtt-pin-cushion/issues/126)
+
+### Fixed
+
+- Opening Baileywiki Mass Edit no longer selects inherited tint, font size and text color for an unintended update. Applying a preset also selects the corresponding image fields in Mass Edit.
 
 ## [14.0.2] - 2026-12-19
 

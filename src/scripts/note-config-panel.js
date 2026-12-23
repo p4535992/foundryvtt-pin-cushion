@@ -113,6 +113,7 @@ export async function renderNotePanel(profile, data) {
   const templates = foundry.applications.handlebars;
   const partials = { pcNoteIconPicker: `${base}/note-icon-picker.hbs` };
   if (["appearance", "standard"].includes(profile)) partials.pcNoteAppearance = `${base}/note-appearance.hbs`;
+  if (profile !== "essentials" && data.canManage) partials.pcNotePresets = base + "/note-presets.hbs";
   if (profile !== "essentials") partials.pcNoteToggle = `${base}/note-toggle.hbs`;
   await templates.loadTemplates(partials);
   return templates.renderTemplate(`${base}/note-config-${profile}.hbs`, data);
@@ -185,11 +186,11 @@ export function addNoteFieldHint(app, group, control, key) {
  */
 export function prepareNotePanel(app, panel) {
   panel.closest("form").addEventListener("change", changeArtworkPage);
-  const sections = panel.querySelectorAll("details[data-section]");
+  const sections = panel.querySelectorAll("details[data-section], details[data-pc-pin-presets]");
   const state = openSections.get(app) ?? new Map();
   openSections.set(app, state);
   for (const section of sections) {
-    const key = section.dataset.section;
+    const key = section.dataset.section ?? "presets";
     if (state.has(key)) section.open = state.get(key);
     section.addEventListener("toggle", () => {
       if (panel.isConnected) state.set(key, section.open);

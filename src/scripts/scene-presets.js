@@ -1,16 +1,16 @@
 /**
- * Local presets remember overrides. Only an explicit set of visual fields can travel between worlds.
+ * Store local overrides and transfer versioned styles between worlds.
  * @module
  */
 import { MODULE_ID as id } from "./constants.js";
 import { initialStyle, worldStyle } from "./appearance.js";
 import { iconStyle } from "./icon-style.js";
 import { appearanceFields, iconStyleFields, optionChanges, record, sceneOptions } from "./pin-options.js";
-import { applyControl, controlFor, styleLabel, tr } from "./style-controls.js";
+import { applyControl, controlFor, styleChoice, styleLabel, tr } from "./style-controls.js";
 
 const library = "scenePresets";
 const format = "pin-cushion.scene-style";
-const portableKeys = [
+const visualKeys = [
   "frameMode",
   "frameColor",
   "frameWidth",
@@ -51,11 +51,44 @@ const portableKeys = [
   "overlayMaxWidth",
   "overlayHideDelay",
 ];
-const portableFields = Object.fromEntries(portableKeys.map((key) => [key, sceneOptions[key]]));
+export const transferKeys = ["visibleDistance", "minZoomLevel", "maxZoomLevel", "PlayerIconState", "PlayerIconPath"];
+export const portableKeys = [...visualKeys, ...transferKeys];
+const portableFields = Object.fromEntries(
+  [...portableKeys, "newPinIcon", "pinZoom"].map((key) => [key, sceneOptions[key]]),
+);
+const imageKeys = ["newPinIcon", "image", "PlayerIconPath"];
+
+/** Accept only image paths relative to the Foundry data directory.
+ * @param {string} path - Foundry asset path.
+ */
+export function localImage(path) {
+  if (typeof path !== "string" || path.length > 2048 || path !== path.trim()) return false;
+  try {
+    const decoded = decodeURIComponent(path);
+    return (
+      !/[\\:?#<>"\p{Cc}]|%[a-f\d]{2}/iu.test(decoded) &&
+      !decoded.split("/").some((part) => !part.trim() || part === "." || part === "..") &&
+      /\.(?:avif|apng|bmp|gif|jpe?g|png|svg|webp)$/i.test(path)
+    );
+  } catch {
+    return false;
+  }
+}
 
 /** Register the world library independently of the files that GMs exchange. */
 export function registerPresets() {
-  game.settings.register(id, library, { scope: "world", config: false, type: Array, default: [] });
+  for (const key of [library, "pinPresets"])
+    game.settings.register(id, key, {
+      scope: "world",
+      config: false,
+      type: Array,
+      default: [],
+      onChange: () => {
+        // A GM can keep both source and destination sheets open.
+        for (const select of document.querySelectorAll('[data-pc-library="' + key + '"]'))
+          select.dispatchEvent(new Event("pc-library-changed"));
+      },
+    });
 }
 
 /** Check the whole file before presenting or applying any settings.
@@ -63,26 +96,40 @@ export function registerPresets() {
  */
 export function validatePreset(file) {
   record(file, "preset");
-  if (file.format !== format || file.version !== 1 || Object.keys(file).length !== 3)
+  if (file.format !== format || ![1, 2].includes(file.version) || Object.keys(file).length !== 3)
     throw new TypeError("Unsupported preset format.");
   const style = record(file.style, "style");
   if (
-    Object.keys(style).length !== portableKeys.length ||
+    (file.version === 1 && Object.keys(style).length !== visualKeys.length) ||
+    visualKeys.some((key) => !Object.hasOwn(style, key)) ||
     Object.values(style).some((value) => value == null || value === "inherit")
   )
     throw new TypeError("Incomplete style.");
+  if (Object.hasOwn(style, "pinZoom")) {
+    const zoom = record(style.pinZoom, "zoom");
+    if (
+      Object.values(zoom).some((value) => value == null) ||
+      (zoom.minScale ?? 1) > (zoom.maxScale ?? 1) ||
+      (zoom.zoomFloor ?? 0.1) > zoom.zoomCeil
+    )
+      throw new RangeError("Invalid zoom settings.");
+  }
   optionChanges(style, portableFields, "style");
+  for (const key of ["newPinIcon", "PlayerIconPath"])
+    if (Object.hasOwn(style, key) && !localImage(style[key])) throw new TypeError("Invalid image path.");
+  if (style.PlayerIconState && !style.PlayerIconPath) throw new TypeError("Missing player image.");
+  if (style.maxZoomLevel > 0 && style.minZoomLevel > style.maxZoomLevel) throw new RangeError("Invalid zoom range.");
   if (typeof style.labelFont !== "string" || style.labelFont.length > 128 || /[<>\\/{};:\p{Cc}]/u.test(style.labelFont))
     throw new TypeError("Invalid font.");
   if (style.labelMinSize > style.labelMaxSize) throw new RangeError("Invalid size bounds.");
-  return Object.fromEntries(portableKeys.map((key) => [key, style[key]]));
+  return { ...style };
 }
 
 /** Resolve the original world's visual inheritance at export time.
  * @param {object} overrides - Local settings on the source scene.
  * @param {number} gridSize - Source map grid size for automatic preview text.
  */
-export function portablePreset(overrides, gridSize) {
+export function resolvedStyle(overrides, gridSize) {
   const scene = { flags: { [id]: overrides } };
   const base = {
     ...iconStyle(scene),
@@ -94,13 +141,45 @@ export function portablePreset(overrides, gridSize) {
     previewMaxWidth: Math.max(1, Math.round(Number(game.settings.get(id, "maxWidth")) || 400)),
   };
   const style = {};
-  for (const key of portableKeys) {
+  for (const key of visualKeys) {
     if (Object.hasOwn(appearanceFields, key)) style[key] = overrides[key] ?? worldStyle(key);
     else if (key.startsWith("frame") || key.startsWith("background")) style[key] = base[key];
     else style[key] = overrides[key] ?? base[key];
     if (style[key] === "inherit") style[key] = base[key] ?? worldStyle(key);
   }
-  const file = { format, version: 1, style };
+  // Keep explicit zeroes but avoid clearing limits on the destination for a plain style.
+  for (const key of ["visibleDistance", "minZoomLevel", "maxZoomLevel"]) {
+    const value = overrides[key] ?? worldStyle(key);
+    if (overrides[key] != null || value > 0) style[key] = value;
+  }
+  if ("minZoomLevel" in style || "maxZoomLevel" in style) {
+    style.minZoomLevel ??= 0;
+    style.maxZoomLevel ??= 0;
+  }
+  const enabled = overrides.PlayerIconState ?? worldStyle("PlayerIconState");
+  const path = overrides.PlayerIconPath ?? worldStyle("PlayerIconPath");
+  if (enabled || overrides.PlayerIconPath || overrides.PlayerIconState != null) {
+    if (localImage(path)) style.PlayerIconPath = path;
+    if (style.PlayerIconPath || !enabled) style.PlayerIconState = enabled;
+  }
+  return style;
+}
+
+/** Add only scene-specific defaults that can be used on another map.
+ * @param {object} overrides - Scene draft or named preset.
+ * @param {number} gridSize - Source map grid size.
+ */
+export function portablePreset(overrides, gridSize) {
+  const style = resolvedStyle(overrides, gridSize);
+  if (localImage(overrides.newPinIcon)) style.newPinIcon = overrides.newPinIcon;
+  if (overrides.pinZoom) {
+    style.pinZoom = Object.fromEntries(
+      Object.keys(sceneOptions.pinZoom.fields)
+        .filter((key) => overrides.pinZoom[key] != null)
+        .map((key) => [key, overrides.pinZoom[key]]),
+    );
+  }
+  const file = { format, version: 2, style };
   validatePreset(file);
   return file;
 }
@@ -136,7 +215,7 @@ function snapshot(root) {
  */
 function apply(root, preset) {
   const { style, portable } = preset;
-  if (portable) validatePreset({ format, version: 1, style });
+  if (portable) validatePreset({ format, version: 2, style });
   else optionChanges(style, sceneOptions, "preset");
   const fallback = {
     noteConfigProfile: "inherit",
@@ -148,10 +227,11 @@ function apply(root, preset) {
     labelMaxSize: 48,
     lockPinDrag: false,
   };
-  for (const key of portable ? portableKeys : Object.keys(sceneOptions)) {
+  for (const key of portable ? Object.keys(style) : Object.keys(sceneOptions)) {
     if (key === "labelsAlwaysVisible") continue;
     if (key === "pinZoom") {
       for (const part of Object.keys(sceneOptions.pinZoom.fields)) {
+        if (portable && !Object.hasOwn(style.pinZoom, part)) continue;
         const control = controlFor(root, "pinZoom." + part);
         const fallback = part === "enable" ? false : Number(control.dataset.pcZoomDefault);
         control.dataset.pcPresetZoom = part;
@@ -186,20 +266,90 @@ function title(key) {
   };
   if (names[key]) return game.i18n.localize(id + "." + names[key]);
   if (key.startsWith("pinZoom.")) return game.i18n.localize(id + ".PinZoom." + key.slice(8));
+  if (
+    [
+      "iconSize",
+      "fontIconColor",
+      "fontIcon",
+      "image",
+      "ratio",
+      "textOnly",
+      "textWidth",
+      "textBend",
+      "textRotation",
+      "labelOffsetX",
+      "labelOffsetY",
+    ].includes(key)
+  )
+    return tr(key);
   const scope = key.startsWith("frame") || key.startsWith("background") ? "IconStyle" : "Defaults";
   const text = game.i18n.localize(id + "." + scope + "." + key);
   return text.startsWith(id + ".") ? key : text;
 }
 
-/** Preview data as text. Never insert an imported value into a template.
- * @param {object} preset - Preset to inspect.
+/** Check imported paths again when applying, so that installing a missing file fixes the saved preset.
+ * @param {object} preset - Library entry or validated import.
  */
-function preview(preset) {
+export async function unavailableImages(preset) {
+  if (!preset.portable) return [];
+  return missingImages(preset.style, imageKeys);
+}
+
+/** Check local assets independently of the field group that uses them.
+ * @param {object} values - User supplied asset paths.
+ * @param {string[]} fields - Allowed image field names.
+ */
+export async function missingImages(values, fields) {
+  const keys = fields.filter((key) => values[key]);
+  const available = await Promise.all(
+    keys.map(async (key) => {
+      const path = values[key];
+      if (!localImage(path)) return false;
+      let url;
+      try {
+        const response = await fetch(path, {
+          mode: "same-origin",
+          redirect: "error",
+          signal: AbortSignal.timeout(5000),
+        });
+        if (!response.ok) return false;
+        url = URL.createObjectURL(await response.blob());
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        return true;
+      } catch {
+        return false;
+      } finally {
+        if (url) URL.revokeObjectURL(url);
+      }
+    }),
+  );
+  return keys.filter((_, index) => !available[index]);
+}
+
+/** Preview data as text. Never insert an imported value into a template.
+ * @param {boolean} pin - Whether the preset belongs to the note library.
+ * @param {object} preset - Preset to inspect.
+ * @param {string[]} unavailable - Image fields that will be skipped.
+ * @param {object} [review] - Resolved public content and missing document references.
+ * @param {boolean} [applying] - Offer an independent confirmation to replace content.
+ */
+function preview(preset, pin, unavailable, review, applying = false) {
   const panel = document.createElement("section");
   panel.className = "pc-preset-review";
+  if (review) panel.classList.add("pc-with-content");
   const intro = document.createElement("p");
-  intro.textContent = tr(preset.portable ? "portableHint" : "localHint");
-  panel.append(intro);
+  intro.textContent = tr(
+    pin ? (preset.portable ? "pinPortableHint" : "pinLocalHint") : preset.portable ? "portableHint" : "localHint",
+  );
+  if (!review) panel.append(intro);
+  if (unavailable.length) {
+    const warning = document.createElement("p");
+    warning.className = "notification warning";
+    warning.textContent = tr("missingImage") + " " + unavailable.map((key) => preset.style[key]).join(", ");
+    panel.append(warning);
+  }
   const missing = preset.style.labelFont && !Object.hasOwn(CONFIG.fontDefinitions, preset.style.labelFont);
   if (missing) {
     const warning = document.createElement("p");
@@ -207,6 +357,39 @@ function preview(preset) {
     panel.append(warning);
   }
   const list = document.createElement("dl");
+  if (review) {
+    const message = (text, warning = false) => {
+      const row = document.createElement("p");
+      if (warning) row.className = "notification warning";
+      row.textContent = text;
+      panel.append(row);
+    };
+    if (review.missing.length) {
+      const references = review.missing.map((ref) =>
+        ref
+          .replace(/^(JournalEntry|Scene)\./, (_, type) => game.i18n.localize("DOCUMENT." + type) + " ")
+          .replace(".JournalEntryPage.", " / " + game.i18n.localize("DOCUMENT.JournalEntryPage") + " "),
+      );
+      message([tr("missingLinks"), ...references.map((ref) => "• " + ref)].join("\n"), true);
+    }
+    if (review.protectedOverlay && applying) message(tr("keepPrivate"));
+    if (!applying) message(tr("contentHint"));
+    else if (Object.keys(review.values).length) {
+      const option = document.createElement("label");
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.dataset.pcApplyContent = "";
+      option.append(check, " " + tr("applyContent"));
+      panel.append(option);
+    } else message(tr("onlyStyle"));
+    for (const [name, value] of review.rows) {
+      const term = document.createElement("dt");
+      const detail = document.createElement("dd");
+      term.textContent = name;
+      detail.textContent = value;
+      list.append(term, detail);
+    }
+  }
   const rows = Object.entries(preset.style).flatMap(([key, value]) =>
     key === "pinZoom" ? Object.entries(value).map(([field, v]) => ["pinZoom." + field, v]) : [[key, value]],
   );
@@ -214,7 +397,8 @@ function preview(preset) {
     const label = document.createElement("dt");
     label.textContent = title(key);
     const detail = document.createElement("dd");
-    detail.textContent = typeof value === "boolean" ? (value ? "✓" : "✗") : String(value === "" ? "—" : value);
+    if (portableFields[key]?.type === "choice") detail.textContent = styleChoice(key, value);
+    else detail.textContent = typeof value === "boolean" ? (value ? "✓" : "✗") : String(value === "" ? "—" : value);
     if (/^#[a-f0-9]{6}$/i.test(String(value))) detail.style.borderInlineStart = "1em solid " + value;
     list.append(label, detail);
   }
@@ -227,7 +411,25 @@ function preview(preset) {
  * @param {HTMLElement} root - Pin Cushion tab.
  */
 export function renderPresets(app, root) {
+  bindPresetLibrary(app, root, {
+    library,
+    capture: () => ({ portable: false, style: snapshot(root) }),
+    encode: (entry) =>
+      entry.portable ? { format, version: 2, style: entry.style } : portablePreset(entry.style, app.document.grid.size),
+    decode: (file) => ({ portable: true, style: validatePreset(file) }),
+    apply: (entry) => apply(root, entry),
+    filename: "pin-cushion-style.json",
+  });
+}
+
+/** Bind the common save, preview, export and import operations to one draft editor.
+ * @param {object} app - Foundry sheet.
+ * @param {HTMLElement} root - Form containing the preset controls.
+ * @param {object} editor - Library key and callbacks for this sheet's data format.
+ */
+export function bindPresetLibrary(app, root, editor) {
   const section = root.querySelector(".pc-presets");
+  const pin = editor.library === "pinPresets";
   if (!game.user.isGM || !app.isEditable) {
     section.remove();
     return;
@@ -235,41 +437,45 @@ export function renderPresets(app, root) {
   const Dialog = foundry.applications.api.DialogV2;
   const select = section.querySelector("[data-pc-library]");
   const feedback = section.querySelector("[data-pc-feedback]");
-  const entries = () => game.settings.get(id, library);
+  const entries = () => game.settings.get(id, editor.library);
   const populate = (selected) => {
     select.replaceChildren(new Option(tr("current"), ""));
-    for (const entry of entries()) select.add(new Option(entry.name, entry.id));
+    for (const entry of entries())
+      select.add(new Option(entry.content ? entry.name + " (" + tr("content") + ")" : entry.name, entry.id));
     select.value = selected ?? "";
     for (const action of ["delete", "apply"])
       section.querySelector('[data-pc-preset="' + action + '"]').disabled = !select.value;
   };
   populate();
-  select.addEventListener("change", () => populate(select.value));
+  select.dataset.pcLibrary = editor.library;
+  for (const event of ["change", "pc-library-changed"]) select.addEventListener(event, () => populate(select.value));
   const confirm = (label, content) =>
     Dialog.confirm({ window: { title: tr(label) }, content, rejectClose: false, defaultYes: false });
+  const review = (entry) => entry.content && editor.review?.(entry.content);
   const save = async (preset) => {
     const name = await Dialog.prompt({
       window: { title: tr(preset.portable ? "import" : "save") },
+      ...(preset.content ? { position: { width: 520 } } : {}),
       rejectClose: false,
       content:
         "<label>" +
         tr("name") +
         '<input name="name" type="text" required maxlength="64" autocomplete="off"></label>' +
-        preview(preset),
+        preview(preset, pin, await unavailableImages(preset), await review(preset)),
       ok: { label: tr("save"), callback: (_event, button) => button.form.elements.namedItem("name").value.trim() },
     });
     if (!name) return;
     const existing = entries().find((e) => e.name.toLowerCase() === name.toLowerCase());
     if (existing && !(await confirm("save", tr("replace")))) return;
     const entry = { ...preset, name, id: existing?.id ?? foundry.utils.randomID() };
-    await game.settings.set(id, library, [...entries().filter((e) => e.id !== entry.id), entry]);
+    await game.settings.set(id, editor.library, [...entries().filter((e) => e.id !== entry.id), entry]);
     populate(entry.id);
     feedback.textContent = tr("saved");
   };
   const run = async (action) => {
     const entry = entries().find((e) => e.id === select.value);
     feedback.textContent = "";
-    if (action === "save" || (action === "export" && !entry)) {
+    if (!pin && (action === "save" || (action === "export" && !entry))) {
       for (const el of root.querySelectorAll("input,select"))
         if (!el.checkValidity()) {
           const details = el.closest("details");
@@ -278,29 +484,33 @@ export function renderPresets(app, root) {
           return;
         }
     }
-    if (action === "save") return save({ portable: false, style: snapshot(root) });
+    if (action === "save") return save(editor.capture());
+    if (action === "copy" || action === "paste") {
+      feedback.textContent = tr(editor[action]());
+      return;
+    }
     if (action === "delete") {
       if (!entry || !(await confirm("delete", tr("confirmDelete")))) return;
       await game.settings.set(
         id,
-        library,
+        editor.library,
         entries().filter((e) => e.id !== entry.id),
       );
       populate();
       return;
     }
     if (action === "export") {
-      const file = entry?.portable
-        ? { format, version: 1, style: entry.style }
-        : portablePreset(entry?.style ?? snapshot(root), app.document.grid.size);
-      validatePreset(file);
-      const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
+      const file = editor.encode(entry ?? editor.capture());
+      editor.decode(file);
+      const blob = new Blob([JSON.stringify(file, null, 2)], { type: "application/json" });
+      if (blob.size > 32768) throw new RangeError("File too large.");
+      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "pin-cushion-style.json";
+      link.download = editor.filename;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      feedback.textContent = tr("portableHint");
+      feedback.textContent = tr(pin ? "pinPortableHint" : "portableHint");
       return;
     }
     if (action === "import") {
@@ -308,30 +518,60 @@ export function renderPresets(app, root) {
         window: { title: tr("import") },
         rejectClose: false,
         content:
-          "<p>" + tr("portableHint") + '</p><input type="file" name="preset" accept=".json,application/json" required>',
+          "<p>" +
+          tr(pin ? "pinPortableHint" : "portableHint") +
+          '</p><input type="file" name="preset" accept=".json,application/json" required>',
         ok: { label: tr("review"), callback: (_event, button) => button.form.elements.preset.files[0] },
       });
       if (!file) return;
       if (file.size > 32768) throw new RangeError("File too large.");
-      const style = validatePreset(JSON.parse(await file.text()));
-      return save({ portable: true, style });
+      return save(editor.decode(JSON.parse(await file.text())));
     }
-    if (action === "apply" && entry && (await confirm("apply", preview(entry)))) apply(root, entry);
-    else if (action === "resetScene" && (await confirm("resetScene", tr("resetHint"))))
-      apply(root, { style: {}, portable: false });
+    if (action === "apply" && entry) {
+      const unavailable = await unavailableImages(entry);
+      const checked = await review(entry);
+      const html = preview(entry, pin, unavailable, checked, true);
+      const decision = checked
+        ? await Dialog.confirm({
+            window: { title: tr("apply") },
+            position: { width: 520 },
+            content: html,
+            rejectClose: false,
+            yes: {
+              callback: (_event, button) =>
+                button.form.querySelector("[data-pc-apply-content]")?.checked ? "content" : "style",
+            },
+          })
+        : await confirm("apply", html);
+      if (!decision) return;
+      let content;
+      if (decision === "content") {
+        const latest = await review(entry);
+        if (JSON.stringify(checked) !== JSON.stringify(latest)) {
+          feedback.textContent = tr("reviewAgain");
+          return;
+        }
+        content = latest.values;
+      }
+      const style = { ...entry.style };
+      for (const key of unavailable) delete style[key];
+      if (unavailable.includes("PlayerIconPath")) delete style.PlayerIconState;
+      await editor.apply({ ...entry, style, content });
+    } else if (action === "resetScene" && (await confirm("resetScene", tr("resetHint"))))
+      editor.apply({ style: {}, portable: false });
     else return;
-    feedback.textContent = tr("draft");
+    feedback.textContent = tr(pin ? "pinDraft" : "draft");
   };
   section.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-pc-preset]");
     if (!button) return;
     button.disabled = true;
     try {
-      await run(button.dataset.pcPreset);
+      if (game.user.isGM && app.isEditable) await run(button.dataset.pcPreset);
     } catch (error) {
       feedback.textContent = tr("invalid");
       ui.notifications.error(tr("invalid"));
-      console.warn("Pin Cushion | Scene preset", error);
+      console.warn("Pin Cushion | " + editor.library, error);
     } finally {
       button.disabled = false;
       populate(select.value);

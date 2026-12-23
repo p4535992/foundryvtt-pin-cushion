@@ -60,6 +60,14 @@
     .form-group { margin-block: 0.4rem; }
   }
   .pc-presets select { width: 100%; }
+  .pc-note-presets {
+    summary::marker { color: var(--color-warm-2); }
+    .pc-preset-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pc-preset-artwork { display: flex; align-items: center; gap: 0.35rem; }
+    button { white-space: normal; height: auto; min-height: 2rem; }
+    [data-pc-feedback] { font-weight: 600; margin: 0; }
+    [data-pc-feedback]:empty { display: none; }
+  }
   .pc-preset-actions {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
@@ -72,6 +80,12 @@
     &[aria-pressed="true"] { color: var(--color-text-secondary); }
     &[aria-pressed="false"] { color: var(--color-warm-2); }
   }
+  .pc-preset-review .warning { overflow-wrap: anywhere; max-height: 7rem; overflow: auto; }
+  .pc-preset-review.pc-with-content {
+    .warning { white-space: pre-line; max-height: 9rem; line-height: 1.4; }
+    label { display: flex; align-items: center; gap: 0.35rem; font-weight: bold; }
+    dl { grid-template-columns: 2fr 3fr; max-height: 40vh; }
+  }
   .pc-preset-review dl {
     display: grid;
     grid-template-columns: 3fr 2fr;
@@ -83,6 +97,27 @@
 }
 .pin-cushion-zoom .form-group[hidden],
 [data-pc-defaults] .form-group[hidden] { display: none; }
+#note-palette .pc-pin-palette {
+  summary { font-weight: 600; }
+  .pc-batch-controls {
+    flex-direction: column;
+    min-width: 0;
+    legend { cursor: pointer; }
+    gap: 0.4rem;
+    padding-block: 0.35rem;
+    select, button { width: 100%; min-width: 0; }
+    button { white-space: normal; height: auto; min-height: 2rem; }
+    .hint { margin: 0; }
+    [data-pc-batch=apply]:enabled { border-color: var(--color-warm-2); }
+  }
+  .pc-batch-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3rem 0.5rem;
+    label { display: flex; align-items: center; gap: 0.3rem; line-height: 1.15; cursor: pointer; }
+    input { flex: none; margin: 0; }
+  }
+}
 #pin-cushion-navigation-control {
     position: fixed;
     z-index: var(--z-index-app, 100);

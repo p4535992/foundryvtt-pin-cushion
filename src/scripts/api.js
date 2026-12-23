@@ -5,6 +5,8 @@
 
 /** @import { JournalCreation, JournalDocument, JournalFolder, JournalPage, PinDocument, PinRef, Point, SplitOptions } from "./pin-api.js" */
 
+/** @import { JournalTarget, NavigationAction, PinCreationData, PinFields, PinPatch, PinSpec, SceneDocument, SceneRef } from "./pin-api.js" */
+
 import { SceneNavigation } from "./scene-navigation.js";
 import { JournalTools } from "./journals/journal-tools.js";
 import { PinCushion } from "./applications/pin-cushion.js";

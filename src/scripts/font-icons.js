@@ -245,6 +245,7 @@ export function prepareFontIconPicker(panel) {
       else results.firstElementChild?.focus();
     }
   });
+  value.addEventListener("change", showSelection);
   color.addEventListener("input", showSelection);
   showSelection();
 }

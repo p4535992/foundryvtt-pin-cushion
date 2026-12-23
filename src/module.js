@@ -10,6 +10,8 @@ import "./styles/module.scss";
 import API from "./scripts/api.js";
 import { AdvancedPins } from "./scripts/advanced-pins.js";
 import { sceneStyle } from "./scripts/appearance.js";
+import { renderPinPresets } from "./scripts/pin-presets.js";
+import { renderPinPalette } from "./scripts/pin-palette.js";
 import { bindPinAppearance, normalizeStyleForm } from "./scripts/style-controls.js";
 import { renderIconStyle } from "./scripts/icon-style.js";
 import { TextPins } from "./scripts/text-pins.js";
@@ -122,6 +124,8 @@ Hooks.once("ready", function () {
     }
 
 });
+
+Hooks.on("renderNotePalette", renderPinPalette);
 
 /** Extend the v14 form using its draft context; opening or cancelling never updates the document. */
 Hooks.on("renderNoteConfig", async (app, html, context) => {
@@ -287,6 +291,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     prepareNotePanel(app, panel);
     refreshArtworkThumbnail(panel);
     prepareFontIconPicker(panel);
+    if (canManage && layout !== "essentials") renderPinPresets(app, flags);
     const anchorSelect = root.querySelector('select[name="textAnchor"]');
     // Keep the native field for submission and preview; the preset buttons are its visible control.
     const presets = panel.querySelector(".pin-cushion-label-presets");

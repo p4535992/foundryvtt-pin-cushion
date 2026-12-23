@@ -1,0 +1,16 @@
+<details class="pc-pin-palette" {{#if open}}open{{/if}}>
+    <summary>{{localize "pin-cushion.Styles.pinPresets"}} ({{count}})</summary>
+    <fieldset class="pc-batch-controls">
+        <legend data-action="closeDetails">{{localize "pin-cushion.Styles.pinPresets"}} ({{count}})</legend>
+        <select data-pc-library="pinPresets" aria-label="{{localize "pin-cushion.Styles.pinPresets"}}"></select>
+        <div class="pc-batch-groups">
+            {{#each groups}}
+            <label><input type="checkbox" data-pc-group="{{key}}" {{checked enabled}}> {{label}}</label>
+            {{/each}}
+        </div>
+        <button type="button" data-pc-batch="apply"><i class="fa-solid fa-check"></i>{{localize "pin-cushion.Styles.applyBatch" count=count}}</button>
+        <button type="button" data-pc-batch="paste"><i class="fa-solid fa-paste"></i>{{localize "pin-cushion.Styles.paste"}}</button>
+        <button type="button" data-pc-batch="reset"><i class="fa-solid fa-link"></i>{{localize "pin-cushion.Styles.resetPin"}}</button>
+        <p class="hint">{{localize "pin-cushion.Styles.batchHint"}}</p>
+    </fieldset>
+</details>

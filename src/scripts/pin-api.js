@@ -194,7 +194,7 @@ function pack(data) {
  * @param {PinPatch} input - Only the fields requested for creation or update.
  * @param {PinDocument} [note] - Saved note providing existing flags, when updating.
  */
-function noteChanges(input, note) {
+export function noteChanges(input, note) {
   const spec = unpack(input);
   const data = {};
   for (const key of native) {

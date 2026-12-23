@@ -9,6 +9,8 @@ As GM, choose **Configure Settings → Pin Cushion → Note sheet detail** for t
 | **Standard**       | Also give GMs **Visibility and previews** for GM-only visibility and ordinary journal previews. Reveal controls appear when enabled for the world. |
 | **Full** (default) | Expose the native page selector, heading links, manual label offsets and all enabled pin controls, including overlays and scene destinations.      |
 
+GMs can use [Pin presets](pin-presets.md) in **Appearance**, **Standard** and **Full**. Applying a preset can change style settings hidden by the current profile.
+
 Every profile includes the searchable [journal and page picker](relink-journal-pins.md). Switching profiles changes the editor. Previously saved options continue to affect the map. Players who can edit a note get appearance controls. GM sharing and management controls require a GM account.
 
 > [!IMPORTANT]

@@ -86,6 +86,20 @@ export function styleLabel(key) {
   return labels[key] ? translate(labels[key]) : tr(key);
 }
 
+/** Use the same localized choice text in a preset preview and on the sheet.
+ * @param {string} key - Appearance property.
+ * @param {string} value - Stored choice.
+ */
+export function styleChoice(key, value) {
+  if (key === "labelAnchor") return game.i18n.localize("JOURNAL.Anchor" + value[0].toUpperCase() + value.slice(1));
+  if (key === "tooltipColor") return translate("Tooltip.Color.choices." + (value || "default"));
+  if (key === "tooltipPlacement")
+    return translate("Tooltip.Placement.choices." + directions[appearanceFields[key].choices.indexOf(value)]);
+  if (key === "overlayPosition") return translate("Advanced.Position." + value);
+  if (key === "frameMode" || key === "backgroundMode") return translate("IconStyle." + value);
+  return translate("Defaults." + value);
+}
+
 /** @param {string} key - Style property. */
 function fieldFor(key) {
   const F = foundry.data.fields;
@@ -100,15 +114,7 @@ function fieldFor(key) {
   if (key === "labelFont") {
     options[""] = translate("Defaults.native");
     for (const font of Object.keys(CONFIG.fontDefinitions)) options[font] = font;
-  } else
-    choices.forEach((v, i) => {
-      if (v === "inherit") return;
-      if (key === "labelAnchor") options[v] = game.i18n.localize("JOURNAL.Anchor" + v[0].toUpperCase() + v.slice(1));
-      else if (key === "tooltipColor") options[v] = translate("Tooltip.Color.choices." + (v || "default"));
-      else if (key === "tooltipPlacement") options[v] = translate("Tooltip.Placement.choices." + directions[i]);
-      else if (key === "overlayPosition") options[v] = translate("Advanced.Position." + v);
-      else options[v] = translate("Defaults." + v);
-    });
+  } else for (const value of choices) if (value !== "inherit") options[value] = styleChoice(key, value);
   return new F.StringField({ choices: options, required: true, blank: initial === "", initial });
 }
 
@@ -186,6 +192,8 @@ export function setControl(el, value) {
 }
 
 const bindings = new WeakMap();
+// Unrendered fields from a preset belong only to the current compact sheet draft.
+export const pendingPinStyles = new WeakMap();
 
 /**
  * Editing a control makes it local. Its link button can follow the parent again.
@@ -258,8 +266,19 @@ function bind(app, root, key, flags) {
     },
   });
   el.dataset.pcStyleKey = key;
-  if (!local) apply(null, false);
-  else setState(false);
+  if (local) {
+    setState(false);
+    return;
+  }
+  // Foundry pickers emit input and change even for programmatic assignments.
+  // Keep the initial inherited value from marking untouched fields in Mass Edit.
+  const stop = (event) => event.stopPropagation();
+  for (const event of ["input", "change"]) el.addEventListener(event, stop);
+  try {
+    apply(null, false);
+  } finally {
+    for (const event of ["input", "change"]) el.removeEventListener(event, stop);
+  }
 }
 
 /** Update a control and its inheritance link together.
@@ -298,6 +317,9 @@ export function normalizeStyleForm(app, data) {
       else delete flags[key];
     }
   }
+  if (note && game.user.isGM && app.form.querySelector("[data-pc-pin-presets]")) {
+    Object.assign(flags, pendingPinStyles.get(app.form));
+  }
   if (!note) {
     if ("labelsAlwaysVisible" in flags) flags.labelsAlwaysVisible = flags.labelVisibility === "always";
     for (const el of app.form.querySelectorAll("[data-pc-preset-zoom]:disabled")) {
@@ -330,6 +352,7 @@ export function bindPinAppearance(app, panel, flags) {
   reset.className = "pc-style-reset";
   reset.textContent = tr("resetPin");
   reset.addEventListener("click", () => {
+    pendingPinStyles.delete(app.form);
     for (const el of app.form.querySelectorAll("[data-pc-style-key]")) applyControl(el, null);
     for (const key of [
       "frameMode",
@@ -347,7 +370,9 @@ export function bindPinAppearance(app, panel, flags) {
       if (el) setControl(el, "");
     }
   });
-  panel.prepend(reset);
+  const actions = panel.querySelector(".pc-note-presets .pc-preset-actions:last-of-type");
+  if (actions) actions.append(reset);
+  else panel.prepend(reset);
 }
 
 /** Render the appearance controls into the corresponding scene sections.
