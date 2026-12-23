@@ -4,6 +4,8 @@
 
 ### Added
 
+- Open [reference cards](wiki/features/reference-cards.md) from map pins and journal pages. Compare sections side by side, group cards by scene and share them with readers. Cards can also open the original page in Monk’s Enhanced Journal or Simple Quest.
+
 - [Pin presets](wiki/features/pin-presets.md#include-public-content-and-links) can include public note content and document links. Review unavailable references on import and apply. Missing links leave the corresponding destination fields unchanged.
 
 - GMs can apply a preset, paste a style or restore scene inheritance for selected map notes from the Foundry v14 palette. Choose which settings to include and confirm the note count. [Bulk styles](wiki/features/pin-presets.md#style-several-notes-at-once)

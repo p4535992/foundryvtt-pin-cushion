@@ -129,6 +129,12 @@ export const noteGroups = {
     hideDelay: flag("overlayHideDelay", number(0, 5000)),
     maxWidth: flag("overlayMaxWidth", number(150, 1200, true)),
   },
+  reference: {
+    enabled: flag("referenceCards", bool),
+    openOnActivate: flag("referenceOpen", bool),
+    previewButton: flag("referenceButton", bool),
+    linkedSection: flag("referenceSection", bool),
+  },
   navigation: {
     destination: flag("destinationSceneId", string),
   },
@@ -142,6 +148,8 @@ export const pinOptions = Object.fromEntries(
       .map((field) => [field.key, field.type]),
   ),
 );
+
+export const referenceKeys = Object.values(noteGroups.reference).map((field) => field.key);
 
 /** @type {Record<string, OptionField>} */
 export const appearanceFields = {
@@ -163,6 +171,7 @@ export const appearanceFields = {
       "labelShadowDistance",
       "labelShadowBlur",
       "labelShadowAngle",
+      ...referenceKeys,
       "tooltipPlacement",
       "tooltipSmartPlacement",
       "tooltipColor",

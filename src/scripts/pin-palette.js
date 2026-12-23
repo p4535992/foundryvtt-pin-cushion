@@ -16,6 +16,7 @@ const groupLabels = {
   label: "batchLabels",
   effects: "effects",
   preview: "batchPreviews",
+  reference: "reference",
   artwork: "batchImages",
   visibility: "batchLimits",
 };

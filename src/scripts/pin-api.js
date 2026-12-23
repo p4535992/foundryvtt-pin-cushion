@@ -821,6 +821,7 @@ export const scenes = {
  * @property {PinVisibility} [visibility] - Reveal state and audience rules for the pin.
  * @property {PinPreview} [preview] - Content, placement and styling for the journal preview.
  * @property {PinOverlay} [overlay] - Persistent pin overlay and its source page or image.
+ * @property {{enabled?: boolean|null, openOnActivate?: boolean|null, previewButton?: boolean|null, linkedSection?: boolean|null}} [reference] - Reference card controls inherited from the scene.
  * @property {PinNavigation} [navigation] - Scene reached through the pin's navigation control.
  */
 
@@ -868,6 +869,10 @@ export const scenes = {
  * @property {number | null} [labelShadowBlur] - Shadow blur.
  * @property {number | null} [labelShadowAngle] - Shadow direction in degrees.
  * @property {string | null} [tooltipColor] - Preview theme.
+ * @property {boolean | null} [referenceCards] - Enable journal reference cards.
+ * @property {boolean | null} [referenceOpen] - Open a card when activating the pin.
+ * @property {boolean | null} [referenceButton] - Show the button on interactive previews.
+ * @property {boolean | null} [referenceSection] - Open the linked heading as a section.
  * @property {string | null} [tooltipPlacement] - Preview location.
  * @property {boolean | null} [tooltipSmartPlacement] - Automatically adjust placement.
  * @property {boolean | null} [tooltipShowTitle] - Show preview title.

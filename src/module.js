@@ -10,6 +10,7 @@ import "./styles/module.scss";
 import API from "./scripts/api.js";
 import { AdvancedPins } from "./scripts/advanced-pins.js";
 import { sceneStyle } from "./scripts/appearance.js";
+import { registerReferences } from "./scripts/journals/reference-hooks.js";
 import { renderPinPresets } from "./scripts/pin-presets.js";
 import { renderPinPalette } from "./scripts/pin-palette.js";
 import { bindPinAppearance, normalizeStyleForm } from "./scripts/style-controls.js";
@@ -54,6 +55,7 @@ Hooks.once("init", () => {
     Hooks.on("preUpdateNote", updatePresetLabel);
     registerHandlebarsHelpers();
     registerSocketHandlers();
+    registerReferences();
     if (!game.modules.get("lib-wrapper")?.active) throw Logger.error("Requires the libWrapper module.");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype._onClickLeft2", PinCushion._onDoubleClick, "OVERRIDE");
     libWrapper.register(CONSTANTS.MODULE_ID, "foundry.canvas.layers.NotesLayer.prototype._onDropData", PinCushion._onDropData, "WRAPPER");

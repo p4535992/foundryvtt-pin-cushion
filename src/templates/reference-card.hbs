@@ -1,0 +1,17 @@
+<div class="pc-card-layout">
+    <div class="pc-card-source">
+        <span>{{source}}</span>
+    </div>
+    <div class="pc-card-body journal-entry-content scrollable" tabindex="0">
+        {{#if image}}<img class="pc-card-image" src="{{image}}" alt="{{name}}">{{/if}}
+        {{{html}}}
+        {{#if notice}}<p class="hint">{{notice}}</p>{{/if}}
+    </div>
+    <footer class="pc-card-actions">
+        {{#each actions}}
+        <button type="button" data-pc-card="{{key}}" title="{{label}}" aria-label="{{label}}" {{#if draggable}}draggable="true"{{/if}}>
+            <i class="fa-solid {{icon}}" aria-hidden="true"></i>{{#if primary}}<span>{{label}}</span>{{/if}}
+        </button>
+        {{/each}}
+    </footer>
+</div>

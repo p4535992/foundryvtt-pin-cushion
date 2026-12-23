@@ -7,12 +7,105 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { iconStyleFields, noteGroups, optionChanges, playerOptions, sceneOptions } from "../src/scripts/pin-options.js";
+import { canReadPage, cardBounds, noteReference } from "../src/scripts/journals/reference-data.js";
+import { isQuestPage, previewBody } from "../src/scripts/journals/page-preview.js";
 import { MODULE_ID } from "../src/scripts/constants.js";
 import { pinStyle, refreshAppearance } from "../src/scripts/appearance.js";
 import { portablePreset, validatePreset } from "../src/scripts/scene-presets.js";
 import { captureContent, reviewContent } from "../src/scripts/pin-content.js";
 import { exportPinPreset, pinStylePatch, readPinPreset } from "../src/scripts/pin-presets.js";
 import { registerModuleApi, registerModuleSocket } from "../src/scripts/module-registry.js";
+
+test("reference cards respect parent and page permissions and limit image access", () => {
+  const permission = (user, level) => user === level;
+  const page = {
+    documentName: "JournalEntryPage",
+    type: "text",
+    testUserPermission: permission,
+    parent: { testUserPermission: permission },
+  };
+  assert.equal(canReadPage(page, "OBSERVER"), true);
+  assert.equal(canReadPage(page, "LIMITED"), false);
+  assert.equal(canReadPage({ ...page, type: "image" }, "LIMITED"), true);
+  assert.equal(canReadPage({ ...page, type: "pdf" }, "LIMITED"), false);
+  assert.equal(canReadPage({ ...page, parent: { testUserPermission: () => false } }, "OBSERVER"), false);
+  assert.equal(canReadPage({ ...page, testUserPermission: () => false }, "OBSERVER"), false);
+  assert.equal(canReadPage(null, "OBSERVER"), false);
+});
+
+test("Simple Quest objectives and rewards stay out of player cards and map previews", () => {
+  assert.equal(isQuestPage({ type: "simple-quest.quest" }), true);
+  assert.equal(isQuestPage({ type: "monks-enhanced-journal.person" }), false);
+  const quest = {
+    type: "simple-quest.quest",
+    text: { content: "mission and secret objectives" },
+    system: { html: { content: "unrevealed reward" } },
+  };
+  assert.equal(previewBody(quest, { isGM: false }), "");
+  assert.equal(previewBody({ ...quest, isOwner: true }, { isGM: false }), "");
+  assert.equal(previewBody(quest, { isGM: true }), quest.text.content);
+  assert.equal(previewBody({ ...quest, type: "monks-enhanced-journal.person" }, { isGM: false }), quest.text.content);
+});
+
+test("reference card geometry stays within the new viewport", () => {
+  assert.deepEqual(cardBounds({ left: 1450, top: 850, width: 420, height: 470 }, 1080, 720), {
+    left: 660,
+    top: 250,
+    width: 420,
+    height: 470,
+  });
+  assert.deepEqual(cardBounds({ left: -3, top: 15, width: 1200, height: 1200 }, 340, 440), {
+    left: 0,
+    top: 0,
+    width: 340,
+    height: 440,
+  });
+});
+
+test("map references resolve overrides and preserve the map note's linked section", (t) => {
+  const old = globalThis.game;
+  globalThis.game = { user: {}, settings: { get: (_module, k) => k === "enableJournalAnchorLink" } };
+  t.after(() => {
+    if (old === undefined) delete globalThis.game;
+    else globalThis.game = old;
+    refreshAppearance();
+  });
+  const parent = { testUserPermission: () => true };
+  const page = {
+    documentName: "JournalEntryPage",
+    type: "text",
+    uuid: "JournalEntry.j.JournalEntryPage.p",
+    testUserPermission: () => true,
+    parent,
+  };
+  const settings = { referenceCards: true, referenceSection: true, referenceOpen: false, referenceButton: true };
+  const flags = {};
+  const note = {
+    isVisible: true,
+    document: {
+      id: "n",
+      page,
+      pageId: "p",
+      parent: { flags: { [MODULE_ID]: settings } },
+      flags: { [MODULE_ID]: flags, anchor: { slug: "detail" } },
+    },
+  };
+  assert.equal(noteReference(note).anchor, "detail");
+  flags.referenceSection = false;
+  assert.equal(noteReference(note).anchor, "");
+  flags.tooltipCustomDescription = "custom";
+  assert.equal(noteReference(note, true).preview, true);
+  flags.referenceCards = false;
+  assert.equal(noteReference(note), undefined);
+  flags.referenceCards = true;
+  note.isVisible = false;
+  assert.equal(noteReference(note), undefined);
+  const entry = { portable: true, style: settings };
+  assert.deepEqual(pinStylePatch(entry, new Set(["reference"])), {
+    reference: { enabled: true, openOnActivate: false, previewButton: true, linkedSection: true },
+  });
+  assert.deepEqual(pinStylePatch(entry, new Set(["preview"])), {});
+});
 
 test("the public pin specification covers every note sheet control", () => {
   const templates = new URL("../src/templates/", import.meta.url);
@@ -79,6 +172,8 @@ test("v2 styles resolve inherited values and transfer relative icons and distanc
     PlayerIconPath: "worlds/private/secret.webp",
     PlayerIconState: true,
     visibleDistance: 25,
+    referenceOpen: true,
+    referenceButton: false,
     lockPinDrag: true,
     minZoomLevel: 0.3,
     pinZoom: { enable: true, minScale: 0.75, maxScale: 1.2, zoomFloor: 0.3, zoomCeil: 3, hudScale: 0.8 },
@@ -116,6 +211,9 @@ test("v2 styles resolve inherited values and transfer relative icons and distanc
   assert.equal(exported.style.PlayerIconPath, local.PlayerIconPath);
   assert.equal(exported.style.PlayerIconState, true);
   assert.equal(exported.style.visibleDistance, 25);
+  assert.equal(exported.style.referenceOpen, true);
+  assert.equal(style.referenceButton, false);
+  assert.throws(() => validatePreset({ ...file, style: { ...style, referenceOpen: "true" } }));
   assert.equal(exported.style.minZoomLevel, 0.3);
   assert.equal(exported.style.maxZoomLevel, 0);
   assert.equal("pinZoom" in exported.style, false);

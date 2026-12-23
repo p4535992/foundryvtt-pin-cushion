@@ -51,6 +51,7 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     super._onRender(context, options);
     // Let enriched links reach Foundry's and the system's existing delegated listeners.
     this.element.style.pointerEvents = this.data.interactive ? "auto" : "none";
+    if (this.data.interactive) Hooks.callAll(CONSTANTS.MODULE_ID + ".renderInteractivePreview", this);
     const font = String(this.data.fontSize);
     this.element.style.fontSize = /^\d+(\.\d+)?$/.test(font) ? `${font}px` : font;
     this.element.style.maxWidth = `${this.data.maxWidth}px`;

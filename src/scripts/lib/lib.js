@@ -5,6 +5,7 @@
 
 /** Small runtime utilities retained for the public module API. */
 import CONSTANTS from "../constants.js";
+import { isQuestPage, previewBody } from "../journals/page-preview.js";
 
 /**
  * Check that a value is a finite JavaScript number.
@@ -40,8 +41,10 @@ export const isAlt = () => game.keyboard?.downKeys.size === 1 && [...game.keyboa
  * @param {boolean} [image] - Select a readable media page instead of a text page.
  */
 export function retrieveJournalPreviewPage(id, pageId, noDefault, image = false) {
-    return findPreviewPage(game.journal.get(id), pageId, noDefault, image ? hasReadableSource :
-        page => page.text?.content && page.testUserPermission(game.user, "OBSERVER"));
+    const journal = game.journal.get(id);
+    const linkedQuest = isQuestPage(journal?.pages.get(pageId));
+    return findPreviewPage(journal, pageId, noDefault || linkedQuest, image ? hasReadableSource :
+        page => page.testUserPermission(game.user, "OBSERVER") && previewBody(page));
 }
 
 /**
@@ -49,6 +52,7 @@ export function retrieveJournalPreviewPage(id, pageId, noDefault, image = false)
  * @param {object} page - Foundry JournalEntryPage document supplying the content.
  */
 function hasReadableSource(page) {
+    if (isQuestPage(page) && !game.user.isGM) return false;
     return page.src && page.testUserPermission(game.user, page.type === "image" ? "LIMITED" : "OBSERVER");
 }
 

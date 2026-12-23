@@ -4,6 +4,8 @@
 2. Point at the pin and wait for the [preview delay](preview-timing.md). Move the pointer directly into the preview, then click a document link or an inline roll. You can scroll long content inside the preview.
 3. Check the same pin with a player who has Observer access to the linked text. Revealed secret blocks appear to readers. Owners of the source page can also see unrevealed blocks. A plain-text snippet keeps the words and removes the clickable controls.
 
+Click the thumbtack in an interactive preview to keep it open as a [reference card](reference-cards.md). You can then compare it with another page while moving around the map.
+
 For a map-wide default, set **Scene Configuration → Pin Cushion → Hover preview → Journal preview** to **Show** and leave individual pins on **Use scene setting**.
 
 > [!IMPORTANT]

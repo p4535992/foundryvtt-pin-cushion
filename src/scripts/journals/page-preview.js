@@ -5,13 +5,30 @@
 
 /** @import { JournalPage } from "../pin-api.js" */
 
+/** Let Simple Quest render its own hidden objectives, rewards, inventories and player-specific data.
+ * @param {object} page - Journal page.
+ */
+export function isQuestPage(page) {
+  return Boolean(page?.type?.startsWith("simple-quest."));
+}
+
+/** The raw quest body includes objectives with their own disclosure rules.
+ * Let the module present those to players, including players who can edit the journal.
+ * @param {object} page - A readable journal page.
+ * @param {object} [user] - Viewer of the card or map preview.
+ */
+export function previewBody(page, user = game.user) {
+  if (isQuestPage(page) && !user.isGM) return "";
+  return page?.text?.content ?? "";
+}
+
 /**
  * Work on a detached copy so reading a preview never edits the journal.
  * @param {object} page - Foundry JournalEntryPage document supplying the content.
  */
 function pageContent(page) {
   const template = document.createElement("template");
-  template.innerHTML = page.text?.content ?? "";
+  template.innerHTML = previewBody(page);
   return template.content;
 }
 

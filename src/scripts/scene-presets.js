@@ -5,7 +5,14 @@
 import { MODULE_ID as id } from "./constants.js";
 import { initialStyle, worldStyle } from "./appearance.js";
 import { iconStyle } from "./icon-style.js";
-import { appearanceFields, iconStyleFields, optionChanges, record, sceneOptions } from "./pin-options.js";
+import {
+  appearanceFields,
+  iconStyleFields,
+  optionChanges,
+  record,
+  referenceKeys,
+  sceneOptions,
+} from "./pin-options.js";
 import { applyControl, controlFor, styleChoice, styleLabel, tr } from "./style-controls.js";
 
 const library = "scenePresets";
@@ -51,7 +58,14 @@ const visualKeys = [
   "overlayMaxWidth",
   "overlayHideDelay",
 ];
-export const transferKeys = ["visibleDistance", "minZoomLevel", "maxZoomLevel", "PlayerIconState", "PlayerIconPath"];
+export const transferKeys = [
+  ...referenceKeys,
+  "visibleDistance",
+  "minZoomLevel",
+  "maxZoomLevel",
+  "PlayerIconState",
+  "PlayerIconPath",
+];
 export const portableKeys = [...visualKeys, ...transferKeys];
 const portableFields = Object.fromEntries(
   [...portableKeys, "newPinIcon", "pinZoom"].map((key) => [key, sceneOptions[key]]),
@@ -146,6 +160,10 @@ export function resolvedStyle(overrides, gridSize) {
     else if (key.startsWith("frame") || key.startsWith("background")) style[key] = base[key];
     else style[key] = overrides[key] ?? base[key];
     if (style[key] === "inherit") style[key] = base[key] ?? worldStyle(key);
+  }
+  for (const key of referenceKeys) {
+    const value = overrides[key] ?? worldStyle(key);
+    if (overrides[key] != null || value !== initialStyle[key]) style[key] = value;
   }
   // Keep explicit zeroes but avoid clearing limits on the destination for a plain style.
   for (const key of ["visibleDistance", "minZoomLevel", "maxZoomLevel"]) {

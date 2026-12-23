@@ -34,7 +34,7 @@ Copy and paste, the palette and mass edits transfer only style. Scene presets ke
 
 1. As GM, save a preset or copy a style on a source note. Close its sheet before selecting the destination notes.
 2. Switch to **Map Notes → Select**. Drag a rectangle around the notes or hold **Shift** while clicking each icon. Open the **Palette** tool and expand **Pin presets**.
-3. Choose the groups to change. Icon and frame, label, text effects, previews and overlays are selected by default. Opt into **Images and player icons** to replace artwork or **Distance and zoom** to change visibility limits.
+3. Choose the groups to change. Icon and frame, label, text effects, previews and overlays are selected by default. Select [Reference cards](reference-cards.md) to change how pins open, **Images and player icons** to replace artwork or **Distance and zoom** to change visibility limits.
 4. Choose a saved preset and click **Apply preset**, or click **Paste style** to use the current copy. **Use scene style** restores the selected fields that can inherit. The note's own image, size and manual offsets stay in place when resetting.
 5. Check the count and groups, then confirm. The palette updates the selection immediately in a single batch. Cancel to leave all notes unchanged.
 

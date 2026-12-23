@@ -3,7 +3,7 @@
  * @module
  */
 import { MODULE_ID as id } from "./constants.js";
-import { appearanceFields, iconStyleFields } from "./pin-options.js";
+import { appearanceFields, iconStyleFields, referenceKeys } from "./pin-options.js";
 import {
   nativeStyle,
   nativeOverride,
@@ -42,6 +42,7 @@ const groups = {
     "tooltipShowDescription",
     "previewMaxLength",
   ],
+  reference: referenceKeys,
   overlay: ["overlayPosition", "overlayBackground", "overlayMaxWidth", "overlayHideDelay"],
   visibility: ["minZoomLevel", "maxZoomLevel", "visibleDistance"],
 };

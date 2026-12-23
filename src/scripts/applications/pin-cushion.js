@@ -978,6 +978,7 @@ export class PinCushion {
                 const item = document.createElement("li");
                 const link = document.createElement("a");
                 link.textContent = page.name;
+                link.dataset.uuid = page.uuid;
                 link.draggable = true;
                 link.addEventListener("dragstart", event => {
                     event.dataTransfer.setData("text/plain", JSON.stringify(page.toDragData()));
