@@ -16,6 +16,20 @@ Existing pins with **Hide icon border** enabled keep their hidden frame. Pins wi
 
 The colored highlights for hovering and selection still work. GMs can control [Map Notes status borders](pin-status-borders.md) separately.
 
+## Frame and background demonstrations
+
+### GM view
+
+![Hide the outline on Alder Bridge, then set a gold frame and a dark background](../images/gm/pin-frames.gif)
+
+[Download the GM WebM](../videos/gm/pin-frames.webm)
+
+### Player view
+
+![Compare the native outline, a bare icon and a custom frame with and without a fill](../images/player/pin-frames.gif)
+
+[Download the Player WebM](../videos/player/pin-frames.webm)
+
 ## Hide the icon for players
 
 Turn on **Enable advanced pin controls** in **Configure Settings → Pin Cushion**. In the **Full** sheet under **Pin Cushion → Icon**, select **Hide icon for players (faded for GMs)**. Set **Label visibility** to **Always** to keep the label on the map. Eligible players can still use the pin. To hide the entire note, use [GM-only pin visibility](gm-only-pins.md).

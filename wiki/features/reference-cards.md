@@ -36,3 +36,61 @@ GMs can set defaults under **Configure Settings → Pin Cushion → Reference ca
 
 - [Monk’s Enhanced Journal](https://foundryvtt.com/packages/monks-enhanced-journal) can open the original page in its tabbed interface. Cards display readable page descriptions. Use the original sheet for specialized interactions.
 - [Simple Quest](https://wiki.theripper93.com/premium/simple-quest) can open a page by UUID in its own interface. Keep entries in the folders configured for Simple Quest. Outside those folders the module may hand the page to the normal journal viewer. The GM can read the mission text on the card. For players, cards and map previews leave objectives and rewards to Simple Quest, which applies its own visibility rules.
+
+## Demonstrations
+
+### Arrange and group cards
+
+#### GM view
+
+![Pin the crossing, open the lookout and group both cards under Patrol](../images/gm/reference-cards.gif)
+
+[Download the GM WebM](../videos/gm/reference-cards.webm)
+
+#### Player view
+
+![Tile two journal references and restore the lookout from the tray](../images/player/reference-cards.gif)
+
+[Download the Player WebM](../videos/player/reference-cards.webm)
+
+### Work from the journal
+
+#### GM view
+
+![Drag a heading to the tray and start a linked note from its card](../images/gm/journal-card-shortcuts.gif)
+
+[Download the GM WebM](../videos/gm/journal-card-shortcuts.webm)
+
+#### Player view
+
+![Compare a bookmarked page with a single section from the same journal](../images/player/journal-card-shortcuts.gif)
+
+[Download the Player WebM](../videos/player/journal-card-shortcuts.webm)
+
+### Share a section
+
+#### GM view
+
+![Send the crossing to connected readers and edit the original journal page](../images/gm/reference-sharing.gif)
+
+[Download the GM WebM](../videos/gm/reference-sharing.webm)
+
+#### Player view
+
+![Read the public passage, watch the instructions change and see the card close when access ends](../images/player/reference-sharing.gif)
+
+[Download the Player WebM](../videos/player/reference-sharing.webm)
+
+### Open the original sheets
+
+#### GM view
+
+![Open the bridge warden in Monk’s Enhanced Journal and the patrol orders in Simple Quest](../images/gm/reference-integrations.gif)
+
+[Download the GM WebM](../videos/gm/reference-integrations.webm)
+
+#### Player view
+
+![Read the warden’s public description, check the objectives in Simple Quest and locate the bridge](../images/player/reference-integrations.gif)
+
+[Download the Player WebM](../videos/player/reference-integrations.webm)

@@ -55,3 +55,47 @@ Style-only version 2 files can carry a Font Awesome symbol or the relative path 
 The importer checks image paths during preview and again when you apply the preset. If a file is missing, the warning lists its path. The note keeps the corresponding icon and the remaining settings still apply. Install the file at the same path and apply the saved preset again to use it.
 
 The importer accepts pin styles and [scene style files](scene-presets.md#examples) up to 32 KiB, including version 1. When you import a scene style on a note, the scene's default image for new pins can become the note's icon. The map's zoom configuration, the note's icon size and label offsets stay unchanged. [Distance and zoom limits](scene-presets.md#distance-and-zoom) apply to the individual pin.
+
+## Demonstrations
+
+### Copy a style and save a preset
+
+#### GM view
+
+![Copy the bridge style to the Toll House and save it as Gold landmarks](../images/gm/pin-presets.gif)
+
+[Download the GM WebM](../videos/gm/pin-presets.webm)
+
+#### Player view
+
+![Compare two matching pins that still open different journal pages](../images/player/pin-presets.gif)
+
+[Download the Player WebM](../videos/player/pin-presets.webm)
+
+### Transfer public content
+
+#### GM view
+
+![Export a night crossing notice and import it where the linked page is missing](../images/gm/pin-preset-content.gif)
+
+[Download the GM WebM](../videos/gm/pin-preset-content.webm)
+
+#### Player view
+
+![Read the imported notice and open the local Alder Bridge page from its card](../images/player/pin-preset-content.gif)
+
+[Download the Player WebM](../videos/player/pin-preset-content.webm)
+
+### Style a selection
+
+#### GM view
+
+![Use the Foundry v14 Note Palette to apply Gold landmarks to two selected pins](../images/gm/bulk-pin-styles.gif)
+
+[Download the GM WebM](../videos/gm/bulk-pin-styles.webm)
+
+#### Player view
+
+![See the bridge and watchtower change together while the Toll House stays the same](../images/player/bulk-pin-styles.gif)
+
+[Download the Player WebM](../videos/player/bulk-pin-styles.webm)

@@ -10,6 +10,11 @@ To remove the black outline as well, set [Pin frame](pin-icon-visibility.md) to 
 
 ## Demonstrations
 
+[Watch the GM change both layers and compare the results as a player](pin-icon-visibility.md#frame-and-background-demonstrations).
+
+<details>
+<summary>Earlier versions with a Show Background checkbox</summary>
+
 ### GM view
 
 ![Remove the square backing from the bridge icon](../images/gm/backgroundless-pins.gif)
@@ -21,3 +26,5 @@ To remove the black outline as well, set [Pin frame](pin-icon-visibility.md) to 
 ![See the bridge icon directly on the map](../images/player/backgroundless-pins.gif)
 
 [Download the Player WebM](../videos/player/backgroundless-pins.webm)
+
+</details>

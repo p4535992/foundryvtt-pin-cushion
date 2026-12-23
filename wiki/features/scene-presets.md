@@ -47,3 +47,33 @@ Scene files also carry the zoom switch, minimum and maximum icon scale, zoom ran
 You can also import these scene styles on a single note using [Pin presets](pin-presets.md). The other pins on the scene keep their current styles.
 
 Download [World map](../presets/world-map.json), [Dungeon](../presets/dungeon.json) or [City](../presets/city.json) and import the JSON file. The world map uses dark lettering on light maps, the dungeon uses a compact gray frame, and the city highlights locations in gold.
+
+## Demonstrations
+
+### Restore inheritance
+
+#### GM view
+
+![Link the bridge label color back to the scene and change the scene default](../images/gm/style-inheritance.gif)
+
+[Download the GM WebM](../videos/gm/style-inheritance.webm)
+
+#### Player view
+
+![Watch the bridge keep its own color until the GM restores inheritance](../images/player/style-inheritance.gif)
+
+[Download the Player WebM](../videos/player/style-inheritance.webm)
+
+### Scene presets
+
+#### GM view
+
+![Import City, save it as Riverford Gold and export the applied scene style](../images/gm/scene-presets.gif)
+
+[Download the GM WebM](../videos/gm/scene-presets.webm)
+
+#### Player view
+
+![Watch the City, Dungeon and World Map styles change while the Toll House keeps its blue frame](../images/player/scene-presets.gif)
+
+[Download the Player WebM](../videos/player/scene-presets.webm)
