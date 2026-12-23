@@ -31,6 +31,8 @@
             "off": "Désactivé"
         },
         "Styles": {
+            "enablePresets": "Activer les préréglages de scènes et de repères",
+            "enablePresetsHint": "Affiche les préréglages dans la configuration des scènes et des notes et dans la palette de notes. Permet de copier et coller les styles et d’importer et exporter des fichiers JSON. Les préréglages enregistrés et les styles appliqués sont conservés à la désactivation.",
             "reference": "Fiches de référence",
             "referenceCards": "Activer les fiches de référence",
             "referenceOpen": "Ouvrir une fiche au double-clic",

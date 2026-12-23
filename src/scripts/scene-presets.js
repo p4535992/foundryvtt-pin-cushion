@@ -89,8 +89,30 @@ export function localImage(path) {
   }
 }
 
-/** Register the world library independently of the files that GMs exchange. */
+/** Whether this world offers the scene, note and selection preset tools. */
+export function presetsEnabled() {
+  return game.settings.get(id, "enablePresets");
+}
+
+function showPresetPanels(enabled) {
+  // Keep the open forms and their unsaved edits intact.
+  for (const panel of document.querySelectorAll(".pc-presets, .pc-pin-palette")) panel.hidden = !enabled;
+}
+
+/** Register both libraries even when the GM turns off their controls. */
 export function registerPresets() {
+  game.settings.register(id, "enablePresets", {
+    name: id + ".Styles.enablePresets",
+    hint: id + ".Styles.enablePresetsHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: showPresetPanels,
+  });
+  Hooks.on("deleteSetting", (setting) => {
+    if (setting.key === id + ".enablePresets") showPresetPanels(true);
+  });
   for (const key of [library, "pinPresets"])
     game.settings.register(id, key, {
       scope: "world",
@@ -452,6 +474,8 @@ export function bindPresetLibrary(app, root, editor) {
     section.remove();
     return;
   }
+  section.hidden = !presetsEnabled();
+  const canEdit = () => presetsEnabled() && game.user.isGM && app.isEditable;
   const Dialog = foundry.applications.api.DialogV2;
   const select = section.querySelector("[data-pc-library]");
   const feedback = section.querySelector("[data-pc-feedback]");
@@ -482,9 +506,9 @@ export function bindPresetLibrary(app, root, editor) {
         preview(preset, pin, await unavailableImages(preset), await review(preset)),
       ok: { label: tr("save"), callback: (_event, button) => button.form.elements.namedItem("name").value.trim() },
     });
-    if (!name) return;
+    if (!name || !canEdit()) return;
     const existing = entries().find((e) => e.name.toLowerCase() === name.toLowerCase());
-    if (existing && !(await confirm("save", tr("replace")))) return;
+    if (existing && (!(await confirm("save", tr("replace"))) || !canEdit())) return;
     const entry = { ...preset, name, id: existing?.id ?? foundry.utils.randomID() };
     await game.settings.set(id, editor.library, [...entries().filter((e) => e.id !== entry.id), entry]);
     populate(entry.id);
@@ -508,7 +532,7 @@ export function bindPresetLibrary(app, root, editor) {
       return;
     }
     if (action === "delete") {
-      if (!entry || !(await confirm("delete", tr("confirmDelete")))) return;
+      if (!entry || !(await confirm("delete", tr("confirmDelete"))) || !canEdit()) return;
       await game.settings.set(
         id,
         editor.library,
@@ -541,7 +565,7 @@ export function bindPresetLibrary(app, root, editor) {
           '</p><input type="file" name="preset" accept=".json,application/json" required>',
         ok: { label: tr("review"), callback: (_event, button) => button.form.elements.preset.files[0] },
       });
-      if (!file) return;
+      if (!file || !canEdit()) return;
       if (file.size > 32768) throw new RangeError("File too large.");
       return save(editor.decode(JSON.parse(await file.text())));
     }
@@ -574,18 +598,19 @@ export function bindPresetLibrary(app, root, editor) {
       const style = { ...entry.style };
       for (const key of unavailable) delete style[key];
       if (unavailable.includes("PlayerIconPath")) delete style.PlayerIconState;
+      if (!canEdit()) return;
       await editor.apply({ ...entry, style, content });
-    } else if (action === "resetScene" && (await confirm("resetScene", tr("resetHint"))))
+    } else if (action === "resetScene" && (await confirm("resetScene", tr("resetHint"))) && canEdit())
       editor.apply({ style: {}, portable: false });
     else return;
     feedback.textContent = tr(pin ? "pinDraft" : "draft");
   };
   section.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-pc-preset]");
-    if (!button) return;
+    if (!button || !canEdit()) return;
     button.disabled = true;
     try {
-      if (game.user.isGM && app.isEditable) await run(button.dataset.pcPreset);
+      await run(button.dataset.pcPreset);
     } catch (error) {
       feedback.textContent = tr("invalid");
       ui.notifications.error(tr("invalid"));

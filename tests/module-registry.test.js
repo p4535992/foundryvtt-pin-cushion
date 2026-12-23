@@ -11,7 +11,7 @@ import { canReadPage, cardBounds, noteReference } from "../src/scripts/journals/
 import { isQuestPage, previewBody } from "../src/scripts/journals/page-preview.js";
 import { MODULE_ID } from "../src/scripts/constants.js";
 import { pinStyle, refreshAppearance } from "../src/scripts/appearance.js";
-import { portablePreset, validatePreset } from "../src/scripts/scene-presets.js";
+import { portablePreset, presetsEnabled, registerPresets, validatePreset } from "../src/scripts/scene-presets.js";
 import { captureContent, reviewContent } from "../src/scripts/pin-content.js";
 import { exportPinPreset, pinStylePatch, readPinPreset } from "../src/scripts/pin-presets.js";
 import { registerModuleApi, registerModuleSocket } from "../src/scripts/module-registry.js";
@@ -426,6 +426,45 @@ test("review skips missing document groups and checks the original preset again 
   assert.equal(heading.values.entryId, undefined);
   assert.deepEqual(heading.missing, ["JournalEntry.book.JournalEntryPage.page#unavailable"]);
   assert.deepEqual((await reviewContent(content, false, true)).values, {});
+});
+
+test("the world preset switch defaults on and updates open panels without changing either library", (t) => {
+  const previous = { game: globalThis.game, document: globalThis.document, Hooks: globalThis.Hooks };
+  t.after(() => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete globalThis[key];
+      else globalThis[key] = value;
+    }
+  });
+  const registered = new Map();
+  const panels = [{}, {}, {}];
+  const hooks = new Map();
+  let enabled;
+  globalThis.Hooks = { on: (key, fn) => hooks.set(key, fn) };
+  globalThis.document = { querySelectorAll: () => panels };
+  globalThis.game = {
+    settings: {
+      register: (id, key, options) => registered.set(id + "." + key, options),
+      get: (id, key) => enabled ?? registered.get(id + "." + key).default,
+    },
+  };
+  registerPresets();
+  const key = MODULE_ID + ".enablePresets";
+  const setting = registered.get(key);
+  assert.equal(setting.scope, "world");
+  assert.equal(setting.config, true);
+  assert.equal(setting.type, Boolean);
+  assert.equal(presetsEnabled(), true);
+  for (const value of [false, true, false]) {
+    enabled = value;
+    setting.onChange(value);
+    assert.equal(presetsEnabled(), value);
+    assert.ok(panels.every((panel) => panel.hidden === !value));
+  }
+  assert.equal(registered.get(MODULE_ID + ".pinPresets").type, Array);
+  assert.equal(registered.get(MODULE_ID + ".scenePresets").type, Array);
+  hooks.get("deleteSetting")({ key });
+  assert.ok(panels.every((panel) => !panel.hidden));
 });
 
 test("the Note Palette maps only the selected preset groups to the pin API", () => {

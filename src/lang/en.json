@@ -31,6 +31,8 @@
             "off": "Disabled"
         },
         "Styles": {
+            "enablePresets": "Enable scene and pin presets",
+            "enablePresetsHint": "Show preset controls in scene and note settings and the Note Palette, including style copy and paste and JSON import and export. Turning this off keeps saved presets and applied styles.",
             "reference": "Reference cards",
             "referenceCards": "Enable reference cards",
             "referenceOpen": "Open a card on double-click",

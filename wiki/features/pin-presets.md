@@ -2,6 +2,8 @@
 
 As GM, open an editable map note and expand **Pin presets**. The panel appears in the [Appearance, Standard and Full profiles](note-sheet-profiles.md). **Essentials** keeps the compact editor.
 
+**Configure Settings → Pin Cushion → Enable scene and pin presets** is on by default. Turn it off to hide the preset panels on notes, scenes and the Note Palette, including copy, paste and JSON transfer. Saved presets and applied styles stay in place.
+
 ## Match another note
 
 1. Open the source note and click **Copy style**. You can copy unsaved edits. Check **Include the icon when copying, saving or exporting** first if you also want the same image or Font Awesome symbol.

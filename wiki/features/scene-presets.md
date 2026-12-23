@@ -2,6 +2,8 @@
 
 A GM can set world defaults in **Configure Settings → Pin Cushion**, adapt one map under **Configure Scene → Pin Cushion**, and customize individual notes. Changing a parent updates the pins that follow it. Their documents stay untouched.
 
+**Enable scene and pin presets** is on by default in the Pin Cushion module settings. Turning it off hides the scene and [pin preset tools](pin-presets.md) for the world. You can still edit individual settings and their inheritance. Turn the option back on to use your saved presets again.
+
 ## Follow or override a style
 
 A linked chain follows the parent. Editing a field breaks that link. Click the broken chain to restore inheritance, or click a linked chain to keep its current value through later changes to the parent. Some selectors have a **Use scene setting** or **Use world setting** option instead. **Use scene style** on a note resets the appearance controls available in that profile. Use **Full** to reach every group.

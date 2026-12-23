@@ -31,6 +31,8 @@
             "off": "Desativado"
         },
         "Styles": {
+            "enablePresets": "Ativar predefinições de cenas e pinos",
+            "enablePresetsHint": "Exibe predefinições nas configurações de cenas e notas e na paleta de notas. Permite copiar e colar estilos e importar e exportar arquivos JSON. Desativar a opção preserva as predefinições salvas e os estilos aplicados.",
             "reference": "Fichas de consulta",
             "referenceCards": "Ativar fichas de consulta",
             "referenceOpen": "Abrir uma ficha com clique duplo",

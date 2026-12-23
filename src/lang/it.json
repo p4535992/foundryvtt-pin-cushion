@@ -31,6 +31,8 @@
             "off": "Disattivato"
         },
         "Styles": {
+            "enablePresets": "Abilita i preset di scena e dei pin",
+            "enablePresetsHint": "Mostra i preset nelle configurazioni di scena e delle note e nella tavolozza delle note, compresi copia e incolla dello stile e importazione ed esportazione JSON. Se disattivi l’opzione, i preset salvati e gli stili applicati restano invariati.",
             "reference": "Schede di consultazione",
             "referenceCards": "Abilita le schede di consultazione",
             "referenceOpen": "Apri una scheda con il doppio clic",

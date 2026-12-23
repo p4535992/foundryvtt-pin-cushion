@@ -6,7 +6,7 @@ import { MODULE_ID as id } from "./constants.js";
 import { noteProfile } from "./note-config-panel.js";
 import { noteChanges } from "./pin-api.js";
 import { copiedPinStyle, pinStylePatch } from "./pin-presets.js";
-import { unavailableImages } from "./scene-presets.js";
+import { presetsEnabled, unavailableImages } from "./scene-presets.js";
 import { tr } from "./style-controls.js";
 
 const preferences = new WeakMap();
@@ -28,6 +28,7 @@ const format = (key, count) => game.i18n.format(id + ".Styles." + key, { count }
  */
 function canApply(app, scene, notes) {
   if (
+    !presetsEnabled() ||
     !game.user.isGM ||
     !app.rendered ||
     !app.isSelect ||
@@ -129,6 +130,7 @@ export async function renderPinPalette(app, root) {
   if (!slot.isConnected || slot.querySelector(".pc-pin-palette")) return;
   slot.insertAdjacentHTML("afterbegin", html);
   const panel = slot.querySelector(".pc-pin-palette");
+  panel.hidden = !presetsEnabled();
   const select = panel.querySelector("select");
   const apply = panel.querySelector('[data-pc-batch="apply"]');
   const reload = () => {

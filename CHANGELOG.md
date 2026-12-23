@@ -4,6 +4,8 @@
 
 ### Added
 
+- GMs can turn off **Enable scene and pin presets** in the module settings. It defaults to on. Saved presets and applied styles are preserved.
+
 - Open [reference cards](wiki/features/reference-cards.md) from map pins and journal pages. Compare sections side by side, group cards by scene and share them with readers. Cards can also open the original page in Monk’s Enhanced Journal or Simple Quest.
 
 - [Pin presets](wiki/features/pin-presets.md#include-public-content-and-links) can include public note content and document links. Review unavailable references on import and apply. Missing links leave the corresponding destination fields unchanged.

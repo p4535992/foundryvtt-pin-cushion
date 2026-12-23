@@ -31,6 +31,8 @@
             "off": "Deaktiviert"
         },
         "Styles": {
+            "enablePresets": "Szenen- und Pin-Vorlagen aktivieren",
+            "enablePresetsHint": "Zeigt Vorlagen in den Szenen- und Notizeinstellungen sowie in der Notizpalette an. Dazu gehören das Kopieren und Einfügen von Stilen und der JSON-Import und -Export. Gespeicherte Vorlagen und angewendete Stile bleiben beim Deaktivieren erhalten.",
             "reference": "Referenzkarten",
             "referenceCards": "Referenzkarten aktivieren",
             "referenceOpen": "Karte per Doppelklick öffnen",

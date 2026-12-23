@@ -33,6 +33,8 @@
             "off": "Desactivado"
         },
         "Styles": {
+            "enablePresets": "Activar los ajustes preestablecidos de escenas y pines",
+            "enablePresetsHint": "Muestra los ajustes preestablecidos en la configuración de escenas y notas y en la paleta de notas. Permite copiar y pegar estilos e importar y exportar archivos JSON. Al desactivar esta opción se conservan los ajustes guardados y los estilos aplicados.",
             "reference": "Fichas de consulta",
             "referenceCards": "Activar fichas de consulta",
             "referenceOpen": "Abrir una ficha con doble clic",
