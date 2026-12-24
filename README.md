@@ -1,5 +1,8 @@
 # Pin Cushion
 
+> [!NOTE]
+> Please [report any issues or feature requests here](https://github.com/p4535992/foundryvtt-pin-cushion/issues)!
+
 ![GitHub issues](https://img.shields.io/github/issues-raw/p4535992/foundryvtt-pin-cushion?style=for-the-badge)
 
 [![Latest Release Download Count](https://img.shields.io/github/downloads/p4535992/foundryvtt-pin-cushion/latest/module.zip?color=2b82fc&label=DOWNLOADS&style=for-the-badge)](https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest)
