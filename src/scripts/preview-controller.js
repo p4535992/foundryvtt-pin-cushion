@@ -21,6 +21,7 @@ import Logger from "./logger.js";
 export function registerPreviewHooks(state) {
   let generation = 0;
   let currentNote;
+  let access = false;
   let hideTimer;
   const cancelDismiss = () => {
     clearTimeout(hideTimer);
@@ -29,6 +30,7 @@ export function registerPreviewHooks(state) {
   const close = () => {
     generation++;
     currentNote = undefined;
+    access = false;
     clearTimeout(state.hoverTimer);
     state.hoverTimer = undefined;
     cancelDismiss();
@@ -43,12 +45,18 @@ export function registerPreviewHooks(state) {
     if (!hud?.data?.interactive) return close();
     if (hud.element?.matches(":hover") || hud.element?.contains(document.activeElement)) return;
     // Give the pointer time to cross the gap between a pin and its ordinary journal preview.
-    const delay = AdvancedPins.overlay(note)
-      ? Math.max(0, Math.min(5000, Number(pinStyle(note.document, "overlayHideDelay"))))
-      : 300;
+    const delay =
+      !access && AdvancedPins.overlay(note)
+        ? Math.max(0, Math.min(5000, Number(pinStyle(note.document, "overlayHideDelay"))))
+        : 300;
     hideTimer = setTimeout(close, delay);
   };
   Hooks.on("canvasTearDown", close);
+  for (const hook of ["activateNotesLayer", "deactivateNotesLayer"]) {
+    Hooks.on(hook, () => {
+      if (currentNote && game.user.isGM) close();
+    });
+  }
   Hooks.on(`${CONSTANTS.MODULE_ID}.openNavigation`, close);
   Hooks.on(`${CONSTANTS.MODULE_ID}.categoryFilterChanged`, close);
   Hooks.on("deleteNote", (doc) => {
@@ -62,6 +70,8 @@ export function registerPreviewHooks(state) {
     "updateJournalEntryPage",
     "deleteJournalEntry",
     "deleteJournalEntryPage",
+    "createUser",
+    "deleteUser",
     "updateUser",
     "updateSetting",
   ])
@@ -70,6 +80,10 @@ export function registerPreviewHooks(state) {
     if (currentNote?.document.parent !== scene) return;
     if (!currentNote.isVisible) return close();
     const flags = changes.flags?.[CONSTANTS.MODULE_ID];
+    if (access) {
+      if (flags || changes.grid) close();
+      return;
+    }
     if (flags && !AdvancedPins.overlay(currentNote) && !showsPreview(currentNote.document)) return close();
     if (flags && ["previewFontSize", "previewMaxWidth"].some((key) => key in flags || `-=${key}` in flags)) {
       if (state.hud?.rendered) void state.hud.render().catch((error) => Logger.error(error.message, false));
@@ -84,27 +98,30 @@ export function registerPreviewHooks(state) {
       if (currentNote && !currentNote.isVisible) close();
     });
   }
-  function hover(note, hovered) {
+  function hover(note, hovered, showAccess = false) {
     const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
     if (!hovered) {
       dismiss(note);
       return;
     }
-    if (currentNote === note && state.hud) {
+    if (currentNote === note && state.hud && access === showAccess) {
       cancelDismiss();
       return;
     }
     close();
-    if (!note.isVisible) return;
-    if (AdvancedPins.overlay(note)) {
-      if (flags.overlayGMOnly && !AdvancedPins.privateOverlayPage(note)) return;
-    } else if (!showsPreview(note.document)) return;
+    if (!note.isVisible || note.isPreview) return;
+    if (!showAccess) {
+      if (AdvancedPins.overlay(note)) {
+        if (flags.overlayGMOnly && !AdvancedPins.privateOverlayPage(note)) return;
+      } else if (!showsPreview(note.document)) return;
+    }
+    access = showAccess;
     currentNote = note;
     const requested = generation;
     state.hoverTimer = setTimeout(
       async () => {
         if (requested !== generation || note.destroyed || !note.isVisible) return;
-        const hud = new PinCushionHUD(note);
+        const hud = new PinCushionHUD(note, { access });
         hud.cancelDismiss = cancelDismiss;
         hud.dismiss = () => dismiss(note);
         state.hud = hud;
@@ -120,7 +137,8 @@ export function registerPreviewHooks(state) {
         game.settings.get(CONSTANTS.MODULE_ID, "previewDelay"),
     );
   }
-  Hooks.on("hoverNote", hover);
+  // Only pointer hovers on Map Notes request the GM guide. API calls keep the saved tooltip.
+  Hooks.on("hoverNote", (note, hovered) => hover(note, hovered, game.user.isGM && canvas.notes.active));
   return {
     /**
      * Schedule a preview if the saved note is visible on the current map.

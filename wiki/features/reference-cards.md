@@ -28,7 +28,7 @@ Choose the initial width and height in your personal settings. Position and size
 
 ## Configure pin behavior
 
-GMs can set defaults under **Configure Settings → Pin Cushion → Reference cards**. Override them for a scene or individual note using the link buttons. The note controls appear in Appearance, Standard and Full. Double-click opens the journal by default. **Open a card on double-click** makes the card the primary action for linked pins. You can also hide the preview button or choose the full page instead of the linked section.
+GMs can set defaults under **Configure Settings → Pin Cushion → Reference cards**. Override them for a scene or individual note using the link buttons. On a Standard or Full note, open **Pin Cushion → Interactions → Reference cards**. In Appearance, expand **Reference cards**. Double-click opens the journal by default. **Open a card on double-click** makes the card the primary action for linked pins. You can also hide the preview button or choose the full page instead of the linked section.
 
 [Pin and scene presets](pin-presets.md) carry these controls. For bulk edits, select **Reference cards** explicitly in the note palette.
 

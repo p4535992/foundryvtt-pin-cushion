@@ -42,11 +42,11 @@ export class PinZoom {
   /**
    * Calculate the icon scale at the current canvas zoom.
    * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
+   * @param {number} [zoom] - Canvas or simulated zoom.
    */
-  static iconScale(note) {
+  static iconScale(note, zoom = canvas.stage.scale.x) {
     const config = this.settings(note.document.parent);
     if (!config.enable) return 1;
-    const zoom = canvas.stage.scale.x;
     const floor = positive(config.zoomFloor, 0.1);
     const ceiling = Math.max(floor, positive(config.zoomCeil, defaultCeiling(note.document.parent)));
     const from = positive(config.minScale, 1);

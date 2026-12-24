@@ -24,6 +24,7 @@ If a visible pin overlaps a token, clicking the shared area selects the token wh
 
 Switch to **Map Notes** to place new pins or work with existing ones. This layer shows the pins you can see even when your personal **Toggle Notes Display** is off.
 
+- **Check access before editing.** GMs and assistant GMs can hover over a pin to see [player permissions](pin-status-borders.md#check-player-access). Players keep the configured hover preview.
 - **Place a note with Foundry.** Choose **Create Map Note** and click an empty spot. To pin an existing journal entry or page, drag it from the journal onto the map.
 - **Create a pin and a journal together with Pin Cushion.** With **Select Notes** active, double-left-click an empty spot. This requires permission to create both map notes and journal entries. [Pin creation](pin-creation.md)
 - **Edit or move an existing note with Foundry.** With **Select Notes** active, double-right-click the pin to configure it, or drag an unlocked pin to reposition it. Both actions require permission to edit the note.

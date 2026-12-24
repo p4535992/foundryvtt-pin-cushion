@@ -6,6 +6,7 @@
 import CONSTANTS from "../constants.js";
 import { TextPins } from "../text-pins.js";
 import { PinZoom } from "../pin-zoom.js";
+import { pinAccess } from "../pin-status.js";
 import { PinCushionPixiHelpers } from "../pixi/pin-cushion-pixi-helpers.js";
 
 /** Foundry application that anchors a journal preview or overlay to a map pin. */
@@ -26,8 +27,9 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
    * @param {object} note - Map Note placeable that anchors this HUD.
    * @param {object} [options] - Foundry ApplicationV2 options for this lifecycle call.
    */
-  constructor(note, options = {}) {
+  constructor(note, { access = false, ...options } = {}) {
     super(options);
+    this.access = access;
     this.object = note;
     this.pointer = { ...canvas.mousePosition };
   }
@@ -38,7 +40,9 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
-    this.data = await PinCushionPixiHelpers._manageContentHtmlFromNote(this.object);
+    this.data = this.access
+      ? { access: pinAccess(this.object.document), interactive: true, fontSize: 14, maxWidth: 355, placement: "n", smartPlacement: true, theme: "default" }
+      : await PinCushionPixiHelpers._manageContentHtmlFromNote(this.object);
     return { ...context, ...this.data };
   }
 
@@ -51,17 +55,8 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     super._onRender(context, options);
     // Let enriched links reach Foundry's and the system's existing delegated listeners.
     this.element.style.pointerEvents = this.data.interactive ? "auto" : "none";
-    if (this.data.interactive) Hooks.callAll(CONSTANTS.MODULE_ID + ".renderInteractivePreview", this);
-    const font = String(this.data.fontSize);
-    this.element.style.fontSize = /^\d+(\.\d+)?$/.test(font) ? `${font}px` : font;
-    this.element.style.maxWidth = `${this.data.maxWidth}px`;
-    // Theme modules also write data-theme; keep the saved preview palette independent.
-    this.element.dataset.pinCushionTheme = this.data.theme;
-    this.element.style.setProperty("--pin-preview-background", this.data.background ?? "");
-    if (this.data.background) {
-      const rgb = this.data.background.match(/[a-f\d]{2}/gi).map(value => parseInt(value, 16));
-      this.element.style.setProperty("--pin-preview-text", rgb[0] * 0.299 + rgb[1] * 0.587 + rgb[2] * 0.114 > 150 ? "#111" : "#fff");
-    }
+    if (this.data.interactive && !this.access) Hooks.callAll(CONSTANTS.MODULE_ID + ".renderInteractivePreview", this);
+    PinCushionPixiHelpers.stylePreview(this.element, this.data);
     this.element.style.maxHeight = `${window.innerHeight - 20}px`;
     this.element.style.overflowY = "auto";
     this._listeners?.abort();
@@ -93,7 +88,8 @@ export class PinCushionHUD extends foundry.applications.api.HandlebarsApplicatio
     if (!this.object || !canvas.ready) return super.setPosition(position);
     const view = canvas.app.view.getBoundingClientRect();
     const usePointer = (this.data?.useMouse || this.data?.followMouse) && Number.isFinite(this.pointer?.x);
-    const bounds = TextPins.display(this.object)?.getBounds();
+    // Keep the GM guide clear of the icon, status frame and visible label during editing.
+    const bounds = this.access ? this.object.getBounds() : TextPins.display(this.object)?.getBounds();
     const point = canvas.stage.worldTransform.apply(usePointer ? this.pointer : this.object.center);
     const anchor = !usePointer && bounds
       ? { left: view.left + bounds.x, top: view.top + bounds.y, width: bounds.width, height: bounds.height }

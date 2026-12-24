@@ -699,6 +699,10 @@ export const scenes = {
  * @property {boolean | null} [hideBorder] - Legacy switch for hiding the idle frame.
  * @property {"inherit" | "native" | "none" | "custom" | null} [frameMode] - Choose the frame around the icon.
  * @property {string | null} [frameColor] - Six-digit hex frame color.
+ * @property {"rounded" | "square" | "circle" | "hexFlat" | "hexPoint" | "diamond" | "ellipse" | null} [frameShape] - Custom frame and backing shape.
+ * @property {number | null} [framePadding] - Gap around the image in pixels (0 to 100).
+ * @property {"inherit" | "native" | "frame" | "custom" | null} [interactionMode] - Choose the clickable area independently.
+ * @property {number | null} [interactionPadding] - Extra hit margin in custom mode (0 to 100 pixels).
  * @property {number | null} [frameWidth] - Frame width in pixels (1 to 10).
  * @property {number | null} [frameOpacity] - Frame opacity in percent (0 to 100).
  * @property {boolean | null} [hideForPlayers] - Players see no icon. GMs see a faded icon for editing.
@@ -889,6 +893,10 @@ export const scenes = {
  * @property {string | null} [PlayerIconPath] - Local image path.
  * @property {"inherit" | "native" | "none" | "custom" | null} [frameMode] - Frame for pins inheriting the scene style.
  * @property {string | null} [frameColor] - Six-digit hex frame color.
+ * @property {"rounded" | "square" | "circle" | "hexFlat" | "hexPoint" | "diamond" | "ellipse" | null} [frameShape] - Custom frame and backing shape.
+ * @property {number | null} [framePadding] - Gap around the image in pixels (0 to 100).
+ * @property {"inherit" | "native" | "frame" | "custom" | null} [interactionMode] - Choose the clickable area independently.
+ * @property {number | null} [interactionPadding] - Extra hit margin in custom mode (0 to 100 pixels).
  * @property {number | null} [frameWidth] - Frame width in pixels (1 to 10).
  * @property {number | null} [frameOpacity] - Frame opacity in percent (0 to 100).
  * @property {"inherit" | "native" | "none" | "custom" | null} [backgroundMode] - Background for pins inheriting the scene style.

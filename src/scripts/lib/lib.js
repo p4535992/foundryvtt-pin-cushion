@@ -39,21 +39,23 @@ export const isAlt = () => game.keyboard?.downKeys.size === 1 && [...game.keyboa
  * @param {string | null} pageId - Preferred page ID within the journal.
  * @param {boolean} noDefault - Restrict the lookup to the requested page. False allows fallback in journal order.
  * @param {boolean} [image] - Select a readable media page instead of a text page.
+ * @param {object} [user] - Viewer of the live or draft preview.
  */
-export function retrieveJournalPreviewPage(id, pageId, noDefault, image = false) {
+export function retrieveJournalPreviewPage(id, pageId, noDefault, image = false, user = game.user) {
     const journal = game.journal.get(id);
     const linkedQuest = isQuestPage(journal?.pages.get(pageId));
-    return findPreviewPage(journal, pageId, noDefault || linkedQuest, image ? hasReadableSource :
-        page => page.testUserPermission(game.user, "OBSERVER") && previewBody(page));
+    return findPreviewPage(journal, pageId, noDefault || linkedQuest, image ? page => hasReadableSource(page, user) :
+        page => page.testUserPermission(user, "OBSERVER") && previewBody(page, user));
 }
 
 /**
  * Check whether this user can read a journal page's media.
  * @param {object} page - Foundry JournalEntryPage document supplying the content.
+ * @param {object} [user] - Viewer whose media access is checked.
  */
-function hasReadableSource(page) {
-    if (isQuestPage(page) && !game.user.isGM) return false;
-    return page.src && page.testUserPermission(game.user, page.type === "image" ? "LIMITED" : "OBSERVER");
+function hasReadableSource(page, user = game.user) {
+    if (isQuestPage(page) && !user.isGM) return false;
+    return page.src && page.testUserPermission(user, page.type === "image" ? "LIMITED" : "OBSERVER");
 }
 
 /**
@@ -76,10 +78,11 @@ function findPreviewPage(journal, pageId, noDefault, matches) {
  * @param {string} id - World journal entry ID.
  * @param {string | null} pageId - Preferred page ID within the journal.
  * @param {boolean} noDefault - Restrict the lookup to the requested page. False allows fallback in journal order.
+ * @param {object} [user] - Viewer of the live or draft preview.
  * @returns {string | undefined} First readable image path, with any query and fragment removed.
  */
-export function retrieveFirstImageFromJournalId(id, pageId, noDefault) {
-    return stripQueryStringAndHashFromPath(retrieveJournalPreviewPage(id, pageId, noDefault, true)?.src);
+export function retrieveFirstImageFromJournalId(id, pageId, noDefault, user = game.user) {
+    return stripQueryStringAndHashFromPath(retrieveJournalPreviewPage(id, pageId, noDefault, true, user)?.src);
 }
 
 /**

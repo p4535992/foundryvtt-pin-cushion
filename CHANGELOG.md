@@ -2,27 +2,20 @@
 
 ## [Unreleased]
 
+## [14.0.3] - 2026-12-24
+
 ### Added
 
-- GMs can turn off **Enable scene and pin presets** in the module settings. It defaults to on. Saved presets and applied styles are preserved.
-
-- Open [reference cards](wiki/features/reference-cards.md) from map pins and journal pages. Compare sections side by side, group cards by scene and share them with readers. Cards can also open the original page in Monk’s Enhanced Journal or Simple Quest.
-
-- [Pin presets](wiki/features/pin-presets.md#include-public-content-and-links) can include public note content and document links. Review unavailable references on import and apply. Missing links leave the corresponding destination fields unchanged.
-
-- GMs can apply a preset, paste a style or restore scene inheritance for selected map notes from the Foundry v14 palette. Choose which settings to include and confirm the note count. [Bulk styles](wiki/features/pin-presets.md#style-several-notes-at-once)
-
-- Pin and scene preset exports now include relative icon paths, alternative player icons, distance and zoom limits. If an image is unavailable, the import preview lists the missing paths and the destination keeps its icons. Version 1 files still work.
-
-- GMs can copy and paste styles between notes, save named pin presets and import or export JSON from the **Appearance**, **Standard** and **Full** sheets. [Pin presets](wiki/features/pin-presets.md)
-
-- Inherit icon tint, label styling, hover previews, overlay appearance and visibility limits from the world or scene. Save local scene presets and share visual styles between Foundry servers with a validated JSON file. [Guide and example presets](wiki/features/scene-presets.md)
-
-- GMs can hide or customize Foundry v14’s black pin frames and shaded backgrounds independently. Choose world defaults, override them per scene or pin, and adjust colors, opacity and frame width. Existing visibility choices, hover highlights, selection and GM status borders are preserved. [#126](https://github.com/p4535992/foundryvtt-pin-cushion/issues/126)
+- Open [journal reference cards](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.3/wiki/features/reference-cards.md) from pins, pages and headings. Compare sections side by side, restore cards per scene and share them with players who can read the page. Cards can open the original page in Monk’s Enhanced Journal or Simple Quest.
+- Hide or customize [pin frames and backgrounds](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.3/wiki/features/pin-icon-visibility.md) independently for the world, a scene or a single pin. Choose colors, opacity and frame width. Existing visibility choices, hover highlights, selection and GM status borders are preserved. [#126](https://github.com/p4535992/foundryvtt-pin-cushion/issues/126)
+- Set [world and scene defaults](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.3/wiki/features/scene-presets.md) for icon tint, labels, previews, overlays and visibility limits. Override individual settings on a pin or restore inheritance.
+- Save named scene and [pin presets](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.3/wiki/features/pin-presets.md), copy styles between notes and exchange JSON files across worlds. The **Appearance**, **Standard** and **Full** note sheets include these tools. GMs can turn off **Enable scene and pin presets** without losing saved presets or applied styles. It is on by default.
+- Use the Foundry v14 Note Palette to [style several notes at once](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.3/wiki/features/pin-presets.md#style-several-notes-at-once). Choose which groups to apply, paste or reset to scene defaults and confirm the selection count.
+- Export relative image paths, alternative player icons, distance and zoom limits. Pin presets can also include [public content and document links](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.3/wiki/features/pin-presets.md#include-public-content-and-links). Review missing images and references before applying a preset. Unavailable resources leave the corresponding fields unchanged. Version 1 files still work.
 
 ### Fixed
 
-- Opening Baileywiki Mass Edit no longer selects inherited tint, font size and text color for an unintended update. Applying a preset also selects the corresponding image fields in Mass Edit.
+- Baileywiki Mass Edit now leaves inherited tint, font size and text color unchecked when opening the editor. Applying a preset selects the corresponding image fields.
 
 ## [14.0.2] - 2026-12-19
 

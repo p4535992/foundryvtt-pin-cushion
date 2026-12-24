@@ -8,7 +8,7 @@ export const MODULE_ID = "pin-cushion";
 /** Display name of the module. */
 export const MODULE_TITLE = "Pin Cushion";
 /** Development version; keep synchronized with both JSON metadata files. */
-export const MODULE_VERSION = "14.0.2";
+export const MODULE_VERSION = "14.0.3";
 /** Foundry-relative root of installed resources. */
 export const MODULE_PATH = `modules/${MODULE_ID}`;
 

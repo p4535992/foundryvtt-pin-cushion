@@ -12,6 +12,7 @@ import { AdvancedPins } from "./scripts/advanced-pins.js";
 import { sceneStyle } from "./scripts/appearance.js";
 import { registerReferences } from "./scripts/journals/reference-hooks.js";
 import { renderPinPresets } from "./scripts/pin-presets.js";
+import { registerLivePreview, mountPreview } from "./scripts/live-preview.js";
 import { renderPinPalette } from "./scripts/pin-palette.js";
 import { bindPinAppearance, normalizeStyleForm } from "./scripts/style-controls.js";
 import { renderIconStyle } from "./scripts/icon-style.js";
@@ -37,7 +38,7 @@ import { registerPreviewHooks } from "./scripts/preview-controller.js";
 import { PinCushion } from "./scripts/applications/pin-cushion.js";
 import { getLabelOffsets } from "./scripts/label-offsets.js";
 import { prepareFontIconPicker } from "./scripts/font-icons.js";
-import { addNoteFieldHint, choosePageArtwork, filterNativeNoteFields, noteProfile, placeNativeNoteSections, prepareNotePanel, refreshArtworkThumbnail, renderNotePanel } from "./scripts/note-config-panel.js";
+import { addNoteFieldHint, choosePageArtwork, filterNativeNoteFields, layoutNoteEditor, noteProfile, placeNativeNoteSections, prepareNotePanel, refreshArtworkThumbnail, renderNotePanel } from "./scripts/note-config-panel.js";
 import Logger from "./scripts/logger.js";
 import { registerHandlebarsHelpers } from "./scripts/handlebars-helpers.js";
 Hooks.once("init", () => {
@@ -46,6 +47,7 @@ Hooks.once("init", () => {
     registerNoteKeybindings();
     PinCategories.registerHooks();
     PinZoom.registerHooks();
+    registerLivePreview();
     PinStatus.registerHooks();
     SimpleFog.registerHooks();
     AdvancedPins.registerHooks();
@@ -127,7 +129,7 @@ Hooks.once("ready", function () {
 
 });
 
-Hooks.on("renderNotePalette", renderPinPalette);
+Hooks.on("renderNotePalette", (app, root) => renderPinPalette(app, root, mountPreview));
 
 /** Extend the v14 form using its draft context; opening or cancelling never updates the document. */
 Hooks.on("renderNoteConfig", async (app, html, context) => {
@@ -294,6 +296,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
     refreshArtworkThumbnail(panel);
     prepareFontIconPicker(panel);
     if (canManage && layout !== "essentials") renderPinPresets(app, flags);
+    mountPreview(body, doc);
     const anchorSelect = root.querySelector('select[name="textAnchor"]');
     // Keep the native field for submission and preview; the preset buttons are its visible control.
     const presets = panel.querySelector(".pin-cushion-label-presets");
@@ -351,7 +354,7 @@ Hooks.on("renderNoteConfig", async (app, html, context) => {
             return;
         }
     });
-    if (!app.minimized) app.setPosition({height: "auto"});
+    layoutNoteEditor(app, body, panel, layout);
 });
 
 /**

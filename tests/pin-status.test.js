@@ -3,9 +3,57 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { AdvancedPins } from "../src/scripts/advanced-pins.js";
 import { iconStyle } from "../src/scripts/icon-style.js";
+import { frameLayout } from "../src/scripts/pin-frame.js";
 import { pinAudience, pinLinkKind, PinStatus } from "../src/scripts/pin-status.js";
 
 const players = [{ id: "p1" }, { id: "p2" }];
+
+test("frame padding and pointer margins leave the artwork and the GM status bounds independent", () => {
+  const style = {
+    frameMode: "custom",
+    frameShape: "circle",
+    framePadding: 10,
+    frameWidth: 2,
+    interactionMode: "native",
+    interactionPadding: 8,
+  };
+  const native = frameLayout(style, 40);
+  assert.equal(native.hit, null);
+  assert.equal(native.size, 40);
+  assert.equal(native.stroke.x, 30);
+  assert.equal(native.outer.y, 31);
+  const match = frameLayout({ ...style, interactionMode: "frame" }, 40);
+  assert.deepEqual(match.hit, native.outer);
+  const extra = frameLayout({ ...style, interactionMode: "custom" }, 40);
+  assert.deepEqual(extra.outer, native.outer);
+  assert.deepEqual(extra.stroke, native.stroke);
+  assert.equal(extra.hit.x, 39);
+  assert.equal(extra.hit.y, 39);
+  const hidden = frameLayout({ ...style, frameMode: "none", interactionMode: "custom" }, 40);
+  assert.equal(hidden.stroke.type, "rounded");
+  assert.equal(hidden.width, 0);
+  assert.equal(hidden.hit.x, 28);
+});
+
+test("frame geometry preserves regular polygons and separates the two hexagon orientations", () => {
+  const layout = (frameShape, ratio = 1) =>
+    frameLayout(
+      { frameMode: "custom", frameShape, framePadding: 0, frameWidth: 2, interactionMode: "frame" },
+      60,
+      ratio,
+    );
+  const flat = layout("hexFlat");
+  const point = layout("hexPoint");
+  assert.equal(flat.stroke.points.length, 12);
+  assert.equal(flat.stroke.y, 30);
+  assert.equal(flat.stroke.x, point.stroke.y);
+  assert.equal(point.stroke.x, 30);
+  assert.equal(layout("diamond").stroke.x, 30 * Math.SQRT2);
+  assert.equal(layout("rounded", 2).stroke.y, 30);
+  assert.equal(layout("square", 2).stroke.y, 60);
+  assert.equal(layout("circle", 2).stroke.y, 60);
+  assert.equal(layout("ellipse").stroke.x, 42);
+});
 
 test("black frames toggle independently of advanced controls and preserve native highlights", (t) => {
   const settings = { enableAdvancedPins: false, frameMode: "native", backgroundMode: "none" };

@@ -8,6 +8,10 @@ import { iconStyleFields } from "./pin-options.js";
 
 const defaults = {
   frameMode: "native",
+  frameShape: "rounded",
+  framePadding: 0,
+  interactionMode: "native",
+  interactionPadding: 0,
   frameColor: "#000000",
   frameWidth: 2,
   frameOpacity: 100,
@@ -16,7 +20,7 @@ const defaults = {
   backgroundOpacity: 40,
 };
 const keys = Object.keys(iconStyleFields);
-const layers = ["frame", "background"];
+const layers = ["frame", "background", "interaction"];
 const properties = Object.fromEntries(
   layers.map((layer) => [layer, keys.filter((key) => key.startsWith(layer) && !key.endsWith("Mode"))]),
 );
@@ -72,6 +76,11 @@ export function iconStyle(scene, flags = {}) {
   return result;
 }
 
+/** Localized caption for an icon choice. */
+export function iconChoice(key, value) {
+  return text(key === "interactionMode" ? "interaction." + value : value);
+}
+
 /** Construct a native field for a setting or document flag.
  * @param {string} key - Icon style property.
  * @param {string} [inherit] - Description of the parent style on a scene or note.
@@ -81,7 +90,7 @@ function styleField(key, inherit) {
   const field = iconStyleFields[key];
   if (field.type === "choice") {
     const choices = inherit ? { inherit } : {};
-    for (const value of field.choices) if (value !== "inherit") choices[value] = text(value);
+    for (const value of field.choices) if (value !== "inherit") choices[value] = iconChoice(key, value);
     return new F.StringField({ required: true, choices });
   }
   if (field.type === "color") return new F.ColorField({ nullable: false, initial: defaults[key] });
@@ -115,7 +124,7 @@ function bindControls(root, prefix) {
 export function registerIconStyle() {
   const refresh = () => {
     world = undefined;
-    canvas.notes?.setAllRenderFlags({ refreshState: true });
+    canvas.notes?.setAllRenderFlags({ refreshState: true, refreshTooltip: true });
   };
   const initial = { ...defaults };
   for (const [key, layer, enabled] of [
@@ -164,10 +173,13 @@ export function renderIconStyle(app, root, flags) {
   const parent = iconStyle(isNote ? app.document.parent : undefined);
   const prefix = `flags.${id}`;
   for (const key of keys) {
-    const layer = key.startsWith("frame") ? "frame" : "background";
+    const layer = layers.find((name) => key.startsWith(name));
     const isMode = key.endsWith("Mode");
     const inherited =
-      isMode && game.i18n.format(`${id}.Defaults.${isNote ? "Inherited" : "WorldValue"}`, { value: text(parent[key]) });
+      isMode &&
+      game.i18n.format(`${id}.Defaults.${isNote ? "Inherited" : "WorldValue"}`, {
+        value: iconChoice(key, parent[key]),
+      });
     const field = styleField(key, inherited);
     const value = isMode ? mode(flags, layer) : normalize(key, flags[key] ?? parent[key]);
     const row = field.toFormGroup(

@@ -95,16 +95,16 @@ A pin argument accepts a saved NoteDocument, a map Note placeable or a world not
 
 The top-level properties are `x` and `y` (required integers on creation), `elevation`, `levels` (scene level IDs), `sort`, `locked`, `link`, `tags` and the groups below. Colors use six-digit CSS hex strings. `label.anchor` accepts `top`, `bottom`, `left`, `right` or `center`. Omitted offsets keep the automatic placement.
 
-| Group        | Properties                                                                                                                                                                                                                                                         |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `icon`       | `image`, `tint`, `size`, `font`, `color`, `ratio`, `frameMode`, `frameColor`, `frameWidth`, `frameOpacity`, `backgroundMode`, `backgroundColor`, `backgroundOpacity`, `background`, `transparent`, `hideBorder`, `hideForPlayers`, `usePlayerImage`, `playerImage` |
-| `label`      | `text`, `font`, `size`, `color`, `anchor`, `gmText`, `textOnly`, `width`, `bend`, `rotation`, `offsetX`, `offsetY`, `visibility`, `scale`, `minSize`, `maxSize`                                                                                                    |
-| `outline`    | `mode`, `color`, `opacity`, `width`                                                                                                                                                                                                                                |
-| `shadow`     | `enabled`, `color`, `opacity`, `distance`, `blur`, `angle`                                                                                                                                                                                                         |
-| `visibility` | `global`, `gmOnly`, `useReveal`, `revealed`, `mode`, `users`, `distance`, `minZoom`, `maxZoom`                                                                                                                                                                     |
-| `preview`    | `mode`, `showImage`, `image`, `artwork`, `linkedSection`, `description`, `textSnippet`, `maxLength`, `placement`, `smartPlacement`, `fontSize`, `maxWidth`, `showTitle`, `preferLabel`, `showDescription`, `theme`, `forceClose`                                   |
-| `overlay`    | `enabled`, `gmOnly`, `page`, `html`, `image`, `position`, `background`, `maxWidth`, `hideDelay`                                                                                                                                                                    |
-| `navigation` | `destination`                                                                                                                                                                                                                                                      |
+| Group        | Properties                                                                                                                                                                                                                                                                                                                                |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `icon`       | `image`, `tint`, `size`, `font`, `color`, `ratio`, `frameMode`, `frameShape`, `framePadding`, `frameColor`, `frameWidth`, `frameOpacity`, `interactionMode`, `interactionPadding`, `backgroundMode`, `backgroundColor`, `backgroundOpacity`, `background`, `transparent`, `hideBorder`, `hideForPlayers`, `usePlayerImage`, `playerImage` |
+| `label`      | `text`, `font`, `size`, `color`, `anchor`, `gmText`, `textOnly`, `width`, `bend`, `rotation`, `offsetX`, `offsetY`, `visibility`, `scale`, `minSize`, `maxSize`                                                                                                                                                                           |
+| `outline`    | `mode`, `color`, `opacity`, `width`                                                                                                                                                                                                                                                                                                       |
+| `shadow`     | `enabled`, `color`, `opacity`, `distance`, `blur`, `angle`                                                                                                                                                                                                                                                                                |
+| `visibility` | `global`, `gmOnly`, `useReveal`, `revealed`, `mode`, `users`, `distance`, `minZoom`, `maxZoom`                                                                                                                                                                                                                                            |
+| `preview`    | `mode`, `showImage`, `image`, `artwork`, `linkedSection`, `description`, `textSnippet`, `maxLength`, `placement`, `smartPlacement`, `fontSize`, `maxWidth`, `showTitle`, `preferLabel`, `showDescription`, `theme`, `forceClose`                                                                                                          |
+| `overlay`    | `enabled`, `gmOnly`, `page`, `html`, `image`, `position`, `background`, `maxWidth`, `hideDelay`                                                                                                                                                                                                                                           |
+| `navigation` | `destination`                                                                                                                                                                                                                                                                                                                             |
 
 - **Icons.** Use `icon.image` for a Foundry image path or `icon.font` for a value such as `"solid:anchor"`. `api.icons.search("anchor", "solid")` returns the names and values offered by the installed picker. Its families are `solid`, `regular` and `brands`. Set `icon.font: null` in an update to return to the image. `icon.tint` colors the image and `icon.color` colors the glyph.
 - **Headings and illustrations.** `api.journals.headings(page)` returns accessible `{slug, text, level}` records. Pass `link: {target: page, heading: slug}` when heading links are enabled. `api.journals.artwork(page)` returns accessible `{key, src, label}` records. Pass a key as `preview.artwork` or use `preview.image` for an explicit image.
@@ -113,7 +113,9 @@ The top-level properties are `x` and `y` (required integers on creation), `eleva
 
 ### Icon frames and backgrounds
 
-The same seven style fields work in world settings, scene defaults and the note’s `icon` group. Each mode accepts `native`, `none` or `custom`. On scenes and pins, `inherit` follows the parent. Colors are hex strings. Frame width is an integer from 1 to 10 pixels. Both opacities use whole percentages from 0 to 100. The older `hideBorder` and `background` switches still work when the corresponding mode is absent.
+The same style fields work in world settings, scene defaults and the note’s `icon` group. Both `frameMode` and `backgroundMode` accept `native`, `none` or `custom`. On scenes and pins, `inherit` follows the parent. Colors are hex strings. Frame width is an integer from 1 to 10 pixels. Both opacities use whole percentages from 0 to 100. The older `hideBorder` and `background` switches still work when the corresponding mode is absent.
+
+A custom frame takes `frameShape` (`rounded`, `square`, `circle`, `hexFlat`, `hexPoint`, `diamond` or `ellipse`) and `framePadding`. The independent `interactionMode` accepts `native` for the original target, `frame` for the outer frame or `custom` to add `interactionPadding`. Scenes and pins also accept `inherit`. Both paddings are whole scene pixels from 0 to 100. They leave the texture size unchanged. The GM's Map Notes status border is independent.
 
 Existing worlds keep their saved background preference. In macros that change the world setting through `api.settings.set`, replace `enableBackgroundlessPins` with `backgroundMode`. Use `"none"` for the old `true` value and `"native"` for `false`.
 
@@ -121,6 +123,10 @@ Existing worlds keep their saved background preference. In macros that change th
 await api.settings.set("frameMode", "none");
 await api.scenes.setDefaults(scene, {
     frameMode: "custom",
+    frameShape: "hexFlat",
+    framePadding: 8,
+    interactionMode: "custom",
+    interactionPadding: 4,
     frameColor: "#ffb839",
     frameWidth: 4,
     frameOpacity: 90,

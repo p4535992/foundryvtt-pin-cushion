@@ -132,6 +132,10 @@ test("scene and pin styles accept the same modes, colors and bounds", () => {
   for (const fields of [icon, sceneOptions]) {
     const style = {
       frameMode: "custom",
+      frameShape: "hexFlat",
+      framePadding: 100,
+      interactionMode: "custom",
+      interactionPadding: 0,
       frameColor: "#77244c",
       frameWidth: 10,
       frameOpacity: 0,
@@ -148,6 +152,12 @@ test("scene and pin styles accept the same modes, colors and bounds", () => {
       { frameOpacity: -1 },
       { backgroundOpacity: 101 },
       { frameMode: "invalid" },
+      { frameShape: "star" },
+      { framePadding: -1 },
+      { framePadding: 101 },
+      { interactionMode: "none" },
+      { interactionPadding: 0.1 },
+      { interactionPadding: 101 },
       { backgroundColor: "#12" },
     ]) {
       assert.throws(() => optionChanges(invalid, fields, "style"), TypeError);
@@ -168,6 +178,11 @@ test("v2 styles resolve inherited values and transfer relative icons and distanc
     labelFontSize: 40,
     tooltipShowTitle: false,
     overlayHideDelay: 0,
+    frameMode: "custom",
+    frameShape: "hexPoint",
+    framePadding: 12,
+    interactionMode: "custom",
+    interactionPadding: 15,
     newPinIcon: "worlds/private/marker.webp",
     PlayerIconPath: "worlds/private/secret.webp",
     PlayerIconState: true,
@@ -203,6 +218,16 @@ test("v2 styles resolve inherited values and transfer relative icons and distanc
   assert.equal(exported.style.labelColor, "#33aaff");
   assert.equal(exported.style.labelFontSize, 40);
   assert.equal(exported.style.iconSize, 74);
+  const legacy = { ...file, style: { ...style } };
+  for (const key of ["frameShape", "framePadding", "interactionMode", "interactionPadding"]) {
+    assert.equal(style[key], local[key]);
+    assert.equal(exported.style[key], local[key]);
+    delete legacy.style[key];
+  }
+  assert.deepEqual(validatePreset(legacy), legacy.style);
+  const patch = pinStylePatch(readPinPreset(exported), new Set(["icon"]));
+  assert.equal(patch.icon.frameShape, "hexPoint");
+  assert.equal(patch.icon.interactionPadding, 15);
   assert.equal(exported.style.textBend, 0);
   assert.equal(exported.style.textOnly, false);
   assert.equal(exported.style.tooltipShowTitle, false);

@@ -48,8 +48,9 @@ function getCatalog() {
   return catalog;
 }
 
-/** @param {string} value - Stored icon identifier in family:name form. */
-function findIcon(value) {
+/** Resolve a stored symbol against the installed Font Awesome catalog.
+ * @param {string} value - Stored icon identifier in family:name form. */
+export function findIcon(value) {
   const match = /^(solid|regular|brands):([a-z0-9-]+)$/.exec(value ?? "");
   if (!match) return null;
   const [, family, name] = match;
@@ -256,7 +257,7 @@ const rendered = new WeakMap();
  * Use the installed webfont to draw a white mask. Foundry tints the native map sprite.
  * @param {object} icon - Resolved catalog entry with its Font Awesome family and glyph metadata.
  */
-async function createGlyphTexture(icon) {
+export async function createGlyphTexture(icon) {
   const probe = document.createElement("i");
   probe.className = icon.className;
   probe.hidden = true;

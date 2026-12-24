@@ -1,8 +1,10 @@
 /**
- * Draw a personal link and audience guide on the Map Notes layer.
+ * Resolve pin access and draw the GM's status guide on the Map Notes layer.
  * @module
  */
 
+import { pinLayout } from "./pin-frame.js";
+import { TextPins } from "./text-pins.js";
 import { pinStyle } from "./appearance.js";
 import CONSTANTS from "./constants.js";
 import { AdvancedPins } from "./advanced-pins.js";
@@ -29,6 +31,33 @@ export function pinLinkKind(doc) {
   return doc.flags.anchor?.slug ? "heading" : "page";
 }
 
+/** Include offline players and trusted players, excluding disabled accounts and GMs. */
+function playerRoster() {
+  return game.users.filter((u) => !u.isGM && u.role >= CONST.USER_ROLES.PLAYER);
+}
+
+/**
+ * Check map access before distance, vision, zoom and personal canvas filters.
+ * @param {object} doc - Map note or unsaved draft with its resolved journal link.
+ * @param {object} user - Player account being checked.
+ * @param {boolean} advanced - Whether the world uses advanced audiences.
+ * @param {boolean} reveals - Whether this world uses revealed notes.
+ */
+export function canSeePin(doc, user, advanced, reveals) {
+  const flags = doc.flags[id] ?? {};
+  const reveal = reveals && flags.usePinIsRevealed;
+  if (flags.showOnlyToGM || (reveal && !flags.pinIsRevealed)) return false;
+  if (advanced && AdvancedPins.hasPlayerSelection(flags)) return AdvancedPins.includesPlayer(flags, user.id);
+  if (reveal || doc.author === user) return true;
+  const target = doc.page ?? doc.entry;
+  return target?.testUserPermission(user, "LIMITED") ?? (doc._source.author === null || doc.author?.isGM === false);
+}
+
+function rangeLimit(doc, advanced) {
+  const distance = advanced && Number(pinStyle(doc, "visibleDistance"));
+  return distance > 0 && doc.parent.grid.type !== CONST.GRID_TYPES.GRIDLESS ? distance : 0;
+}
+
 /**
  * Resolve map-marker access for the current player roster, before personal canvas filters and vision.
  * @param {object} doc - Note document with resolved author, journal and page.
@@ -37,20 +66,36 @@ export function pinLinkKind(doc) {
  * @param {boolean} reveals - Whether this world uses revealed notes.
  */
 export function pinAudience(doc, players, advanced, reveals) {
-  const flags = doc.flags[id] ?? {};
-  const reveal = reveals && flags.usePinIsRevealed;
-  if (!players.length || flags.showOnlyToGM || (reveal && !flags.pinIsRevealed)) return "none";
-  const target = doc.page ?? doc.entry;
-  const explicit = advanced && AdvancedPins.hasPlayerSelection(flags);
-  const eligible = players.filter((user) => {
-    if (explicit) return AdvancedPins.includesPlayer(flags, user.id);
-    if (reveal || doc.author === user) return true;
-    return target?.testUserPermission(user, "LIMITED") ?? (doc._source.author === null || doc.author?.isGM === false);
-  });
+  const eligible = players.filter((user) => canSeePin(doc, user, advanced, reveals));
   if (!eligible.length) return "none";
-  const range =
-    advanced && Number(pinStyle(doc, "visibleDistance")) > 0 && doc.parent.grid.type !== CONST.GRID_TYPES.GRIDLESS;
-  return range || eligible.length < players.length ? "limited" : "all";
+  return rangeLimit(doc, advanced) || eligible.length < players.length ? "limited" : "all";
+}
+
+/**
+ * Describe the two independent permissions for a GM without reading any journal body.
+ * @param {object} doc - Map note and its linked journal or page.
+ */
+export function pinAccess(doc) {
+  if (!game.user.isGM) return;
+  const advanced = AdvancedPins.enabled;
+  const reveals = game.settings.get(id, "revealedNotes");
+  const target = doc.pageId ? doc.page : doc.entry;
+  const linked = Boolean(doc.entryId);
+  const level = doc.page?.type === "image" ? "LIMITED" : "OBSERVER";
+  const players = playerRoster().map((user) => {
+    const map = canSeePin(doc, user, advanced, reveals);
+    // Foundry opens an image page at Limited. A journal or text page needs Observer.
+    const read = Boolean(doc.entry && target?.testUserPermission(user, level));
+    return { name: user.name, permissions: linked ? [map, map && read, read] : [map, false] };
+  });
+  return {
+    players,
+    linked,
+    link: doc.pageId ? "pin-cushion.PinStatus.page" : "pin-cushion.PinStatus.journal",
+    missing: linked && !target,
+    distance: players.some((player) => player.permissions[0]) && rangeLimit(doc, advanced),
+    units: doc.parent.grid.units,
+  };
 }
 
 /**
@@ -114,12 +159,19 @@ export class PinStatus {
     const doc = note.document;
     let audience = this.#audiences.get(doc);
     if (!audience) {
-      const players = game.users.filter((u) => !u.isGM && u.role >= CONST.USER_ROLES.PLAYER);
-      audience = pinAudience(doc, players, AdvancedPins.enabled, game.settings.get(id, "revealedNotes"));
+      audience = pinAudience(doc, playerRoster(), AdvancedPins.enabled, game.settings.get(id, "revealedNotes"));
       this.#audiences.set(doc, audience);
     }
     const color = colors[pinLinkKind(doc)][audience];
-    const bounds = note.bounds;
+    // This non-interactive rectangle encloses artwork, never the optional click margin.
+    const control = note.controlIcon;
+    const layout = pinLayout(control);
+    let bounds = note.bounds;
+    if (layout && (layout.custom || layout.hit) && !TextPins.enabled(note)) {
+      const halfWidth = layout.custom ? layout.outer.x * control.scale.y : (doc.iconSize * control.scale.x) / 2;
+      const halfHeight = layout.custom ? layout.outer.y * control.scale.y : (doc.iconSize * control.scale.y) / 2;
+      bounds = { x: doc.x - halfWidth, y: doc.y - halfHeight, width: 2 * halfWidth, height: 2 * halfHeight };
+    }
     const unit = 1 / canvas.stage.scale.x;
     const pad = 5 * unit;
     const x = bounds.x - doc.x - pad;

@@ -6,6 +6,20 @@ As a GM or assistant GM, select **Map Notes**. Each visible pin gains a border t
 
 **For your own view**, choose **Hide my borders** or **Show my borders** in the legend. Each GM starts with borders visible. Switching to another layer hides the borders. Players never see them.
 
+## Check player access
+
+On **Map Notes**, hover over a pin as a GM or assistant GM. The access table works even with borders or journal previews turned off. It includes offline players. Switch to **Tokens** to see the configured journal preview or overlay.
+
+| Column          | What a check mark means                                                                                                       |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Map             | The player is eligible to see the marker under the note's visibility rules.                                                   |
+| Double-click    | The player can open the linked target from the visible pin.                                                                   |
+| Journal or Page | The player can open the linked document, even if the pin is hidden. This column only appears when the pin has a journal link. |
+
+For example, a player with Limited access can see a pin pointing to a text page but needs Observer to read it. Limited access is enough to open a linked image page. A pin without a journal has no double-click action to open one.
+
+The table reports permissions. A distance limit appears below the table when applicable. Token positions, fog, personal filters, zoom and overlapping tokens can still affect what the player sees or can click on their screen.
+
 ## Border style — player visibility
 
 - **Dashed** — The pin is hidden from every player.

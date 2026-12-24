@@ -3,6 +3,7 @@
  * @module
  */
 import { MODULE_ID as id } from "./constants.js";
+import { iconChoice } from "./icon-style.js";
 import { appearanceFields, iconStyleFields, referenceKeys } from "./pin-options.js";
 import {
   nativeStyle,
@@ -97,7 +98,7 @@ export function styleChoice(key, value) {
   if (key === "tooltipPlacement")
     return translate("Tooltip.Placement.choices." + directions[appearanceFields[key].choices.indexOf(value)]);
   if (key === "overlayPosition") return translate("Advanced.Position." + value);
-  if (key === "frameMode" || key === "backgroundMode") return translate("IconStyle." + value);
+  if (Object.hasOwn(iconStyleFields, key)) return iconChoice(key, value);
   return translate("Defaults." + value);
 }
 
@@ -357,6 +358,7 @@ export function bindPinAppearance(app, panel, flags) {
     for (const el of app.form.querySelectorAll("[data-pc-style-key]")) applyControl(el, null);
     for (const key of [
       "frameMode",
+      "interactionMode",
       "backgroundMode",
       "labelVisibility",
       "outlineMode",

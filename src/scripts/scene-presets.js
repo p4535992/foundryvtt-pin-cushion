@@ -58,6 +58,7 @@ const visualKeys = [
   "overlayMaxWidth",
   "overlayHideDelay",
 ];
+const geometryKeys = ["frameShape", "framePadding", "interactionMode", "interactionPadding"];
 export const transferKeys = [
   ...referenceKeys,
   "visibleDistance",
@@ -66,7 +67,7 @@ export const transferKeys = [
   "PlayerIconState",
   "PlayerIconPath",
 ];
-export const portableKeys = [...visualKeys, ...transferKeys];
+export const portableKeys = [...visualKeys, ...geometryKeys, ...transferKeys];
 const portableFields = Object.fromEntries(
   [...portableKeys, "newPinIcon", "pinZoom"].map((key) => [key, sceneOptions[key]]),
 );
@@ -183,6 +184,7 @@ export function resolvedStyle(overrides, gridSize) {
     else style[key] = overrides[key] ?? base[key];
     if (style[key] === "inherit") style[key] = base[key] ?? worldStyle(key);
   }
+  for (const key of geometryKeys) style[key] = base[key];
   for (const key of referenceKeys) {
     const value = overrides[key] ?? worldStyle(key);
     if (overrides[key] != null || value !== initialStyle[key]) style[key] = value;
@@ -249,11 +251,12 @@ function snapshot(root) {
   return style;
 }
 
-/** Fill the draft. Foundry's normal Save button commits all changes together.
+/** Resolve the same scene fields for the preview and the editable form.
  * @param {HTMLElement} root - Scene tab.
  * @param {object} preset - Saved local override set or validated portable style.
  */
-function apply(root, preset) {
+function sceneValues(root, preset) {
+  const values = {};
   const { style, portable } = preset;
   if (portable) validatePreset({ format, version: 2, style });
   else optionChanges(style, sceneOptions, "preset");
@@ -261,6 +264,7 @@ function apply(root, preset) {
     noteConfigProfile: "inherit",
     previewMode: "inherit",
     frameMode: "inherit",
+    interactionMode: "inherit",
     backgroundMode: "inherit",
     labelScaleMode: "world",
     labelMinSize: 12,
@@ -274,15 +278,23 @@ function apply(root, preset) {
         if (portable && !Object.hasOwn(style.pinZoom, part)) continue;
         const control = controlFor(root, "pinZoom." + part);
         const fallback = part === "enable" ? false : Number(control.dataset.pcZoomDefault);
-        control.dataset.pcPresetZoom = part;
-        applyControl(control, style.pinZoom?.[part] ?? fallback);
+        values["pinZoom." + part] = style.pinZoom?.[part] ?? fallback;
       }
       continue;
     }
     const control = controlFor(root, key);
     if (!control) continue;
     if (key === "labelFont" && style[key] && !Object.hasOwn(CONFIG.fontDefinitions, style[key])) continue;
-    const value = style[key] ?? fallback[key] ?? null;
+    values[key] = style[key] ?? fallback[key] ?? null;
+  }
+  return values;
+}
+
+/** Fill the scene draft. Foundry's normal Save button commits all changes together. */
+function apply(root, preset) {
+  for (const [key, value] of Object.entries(sceneValues(root, preset))) {
+    const control = controlFor(root, key);
+    if (key.startsWith("pinZoom.")) control.dataset.pcPresetZoom = key.slice(8);
     // Inactive frame and background fields are disabled by the sheet. Keep an
     // imported color for the next time a GM switches back to Custom.
     if (Object.hasOwn(iconStyleFields, key)) {
@@ -322,7 +334,7 @@ function title(key) {
     ].includes(key)
   )
     return tr(key);
-  const scope = key.startsWith("frame") || key.startsWith("background") ? "IconStyle" : "Defaults";
+  const scope = Object.hasOwn(iconStyleFields, key) ? "IconStyle" : "Defaults";
   const text = game.i18n.localize(id + "." + scope + "." + key);
   return text.startsWith(id + ".") ? key : text;
 }
@@ -458,6 +470,7 @@ export function renderPresets(app, root) {
       entry.portable ? { format, version: 2, style: entry.style } : portablePreset(entry.style, app.document.grid.size),
     decode: (file) => ({ portable: true, style: validatePreset(file) }),
     apply: (entry) => apply(root, entry),
+    previewStyle: (entry) => sceneValues(root, entry),
     filename: "pin-cushion-style.json",
   });
 }
@@ -491,19 +504,31 @@ export function bindPresetLibrary(app, root, editor) {
   populate();
   select.dataset.pcLibrary = editor.library;
   for (const event of ["change", "pc-library-changed"]) select.addEventListener(event, () => populate(select.value));
-  const confirm = (label, content) =>
-    Dialog.confirm({ window: { title: tr(label) }, content, rejectClose: false, defaultYes: false });
+  const confirm = (label, content, render = undefined) =>
+    Dialog.confirm({ window: { title: tr(label) }, content, rejectClose: false, defaultYes: false, render });
+  const illustration =
+    (entry, missing = []) =>
+    (_event, dialog) => {
+      const panel = dialog.element.querySelector(".pc-preset-review");
+      if (!panel) return;
+      const style = editor.previewStyle(entry);
+      for (const key of missing) delete style[key];
+      if (missing.includes("PlayerIconPath")) delete style.PlayerIconState;
+      section.dispatchEvent(new CustomEvent("pc-review", { bubbles: true, detail: { panel, style } }));
+    };
   const review = (entry) => entry.content && editor.review?.(entry.content);
   const save = async (preset) => {
+    const missing = await unavailableImages(preset);
     const name = await Dialog.prompt({
       window: { title: tr(preset.portable ? "import" : "save") },
       ...(preset.content ? { position: { width: 520 } } : {}),
+      render: illustration(preset, missing),
       rejectClose: false,
       content:
         "<label>" +
         tr("name") +
         '<input name="name" type="text" required maxlength="64" autocomplete="off"></label>' +
-        preview(preset, pin, await unavailableImages(preset), await review(preset)),
+        preview(preset, pin, missing, await review(preset)),
       ok: { label: tr("save"), callback: (_event, button) => button.form.elements.namedItem("name").value.trim() },
     });
     if (!name || !canEdit()) return;
@@ -578,13 +603,14 @@ export function bindPresetLibrary(app, root, editor) {
             window: { title: tr("apply") },
             position: { width: 520 },
             content: html,
+            render: illustration(entry, unavailable),
             rejectClose: false,
             yes: {
               callback: (_event, button) =>
                 button.form.querySelector("[data-pc-apply-content]")?.checked ? "content" : "style",
             },
           })
-        : await confirm("apply", html);
+        : await confirm("apply", html, illustration(entry, unavailable));
       if (!decision) return;
       let content;
       if (decision === "content") {

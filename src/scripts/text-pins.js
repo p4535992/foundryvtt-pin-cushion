@@ -5,6 +5,7 @@
 
 import CONSTANTS from "./constants.js";
 import { getLabelOffsets } from "./label-offsets.js";
+import { pinLayout } from "./pin-frame.js";
 import { prioritizeTokenAtPoint } from "./note-hit-area.js";
 
 /** Text-only notes reuse the core label texture and the core note interaction manager. */
@@ -47,6 +48,46 @@ export class TextPins {
     });
   }
 
+  /** Create the same curved label for the map and its preview. */
+  static createMesh(texture, flags) {
+    const number = (key, fallback, min, max) => {
+      const value = Number(flags[key]);
+      return Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
+    };
+    const width = number("textWidth", 0, 0, 4000) || texture.width;
+    const points = this.curve(Math.max(1, width), number("textBend", 0, -2000, 2000));
+    const mesh = new PIXI.SimpleRope(texture, points);
+    mesh.autoUpdate = false;
+    mesh.geometry.update();
+    mesh.eventMode = "none";
+    mesh.rotation = (number("textRotation", 0, -180, 180) * Math.PI) / 180;
+    const offset = getLabelOffsets(flags);
+    mesh.position.set(offset.x, offset.y);
+    return mesh;
+  }
+
+  /** Return the clickable strip of each segment in local coordinates. */
+  static hitStrips(mesh) {
+    // Hit-test only the strip occupied by the text, not the empty inside of the curve's bounding box.
+    const vertices = mesh.geometry.getBuffer("aVertexPosition").data;
+    const strips = [];
+    for (let i = 0; i < vertices.length - 4; i += 4) {
+      strips.push(
+        new PIXI.Polygon([
+          vertices[i],
+          vertices[i + 1],
+          vertices[i + 4],
+          vertices[i + 5],
+          vertices[i + 6],
+          vertices[i + 7],
+          vertices[i + 2],
+          vertices[i + 3],
+        ]),
+      );
+    }
+    return strips;
+  }
+
   /**
    * Rebuild the text mesh and hit area after the label or pin changes.
    * @param {object} note - Canvas Note placeable whose appearance or interaction is being evaluated.
@@ -70,39 +111,9 @@ export class TextPins {
     }
 
     const flags = note.document.flags[CONSTANTS.MODULE_ID];
-    const number = (key, fallback, min, max) => {
-      const value = Number(flags[key]);
-      return Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
-    };
-    // Keep shaping, Unicode, font, fill, stroke and shadow in Foundry's existing text renderer.
     note.tooltip.updateText(true);
-    const width = number("textWidth", 0, 0, 4000) || note.tooltip.texture.width;
-    const points = this.curve(Math.max(1, width), number("textBend", 0, -2000, 2000));
-    const mesh = note.addChild(new PIXI.SimpleRope(note.tooltip.texture, points));
-    mesh.autoUpdate = false;
-    mesh.geometry.update();
-    mesh.eventMode = "none";
-    mesh.rotation = (number("textRotation", 0, -180, 180) * Math.PI) / 180;
-    const offset = getLabelOffsets(flags);
-    mesh.position.set(offset.x, offset.y);
-
-    // Hit-test only the strip occupied by the text, not the empty inside of the curve's bounding box.
-    const vertices = mesh.geometry.getBuffer("aVertexPosition").data;
-    const strips = [];
-    for (let i = 0; i < vertices.length - 4; i += 4) {
-      strips.push(
-        new PIXI.Polygon([
-          vertices[i],
-          vertices[i + 1],
-          vertices[i + 4],
-          vertices[i + 5],
-          vertices[i + 6],
-          vertices[i + 7],
-          vertices[i + 2],
-          vertices[i + 3],
-        ]),
-      );
-    }
+    const mesh = note.addChild(this.createMesh(note.tooltip.texture, flags));
+    const strips = this.hitStrips(mesh);
     const outline = note.addChild(new PIXI.Graphics());
     outline.eventMode = "none";
     const state = { mesh, outline, control, hitArea: control.hitArea };
@@ -172,6 +183,13 @@ export class TextPins {
     const state = TextPins.#labels.get(this);
     if (!state || state.mesh.destroyed) {
       const scale = this.controlIcon?.scale;
+      const target = pinLayout(this.controlIcon)?.hit;
+      if (target && scale) {
+        const { x, y } = this.document;
+        const w = target.x * scale.y,
+          h = target.y * scale.y;
+        return new PIXI.Rectangle(x - w, y - h, 2 * w, 2 * h);
+      }
       if (scale && (scale.x !== 1 || scale.y !== 1)) {
         const { x, y, iconSize } = this.document;
         return new PIXI.Rectangle(

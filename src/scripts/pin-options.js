@@ -24,12 +24,16 @@ const pixels = number(1, undefined, true);
  */
 export const iconStyleFields = {
   frameMode: choice("inherit", "native", "none", "custom"),
+  frameShape: choice("rounded", "square", "circle", "hexFlat", "hexPoint", "diamond", "ellipse"),
+  framePadding: number(0, 100, true),
   frameColor: color,
   frameWidth: number(1, 10, true),
   frameOpacity: number(0, 100, true),
   backgroundMode: choice("inherit", "native", "none", "custom"),
   backgroundColor: color,
   backgroundOpacity: number(0, 100, true),
+  interactionMode: choice("inherit", "native", "frame", "custom"),
+  interactionPadding: number(0, 100, true),
 };
 
 const flag = (key, type) => ({ key, type, flag: true });

@@ -1,6 +1,6 @@
 # Pin presets
 
-As GM, open an editable map note and expand **Pin presets**. The panel appears in the [Appearance, Standard and Full profiles](note-sheet-profiles.md). **Essentials** keeps the compact editor.
+As GM, open an editable map note. In [Standard or Full](note-sheet-profiles.md), choose **Pin Cushion → Presets**. In Appearance, expand **Pin presets**. Essentials omits the panel.
 
 **Configure Settings → Pin Cushion → Enable scene and pin presets** is on by default. Turn it off to hide the preset panels on notes, scenes and the Note Palette, including copy, paste and JSON transfer. Saved presets and applied styles stay in place.
 
@@ -10,11 +10,13 @@ As GM, open an editable map note and expand **Pin presets**. The panel appears i
 2. Open the destination note and click **Paste style**. The copy keeps the visual values in effect on the source scene. It lasts until you copy another style or reload Foundry.
 3. Review the draft and save the note, or close the sheet to discard the changes.
 
-Styles include the icon size, tint, proportions, frame, background, label appearance, offsets, text effects, hover preview and overlay appearance. They can also carry a separate player icon, token distance and zoom limits. The destination keeps its text, coordinates, journal links, private notes, overlay content, GM-only setting and player access list. Applying a style can update fields hidden by a compact profile. Use **Full** to inspect them.
+Styles include the icon size, tint, proportions, [frame shape, padding, click area](pin-icon-visibility.md#shape-and-click-area), background, label appearance, offsets, text effects, hover preview and overlay appearance. They can also carry a separate player icon, token distance and zoom limits. The destination keeps its text, coordinates, journal links, private notes, overlay content, GM-only setting and player access list. Applying a style can update fields hidden by a compact profile. Use **Full** to inspect them.
 
 ## Reuse a style in this world
 
 Click **Save preset** and name the current draft. On another note, select the preset and click **Apply**. Review the values, confirm and save the note. Inherited fields keep following the destination scene and world. For example, save a custom frame with the label color linked to the scene. The same preset can then use white labels on a dungeon map and dark labels on a city map.
+
+With [Live pin preview](pin-icon-visibility.md#live-pin-preview) enabled, save, import and apply dialogs show the proposed style. Use **Original** to compare it with the current draft. For a selection in the Note Palette, the preview shows the chosen groups on the first selected note. Other notes keep their own unselected settings.
 
 Saving or deleting a preset changes the world's pin library immediately. Existing notes keep the styles already applied to them.
 

@@ -25,20 +25,22 @@ export function previewBody(page, user = game.user) {
 /**
  * Work on a detached copy so reading a preview never edits the journal.
  * @param {object} page - Foundry JournalEntryPage document supplying the content.
+ * @param {object} user - Viewer of the preview.
  */
-function pageContent(page) {
+function pageContent(page, user) {
   const template = document.createElement("template");
-  template.innerHTML = previewBody(page);
+  template.innerHTML = previewBody(page, user);
   return template.content;
 }
 
 /**
  * Match Foundry's anchor numbering, including an optional page title and repeated headings.
  * @param {object} page - Foundry JournalEntryPage document supplying the content.
+ * @param {object} [user] - Viewer of the preview.
  */
-export function pageOutline(page) {
-  if (!page?.testUserPermission(game.user, "OBSERVER")) return;
-  const root = pageContent(page);
+export function pageOutline(page, user = game.user) {
+  if (!page?.testUserPermission(user, "OBSERVER")) return;
+  const root = pageContent(page, user);
   const title = page.title.show ? document.createElement(`h${page.title.level}`) : null;
   if (title) {
     title.textContent = page.name;
@@ -56,12 +58,13 @@ export function pageOutline(page) {
  * Extract preview HTML for the selected heading within a readable page.
  * @param {object} page - Foundry JournalEntryPage document supplying the content.
  * @param {string} slug - Foundry heading slug, including any disambiguating suffix.
+ * @param {object} [user] - Viewer of the preview.
  * @returns {string} Section HTML or an empty string when the target is missing or inaccessible.
  */
-export function sectionPreview(page, slug) {
-  const outline = pageOutline(page);
+export function sectionPreview(page, slug, user = game.user) {
+  const outline = pageOutline(page, user);
   const start = outline?.headings.find((node) => node.slug === slug);
-  if (!start || (!page.isOwner && start.element.closest(".secret:not(.revealed)"))) return "";
+  if (!start || (!page.testUserPermission(user, "OWNER") && start.element.closest(".secret:not(.revealed)"))) return "";
   const end = outline.headings.find((node) => node.order > start.order && node.level <= start.level);
   const range = document.createRange();
   // Trim the copy in place to retain enclosing formatting and secret containers.
@@ -73,7 +76,8 @@ export function sectionPreview(page, slug) {
   range.selectNodeContents(outline.root);
   range.setEndBefore(start.element);
   range.deleteContents();
-  if (!page.isOwner) outline.root.querySelectorAll(".secret:not(.revealed)").forEach((secret) => secret.remove());
+  if (!page.testUserPermission(user, "OWNER"))
+    outline.root.querySelectorAll(".secret:not(.revealed)").forEach((secret) => secret.remove());
   const output = document.createElement("template");
   output.content.append(outline.root);
   return output.innerHTML;
@@ -94,10 +98,11 @@ function artworkKey(page, src) {
 /**
  * List accessible images with stable keys for selecting preview artwork.
  * @param {JournalPage} page - Foundry JournalEntryPage document supplying the content.
+ * @param {object} [user] - Viewer of the preview.
  * @returns {{key: string, src: string, label: string}[]} Accessible illustrations in display order, with stable keys for note configuration.
  */
-export function pageArtwork(page) {
-  if (!page?.testUserPermission(game.user, page.type === "image" ? "LIMITED" : "OBSERVER")) return [];
+export function pageArtwork(page, user = game.user) {
+  if (!page?.testUserPermission(user, page.type === "image" ? "LIMITED" : "OBSERVER")) return [];
   const images = new Map();
   const add = (src, label) => {
     if (!src || images.has(src) || !URL.canParse(src, document.baseURI)) return;
@@ -111,8 +116,9 @@ export function pageArtwork(page) {
   };
   if (page.type === "image") add(page.src, page.name);
   else if (page.type === "text") {
-    const root = pageContent(page);
-    if (!page.isOwner) root.querySelectorAll(".secret:not(.revealed)").forEach((secret) => secret.remove());
+    const root = pageContent(page, user);
+    if (!page.testUserPermission(user, "OWNER"))
+      root.querySelectorAll(".secret:not(.revealed)").forEach((secret) => secret.remove());
     for (const image of root.querySelectorAll("img[src]")) {
       add(image.getAttribute("src"), image.alt || image.closest("figure")?.querySelector("figcaption")?.textContent);
     }

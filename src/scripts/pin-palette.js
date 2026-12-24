@@ -4,6 +4,8 @@
  */
 import { MODULE_ID as id } from "./constants.js";
 import { noteProfile } from "./note-config-panel.js";
+import { noteGroups } from "./pin-options.js";
+import { nativeStyle } from "./appearance.js";
 import { noteChanges } from "./pin-api.js";
 import { copiedPinStyle, pinStylePatch } from "./pin-presets.js";
 import { presetsEnabled, unavailableImages } from "./scene-presets.js";
@@ -52,8 +54,9 @@ function canApply(app, scene, notes) {
 /** @param {object} app - Native note palette.
  * @param {HTMLElement} panel - Current palette panel.
  * @param {string} action - Apply a preset, paste or restore scene inheritance.
+ * @param {Function} mountPreview - Preview the chosen fields on the first note.
  */
-async function run(app, panel, action) {
+async function run(app, panel, action, mountPreview) {
   const scene = canvas.scene;
   const notes = app.controlled;
   const ready = () => panel.isConnected && canApply(app, scene, notes);
@@ -95,6 +98,19 @@ async function run(app, panel, action) {
   const confirmed = await foundry.applications.api.DialogV2.confirm({
     window: { title: tr("pinPresets") },
     content: "<strong>" + foundry.utils.escapeHTML(title) + "</strong>" + body.outerHTML,
+    render: (_event, dialog) => {
+      const style = {};
+      for (const [group, values] of Object.entries(patch)) {
+        for (const [key, value] of Object.entries(values)) {
+          const field = noteGroups[group][key].key;
+          const name =
+            Object.keys(nativeStyle).find((k) => nativeStyle[k] === field) ??
+            (field === "texture.src" ? "image" : field);
+          style[name] = value;
+        }
+      }
+      mountPreview?.(dialog.element.querySelector(".pc-preset-review"), notes[0], { style });
+    },
     rejectClose: false,
     defaultYes: false,
   });
@@ -109,8 +125,9 @@ async function run(app, panel, action) {
 /** Add a panel only in selection mode. No named inputs enter Foundry's native form.
  * @param {object} app - Foundry NotePalette.
  * @param {HTMLElement} root - Rendered application.
+ * @param {Function} [mountPreview] - Attach a preview to the confirmation.
  */
-export async function renderPinPalette(app, root) {
+export async function renderPinPalette(app, root, mountPreview) {
   root.querySelector(".pc-pin-palette")?.remove();
   if (!game.user.isGM || !app.isSelect || !canvas.notes?.active || noteProfile(canvas.scene) === "essentials") return;
   const count = app.controlled.length;
@@ -158,7 +175,7 @@ export async function renderPinPalette(app, root) {
     if (!button || busy.has(app)) return;
     busy.add(app);
     try {
-      await run(app, panel, button.dataset.pcBatch);
+      await run(app, panel, button.dataset.pcBatch, mountPreview);
     } catch (error) {
       console.warn("Pin Cushion | Note palette", error);
       ui.notifications.error(tr("batchError"));

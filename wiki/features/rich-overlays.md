@@ -2,7 +2,7 @@
 
 ## Show custom content on hover
 
-1. As GM, enable **Configure Settings → Pin Cushion → Enable advanced pin controls**. In the pin’s **Full → Hover preview** section, select **Use custom rich overlay**.
+1. As GM, enable **Configure Settings → Pin Cushion → Enable advanced pin controls**. In the pin’s **Pin Cushion → Interactions → Hover preview** section, select **Use custom rich overlay**.
 2. Enter **Overlay text**, choose an **Overlay image**, or supply both. The image appears below the text. Select the placement, background color and dismissal delay in milliseconds.
 3. Save and hover over the pin. A public overlay is visible to viewers of that pin independently of linked-journal access and the ordinary journal-preview switch. Put player-facing information here.
 

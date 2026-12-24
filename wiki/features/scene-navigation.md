@@ -1,6 +1,6 @@
 # Scene navigation from journal pins
 
-1. As GM, open an existing pin in the **Full** profile. In **Pin Cushion → Scene navigation → Destination scene**, choose the world scene players should travel to. Save. The pin can keep a different journal for its hover preview.
+1. As GM, open an existing pin in the **Full** profile. In **Pin Cushion → Interactions → Scene navigation → Destination scene**, choose the world scene players should travel to. Save. The pin can keep a different journal for its hover preview.
 2. Right-click the visible pin once. As GM or assistant GM, click the route icon beside the pin to open **Pin Scene Navigation**. Choose **View scene** to travel yourself, **Activate scene for everyone** to bring the party, **Preload** to prepare the destination, or **Toggle in navigation** to change its navigation entry.
 3. As a player with at least **Observer** access to a destination, right-click the visible pin and click **Go to Scene**. This changes only that player’s view. If the button is missing, check both pin visibility and ownership of the destination scene.
 

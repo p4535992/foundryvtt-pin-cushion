@@ -3,7 +3,7 @@
 Use this when the icon should sit directly on map artwork. For example, a white bridge symbol can sit over a river crossing without a dark square behind it.
 
 1. As GM, open **Configure Settings → Pin Cushion** and set **Pin background** to **Hidden**. For just one map, choose the same option in **Configure Scene → Pin Cushion → Icon**.
-2. To override a single pin, open its **Appearance**, **Standard** or **Full** sheet and expand **Pin Cushion → Icon**. Choose **Hidden**, **Foundry default** or **Custom** for the background.
+2. To override a single pin, choose **Pin Cushion → Icon** in its **Appearance**, **Standard** or **Full** sheet. Choose **Hidden**, **Foundry default** or **Custom** for the background.
 3. Save and move the pointer off the pin. Choose **Use scene setting** to follow the map again.
 
 To remove the black outline as well, set [Pin frame](pin-icon-visibility.md) to **Hidden**.

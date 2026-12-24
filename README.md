@@ -2,13 +2,9 @@
 
 ![GitHub issues](https://img.shields.io/github/issues-raw/p4535992/foundryvtt-pin-cushion?style=for-the-badge)
 
-![Latest Release Download Count](https://img.shields.io/github/downloads/p4535992/foundryvtt-pin-cushion/latest/module.zip?color=2b82fc&label=DOWNLOADS&style=for-the-badge)
+[![Latest Release Download Count](https://img.shields.io/github/downloads/p4535992/foundryvtt-pin-cushion/latest/module.zip?color=2b82fc&label=DOWNLOADS&style=for-the-badge)](https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest)
 
 [![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Fpin-cushion&colorB=006400&style=for-the-badge)](https://forge-vtt.com/bazaar#package=pin-cushion)
-
-![Foundry VTT compatibility](https://img.shields.io/badge/Foundry%20VTT-14.371-green?style=for-the-badge)
-
-[![Latest stable release](https://img.shields.io/github/v/release/p4535992/foundryvtt-pin-cushion?label=Latest%20Release&style=for-the-badge)](https://github.com/p4535992/foundryvtt-pin-cushion/releases/latest)
 
 [![Foundry Hub Endorsements](https://img.shields.io/endpoint?logoColor=white&url=https%3A%2F%2Fwww.foundryvtt-hub.com%2Fwp-json%2Fhubapi%2Fv1%2Fpackage%2Fpin-cushion%2Fshield%2Fendorsements&style=for-the-badge)](https://www.foundryvtt-hub.com/package/pin-cushion/)
 
@@ -16,16 +12,20 @@
 
 ### If you want to buy me a coffee [![alt-text](https://img.shields.io/badge/-Patreon-%23ff424d?style=for-the-badge)](https://www.patreon.com/p4535992)
 
-Pin Cushion links map pins to journal entries, pages and headings. Version **14.0.1** includes the **Map Pin Presets** compendium with 48 icons in four sizes. Copy a pin to your scene and drop a journal or page onto it to set its destination. Each pin keeps its appearance and category tag.
+Pin Cushion links map pins to journal entries, pages and headings. Open a room description in a [reference card](wiki/features/reference-cards.md), compare two pages side by side or share a section with players who can read it.
 
-On the Map Notes layer, GMs and assistant GMs can use status borders to see where each pin links and who can see it. The interface is also available in Italian. Pin Cushion requires Foundry VTT v14 and libWrapper.
+GMs can [customize frames and backgrounds](wiki/features/pin-icon-visibility.md), set [scene defaults](wiki/features/scene-presets.md) and [apply a preset to several pins at once](wiki/features/pin-presets.md#style-several-notes-at-once). Export presets as JSON to reuse them in another world. Preset tools are on by default. Turning off **Enable scene and pin presets** preserves saved presets and applied styles.
+
+The **Map Pin Presets** compendium includes 48 icons in four sizes. Copy a pin to your scene and drop a journal or page onto it to set its destination. Each pin keeps its appearance and category tag.
+
+On the Map Notes layer, GMs and assistant GMs can use status borders to see where each pin links and who can see it. The interface is also available in Italian.
 
 Macros and other modules can create and edit pins directly in JavaScript, including batches on a scene the GM is not viewing. See the [Pin Cushion API reference](wiki/api/api.md).
 
 ## Optional module integrations and compatibility
 
 > [!IMPORTANT]
-> **Optional modules.** Enable the modules you want to use in the world’s module settings. The numbered-icon modules and Pathfinder Kingmaker were tested on Foundry 14.371 with PF2e 8.7.2 using separate GM and player sessions.
+> **Optional modules.** Enable the modules you want to use in the world’s module settings. The numbered-icon modules and Pathfinder Kingmaker were tested with PF2e 8.7.2 using separate GM and player sessions.
 >
 > | Module                                                                                                                 | When active                                                                                                                                                                                                     | When inactive                                                                                                            |
 > | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -35,7 +35,9 @@ Macros and other modules can create and edit pins directly in JavaScript, includ
 > | [Journal Icon Numbers v1.10.2](https://github.com/tcflanag/journal_icon_numbers/releases/tag/v1.10.2)                  | With ColorSettings 3.0.4 enabled, GMs can edit numbered icons in all four note sheet profiles. GMs and players see the saved icon and can open Pin Cushion previews.                                            | The note keeps its generated SVG as its image while the file remains available.                                          |
 > | [Note Licker 1.1.0](https://github.com/MrPrimate/NoteLicker/releases/tag/1.1.0)                                        | GMs and players see numbered pins and can open Pin Cushion previews. The per-pin checkbox to disable numbering is missing in 1.1.0, including on Foundry's native sheet.                                        | Foundry uses the saved note image. To keep a generated icon, save its SVG as the note image and keep the file available. |
 > | [Pathfinder Kingmaker 2.4.0](https://foundryvtt.com/packages/pf2e-kingmaker)                                           | On the **Stolen Lands** map, GMs can enable **Toggle Hex Controls** in the token toolbar and double-click an empty hex to edit it. Turn it off to create a pin on **Map Notes**. Existing pins open their page. | Pin Cushion uses its usual map note controls.                                                                            |
-> | [Monk’s Enhanced Journal](https://github.com/ironmonk108/monks-enhanced-journal)                                       | Pin previews can show descriptions from custom journal pages and respect the viewer’s page permissions.                                                                                                         | Standard Foundry journal previews are available.                                                                         |
+> | [Monk’s Enhanced Journal](https://github.com/ironmonk108/monks-enhanced-journal)                                       | Pin previews respect page permissions. Reference cards can open the original page in the module’s tabs.                                                                                                         | Cards open the original page in Foundry’s journal viewer.                                                                |
+> | [Simple Quest](https://wiki.theripper93.com/premium/simple-quest)                                                      | Reference cards can open quest pages in Simple Quest. Players view objectives and rewards there.                                                                                                                | Standard Foundry journal pages remain available.                                                                         |
+> | [Baileywiki Mass Edit](https://foundryvtt.com/packages/multi-token-edit)                                               | Review the fields selected by a preset before applying a mass edit.                                                                                                                                             | Use the Note Palette to style selected pins.                                                                             |
 > | [PF2e Dorako UI](https://github.com/Dorako/pf2e-dorako-ui)                                                             | The pin’s saved preview palette applies across Dorako UI themes.                                                                                                                                                | The pin uses its saved preview palette.                                                                                  |
 >
 > With Note Licker, turn off **Enable anchor links?** in its module settings to keep a single journal heading selector in Pin Cushion's Full profile. Numbered icons and previews still work.
@@ -78,7 +80,7 @@ GMs and assistant GMs can use Pin Cushion’s GM controls. Actions that create o
 - [World, scene and pin styles with reusable presets and JSON import/export](wiki/features/scene-presets.md)
 - [Copy a pin style between notes, save presets and share them across worlds](wiki/features/pin-presets.md)
 - [Transfer public pin content and check journal, page, heading and scene links](wiki/features/pin-presets.md#include-public-content-and-links)
-- [Apply a preset or copied style to selected notes in the Foundry v14 palette](wiki/features/pin-presets.md#style-several-notes-at-once)
+- [Apply a preset or copied style to selected notes in the Note Palette](wiki/features/pin-presets.md#style-several-notes-at-once)
 - [Customize pin frames and backgrounds by world, scene or pin](wiki/features/pin-icon-visibility.md)
 - [Scene-wide label visibility and per-pin overrides](wiki/features/label-visibility.md)
 - [Horizontal and vertical label offsets](wiki/features/label-offsets.md)
@@ -90,6 +92,7 @@ GMs and assistant GMs can use Pin Cushion’s GM controls. Actions that create o
 - [Curved, stretched and rotated text pins](wiki/features/curved-text-pins.md)
 - [Priority for overlapping text pins and icons](wiki/features/pin-priority.md)
 - [Native journal previews with interactive links and rolls](wiki/features/journal-previews.md)
+- [Open, arrange and share journal reference cards](wiki/features/reference-cards.md)
 - [Preview text snippets, custom descriptions and title controls](wiki/features/preview-content.md)
 - [Preview a linked journal section](wiki/features/linked-section-previews.md)
 - [Journal and custom image previews](wiki/features/image-previews.md)

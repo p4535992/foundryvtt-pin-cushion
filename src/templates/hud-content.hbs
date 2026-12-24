@@ -1,4 +1,33 @@
+{{#if access}}
+<div class="pc-access">
+  <strong><i class="fa-solid fa-user-shield" aria-hidden="true"></i> {{localize "pin-cushion.PinStatus.access"}}</strong>
+  {{#if access.players}}
+  <table>
+    <thead><tr>
+      <th scope="col">{{localize "pin-cushion.Live.player"}}</th>
+      <th scope="col">{{localize "pin-cushion.PinStatus.map"}}</th>
+      <th scope="col">{{localize "pin-cushion.PinStatus.open"}}</th>
+      {{#if access.linked}}<th scope="col">{{localize access.link}}</th>{{/if}}
+    </tr></thead>
+    <tbody>
+      {{#each access.players}}
+      <tr>
+        <th scope="row">{{name}}</th>
+        {{#each permissions}}
+        <td>{{#if this}}<span role="img" class="allowed" aria-label="{{localize "Yes"}}">✓</span>{{else}}<span role="img" aria-label="{{localize "No"}}">✕</span>{{/if}}</td>
+        {{/each}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{else}}<small>{{localize "pin-cushion.PinStatus.empty"}}</small>{{/if}}
+  {{#unless access.linked}}<small>{{localize "pin-cushion.LinkPicker.Unlinked"}}</small>{{/unless}}
+  {{#if access.missing}}<small>{{localize "pin-cushion.Cards.unavailable"}}</small>{{/if}}
+  {{#if access.distance}}<small><i class="fa-solid fa-ruler"></i> {{localize "pin-cushion.Advanced.Distance"}} ≤ {{access.distance}} {{access.units}}</small>{{/if}}
+</div>
+{{else}}
 <div class="pin-cushion-preview">
   {{#if showTitle}}<h4 class="pin-cushion-title">{{title}}</h4>{{/if}}
   {{#if showDescription}}{{{content}}}{{/if}}
 </div>
+{{/if}}

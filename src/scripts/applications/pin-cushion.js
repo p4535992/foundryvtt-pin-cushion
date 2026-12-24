@@ -9,6 +9,7 @@ import { pinStyle, sceneStyle, playerIcon } from "../appearance.js";
 import { normalizeStyleForm } from "../style-controls.js";
 import API from "../api.js";
 import { AdvancedPins } from "../advanced-pins.js";
+import { pinLayout } from "../pin-frame.js";
 import { PinStatus } from "../pin-status.js";
 import { SceneNavigation } from "../scene-navigation.js";
 import { PinZoom } from "../pin-zoom.js";
@@ -417,9 +418,12 @@ export class PinCushion {
      * @param {...unknown} args - Remaining arguments forwarded to the original Foundry method.
      */
     static _getTextStyle(wrapped, ...args) {
-        const base = wrapped(...args);
-        const flags = this.document.flags[CONSTANTS.MODULE_ID] ?? {};
-        const doc = this.document;
+        return PinCushion.labelStyle(this.document, wrapped(...args));
+    }
+
+    /** Resolve map and preview labels through the same styling rules. */
+    static labelStyle(doc, base, effects = game.settings.get(CONSTANTS.MODULE_ID, "enableLabelEffects")) {
+        const flags = doc.flags[CONSTANTS.MODULE_ID] ?? {};
         const side = pinStyle(doc, "labelAnchor");
         base.align = side === "left" ? "right" : side === "right" ? "left" : "center";
         base.fontFamily = pinStyle(doc, "labelFont") || CONFIG.defaultFontFamily;
@@ -427,9 +431,9 @@ export class PinCushion {
         const fill = foundry.utils.Color.from(pinStyle(doc, "labelColor"));
         base.fill = fill;
         base.stroke = fill.hsv[2] > 0.6 ? 0x000000 : 0xffffff;
-        if (!game.settings.get(CONSTANTS.MODULE_ID, "enableLabelEffects")) return base;
+        if (!effects) return base;
         const choice = outlineMode(flags);
-        const scene = sceneOutline(this.document.parent);
+        const scene = sceneOutline(doc.parent);
         const mode = choice === "inherit" ? scene.mode : choice;
         const shadow = flags.labelShadowEnabled == null ? pinStyle(doc, "labelShadowEnabled") : shadowEnabled(flags);
         if (mode === "native" && !shadow) return base;
@@ -509,7 +513,7 @@ export class PinCushion {
                 if (color) this.controlIcon.icon.tint = foundry.utils.Color.from(color);
             }
         }
-        AdvancedPins.applyAppearance(this);
+        if (AdvancedPins.applyAppearance(this) && this.tooltip) PinCushion.positionLabel(this, flags);
         PinStatus.refresh(this);
         return result;
     }
@@ -528,8 +532,10 @@ export class PinCushion {
             side === anchor.TOP ? 1 : side === anchor.BOTTOM ? 0 : 0.5,
         );
         const radius = note.document.iconSize / 2;
-        const width = radius * note.controlIcon.scale.x + 12;
-        const height = radius * note.controlIcon.scale.y + 12;
+        const layout = pinLayout(note.controlIcon);
+        const scale = note.controlIcon.scale;
+        const width = (layout?.custom ? layout.outer.x * scale.y : radius * scale.x) + 12;
+        const height = (layout?.custom ? layout.outer.y : radius) * scale.y + 12;
         note.tooltip.position.set(
             x + (side === anchor.LEFT ? -width : side === anchor.RIGHT ? width : 0),
             y + (side === anchor.TOP ? -height : side === anchor.BOTTOM ? height : 0),
@@ -827,7 +833,7 @@ export class PinCushion {
      */
     static _drawControlIcon(wrapped, ...args) {
         const icon = wrapped(...args);
-        prioritizeTokenAtPoint(icon);
+        prioritizeTokenAtPoint(icon, true);
         if (this.document.getFlag(CONSTANTS.MODULE_ID, CONSTANTS.FLAGS.PIN_IS_TRANSPARENT)) icon.texture = PIXI.Texture.EMPTY;
         return icon;
     }

@@ -7,14 +7,12 @@ import { pinStyle, sceneStyle } from "./appearance.js";
 import CONSTANTS from "./constants.js";
 import { TextPins } from "./text-pins.js";
 import { scaleMode, sceneScale } from "./note-defaults.js";
+import { refreshFrame } from "./pin-frame.js";
 import { iconStyle } from "./icon-style.js";
 
 /** Independent implementation of per-user pin display and bounded label scaling. */
 export class AdvancedPins {
   static #originalScale = new WeakMap();
-  static #hiddenBorders = new WeakSet();
-  static #backgrounds = new WeakMap();
-  static #frames = new WeakMap();
 
   /** Whether advanced visibility and overlays are enabled in this world. */
   static get enabled() {
@@ -119,58 +117,30 @@ export class AdvancedPins {
     return this.privatePageAvailable(page) ? page : null;
   }
 
-  /**
-   * Keep the native border for interaction feedback. Custom strokes follow the icon's transform.
-   * @param {object} control - Native Foundry control icon.
-   * @param {object} style - Resolved background and frame.
-   * @param {boolean} hidden - Whether the player-facing artwork is suppressed.
-   */
-  static #styleIcon(control, style, hidden) {
-    const { bg, border } = control;
-    const original = this.#backgrounds.get(bg);
-    if (style.backgroundMode === "native" && !hidden) {
-      if (original) {
-        Object.assign(bg, original);
-        this.#backgrounds.delete(bg);
-      }
-    } else {
-      if (!original) this.#backgrounds.set(bg, { alpha: bg.alpha, tint: bg.tint });
-      bg.alpha = hidden || style.backgroundMode === "none" ? 0 : style.backgroundOpacity / 100;
-      if (style.backgroundMode === "custom") bg.tint = Number.parseInt(style.backgroundColor.slice(1), 16);
-    }
+  /** Calculate the same label scale for the map and its isolated preview. */
+  static labelScale(doc, base, zoom, world) {
+    const flags = doc.flags[CONSTANTS.MODULE_ID] ?? {};
+    const scene = doc.parent;
+    const defaults = sceneScale(scene);
+    const override = scaleMode(flags);
+    const mode =
+      (world?.enableAdvancedPins ?? this.enabled) ? (override === "inherit" ? defaults.mode : override) : "world";
 
-    // Foundry v14 uses black at rest and colors the same border on hover, selection and preview.
-    const replace = style.frameMode !== "native" && border.tint === 0x000000;
-    if (replace) {
-      if (border.renderable) this.#hiddenBorders.add(border);
-      border.renderable = false;
-    } else if (this.#hiddenBorders.delete(border)) border.renderable = true;
-
-    let frame = this.#frames.get(control);
-    if (!replace || hidden || style.frameMode !== "custom" || !this.#hiddenBorders.has(border)) {
-      if (frame) frame.graphic.visible = false;
-      return;
+    let scale;
+    if (mode === "bounded") {
+      const min = Math.max(4, Math.min(256, Number(override === "bounded" ? flags.labelMinSize : defaults.min) || 12));
+      const max = Math.max(
+        min,
+        Math.min(256, Number(override === "bounded" ? flags.labelMaxSize : defaults.max) || 48),
+      );
+      scale = Math.max(min, Math.min(max, base * zoom)) / (base * zoom);
+    } else if (
+      mode === "world" &&
+      (world?.enableAutoScaleNamePlatesNote ?? game.settings.get(CONSTANTS.MODULE_ID, "enableAutoScaleNamePlatesNote"))
+    ) {
+      scale = Math.max(0.8, scene.dimensions.size / (100 * Math.max(Number.EPSILON, zoom)));
     }
-    if (!frame) {
-      const graphic = control.addChildAt(new PIXI.Graphics(), control.getChildIndex(border));
-      graphic.name = "pin-cushion-frame";
-      graphic.eventMode = "none";
-      frame = { graphic };
-      this.#frames.set(control, frame);
-    }
-    const { graphic } = frame;
-    graphic.visible = border.visible;
-    graphic.alpha = style.frameOpacity / 100;
-    graphic.tint = Number.parseInt(style.frameColor.slice(1), 16);
-    const size = control.size;
-    if (frame.size !== size || frame.width !== style.frameWidth) {
-      graphic.clear().lineStyle({ width: style.frameWidth, color: 0xffffff, alignment: 0.5 });
-      // Leave room inside the curve so thick translucent strokes do not overlap at the corners.
-      const radius = Math.max(5 * canvas.dimensions.uiScale, style.frameWidth / 2 + 2);
-      graphic.drawRoundedRect(0, 0, size, size, radius);
-      frame.size = size;
-      frame.width = style.frameWidth;
-    }
+    return scale;
   }
 
   /**
@@ -181,26 +151,11 @@ export class AdvancedPins {
   static applyAppearance(note, zoomOnly = false) {
     const flags = note.document.flags[CONSTANTS.MODULE_ID] ?? {};
     if (note.tooltip) {
-      const scene = note.document.parent;
-      const defaults = sceneScale(scene);
-      const override = scaleMode(flags);
-      const mode = this.enabled ? (override === "inherit" ? defaults.mode : override) : "world";
-      const zoom = canvas.stage.scale.x;
-      let scale;
-      if (mode === "bounded") {
-        const base = note.tooltip.style?.fontSize || note.document.fontSize || 32;
-        const min = Math.max(
-          4,
-          Math.min(256, Number(override === "bounded" ? flags.labelMinSize : defaults.min) || 12),
-        );
-        const max = Math.max(
-          min,
-          Math.min(256, Number(override === "bounded" ? flags.labelMaxSize : defaults.max) || 48),
-        );
-        scale = Math.max(min, Math.min(max, base * zoom)) / (base * zoom);
-      } else if (mode === "world" && game.settings.get(CONSTANTS.MODULE_ID, "enableAutoScaleNamePlatesNote")) {
-        scale = Math.max(0.8, scene.dimensions.size / (100 * Math.max(Number.EPSILON, zoom)));
-      }
+      const scale = this.labelScale(
+        note.document,
+        note.tooltip.style?.fontSize || note.document.fontSize || 32,
+        canvas.stage.scale.x,
+      );
       if (scale !== undefined) {
         if (!this.#originalScale.has(note.tooltip)) this.#originalScale.set(note.tooltip, note.tooltip.scale.clone());
         note.tooltip.scale.set(scale);
@@ -209,15 +164,13 @@ export class AdvancedPins {
         this.#originalScale.delete(note.tooltip);
       }
     }
+    let resized = false;
     if (!zoomOnly && note.controlIcon) {
       const hidden = this.enabled && flags.hideIconForPlayers;
-      this.#styleIcon(note.controlIcon, iconStyle(note.document.parent, flags), hidden);
-      if (hidden) {
-        note.controlIcon.icon.alpha = game.user.isGM ? 0.4 : 0;
-        note.controlIcon.border.alpha = 0;
-      }
+      resized = refreshFrame(note, iconStyle(note.document.parent, flags), hidden);
     }
     TextPins.applyAppearance(note);
+    return resized;
   }
 
   /** Refresh pin appearance on canvas zoom and visibility when token positions change. */

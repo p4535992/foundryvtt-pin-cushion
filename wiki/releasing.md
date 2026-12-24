@@ -42,7 +42,7 @@ artifacts/14.0.1/
   changelog-section.md
 ```
 
-Only module.json and module.zip become release assets. install-section.md and changelog-section.md supply the two managed sections of the release description. The complete CHANGELOG.md is also included inside the module ZIP.
+Only module.json and module.zip become release assets. install-section.md and changelog-section.md supply the two managed sections of the release description. Link to the guides on GitHub using the release tag so readers can open them from the release page.
 
 The packaging step preserves the source manifest and stamps the requested version and release URLs only into generated artifacts. The separately attached manifest is byte-identical to the one in the ZIP. Existing generated artifacts with these names are removed before a new preparation, so a failed build does not leave an older module.zip ready for accidental upload.
 
@@ -106,8 +106,8 @@ Author-written text outside the markers is retained. An incomplete marker pair, 
 
 ## Package contents and limits
 
-The archive includes the module id directory, runtime JavaScript, compiled styles, translations, templates, assets, optional compiled compendiums, README, CHANGELOG, documentation, and license notices. The verifier checks manifest paths, the top-level directory, both manifest copies, release URLs, CRCs, and ZIP bounds. It rejects source files, source maps, dependency directories, hidden files, unsafe paths, and symbolic links.
+The archive contains a single `pin-cushion/` directory with the manifest, runtime JavaScript, compiled styles, translations, templates, assets and compiled compendiums. The README, changelog, wiki, tests and other repository files stay outside the ZIP. The verifier checks manifest paths, the top-level directory, both manifest copies, release URLs, CRCs, and ZIP bounds. It rejects source files, source maps, dependency directories, hidden files, unsafe paths, and symbolic links.
 
 The independent ZIP32 implementation uses Node.js and requires no system zip executable. It supports fewer than 65,535 file entries and up to 512 MiB of uncompressed module files. Identical built files produce identical archives under the same Node.js runtime.
 
-Include `LICENSE` and the [README license notices](../README.md#license) in every package. Do not mark a Foundry version as `compatibility.verified` until it has been tested in an actual Foundry world. That field is intentionally optional in the starter. Packaging tests do not replace Foundry runtime checks with GM and player clients.
+Keep the [license](../LICENSE) and [third-party notices](../THIRD_PARTY_NOTICES.md) available in the tagged source. Test the module in an actual Foundry world with GM and player clients before marking a new Foundry version as `compatibility.verified`.

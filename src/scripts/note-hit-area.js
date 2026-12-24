@@ -3,6 +3,8 @@
  * @module
  */
 
+import { frameHit } from "./pin-frame.js";
+
 /**
  * Resolve the frontmost interactive pin using PIXI's actual icon or text hit shape.
  * @param {number} x - Horizontal coordinate in viewport pixels.
@@ -17,12 +19,14 @@ export function noteAtScreenPoint(x, y) {
 /**
  * Let Foundry handle the token gesture when this part of a pin covers a token.
  * @param {object} control - Interactive PIXI pin display object with a local hitArea.
+ * @param {boolean} [icon] - Apply custom frame targets to icons only.
  */
-export function prioritizeTokenAtPoint(control) {
+export function prioritizeTokenAtPoint(control, icon = false) {
   const area = control.hitArea;
   const contains = area.contains.bind(area);
   area.contains = (x, y) => {
-    if (!contains(x, y)) return false;
+    const target = icon ? frameHit(control, x, y) : undefined;
+    if (!(target ?? contains(x, y))) return false;
     const tokens = canvas.tokens;
     if (!tokens?.active || !tokens.interactiveChildren || !tokens.objects?.worldVisible) return true;
 

@@ -92,8 +92,10 @@ const API = {
     headings: page => (pageOutline(page)?.headings ?? [])
       .filter(h => page.isOwner || !h.element.closest(".secret:not(.revealed)"))
       .map(({slug,text,level}) => ({slug,text,level})),
-    /** List preview illustrations accessible to the caller. */
-    artwork: pageArtwork,
+    /** List preview illustrations accessible to the caller.
+     * @param {JournalPage} page - Linked page.
+     */
+    artwork: page => pageArtwork(page),
     /**
      * Find notes linked to a world journal or one of its pages.
      * @param {JournalDocument | JournalPage} doc - World journal or page whose linked pins the GM wants to locate.

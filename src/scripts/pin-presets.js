@@ -36,7 +36,15 @@ const pinFields = {
 const common = Object.fromEntries(portableKeys.map((key) => [key, sceneOptions[key]]));
 const fields = { ...common, ...pinFields };
 const localFields = { ...fields, image: { type: "string" } };
-const modes = ["frameMode", "backgroundMode", "outlineMode", "labelScaleMode", "labelVisibility", "previewMode"];
+const modes = [
+  "frameMode",
+  "interactionMode",
+  "backgroundMode",
+  "outlineMode",
+  "labelScaleMode",
+  "labelVisibility",
+  "previewMode",
+];
 let copied;
 
 /** Get the last style copied in this browser session. */
@@ -285,6 +293,7 @@ export function renderPinPresets(app, flags) {
     capture,
     encode,
     decode: readPinPreset,
+    previewStyle: styleValues,
     review: (content) =>
       reviewContent(content, controlFor(form, "overlayGMOnly")?.checked ?? flags.overlayGMOnly, multiple()),
     async apply(entry) {
