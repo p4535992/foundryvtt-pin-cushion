@@ -16,8 +16,6 @@
 
 ### If you want to buy me a coffee [![alt-text](https://img.shields.io/badge/-Patreon-%23ff424d?style=for-the-badge)](https://www.patreon.com/p4535992)
 
-## Pin Cushion 14.0.1 for Foundry VTT v14
-
 Pin Cushion links map pins to journal entries, pages and headings. Version **14.0.1** includes the **Map Pin Presets** compendium with 48 icons in four sizes. Copy a pin to your scene and drop a journal or page onto it to set its destination. Each pin keeps its appearance and category tag.
 
 On the Map Notes layer, GMs and assistant GMs can use status borders to see where each pin links and who can see it. The interface is also available in Italian. Pin Cushion requires Foundry VTT v14 and libWrapper.
