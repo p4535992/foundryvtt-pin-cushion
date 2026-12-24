@@ -202,26 +202,30 @@ test("watcher copies newly created resources and removes deleted resources", asy
     debounce: 10,
     onError: (error) => errors.push(error),
   });
-  t.after(close);
-  const file = path.join(sourceRoot, "templates/fresh.hbs");
-  const copied = path.join(targetRoot, "templates/fresh.hbs");
-  await write(file, "First");
-  await waitUntil(() => exists(copied));
-  await write(file, "Second");
-  await waitUntil(async () => (await fs.readFile(copied, "utf8")) === "Second");
-  await fs.rm(file);
-  await waitUntil(async () => !(await exists(copied)));
-  const language = path.join(sourceRoot, "lang/it.json");
-  const copiedLanguage = path.join(targetRoot, "lang/it.json");
-  for (const title of ["First translation", "Updated translation"]) {
-    const expected = JSON.stringify({ "old-module": { title } });
-    await write(language, expected);
-    await waitUntil(
-      async () => (await exists(copiedLanguage)) && (await fs.readFile(copiedLanguage, "utf8")) === expected,
-    );
+  try {
+    const file = path.join(sourceRoot, "templates/fresh.hbs");
+    const copied = path.join(targetRoot, "templates/fresh.hbs");
+    await write(file, "First");
+    await waitUntil(() => exists(copied));
+    await write(file, "Second");
+    await waitUntil(async () => (await fs.readFile(copied, "utf8")) === "Second");
+    await fs.rm(file);
+    await waitUntil(async () => !(await exists(copied)));
+    const language = path.join(sourceRoot, "lang/it.json");
+    const copiedLanguage = path.join(targetRoot, "lang/it.json");
+    for (const title of ["First translation", "Updated translation"]) {
+      const expected = JSON.stringify({ "old-module": { title } });
+      await write(language, expected);
+      await waitUntil(
+        async () => (await exists(copiedLanguage)) && (await fs.readFile(copiedLanguage, "utf8")) === expected,
+      );
+    }
+    await fs.rm(language);
+    await waitUntil(async () => !(await exists(copiedLanguage)));
+  } finally {
+    // Removing a translation can still leave asset writes in the same sync pass.
+    await close();
   }
-  await fs.rm(language);
-  await waitUntil(async () => !(await exists(copiedLanguage)));
   assert.deepEqual(errors, []);
 });
 
@@ -284,37 +288,40 @@ test("build and hot mode serve the exact source translation bytes", async (t) =>
   const plugin = createResourcesPlugin({ projectRoot: root, mode: "development" });
   let middleware;
   const errors = [];
-  await plugin.configureServer({
-    httpServer: new EventEmitter(),
-    middlewares: {
-      use(handler) {
-        middleware = handler;
-      },
-    },
-    ws: { send() {} },
-    config: {
-      logger: {
-        error(error) {
-          errors.push(error);
+  try {
+    await plugin.configureServer({
+      httpServer: new EventEmitter(),
+      middlewares: {
+        use(handler) {
+          middleware = handler;
         },
       },
-    },
-  });
-  t.after(() => plugin.closeWatcher());
-  let served;
-  await middleware(
-    { url: "/modules/copied-module/lang/en.json" },
-    {
-      setHeader() {},
-      end(bytes) {
-        served = bytes;
+      ws: { send() {} },
+      config: {
+        logger: {
+          error(error) {
+            errors.push(error);
+          },
+        },
       },
-    },
-    (error) => {
-      throw error ?? new Error("Language request fell through the module middleware.");
-    },
-  );
-  assert.deepEqual(served, builtLanguage);
+    });
+    let served;
+    await middleware(
+      { url: "/modules/copied-module/lang/en.json" },
+      {
+        setHeader() {},
+        end(bytes) {
+          served = bytes;
+        },
+      },
+      (error) => {
+        throw error ?? new Error("Language request fell through the module middleware.");
+      },
+    );
+    assert.deepEqual(served, builtLanguage);
+  } finally {
+    await plugin.closeWatcher();
+  }
   assert.deepEqual(errors, []);
 });
 
