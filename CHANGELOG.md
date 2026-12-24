@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [14.0.4] - 2026-12-24
+
+### Added
+
+- Choose a [frame shape and click area](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.4/wiki/features/pin-icon-visibility.md#shape-and-click-area) for the world, a scene or a single pin. Add space around the artwork without resizing it. Keep the original click area, match the frame or add an extra margin. GM status borders stay independent.
+- Use the [live pin preview](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.4/wiki/features/pin-icon-visibility.md#live-pin-preview) to compare edits with the original, highlight the click area and simulate zoom or token distance. On a note sheet, choose a player to check their view of the pin and its Token layer tooltip before saving.
+- GMs and assistant GMs can hover over a pin on **Map Notes** to [check player access](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.4/wiki/features/pin-status-borders.md#check-player-access). The table shows who can see the marker, open it with a double-click and read the linked journal or page. It includes offline players.
+
+### Changed
+
+- The **Standard** and **Full** [note editors](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.4/wiki/features/note-sheet-profiles.md#edit-a-pin) now separate Foundry fields and Pin Cushion controls into two tabs. Both share one draft and save together. The preview stays on the right or moves above the fields on narrow sheets.
+- Pin and scene presets, bulk styling and the [JavaScript API](https://github.com/p4535992/foundryvtt-pin-cushion/blob/14.0.4/wiki/api/api.md) support the new frame and click area settings.
+
 ## [14.0.3] - 2026-12-24
 
 ### Added
