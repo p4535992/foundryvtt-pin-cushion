@@ -12,7 +12,7 @@ Players with no owned token on the scene fail a positive distance check. Enter *
 
 ### GM view
 
-![Set the pin range and move the scout closer](../images/gm/distance-visibility.gif)
+![Set a 15-foot range and compare two simulated player distances](../images/gm/distance-visibility.gif)
 
 [Download the GM WebM](../videos/gm/distance-visibility.webm)
 

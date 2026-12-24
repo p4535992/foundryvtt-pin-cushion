@@ -20,6 +20,14 @@ For example, a player with Limited access can see a pin pointing to a text page 
 
 The table reports permissions. A distance limit appears below the table when applicable. Token positions, fog, personal filters, zoom and overlapping tokens can still affect what the player sees or can click on their screen.
 
+![Check who can see the pin, double-click it and read the linked page, then switch to Tokens](../images/gm/pin-access.gif)
+
+[Download the GM WebM](../videos/gm/pin-access.webm)
+
+| Map Notes                                                                                       | Tokens                                                                                 |
+| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| ![The player can see Alder Bridge but cannot open the linked page](../images/gm/pin-access.png) | ![The GM sees the configured Alder Bridge tooltip](../images/gm/pin-token-tooltip.png) |
+
 ## Border style — player visibility
 
 - **Dashed** — The pin is hidden from every player.

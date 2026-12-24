@@ -32,6 +32,14 @@ For a 40 px pin, try a circle with 10 px of padding and a 2 px stroke. Its outer
 
 An interactive token under the pointer still takes priority on the Token layer. Text-only notes keep their text-shaped targets. On **Map Notes**, the GM's [status border](pin-status-borders.md) remains a separate rectangle around the visible pin. Its color and pattern describe the note's status. An extra click margin leaves that rectangle unchanged.
 
+![Choose a square, circle or hexagon, then show the extra click margin in blue](../images/gm/pin-frame-shapes.gif)
+
+[Download the GM WebM](../videos/gm/pin-frame-shapes.webm) · [Inspect the frame and click area at full size](../images/gm/pin-frame-shapes.png)
+
+![Player view of the same icon with a square, a circle and both hexagon orientations](../images/player/pin-frame-shapes.gif)
+
+[Download the Player WebM](../videos/player/pin-frame-shapes.webm)
+
 ## Live pin preview
 
 **Configure Settings → Pin Cushion → Live pin preview** is on by default and works independently of presets. World and scene settings use a sample pin. In Appearance, Standard and Full, the preview of the current note stays visible alongside the fields or above them on narrow sheets. Switching tabs preserves your chosen viewer and zoom. Essentials omits the widget.
@@ -43,6 +51,10 @@ An interactive token under the pointer still takes priority on the Token layer. 
 On a note sheet, **Tooltip preview** below the pin shows the Token layer journal preview or overlay as you edit. Select **GM** or a named player to check the content for that viewer. The generic player view prompts you to choose an account. The [GM access table](pin-status-borders.md#check-player-access) appears only when hovering over a pin on Map Notes.
 
 The simulation uses basic formatting and local images. Links and dice rolls stay inactive. World, scene and preset previews use sample content. Fog, vision and personal filters depend on the actual canvas. Save the form to apply your edits.
+
+![Compare the edited pin with the original and check the tooltip below the pin](../images/gm/pin-live-preview.gif)
+
+[Download the GM WebM](../videos/gm/pin-live-preview.webm) · [Inspect the pin and tooltip at full size](../images/gm/pin-live-preview.png)
 
 ## Frame and background demonstrations
 

@@ -20,6 +20,10 @@ In **Standard** and **Full**, use **Note** for Foundry's fields and **Pin Cushio
 
 The [live preview](pin-icon-visibility.md#live-pin-preview) stays visible as you switch tabs or scroll. Wide sheets show it on the right. Narrow sheets put a smaller preview above the fields. Appearance keeps its compact sections and the preview. Essentials keeps a single page without a preview.
 
+![The Note tab with the shared pin and tooltip preview on the right](../images/gm/note-editor.png)
+
+[See the narrow layout](../images/gm/note-narrow.png) · [See the Pin Cushion tab](../images/gm/pin-live-preview.png)
+
 GMs can use [Pin presets](pin-presets.md) in **Appearance**, **Standard** and **Full**. Applying a preset can change style settings hidden by the current profile.
 
 Every profile includes the searchable [journal and page picker](relink-journal-pins.md). Switching profiles changes the editor. Previously saved options continue to affect the map. Players who can edit a note get appearance controls. GM sharing and management controls require a GM account.
@@ -31,7 +35,7 @@ Every profile includes the searchable [journal and page picker](relink-journal-p
 
 ### GM view
 
-![Set a scene’s editor to Essentials and open the note](../images/gm/note-sheet-profiles.gif)
+![Compare the Full editor with the Essentials layout on the same scene](../images/gm/note-sheet-profiles.gif)
 
 [Download the GM WebM](../videos/gm/note-sheet-profiles.webm)
 
