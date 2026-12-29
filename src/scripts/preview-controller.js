@@ -73,9 +73,12 @@ export function registerPreviewHooks(state) {
     "createUser",
     "deleteUser",
     "updateUser",
-    "updateSetting",
   ])
     Hooks.on(hook, close);
+  // Real-time clocks persist world time every second, even while a reader is hovering.
+  Hooks.on("updateSetting", (setting) => {
+    if (setting.key !== CONSTANTS.WORLD_TIME_SETTING) close();
+  });
   Hooks.on("updateScene", (scene, changes) => {
     if (currentNote?.document.parent !== scene) return;
     if (!currentNote.isVisible) return close();

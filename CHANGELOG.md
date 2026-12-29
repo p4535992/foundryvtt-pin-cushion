@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [14.0.5] - 2026-12-29
+
+### Fixed
+
+- Journal previews stay open when the world clock advances. You can keep reading with Shadowdark's **Realtime Light Tracking** enabled, with or without Tagger ([#127](https://github.com/p4535992/foundryvtt-pin-cushion/issues/127)).
+
 ## [14.0.4] - 2026-12-24
 
 ### Added

@@ -221,7 +221,8 @@ export class PinCategories {
       "deleteJournalEntry",
       "deleteJournalEntryPage",
     ]) {
-      Hooks.on(hook, () => {
+      Hooks.on(hook, (doc) => {
+        if (hook === "updateSetting" && doc.key === CONSTANTS.WORLD_TIME_SETTING) return;
         if (this.available) this.refresh();
       });
     }
